@@ -20,8 +20,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   `document.createElement()`, gets its `shadowRoot` when it is connected instead of when it is created, so `shadowRoot`
   is `null` until then. Read `shadowRoot` once the element is in the document.
   ([#4877](https://github.com/porsche-design-system/porsche-design-system/pull/4877))
-- **Web Components**: reflected properties such as `name` and `form` update their host attribute immediately instead of
-  with the next render ([#4877](https://github.com/porsche-design-system/porsche-design-system/pull/4877))
+- **Web Components**: reflected properties such as `name` and `form` update their host attribute immediately, once the
+  component has loaded, instead of with the next render
+  ([#4877](https://github.com/porsche-design-system/porsche-design-system/pull/4877))
+- **React SSR**: the server markup of components from `@porsche-design-system/components-react/ssr` contains a
+  `data-dsr` attribute, a `data-ssr-props` attribute with the props that differ from their default, and a
+  `<!--dsr-end-->` comment within a `<frame>` element at the end of each component. Browsers drop the `<frame>` tags,
+  while an HTML validator reports them as stray. Keep the comments in the markup: without them a streamed component only
+  initializes once React has hydrated it or the document is parsed. Remove `data-ssr-props` from HTML of an untrusted
+  source, since it sets props and HTML sanitizers keep it.
+  ([#4875](https://github.com/porsche-design-system/porsche-design-system/pull/4875))
 
 ### Fixed
 
