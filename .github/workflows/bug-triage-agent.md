@@ -7,8 +7,8 @@
 # This file is the source of `bug-triage-agent.lock.yml`. Run `gh aw compile bug-triage-agent` after every change and
 # commit both files; never edit the lock file by hand.
 #
-# DRY RUN: `safe-outputs.staged: true` writes the comment and labels to the run summary instead of the issue. Remove
-# that line and recompile to go live.
+# To try a change without writing to issues, add `staged: true` under `safe-outputs` and recompile: the comment and
+# labels then go to the run summary instead of the issue.
 #
 # The Copilot requests are billed to the organization. That needs the organization policy "Allow use of Copilot CLI
 # billed to the organization" (Settings → Copilot → Policies); without it every run fails at its first request.
@@ -71,7 +71,6 @@ tools:
   bash: [cat, grep, head, ls, rg, tail, wc]
 
 safe-outputs:
-  staged: true
   # Consumers read the issue tracker, so this workflow opens no issues about itself. A failed run shows in the Actions
   # tab only.
   report-failure-as-issue: false
