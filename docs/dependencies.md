@@ -107,6 +107,17 @@ When you add an action, resolve the tag to its commit (for annotated tags, deref
 gh api repos/<owner>/<repo>/git/ref/tags/<tag> --jq '.object'   # type "tag" → gh api repos/<owner>/<repo>/git/tags/<sha> --jq '.object.sha'
 ```
 
+The one exception is an agentic workflow's `.github/workflows/*.lock.yml`. `gh aw compile` generates it from the `.md`
+file next to it and writes the pins itself, so Dependabot skips these files (`exclude-paths` in
+`.github/dependabot.yml`). To update their pins, install a compiler release that has passed the cooldown, pinned to its
+version, and compile again. `gh extension upgrade aw` would take the latest release, and `--force` does not re-pin an
+installed extension, so remove it first:
+
+```bash
+gh extension remove aw
+gh extension install github/gh-aw --pin vX.Y.Z && gh aw compile
+```
+
 ## Release-age cooldown (supply-chain protection)
 
 The npm worm campaigns of autumn 2025 ("Shai-Hulud" and its successors) all followed the same pattern: a stolen
@@ -420,8 +431,9 @@ places that must be kept in sync when adding a new entry:
   [Strict peer dependency resolution](#strict-peer-dependency-resolution)). `syncpack` scans `overrides` too, so without
   this entry every update round would offer to bump it independently and reintroduce duplicated Playwright type
   definitions. Bump it **only together with** `@playwright/test`.
-- `@stencil/core` – pinned because a `patch-package` patch (`patches/@stencil+core+4.45.1.patch`) targets this exact
-  version. Bumping it breaks `patch-package` on `postinstall`.
+- `@stencil/core` – pinned because a `patch-package` patch (`patches/@stencil+core+5.0.0-rc.15.patch`) targets this
+  exact version. Bumping it breaks `patch-package` on `postinstall`. Its packages `@stencil/cli`, `@stencil/dev-server`
+  and `@stencil/mock-doc` are dependencies of `@stencil/core` with the same exact version, so they follow it.
 - `@axe-core/playwright` – pinned to `~4.13.0` (and with it `axe-core`). `axe-core` 4.14 evaluates semi-transparent
   colors and reports `contrast-medium` text on `surface` (4.38:1) on nearly every storefront page, plus a dark-scheme
   finding in the `table` fixture of `components-js`. Fixing them needs a design decision, tracked in
@@ -437,7 +449,8 @@ to match, and regenerate/verify the committed VRT snapshots so browser binaries 
 between the installed Playwright and the Docker image makes CI fail.
 
 **`@stencil/core`** — first regenerate `patches/@stencil+core+<version>.patch` for the new version, then bump the
-dependency; otherwise `patch-package` fails on `postinstall`.
+dependency; otherwise `patch-package` fails on `postinstall`. [`stencil-patch.md`](stencil-patch.md) describes every
+section of the patch and how to check the build afterwards.
 
 **`@axe-core/playwright`** — bump it together with the fixes for the violations the new `axe-core` reports (see
 [#4859](https://github.com/porsche-design-system/porsche-design-system/issues/4859)), then remove it from both held-back
