@@ -93,7 +93,6 @@ packages/components-react/projects/nextjs/styles/getSharedStyles.tsx
 packages/shared/bin/
 
 # Storefront
-packages/storefront/scripts/algoliaRecords.json
 packages/storefront/src/app/(main)/news/changelog/page.mdx
 packages/storefront/src/app/(main)/license/license.mdx
 packages/storefront/public/porsche-design-system

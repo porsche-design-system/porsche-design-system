@@ -24,7 +24,6 @@
     "typecheck:tests:vrt": "tsc --noEmit -p tsconfig.vrt.json",
     "typecheck:tests:a11y": "tsc --noEmit -p tsconfig.a11y.json",
     "start-app": "concurrently -k -s 'first' -n 'cdn,app' 'serve-cdn' 'ws -p 8080 -d ./dist'",
-    "updateAlgolia": "tsx --tsconfig tsconfig.json scripts/updateAlgoliaIndex.tsx",
     "lint": "biome lint",
     "test": "npm run test:unit",
     "test:unit": "npm run typecheck:tests && NEXT_PUBLIC_PDS_ENV=development npm run build && vitest --config tests/unit/config/vitest.config.ts",
