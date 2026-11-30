@@ -1,5 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 import type { Components } from '@porsche-design-system/components';
+import { assertDefined } from '@porsche-design-system/testing/assert-defined';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import {
   CSS_ANIMATION_DURATION,
@@ -78,13 +79,16 @@ const initScrollerInPanel = (page: Page, opts: { amount: number; isHidden?: bool
 </div>`
   );
 };
-const setPanelHidden = async (page: Page, isHidden: boolean) => {
-  await page.locator('#panel').evaluate((el, isHidden) => el.toggleAttribute('hidden', isHidden), isHidden);
-  // the observers of the scroller report after the frame that follows the change
+// the observers of the scroller report after the frame that follows a change
+const waitForObservers = async (page: Page) => {
   await page.evaluate(
     () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(undefined))))
   );
   await waitForStencilLifecycle(page);
+};
+const setPanelHidden = async (page: Page, isHidden: boolean) => {
+  await page.locator('#panel').evaluate((el, isHidden) => el.toggleAttribute('hidden', isHidden), isHidden);
+  await waitForObservers(page);
 };
 const expectIndicators = async (page: Page, prev: 'hidden' | 'visible', next: 'hidden' | 'visible') => {
   await expect.poll(() => getElementStyle(getPrevIndicator(page), 'visibility'), { message: 'prev' }).toBe(prev);
@@ -211,6 +215,26 @@ test.describe('scroll indicator', () => {
 
     expect(await getElementStyle(prevIndicator, 'visibility')).toBe('hidden');
     expect(await getElementStyle(nextIndicator, 'visibility')).toBe('visible');
+  });
+
+  test('should show next indicator when content that causes overflow is added while scroller is removed from the DOM', async ({
+    page,
+  }) => {
+    await initScrollerInPanel(page, { amount: 1 });
+    await expectIndicators(page, 'hidden', 'hidden');
+    const host = await getHost(page).elementHandle();
+    assertDefined(host);
+
+    await host.evaluate((el) => {
+      el.remove();
+      for (let i = 0; i < 6; i++) {
+        el.append(Object.assign(document.createElement('button'), { textContent: 'Added Element Text' }));
+      }
+    });
+    await waitForObservers(page);
+    await host.evaluate((el) => document.getElementById('panel')?.append(el));
+
+    await expectIndicators(page, 'hidden', 'visible');
   });
 });
 
