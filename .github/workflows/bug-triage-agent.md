@@ -71,6 +71,9 @@ tools:
   bash: [cat, grep, head, ls, rg, tail, wc]
 
 safe-outputs:
+  messages:
+    # Replaces gh-aw's footer, which shows the AI credits a run used and links to the run. The issue tracker is public.
+    footer: '> AI-generated first assessment, not yet reviewed by a maintainer.'
   # Consumers read the issue tracker, so this workflow opens no issues about itself. A failed run shows in the Actions
   # tab only.
   report-failure-as-issue: false
