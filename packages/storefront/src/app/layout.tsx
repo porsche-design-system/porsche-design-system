@@ -42,8 +42,6 @@ const getCSPMetaTag = (): ReactNode => {
   const cdnUrl = isDevEnvironment ? 'http://localhost:3000 http://localhost:3001' : 'https://cdn.ui.porsche.com';
 
   const connectUrls = [
-    'https://*.algolia.net',
-    'https://*.algolianet.com',
     'https://registry.npmjs.org/@porsche-design-system/components-js',
     'https://jsonplaceholder.typicode.com/users',
   ].join(' ');
