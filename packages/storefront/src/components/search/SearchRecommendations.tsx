@@ -33,7 +33,7 @@ export const SearchRecommendations = ({ onRecommendationClick }: SearchRecommend
           <DocsLink
             key={index}
             href={href}
-            className="py-4 px-6 bg-surface rounded-md flex items-center gap-4"
+            className="py-4 px-6 bg-surface rounded-md flex items-center gap-4 data-active:inset-ring data-active:inset-ring-contrast-high forced-colors:data-active:outline-2 scroll-my-2"
             onClick={onRecommendationClick}
           >
             {/*<div className="relative w-18 h-18">*/}
