@@ -54,7 +54,7 @@ export const ModelTeaserTile = ({
         scale.
       </Comment>
       <ModelStage
-        class="w-full @xs:w-4/5"
+        class="w-full @xs:w-4/5 mt-fluid-lg"
         model={model}
         signature={joinClasses(signatureWidth, '[--p-model-signature-color:var(--color-canvas)]')}
         image={image}
