@@ -4,7 +4,7 @@ We currently have one Stencil patch-package file with four patch sections in pla
 [`patch-package`](https://www.npmjs.com/package/patch-package). The patch file is located in the `patches/` folder and
 is applied automatically when installing via a `postinstall` script.
 
-Stencil version used when this document was last updated: `5.0.0-rc.14`
+Stencil version used when this document was last updated: `5.0.0-rc.15`
 
 Every section in the runtime is wrapped in `//========= PDS PATCH START` and `//========= PDS PATCH END`.
 
@@ -126,8 +126,9 @@ Stencil 5 solves this with a parse gate (`src/runtime/parse-gate.ts`,
 constructor, and a server rendered host is held until the parser has read it with all its children. Since
 [stenciljs/core#7052](https://github.com/stenciljs/core/pull/7052) the server tells where a host ends: it writes a
 comment as the last child of the host, and the gate waits for that comment. A host without one is held until the
-document is no longer loading. A `MutationObserver` re-checks the held hosts, `DOMContentLoaded` releases the rest, and
-nested hosts are released parent-first.
+document is no longer loading. A `MutationObserver` on the children of every held host re-checks the held hosts when the
+comment arrives ([stenciljs/core#7060](https://github.com/stenciljs/core/pull/7060), since `5.0.0-rc.15`),
+`DOMContentLoaded` releases the rest, and nested hosts are released parent-first.
 
 Before that, the gate took a next sibling of the host or of one of its ancestors for the end of the host. A script can
 insert such a sibling while the parser is still inside the host, e.g. a portal container that is appended to the body,
@@ -220,21 +221,21 @@ Four things keep the gate from working for PDS out of the box, and the patch cha
    + if (!isServerRendered(elm)) return true;
    ```
 
-4. The gate looks at its held hosts again when a node is added below `document`. That misses two things, so the patch
-   also observes every held host itself, its children and its `data-dsr` attribute:
-   - What the parser adds within a shadow root is no mutation of the document. A host in a declarative shadow root that
-     no held host owns, e.g. of a component of the application, stayed held after its end marker had arrived, until
-     something else changed the document or the document was parsed. This is a gap in Stencil
-     ([stenciljs/core#7058](https://github.com/stenciljs/core/issues/7058)); the part of the patch that observes the
-     children can go once it is fixed there.
-   - The wrapper removing `data-dsr` (point 3) changes no node. A host that was already held, because it has no end
-     marker, stayed held although React had hydrated it.
+4. The gate looks at its held hosts again when a child is added to one of them. The wrapper removing `data-dsr`
+   (point 3) changes no child: a host that was already held, because it has no end marker, stayed held although React
+   had hydrated it. So the patch lets the observer of a held host watch that attribute too.
 
    ```diff
-     pending.add(elm);
-     if (!observer) { … }
+     const observer = new MutationObserver(flush);
+   - observer.observe(elm, { childList: true });
    + observer.observe(elm, { childList: true, attributeFilter: ["data-dsr"] });
    ```
+
+   Up to `5.0.0-rc.14` Stencil observed `document` instead, which doesn't see what the parser adds within a shadow root.
+   A host in a declarative shadow root that no held host owns, e.g. of a component of the application, stayed held after
+   its end marker had arrived, until something else changed the document. We reported it
+   ([stenciljs/core#7058](https://github.com/stenciljs/core/issues/7058)) and observed the children of every held host
+   in the patch, until Stencil did the same in `5.0.0-rc.15`. The test for it in `streaming.e2e.ts` stays.
 
 Something between the server and the browser that removes comments from the markup takes the end markers with it. The
 components then start when React has hydrated them or the document is parsed, as they do for a host without marker.

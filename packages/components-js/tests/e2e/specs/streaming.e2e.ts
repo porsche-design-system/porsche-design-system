@@ -220,7 +220,7 @@ test.describe('server rendered host streamed after the components are defined', 
     const { url, sendNextChunk } = await streamDocument([
       shell,
       // e.g. the declarative shadow root of a component of the application. What the parser adds within a shadow root
-      // is no mutation of the document, so nothing else tells that the end marker has arrived
+      // is no mutation of the document, which is all Stencil watched up to 5.0.0-rc.14
       // (https://github.com/stenciljs/core/issues/7058).
       `<div id="outer"><template shadowrootmode="open">${hostStart}${templateStart}${templateEnd}${hostEnd}`,
       '</template></div></body></html>',
