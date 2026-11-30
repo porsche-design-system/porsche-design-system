@@ -168,9 +168,10 @@ export class Scroller {
   };
 
   private initResizeObserver = (): void => {
-    // The IntersectionObserver reports a sentinel only when its intersection changes. A sentinel that is out of view
-    // once the scroll area gets its layout box back, e.g. when a `display: none` ancestor is shown, would never be
-    // reported. Observing both sentinels anew reports their current intersection.
+    // Scrolling is covered by the IntersectionObserver alone. The ResizeObserver covers a scroll area that gets its
+    // layout box back, e.g. when a `display: none` ancestor is shown: a sentinel that lies outside the scroll area
+    // then is "not intersecting", as it was without a layout box, so the IntersectionObserver reports nothing.
+    // Observing both sentinels anew makes it report their current intersection.
     this.resizeObserver = new ResizeObserver(() => {
       for (const sentinel of [this.sentinelLeft, this.sentinelRight]) {
         this.intersectionObserver.unobserve(sentinel);
