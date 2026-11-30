@@ -65,6 +65,7 @@ export class Scroller {
   @State() private isIndicatorNextVisible: boolean = false;
 
   private intersectionObserver: IntersectionObserver;
+  private resizeObserver: ResizeObserver;
   private scrollArea: HTMLElement;
   private sentinelLeft: HTMLElement;
   private sentinelRight: HTMLElement;
@@ -89,6 +90,7 @@ export class Scroller {
 
   public componentDidLoad(): void {
     this.initIntersectionObserver();
+    this.initResizeObserver();
     if (this.scrollToPosition) {
       this.scrollToPositionHandler();
     }
@@ -140,7 +142,12 @@ export class Scroller {
   private initIntersectionObserver = (): void => {
     this.intersectionObserver = new IntersectionObserver(
       (entries) => {
-        for (const { target, isIntersecting } of entries) {
+        for (const { target, isIntersecting, boundingClientRect } of entries) {
+          // A sentinel without a layout box, e.g. within a `display: none` ancestor, is reported as not intersecting.
+          // That says nothing about the scroll position, so the indicators keep their state until the box is back.
+          if (boundingClientRect.width === 0) {
+            continue;
+          }
           if (target === this.sentinelLeft) {
             this.isIndicatorPrevVisible = !isIntersecting;
           } else if (target === this.sentinelRight) {
@@ -158,6 +165,19 @@ export class Scroller {
 
     this.intersectionObserver.observe(this.sentinelLeft);
     this.intersectionObserver.observe(this.sentinelRight);
+  };
+
+  private initResizeObserver = (): void => {
+    // The IntersectionObserver reports a sentinel only when its intersection changes. A sentinel that is out of view
+    // once the scroll area gets its layout box back, e.g. when a `display: none` ancestor is shown, would never be
+    // reported. Observing both sentinels anew reports their current intersection.
+    this.resizeObserver = new ResizeObserver(() => {
+      for (const sentinel of [this.sentinelLeft, this.sentinelRight]) {
+        this.intersectionObserver.unobserve(sentinel);
+        this.intersectionObserver.observe(sentinel);
+      }
+    });
+    this.resizeObserver.observe(this.scrollArea);
   };
 
   private scroll = (direction: ScrollerDirection): void => {
