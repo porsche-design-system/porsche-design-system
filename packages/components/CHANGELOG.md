@@ -14,6 +14,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Changed
+
+- `Knowledge Skill`: refined tile patterns – the vehicle listing gets a `New` tag, more space above the vehicle and a
+  price line that only wraps between the price and the financing example, and the spacing of the equipment, model
+  selection, model teaser and video tiles is more consistent
+  ([#4894](https://github.com/porsche-design-system/porsche-design-system/pull/4894))
+
 ## [4.11.0] - 2026-11-26
 
 ## [4.11.0-rc.0] - 2026-11-25
