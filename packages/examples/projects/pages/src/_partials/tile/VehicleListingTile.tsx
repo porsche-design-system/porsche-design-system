@@ -26,6 +26,8 @@ type VehicleListingTileProps = TilePlacement & {
   /** The vehicle, which heads the tile and names its links for screen readers. */
   model: string;
   tag?: TileHeadingTag;
+  /** What sets the vehicle apart in its list, e.g. that it is new. */
+  tagLabel?: string;
   /** The line below the heading, which the popover explains. */
   price: string;
   /** The financing example next to the price, kept together with the popover so neither strands alone when the line wraps. */
@@ -57,6 +59,7 @@ export const VehicleListingTile = ({
   class: placement,
   model,
   tag = 'h2',
+  tagLabel,
   price,
   financing,
   priceInfo,
@@ -71,7 +74,7 @@ export const VehicleListingTile = ({
     <Comment>
       No link covers the tile: it would lie over its four controls. The heading names the vehicle, the actions open it.
     </Comment>
-    <Root class={joinClasses(placement, 'grid gap-fluid-md rounded-3xl bg-canvas p-fluid-md')}>
+    <Root class={joinClasses(placement, 'relative grid gap-fluid-md rounded-3xl bg-canvas p-fluid-md')}>
       <Comment>
         The image and the title group share a constant gap of their own, independent of the fluid gap between the rows
         below – the viewport-driven range of that gap would otherwise read as either too tight or too loose here.
@@ -81,7 +84,7 @@ export const VehicleListingTile = ({
         <Comment>Cut out against the tile, so no box has to be clipped around it.</Comment>
         <Comment>{tileComments.vehicleWidth}</Comment>
         <img
-          class="justify-self-center w-11/12 mt-static-md"
+          class="justify-self-center w-11/12 mt-static-xl"
           src={image.src}
           alt=""
           width={image.width}
@@ -92,6 +95,17 @@ export const VehicleListingTile = ({
             <p-heading tag={tag} size="lg">
               {model}
             </p-heading>
+            {tagLabel && (
+              <>
+                <Comment>
+                  Placed in the corner of the tile, yet following the heading in the markup, so that a screen reader
+                  announces it with the vehicle.
+                </Comment>
+                <p-tag class="absolute top-fluid-md start-fluid-md" variant="secondary" compact={true}>
+                  {tagLabel}
+                </p-tag>
+              </>
+            )}
             <Comment>The popover sits in the line it explains, so it is reached right after the price.</Comment>
             <Comment>
               Two groups rather than one run of text: each stays whole, so the line only ever wraps between them – never

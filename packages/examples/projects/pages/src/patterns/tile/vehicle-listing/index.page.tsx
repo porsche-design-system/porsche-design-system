@@ -22,6 +22,7 @@ const Page = () => (
       <VehicleListingTile
         class="col-basic justify-self-center w-full max-w-[460px]"
         model="718 Cayman GTS 4.0"
+        tagLabel="New"
         price="From €103,500.00 incl. VAT"
         financing="e.g. €1,256.94 / month"
         priceInfo="The price includes VAT and country-specific equipment. The rate is an example and depends on the term, the deposit and the final instalment."
