@@ -1,0 +1,49 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { applyRules, searchIndexRules, searchRoutes } from './searchIndexRules';
+
+const distDir = path.resolve(__dirname, '../dist');
+
+const buildSearchIndex = async () => {
+  // `pagefind` exports only an `import` condition, so a CommonJS `require` of it cannot be resolved.
+  const { close, createIndex } = await import('pagefind');
+
+  try {
+    const { errors, index } = await createIndex();
+    if (!index) throw new Error(`Pagefind did not start. ${errors.join(' ')}`);
+
+    const failures: string[] = [];
+    let indexed = 0;
+
+    for (const { route, ...context } of searchRoutes) {
+      const file = path.join(distDir, route, 'index.html');
+      if (!fs.existsSync(file)) {
+        failures.push(`${route} has no file ${file}`);
+        continue;
+      }
+
+      const { html } = applyRules(fs.readFileSync(file, 'utf8'), searchIndexRules, context);
+      const { errors } = await index.addHTMLFile({ url: `${route}/`, content: html });
+      failures.push(...errors.map((error) => `${route} ${error}`));
+      if (!errors.length) indexed += 1;
+    }
+
+    console.log(`Pagefind - indexed ${indexed} of ${searchRoutes.length} routes, ${failures.length} errors`);
+    for (const failure of failures) console.log(failure);
+
+    if (failures.length) {
+      process.exitCode = 1;
+      return;
+    }
+
+    const { errors: writeErrors } = await index.writeFiles({ outputPath: path.join(distDir, 'pagefind') });
+    if (writeErrors.length) throw new Error(writeErrors.join('\n'));
+  } finally {
+    await close();
+  }
+};
+
+buildSearchIndex().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+});

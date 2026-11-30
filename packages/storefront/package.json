@@ -8,6 +8,7 @@
     "dev": "NEXT_PUBLIC_PDS_ENV=development npm run prebuild && concurrently -k -s 'first' -n 'cdn,next' 'serve-cdn' 'next dev'",
     "prebuild": "npm run build:stackblitz && npm run build:generateTableOfContents && npm run build:preparePartialResults && npm run build:prepareChangelog && npm run build:copyLicense && npm run build:copyExamples",
     "build": "npm run typecheck:skills && npm run typecheck:story-generator && next build",
+    "postbuild": "tsx --tsconfig tsconfig.json scripts/buildSearchIndex.ts",
     "build:stackblitz": "npm run build --workspace=@porsche-design-system/stackblitz",
     "build:generateTableOfContents": "tsx --tsconfig tsconfig.node.json scripts/generateTableOfContents.ts",
     "build:preparePartialResults": "tsx --tsconfig tsconfig.node.json scripts/preparePartialResults.ts",
