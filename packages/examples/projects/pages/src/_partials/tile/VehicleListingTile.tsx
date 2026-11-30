@@ -73,7 +73,7 @@ export const VehicleListingTile = ({
     </Comment>
     <Root class={joinClasses(placement, 'grid gap-fluid-md rounded-3xl bg-canvas p-fluid-md')}>
       <Comment>
-        The image and the model block share a fixed gap of their own, independent of the fluid gap between the rows
+        The image and the title group share a constant gap of their own, independent of the fluid gap between the rows
         below – the viewport-driven range of that gap would otherwise read as either too tight or too loose here.
       </Comment>
       <div class="grid gap-static-lg">
