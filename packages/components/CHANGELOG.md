@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+## [4.12.0-rc.0] - 2026-11-30
+
 ### Changed
 
 - **Shadow DOM**: a component that is created while the document is still loading, by the HTML parser or with
