@@ -37,17 +37,17 @@
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
-    "ag-grid-community": "36.2.0",
-    "ag-grid-react": "36.2.0",
+    "ag-grid-community": "36.3.0",
+    "ag-grid-react": "36.3.0",
     "react": "^19.3.1",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.1"
   },
   "peerDependencies": {
     "@porsche-design-system/components-react": "4.11.0",
-    "ag-grid-community": "36.2.0",
-    "ag-grid-react": "36.2.0",
+    "ag-grid-community": "36.3.0",
+    "ag-grid-react": "36.3.0",
     "react": "^19.3.1"
   },
   "volta": {

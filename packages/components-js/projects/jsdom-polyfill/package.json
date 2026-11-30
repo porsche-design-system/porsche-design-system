@@ -27,8 +27,8 @@
     "@porsche-design-system/testing": "0.0.0",
     "@rollup/plugin-dynamic-import-vars": "^2.1.5",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^7.0.1",
-    "@testing-library/user-event": "^14.6.8",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/user-event": "^14.6.13",
     "rollup-plugin-dts": "^6.5.1",
     "shadow-dom-testing-library": "^1.14.2"
   },

@@ -12,6 +12,7 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-auto-height-max-body-height: var(--ag-inherited-auto-height-max-body-height, none);
 	--ag-auto-height-min-body-height: var(--ag-inherited-auto-height-min-body-height, 150px);
 	--ag-background-color: var(--ag-inherited-background-color, light-dark(#fff,hsl(225 66.7% 1.2%)));
+	--ag-body-scrollbar-border: var(--ag-inherited-body-scrollbar-border, none);
 	--ag-border-color: var(--ag-inherited-border-color, light-dark(hsl(240 5.3% 14.9% / 0.5),hsl(240 12.5% 96.9% / 0.45)));
 	--ag-border-radius: var(--ag-inherited-border-radius, 4px);
 	--ag-border-width: var(--ag-inherited-border-width, 1px);
@@ -32,8 +33,12 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-button-hover-text-color: var(--ag-inherited-button-hover-text-color, var(--ag-button-text-color));
 	--ag-button-text-color: var(--ag-inherited-button-text-color, inherit);
 	--ag-button-vertical-padding: var(--ag-inherited-button-vertical-padding, var(--ag-spacing));
+	--ag-calculated-column-error-underline-color: var(--ag-inherited-calculated-column-error-underline-color, var(--ag-invalid-color));
+	--ag-calculated-column-function-color: var(--ag-inherited-calculated-column-function-color, #007c1f);
 	--ag-calculated-column-highlight-color: var(--ag-inherited-calculated-column-highlight-color, color-mix(in srgb, transparent, var(--ag-accent-color) 12%));
+	--ag-calculated-column-operator-color: var(--ag-inherited-calculated-column-operator-color, var(--ag-foreground-color));
 	--ag-calculated-column-parent-suggestion-color: var(--ag-inherited-calculated-column-parent-suggestion-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 75%));
+	--ag-calculated-column-reference-color: var(--ag-inherited-calculated-column-reference-color, #3269c6);
 	--ag-calculated-column-suggestion-list-width: var(--ag-inherited-calculated-column-suggestion-list-width, 200px);
 	--ag-card-shadow: var(--ag-inherited-card-shadow, 0 1px 4px 1px #00000018);
 	--ag-cell-batch-edit-background-color: var(--ag-inherited-cell-batch-edit-background-color, rgba(220 181 139 / 16%));
@@ -79,6 +84,7 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-column-drop-cell-drag-handle-color: var(--ag-inherited-column-drop-cell-drag-handle-color, var(--ag-text-color));
 	--ag-column-drop-cell-text-color: var(--ag-inherited-column-drop-cell-text-color, var(--ag-text-color));
 	--ag-column-header-edit-highlight-color: var(--ag-inherited-column-header-edit-highlight-color, color-mix(in srgb, transparent, var(--ag-accent-color) 12%));
+	--ag-column-header-hover-color: var(--ag-inherited-column-header-hover-color, var(--ag-column-hover-color));
 	--ag-column-hover-color: var(--ag-inherited-column-hover-color, light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228)));
 	--ag-column-panel-apply-button-background-color: var(--ag-inherited-column-panel-apply-button-background-color, var(--ag-accent-color));
 	--ag-column-panel-apply-button-color: var(--ag-inherited-column-panel-apply-button-color, var(--ag-background-color));
@@ -131,6 +137,7 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-formula-token-7-border: var(--ag-inherited-formula-token-7-border, solid var(--ag-border-width) var(--ag-formula-token-7-color));
 	--ag-formula-token-7-color: var(--ag-inherited-formula-token-7-color, #247492);
 	--ag-full-row-edit-invalid-background-color: var(--ag-inherited-full-row-edit-invalid-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-invalid-color) 25%));
+	--ag-grand-total-row-border: var(--ag-inherited-grand-total-row-border, none);
 	--ag-header-background-color: var(--ag-inherited-header-background-color, light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302)));
 	--ag-header-cell-background-transition-duration: var(--ag-inherited-header-cell-background-transition-duration, 0.2s);
 	--ag-header-cell-hover-background-color: var(--ag-inherited-header-cell-hover-background-color, transparent);
@@ -234,11 +241,15 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-row-drag-indicator-color: var(--ag-inherited-row-drag-indicator-color, var(--ag-range-selection-border-color));
 	--ag-row-drag-indicator-width: var(--ag-inherited-row-drag-indicator-width, 2px);
 	--ag-row-group-indent-size: var(--ag-inherited-row-group-indent-size, calc( var(--ag-cell-widget-spacing)   +   var(--ag-icon-size) ));
+	--ag-row-header-hover-color: var(--ag-inherited-row-header-hover-color, var(--ag-row-hover-color));
 	--ag-row-height: var(--ag-inherited-row-height, calc(var(--ag-font-size) + var(--ag-spacing) * 4));
 	--ag-row-hover-color: var(--ag-inherited-row-hover-color, light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228)));
 	--ag-row-loading-skeleton-effect-color: var(--ag-inherited-row-loading-skeleton-effect-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 15%));
 	--ag-row-numbers-selected-color: var(--ag-inherited-row-numbers-selected-color, color-mix(in srgb, transparent, var(--ag-accent-color) 50%));
 	--ag-row-vertical-padding-scale: var(--ag-inherited-row-vertical-padding-scale, 1);
+	--ag-scrollbar-thumb-color: var(--ag-inherited-scrollbar-thumb-color, unset);
+	--ag-scrollbar-track-color: var(--ag-inherited-scrollbar-track-color, unset);
+	--ag-scrollbar-width: var(--ag-inherited-scrollbar-width, unset);
 	--ag-select-cell-background-color: var(--ag-inherited-select-cell-background-color, color-mix(in srgb, transparent, var(--ag-foreground-color) 7.000000000000001%));
 	--ag-select-cell-border: var(--ag-inherited-select-cell-border, solid var(--ag-border-width) color-mix(in srgb, transparent, var(--ag-foreground-color) 13%));
 	--ag-selected-row-background-color: var(--ag-inherited-selected-row-background-color, light-dark(hsl(228 83.2% 51% / 0.18),hsl(210 100% 54.5% / 0.18)));
@@ -329,6 +340,8 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-advanced-filter-builder-join-pill-color: var(--ag-inherited-advanced-filter-builder-join-pill-color, #7a3a37);
 	--ag-advanced-filter-builder-option-pill-color: var(--ag-inherited-advanced-filter-builder-option-pill-color, #5a3168);
 	--ag-advanced-filter-builder-value-pill-color: var(--ag-inherited-advanced-filter-builder-value-pill-color, #374c86);
+	--ag-calculated-column-function-color: var(--ag-inherited-calculated-column-function-color, #24bb4a);
+	--ag-calculated-column-reference-color: var(--ag-inherited-calculated-column-reference-color, #4da3e5);
 	--ag-card-shadow: var(--ag-inherited-card-shadow, 0 1px 4px 1px #000A);
 	--ag-cell-batch-edit-text-color: var(--ag-inherited-cell-batch-edit-text-color, #f3d0b3);
 	--ag-chrome-background-color: var(--ag-inherited-chrome-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 5%));
@@ -352,6 +365,8 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-advanced-filter-builder-join-pill-color: var(--ag-inherited-advanced-filter-builder-join-pill-color, #7a3a37);
 	--ag-advanced-filter-builder-option-pill-color: var(--ag-inherited-advanced-filter-builder-option-pill-color, #5a3168);
 	--ag-advanced-filter-builder-value-pill-color: var(--ag-inherited-advanced-filter-builder-value-pill-color, #374c86);
+	--ag-calculated-column-function-color: var(--ag-inherited-calculated-column-function-color, #24bb4a);
+	--ag-calculated-column-reference-color: var(--ag-inherited-calculated-column-reference-color, #4da3e5);
 	--ag-card-shadow: var(--ag-inherited-card-shadow, 0 1px 4px 1px #000A);
 	--ag-cell-batch-edit-text-color: var(--ag-inherited-cell-batch-edit-text-color, #f3d0b3);
 	--ag-chrome-background-color: var(--ag-inherited-chrome-background-color, color-mix(in srgb, var(--ag-background-color), var(--ag-foreground-color) 5%));
@@ -382,6 +397,7 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-inherited-auto-height-max-body-height: var(--ag-auto-height-max-body-height);
 	--ag-inherited-auto-height-min-body-height: var(--ag-auto-height-min-body-height);
 	--ag-inherited-background-color: var(--ag-background-color);
+	--ag-inherited-body-scrollbar-border: var(--ag-body-scrollbar-border);
 	--ag-inherited-border-color: var(--ag-border-color);
 	--ag-inherited-border-radius: var(--ag-border-radius);
 	--ag-inherited-border-width: var(--ag-border-width);
@@ -402,8 +418,12 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-inherited-button-hover-text-color: var(--ag-button-hover-text-color);
 	--ag-inherited-button-text-color: var(--ag-button-text-color);
 	--ag-inherited-button-vertical-padding: var(--ag-button-vertical-padding);
+	--ag-inherited-calculated-column-error-underline-color: var(--ag-calculated-column-error-underline-color);
+	--ag-inherited-calculated-column-function-color: var(--ag-calculated-column-function-color);
 	--ag-inherited-calculated-column-highlight-color: var(--ag-calculated-column-highlight-color);
+	--ag-inherited-calculated-column-operator-color: var(--ag-calculated-column-operator-color);
 	--ag-inherited-calculated-column-parent-suggestion-color: var(--ag-calculated-column-parent-suggestion-color);
+	--ag-inherited-calculated-column-reference-color: var(--ag-calculated-column-reference-color);
 	--ag-inherited-calculated-column-suggestion-list-width: var(--ag-calculated-column-suggestion-list-width);
 	--ag-inherited-card-shadow: var(--ag-card-shadow);
 	--ag-inherited-cell-batch-edit-background-color: var(--ag-cell-batch-edit-background-color);
@@ -449,6 +469,7 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-inherited-column-drop-cell-drag-handle-color: var(--ag-column-drop-cell-drag-handle-color);
 	--ag-inherited-column-drop-cell-text-color: var(--ag-column-drop-cell-text-color);
 	--ag-inherited-column-header-edit-highlight-color: var(--ag-column-header-edit-highlight-color);
+	--ag-inherited-column-header-hover-color: var(--ag-column-header-hover-color);
 	--ag-inherited-column-hover-color: var(--ag-column-hover-color);
 	--ag-inherited-column-panel-apply-button-background-color: var(--ag-column-panel-apply-button-background-color);
 	--ag-inherited-column-panel-apply-button-color: var(--ag-column-panel-apply-button-color);
@@ -501,6 +522,7 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-inherited-formula-token-7-border: var(--ag-formula-token-7-border);
 	--ag-inherited-formula-token-7-color: var(--ag-formula-token-7-color);
 	--ag-inherited-full-row-edit-invalid-background-color: var(--ag-full-row-edit-invalid-background-color);
+	--ag-inherited-grand-total-row-border: var(--ag-grand-total-row-border);
 	--ag-inherited-header-background-color: var(--ag-header-background-color);
 	--ag-inherited-header-cell-background-transition-duration: var(--ag-header-cell-background-transition-duration);
 	--ag-inherited-header-cell-hover-background-color: var(--ag-header-cell-hover-background-color);
@@ -604,11 +626,15 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-inherited-row-drag-indicator-color: var(--ag-row-drag-indicator-color);
 	--ag-inherited-row-drag-indicator-width: var(--ag-row-drag-indicator-width);
 	--ag-inherited-row-group-indent-size: var(--ag-row-group-indent-size);
+	--ag-inherited-row-header-hover-color: var(--ag-row-header-hover-color);
 	--ag-inherited-row-height: var(--ag-row-height);
 	--ag-inherited-row-hover-color: var(--ag-row-hover-color);
 	--ag-inherited-row-loading-skeleton-effect-color: var(--ag-row-loading-skeleton-effect-color);
 	--ag-inherited-row-numbers-selected-color: var(--ag-row-numbers-selected-color);
 	--ag-inherited-row-vertical-padding-scale: var(--ag-row-vertical-padding-scale);
+	--ag-inherited-scrollbar-thumb-color: var(--ag-scrollbar-thumb-color);
+	--ag-inherited-scrollbar-track-color: var(--ag-scrollbar-track-color);
+	--ag-inherited-scrollbar-width: var(--ag-scrollbar-width);
 	--ag-inherited-select-cell-background-color: var(--ag-select-cell-background-color);
 	--ag-inherited-select-cell-border: var(--ag-select-cell-border);
 	--ag-inherited-selected-row-background-color: var(--ag-selected-row-background-color);
@@ -699,6 +725,8 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-inherited-advanced-filter-builder-join-pill-color: var(--ag-advanced-filter-builder-join-pill-color);
 	--ag-inherited-advanced-filter-builder-option-pill-color: var(--ag-advanced-filter-builder-option-pill-color);
 	--ag-inherited-advanced-filter-builder-value-pill-color: var(--ag-advanced-filter-builder-value-pill-color);
+	--ag-inherited-calculated-column-function-color: var(--ag-calculated-column-function-color);
+	--ag-inherited-calculated-column-reference-color: var(--ag-calculated-column-reference-color);
 	--ag-inherited-card-shadow: var(--ag-card-shadow);
 	--ag-inherited-cell-batch-edit-text-color: var(--ag-cell-batch-edit-text-color);
 	--ag-inherited-chrome-background-color: var(--ag-chrome-background-color);
@@ -722,6 +750,8 @@ exports[`pdsTheme > should match the snapshot for CSS Chunk 1`] = `
 	--ag-inherited-advanced-filter-builder-join-pill-color: var(--ag-advanced-filter-builder-join-pill-color);
 	--ag-inherited-advanced-filter-builder-option-pill-color: var(--ag-advanced-filter-builder-option-pill-color);
 	--ag-inherited-advanced-filter-builder-value-pill-color: var(--ag-advanced-filter-builder-value-pill-color);
+	--ag-inherited-calculated-column-function-color: var(--ag-calculated-column-function-color);
+	--ag-inherited-calculated-column-reference-color: var(--ag-calculated-column-reference-color);
 	--ag-inherited-card-shadow: var(--ag-card-shadow);
 	--ag-inherited-cell-batch-edit-text-color: var(--ag-cell-batch-edit-text-color);
 	--ag-inherited-chrome-background-color: var(--ag-chrome-background-color);
@@ -864,6 +894,7 @@ exports[`pdsTheme > should match the snapshot for mode params 1`] = `
     "autoHeightMaxBodyHeight": "none",
     "autoHeightMinBodyHeight": 150,
     "backgroundColor": "light-dark(#fff,hsl(225 66.7% 1.2%))",
+    "bodyScrollbarBorder": false,
     "borderColor": "light-dark(hsl(240 5.3% 14.9% / 0.5),hsl(240 12.5% 96.9% / 0.45))",
     "borderRadius": "4px",
     "borderWidth": 1,
@@ -912,14 +943,22 @@ exports[`pdsTheme > should match the snapshot for mode params 1`] = `
     "buttonVerticalPadding": {
       "ref": "spacing",
     },
+    "calculatedColumnErrorUnderlineColor": {
+      "ref": "invalidColor",
+    },
+    "calculatedColumnFunctionColor": "#007c1f",
     "calculatedColumnHighlightColor": {
       "mix": 0.12,
       "ref": "accentColor",
+    },
+    "calculatedColumnOperatorColor": {
+      "ref": "foregroundColor",
     },
     "calculatedColumnParentSuggestionColor": {
       "mix": 0.75,
       "ref": "foregroundColor",
     },
+    "calculatedColumnReferenceColor": "#3269c6",
     "calculatedColumnSuggestionListWidth": 200,
     "cardShadow": "0 1px 4px 1px #00000018",
     "cellBatchEditBackgroundColor": "rgba(220 181 139 / 16%)",
@@ -1014,6 +1053,9 @@ exports[`pdsTheme > should match the snapshot for mode params 1`] = `
     "columnHeaderEditHighlightColor": {
       "mix": 0.12,
       "ref": "accentColor",
+    },
+    "columnHeaderHoverColor": {
+      "ref": "columnHoverColor",
     },
     "columnHoverColor": "light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228))",
     "columnPanelApplyButtonBackgroundColor": {
@@ -1182,6 +1224,7 @@ exports[`pdsTheme > should match the snapshot for mode params 1`] = `
       "onto": "backgroundColor",
       "ref": "invalidColor",
     },
+    "grandTotalRowBorder": false,
     "headerBackgroundColor": "light-dark(hsl(234 6% 32.9% / 0.324),hsl(240 1.5% 61.8% / 0.302))",
     "headerCellBackgroundTransitionDuration": "0.2s",
     "headerCellHoverBackgroundColor": "transparent",
@@ -1427,6 +1470,9 @@ exports[`pdsTheme > should match the snapshot for mode params 1`] = `
     "rowGroupIndentSize": {
       "calc": "cellWidgetSpacing + iconSize",
     },
+    "rowHeaderHoverColor": {
+      "ref": "rowHoverColor",
+    },
     "rowHeight": "calc(var(--ag-font-size) + var(--ag-spacing) * 4)",
     "rowHoverColor": "light-dark(hsl(240 5% 70% / 0.148),hsl(240 2% 43% / 0.228))",
     "rowLoadingSkeletonEffectColor": {
@@ -1438,6 +1484,9 @@ exports[`pdsTheme > should match the snapshot for mode params 1`] = `
       "ref": "accentColor",
     },
     "rowVerticalPaddingScale": 1,
+    "scrollbarThumbColor": "unset",
+    "scrollbarTrackColor": "unset",
+    "scrollbarWidth": "unset",
     "selectCellBackgroundColor": {
       "mix": 0.07,
       "ref": "foregroundColor",
@@ -1619,6 +1668,8 @@ exports[`pdsTheme > should match the snapshot for mode params 1`] = `
     "advancedFilterBuilderJoinPillColor": "#7a3a37",
     "advancedFilterBuilderOptionPillColor": "#5a3168",
     "advancedFilterBuilderValuePillColor": "#374c86",
+    "calculatedColumnFunctionColor": "#24bb4a",
+    "calculatedColumnReferenceColor": "#4da3e5",
     "cardShadow": "0 1px 4px 1px #000A",
     "cellBatchEditTextColor": "#f3d0b3",
     "chromeBackgroundColor": {
@@ -1662,6 +1713,8 @@ exports[`pdsTheme > should match the snapshot for mode params 1`] = `
     "advancedFilterBuilderJoinPillColor": "#7a3a37",
     "advancedFilterBuilderOptionPillColor": "#5a3168",
     "advancedFilterBuilderValuePillColor": "#374c86",
+    "calculatedColumnFunctionColor": "#24bb4a",
+    "calculatedColumnReferenceColor": "#4da3e5",
     "cardShadow": "0 1px 4px 1px #000A",
     "cellBatchEditTextColor": "#f3d0b3",
     "chromeBackgroundColor": {

@@ -48,33 +48,33 @@
   },
   "dependencies": {
     "@porsche-design-system/components-vue": "4.11.0",
-    "vue": "^3.5.44",
-    "vue-router": "^5.4.0"
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.1"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
     "@porsche-design-system/assets": "5.0.2",
     "@porsche-design-system/shared": "0.0.0",
     "@porsche-design-system/testing": "0.0.0",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "@testing-library/vue": "^8.1.0",
-    "@tsconfig/node18": "^18.2.7",
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@tsconfig/node18": "^18.2.8",
+    "@vitejs/plugin-vue": "^6.0.11",
     "@vitejs/plugin-vue-jsx": "^5.1.6",
     "@vue/tsconfig": "^0.9.1",
-    "ag-grid-community": "36.2.0",
-    "ag-grid-enterprise": "36.2.0",
-    "ag-grid-vue3": "36.2.0",
+    "ag-grid-community": "36.3.0",
+    "ag-grid-enterprise": "36.3.0",
+    "ag-grid-vue3": "36.3.0",
     "change-case": "^5.4.4",
-    "concurrently": "^10.0.6",
+    "concurrently": "^10.0.7",
     "fast-glob": "^3.3.3",
     "local-web-server": "^5.4.2",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vite": "^8.3.5",
+    "vite": "^8.3.8",
     "vite-plugin-html": "^3.2.2",
-    "vue-tsc": "^3.3.13"
+    "vue-tsc": "^3.3.14"
   },
   "volta": {
     "extends": "../../package.json"
