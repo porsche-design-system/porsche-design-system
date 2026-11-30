@@ -82,6 +82,11 @@ safe-outputs:
   report-incomplete:
     create-issue: false
   threat-detection:
+    # The scan would inherit `model` from above. `detection` is the alias gh-aw uses for it by default, a small model:
+    # the scan only judges one comment and a few labels, and on the triage model it cost as much as the triage.
+    engine:
+      id: copilot
+      model: detection
     report-as-issue: false
     # When the scan of the agent's output fails, write nothing. The default would write it anyway.
     continue-on-error: false
