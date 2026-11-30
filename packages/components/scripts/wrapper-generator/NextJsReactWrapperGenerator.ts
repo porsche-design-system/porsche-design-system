@@ -14,7 +14,9 @@ export class NextJsReactWrapperGenerator extends ReactWrapperGenerator {
       ssrComponentName.replace('DSR', '')
     )}';`;
     // the ref is synced by syncHydratedRef, see generateComponent
-    imports = imports.replace(
+    imports = this.inject(
+      component,
+      imports,
       "import { syncRef } from '../../utils';",
       "import { syncHydratedRef } from '../../syncHydratedRef';"
     );
@@ -33,16 +35,16 @@ export class NextJsReactWrapperGenerator extends ReactWrapperGenerator {
 
     // destructure children prop
     if (hasChildren) {
-      tweakedComponent = tweakedComponent.replace(/\.\.\.rest/, 'children, $&');
+      tweakedComponent = this.inject(component, tweakedComponent, /\.\.\.rest/, 'children, $&');
     }
 
     // destructure internal props
     if (componentMeta.internalProps) {
-      tweakedComponent = tweakedComponent.replace(/.*\.\.\.rest/, '    // @ts-ignore\n$&');
+      tweakedComponent = this.inject(component, tweakedComponent, /.*\.\.\.rest/, '    // @ts-ignore\n$&');
 
       Object.entries(componentMeta.internalProps).forEach(([prop, value]) => {
         value = value ? ' = ' + (typeof value === 'string' ? "'" + value + "'" : value) : '';
-        tweakedComponent = tweakedComponent.replace(/\.\.\.rest/, `${prop}${value}, $&`);
+        tweakedComponent = this.inject(component, tweakedComponent, /\.\.\.rest/, `${prop}${value}, $&`);
       });
     }
 
@@ -69,21 +71,27 @@ export class NextJsReactWrapperGenerator extends ReactWrapperGenerator {
       : '';
 
     if (propsToSync.length) {
-      tweakedComponent = tweakedComponent.replace(
+      tweakedComponent = this.inject(
+        component,
+        tweakedComponent,
         /useBrowserLayoutEffect\(\(\) => \{\n/,
         `$&      elementRef.current?.removeAttribute(SSR_PROPS_ATTRIBUTE);\n`
       );
     }
 
     // React may change the children of the host once it has hydrated it, so the web component must not wait any longer
-    tweakedComponent = tweakedComponent.replace(
+    tweakedComponent = this.inject(
+      component,
+      tweakedComponent,
       'ref: syncRef(elementRef, ref)',
       'ref: syncHydratedRef(elementRef, ref)'
     );
 
     // `data-dsr` is rendered on the server only (`data-ssr` on the client too): it tells the web component to wait
     // until the parser has read the host with all its children, which matters when the markup is streamed
-    tweakedComponent = tweakedComponent.replace(
+    tweakedComponent = this.inject(
+      component,
+      tweakedComponent,
       /\.\.\.rest,\n/,
       `$&      // @ts-ignore
       ...(!process.browser
@@ -103,6 +111,19 @@ export class NextJsReactWrapperGenerator extends ReactWrapperGenerator {
     );
 
     return tweakedComponent;
+  }
+
+  // The code of ReactWrapperGenerator is changed by pattern. A pattern that no longer matches must fail the build:
+  // a plain replace() would drop the change without a trace, and with it e.g. the removal of the server's props.
+  private inject(component: TagName, code: string, pattern: string | RegExp, replacement: string): string {
+    const hasMatch = typeof pattern === 'string' ? code.includes(pattern) : pattern.test(code);
+    if (!hasMatch) {
+      throw new Error(
+        `NextJsReactWrapperGenerator: ${pattern} doesn't match the code ReactWrapperGenerator generates for ${component}.`
+      );
+    }
+
+    return code.replace(pattern, replacement);
   }
 
   private getSsrComponentName(component: TagName): string {
