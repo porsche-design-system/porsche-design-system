@@ -55,22 +55,6 @@ export interface RouteConfig {
   element: ReactNode;
 }
 
-export const styleSolutions = ['tailwindcss', 'scss', 'emotion', 'vanilla-extract'] as const;
-export const styles = [
-  'blur',
-  'border',
-  'color',
-  'focus-visible',
-  'gradient',
-  'grid',
-  'media-query',
-  'motion',
-  'shadow',
-  'skeleton',
-  'spacing',
-  'typography',
-] as const;
-
 export const routes: RouteConfig[] = [
   { path: '/', label: 'Home', element: <Navigate to="/tailwindcss/blur" replace /> },
   // Tailwind CSS
