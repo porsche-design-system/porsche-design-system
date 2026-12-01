@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "~4.13.0",
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.65.1",
     "@porsche-design-system/component-meta": "0.0.0",
     "@porsche-design-system/components": "4.12.0-rc.0",
     "@porsche-design-system/components-js": "4.12.0-rc.0",

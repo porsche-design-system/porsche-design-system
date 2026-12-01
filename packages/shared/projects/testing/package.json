@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "~4.13.0",
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.65.1",
     "@porsche-design-system/shared": "0.0.0",
     "@types/node": "^26.6.6",
     "typescript": "^6.0.3",
@@ -50,7 +50,7 @@
   },
   "peerDependencies": {
     "@axe-core/playwright": "~4.13.0",
-    "@playwright/test": "1.63.0"
+    "@playwright/test": "1.65.1"
   },
   "volta": {
     "extends": "../../../../package.json"
