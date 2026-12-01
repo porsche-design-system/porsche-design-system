@@ -1,9 +1,9 @@
-import { Component, Element, h, type JSX, Prop, State, Watch } from '@stencil/core';
+import { Component, type ComponentShouldUpdateChanges, Element, h, type JSX, Prop, State, Watch } from '@stencil/core';
 import type { PropTypes, SelectedAriaAttributes } from '../../types';
 import {
   AllowedTypes,
   attachComponentCss,
-  hasPropValueChanged,
+  hasAnyPropValueChanged,
   parseAndGetAriaAttributes,
   parseJSONAttribute,
   validateProps,
@@ -36,7 +36,7 @@ const propTypes: PropTypes<typeof Scroller> = {
  */
 @Component({
   tag: 'p-scroller',
-  shadow: true,
+  encapsulation: { type: 'shadow', clonable: true },
 })
 export class Scroller {
   @Element() public host!: HTMLElement;
@@ -65,6 +65,7 @@ export class Scroller {
   @State() private isIndicatorNextVisible: boolean = false;
 
   private intersectionObserver: IntersectionObserver;
+  private resizeObserver: ResizeObserver;
   private scrollArea: HTMLElement;
   private sentinelLeft: HTMLElement;
   private sentinelRight: HTMLElement;
@@ -89,19 +90,17 @@ export class Scroller {
 
   public componentDidLoad(): void {
     this.initIntersectionObserver();
+    this.initResizeObserver();
     if (this.scrollToPosition) {
       this.scrollToPositionHandler();
     }
   }
 
-  public componentShouldUpdate(
-    newVal: unknown,
-    oldVal: unknown,
-    propName: keyof InstanceType<typeof Scroller>
-  ): boolean {
-    return (
-      !(propName === 'scrollToPosition' && !isScrollable(this.isIndicatorPrevVisible, this.isIndicatorNextVisible)) && // should only update if scrollable
-      hasPropValueChanged(newVal, oldVal)
+  public componentShouldUpdate(changes: ComponentShouldUpdateChanges): boolean {
+    // scrollToPosition should only update if scrollable
+    return hasAnyPropValueChanged(
+      changes,
+      isScrollable(this.isIndicatorPrevVisible, this.isIndicatorNextVisible) ? [] : ['scrollToPosition']
     );
   }
 
@@ -140,7 +139,12 @@ export class Scroller {
   private initIntersectionObserver = (): void => {
     this.intersectionObserver = new IntersectionObserver(
       (entries) => {
-        for (const { target, isIntersecting } of entries) {
+        for (const { target, isIntersecting, boundingClientRect } of entries) {
+          // A sentinel without a layout box, e.g. within a `display: none` ancestor, is reported as not intersecting.
+          // That says nothing about the scroll position, so the indicators keep their state until the box is back.
+          if (boundingClientRect.width === 0) {
+            continue;
+          }
           if (target === this.sentinelLeft) {
             this.isIndicatorPrevVisible = !isIntersecting;
           } else if (target === this.sentinelRight) {
@@ -158,6 +162,20 @@ export class Scroller {
 
     this.intersectionObserver.observe(this.sentinelLeft);
     this.intersectionObserver.observe(this.sentinelRight);
+  };
+
+  private initResizeObserver = (): void => {
+    // Scrolling is covered by the IntersectionObserver alone. The ResizeObserver covers a scroll area that gets its
+    // layout box back, e.g. when a `display: none` ancestor is shown: a sentinel that lies outside the scroll area
+    // then is "not intersecting", as it was without a layout box, so the IntersectionObserver reports nothing.
+    // Observing both sentinels anew makes it report their current intersection.
+    this.resizeObserver = new ResizeObserver(() => {
+      for (const sentinel of [this.sentinelLeft, this.sentinelRight]) {
+        this.intersectionObserver.unobserve(sentinel);
+        this.intersectionObserver.observe(sentinel);
+      }
+    });
+    this.resizeObserver.observe(this.scrollArea);
   };
 
   private scroll = (direction: ScrollerDirection): void => {

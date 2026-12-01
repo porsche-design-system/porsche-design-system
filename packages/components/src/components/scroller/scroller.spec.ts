@@ -74,7 +74,9 @@ describe('initIntersectionObserver()', () => {
     component['initIntersectionObserver']();
 
     intersectionCallback(
-      [{ target: component['sentinelLeft'], isIntersecting: true }] as unknown as IntersectionObserverEntry[],
+      [
+        { target: component['sentinelLeft'], isIntersecting: true, boundingClientRect: { width: 4 } },
+      ] as unknown as IntersectionObserverEntry[],
       {} as IntersectionObserver
     );
 
@@ -88,7 +90,9 @@ describe('initIntersectionObserver()', () => {
     component['initIntersectionObserver']();
 
     intersectionCallback(
-      [{ target: component['sentinelLeft'], isIntersecting: false }] as unknown as IntersectionObserverEntry[],
+      [
+        { target: component['sentinelLeft'], isIntersecting: false, boundingClientRect: { width: 4 } },
+      ] as unknown as IntersectionObserverEntry[],
       {} as IntersectionObserver
     );
 
@@ -102,7 +106,9 @@ describe('initIntersectionObserver()', () => {
     component['initIntersectionObserver']();
 
     intersectionCallback(
-      [{ target: component['sentinelRight'], isIntersecting: true }] as unknown as IntersectionObserverEntry[],
+      [
+        { target: component['sentinelRight'], isIntersecting: true, boundingClientRect: { width: 4 } },
+      ] as unknown as IntersectionObserverEntry[],
       {} as IntersectionObserver
     );
 
@@ -116,7 +122,9 @@ describe('initIntersectionObserver()', () => {
     component['initIntersectionObserver']();
 
     intersectionCallback(
-      [{ target: component['sentinelRight'], isIntersecting: false }] as unknown as IntersectionObserverEntry[],
+      [
+        { target: component['sentinelRight'], isIntersecting: false, boundingClientRect: { width: 4 } },
+      ] as unknown as IntersectionObserverEntry[],
       {} as IntersectionObserver
     );
 
@@ -130,8 +138,8 @@ describe('initIntersectionObserver()', () => {
 
     intersectionCallback(
       [
-        { target: component['sentinelLeft'], isIntersecting: false },
-        { target: component['sentinelRight'], isIntersecting: true },
+        { target: component['sentinelLeft'], isIntersecting: false, boundingClientRect: { width: 4 } },
+        { target: component['sentinelRight'], isIntersecting: true, boundingClientRect: { width: 4 } },
       ] as unknown as IntersectionObserverEntry[],
       {} as IntersectionObserver
     );
@@ -140,6 +148,28 @@ describe('initIntersectionObserver()', () => {
     expect(component['isIndicatorNextVisible']).toBe(false);
   });
 
+  it.each([true, false])(
+    'should keep isIndicatorPrevVisible and isIndicatorNextVisible at %s when sentinels have no layout box',
+    (isVisible) => {
+      const component = initComponent();
+      component['isIndicatorPrevVisible'] = isVisible;
+      component['isIndicatorNextVisible'] = isVisible;
+
+      component['initIntersectionObserver']();
+
+      intersectionCallback(
+        [
+          { target: component['sentinelLeft'], isIntersecting: false, boundingClientRect: { width: 0 } },
+          { target: component['sentinelRight'], isIntersecting: false, boundingClientRect: { width: 0 } },
+        ] as unknown as IntersectionObserverEntry[],
+        {} as IntersectionObserver
+      );
+
+      expect(component['isIndicatorPrevVisible']).toBe(isVisible);
+      expect(component['isIndicatorNextVisible']).toBe(isVisible);
+    }
+  );
+
   it('should store the IntersectionObserver instance', () => {
     const component = initComponent();
 
@@ -147,6 +177,49 @@ describe('initIntersectionObserver()', () => {
 
     expect(component['intersectionObserver']).toBeDefined();
     expect(component['intersectionObserver'].observe).toBeDefined();
+  });
+});
+
+describe('initResizeObserver()', () => {
+  let mockObserve: ReturnType<typeof vi.fn>;
+  let resizeCallback: ResizeObserverCallback;
+
+  beforeEach(() => {
+    mockObserve = vi.fn();
+
+    // ResizeObserver isn't available in jsdom
+    // biome-ignore lint/complexity/useArrowFunction: vitest requires normal function
+    global.ResizeObserver = vi.fn().mockImplementation(function (callback: ResizeObserverCallback) {
+      resizeCallback = callback;
+      return { observe: mockObserve, unobserve: vi.fn(), disconnect: vi.fn() };
+    });
+  });
+
+  it('should create ResizeObserver and observe scrollArea', () => {
+    const component = initComponent();
+
+    component['initResizeObserver']();
+
+    expect(global.ResizeObserver).toHaveBeenCalledWith(expect.any(Function));
+    expect(mockObserve).toHaveBeenCalledTimes(1);
+    expect(mockObserve).toHaveBeenCalledWith(component['scrollArea']);
+  });
+
+  it('should observe sentinelLeft and sentinelRight anew when scrollArea is resized', () => {
+    const component = initComponent();
+    const calls: string[] = [];
+    const getSentinelName = (el: Element): string => (el === component['sentinelLeft'] ? 'left' : 'right');
+    component['intersectionObserver'] = {
+      observe: (el: Element) => calls.push(`observe ${getSentinelName(el)}`),
+      unobserve: (el: Element) => calls.push(`unobserve ${getSentinelName(el)}`),
+    } as unknown as IntersectionObserver;
+
+    component['initResizeObserver']();
+    expect(calls).toEqual([]);
+
+    resizeCallback([] as unknown as ResizeObserverEntry[], {} as ResizeObserver);
+
+    expect(calls).toEqual(['unobserve left', 'observe left', 'unobserve right', 'observe right']);
   });
 });
 
