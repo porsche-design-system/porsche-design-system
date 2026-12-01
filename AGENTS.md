@@ -352,6 +352,8 @@ Each major package has its own `AGENTS.md` with detailed guidance. Its rules add
 - [`packages/shared/AGENTS.md`](packages/shared/AGENTS.md) — Internal shared utilities and generated lookups
   - [`packages/shared/projects/testing/AGENTS.md`](packages/shared/projects/testing/AGENTS.md) — Test helpers that
     more than one package uses
+  - [`packages/shared/projects/docs-components/AGENTS.md`](packages/shared/projects/docs-components/AGENTS.md) — MDX to
+    Markdown for the Storefront's `.md` pages
 - [`packages/styles/AGENTS.md`](packages/styles/AGENTS.md) — Style libraries and preview app
 - [`packages/tokens/AGENTS.md`](packages/tokens/AGENTS.md) — Design tokens
 - [`packages/assets/AGENTS.md`](packages/assets/AGENTS.md) — Icons, fonts, flags and the local CDN
