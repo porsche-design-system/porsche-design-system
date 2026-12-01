@@ -82,7 +82,7 @@
     "change-case": "^5.4.4",
     "fast-glob": "^3.3.3",
     "madge": "^8.0.0",
-    "rollup": "^4.66.0",
+    "rollup": "^4.68.8",
     "rollup-plugin-bin": "^1.0.0",
     "rollup-plugin-copy": "^3.5.0",
     "rollup-plugin-modify": "^3.0.0",
@@ -91,7 +91,7 @@
     "spdy": "^4.0.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.1"
   },
   "volta": {
     "extends": "../../package.json"

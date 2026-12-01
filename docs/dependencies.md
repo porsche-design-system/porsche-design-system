@@ -255,17 +255,12 @@ generators and `minifyHTML()` were made `async` accordingly. Output is byte-for-
 
 The remaining advisories all originate from **dev-only** tooling and are not reachable from shipped package output:
 
-- `zod@3` ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)) — pulled by `@figma/code-connect`,
-  which is built on the `zod@3` API. The fix exists only in `zod@4.6.6`, so an override would break the Figma CLI. It
-  clears once `@figma/code-connect` moves to `zod@4`.
-- `minimatch@9`/`@10` ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)) and `glob@11`/`@13`
-  ([GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)) — pulled by `@figma/code-connect`,
-  `js-beautify` (via `@vue/test-utils`) and `madge`. The fixes exist only in the next majors (`minimatch@11`,
+- `minimatch@10` ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)) and `glob@13`
+  ([GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)) — pulled by `@figma/code-connect` (via
+  `ts-morph`) and `js-beautify` (via `@vue/test-utils`). The fixes exist only in the next majors (`minimatch@11`,
   `glob@14`), which a per-major override cannot select without crossing a major (see
   [Strict peer dependency resolution](#strict-peer-dependency-resolution)). Both need attacker-controlled glob patterns
   or an `AbortSignal` traversal budget; our tooling only globs fixed patterns from the repository.
-- `deepmerge` ([GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4)) — pulled by
-  `@rollup/plugin-node-resolve`. No patched release exists.
 
 ## Build tooling for `--dts` libraries
 
