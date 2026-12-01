@@ -516,18 +516,16 @@ test.describe('tab visibility', () => {
     expect(await isTabInView(page, 7)).toBe(true);
 
     // add multiple tabs after the active one, causing a re-evaluation of the scroll position
-    await waitForScrollEnd(getScrollArea(page), async () => {
-      await page.evaluate(() => {
-        const tabsBar = document.querySelector('p-tabs-bar');
-        if (!tabsBar) throw new Error('p-tabs-bar not found');
-        for (let i = 0; i < 5; i++) {
-          const tab = document.createElement('button');
-          tab.innerText = `New Tab ${i + 1}`;
-          tabsBar.append(tab);
-        }
-      });
-      await waitForStencilLifecycle(page);
+    await page.evaluate(() => {
+      const tabsBar = document.querySelector('p-tabs-bar');
+      if (!tabsBar) throw new Error('p-tabs-bar not found');
+      for (let i = 0; i < 5; i++) {
+        const tab = document.createElement('button');
+        tab.innerText = `New Tab ${i + 1}`;
+        tabsBar.append(tab);
+      }
     });
+    await waitForStencilLifecycle(page);
 
     // activeTabIndex is still 7, onSlotChange should keep it scrolled into view
     expect(await isTabInView(page, 7)).toBe(true);
