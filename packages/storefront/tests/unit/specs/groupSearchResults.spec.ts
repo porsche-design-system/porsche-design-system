@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
+  excerptFromFirstMatch,
   groupSearchResults,
   pageNameFirstInCategory,
   type SearchCategory,
@@ -238,6 +239,28 @@ describe('pageNameFirstInCategory()', () => {
         ],
       },
     ]);
+  });
+});
+
+describe('excerptFromFirstMatch()', () => {
+  test('should keep the 3 words before the first match and mark the dropped text with an ellipsis', () => {
+    expect(excerptFromFirstMatch('one two three four five six <mark>seven</mark> eight')).toBe(
+      '… four five six <mark>seven</mark> eight'
+    );
+  });
+
+  test('should keep an excerpt whose first match is within its first 3 words', () => {
+    expect(excerptFromFirstMatch('one two <mark>three</mark> four')).toBe('one two <mark>three</mark> four');
+  });
+
+  test('should keep an excerpt without a match', () => {
+    expect(excerptFromFirstMatch('no match here')).toBe('no match here');
+  });
+
+  test('should keep a match that contains punctuation whole', () => {
+    expect(excerptFromFirstMatch('a b c d e <mark>skip-link-target="#after-carousel"</mark> f')).toBe(
+      '… c d e <mark>skip-link-target="#after-carousel"</mark> f'
+    );
   });
 });
 
