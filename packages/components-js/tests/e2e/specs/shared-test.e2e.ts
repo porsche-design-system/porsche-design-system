@@ -307,8 +307,7 @@ test.describe('waitForScrollEnd', () => {
     expect(Date.now() - start).toBeLessThan(5000);
   });
 
-  test('returns after the timeout when the action does not scroll', async ({ page }) => {
-    await waitForScrollEnd(area(page), () => Promise.resolve(), 200);
-    expect(await readScrollLeft(page)).toBe(0);
+  test('throws when the action does not scroll', async ({ page }) => {
+    await expect(waitForScrollEnd(area(page), () => Promise.resolve(), 200)).rejects.toThrow('did not end a scroll');
   });
 });

@@ -29,12 +29,29 @@ export const waitForScrollEnd = async (
 ): Promise<void> => {
   // Smooth scrolling is not an animation, so the browser reports its end only through scrollend.
   // The listener comes first, because a scroll can start and end inside the action.
-  const listener = await scrollArea.evaluateHandle((el) => ({
-    ended: new Promise<void>((resolve) => el.addEventListener('scrollend', () => resolve(), { once: true })),
-  }));
-  await action();
-  await listener.evaluate(
-    ({ ended }, timeout) => Promise.race([ended, new Promise<void>((resolve) => setTimeout(resolve, timeout))]),
-    timeout
-  );
+  const listener = await scrollArea.evaluateHandle((el) => {
+    const controller = new AbortController();
+    const ended = new Promise<void>((resolve) =>
+      el.addEventListener('scrollend', () => resolve(), { once: true, signal: controller.signal })
+    );
+    return { ended, stop: () => controller.abort() };
+  });
+  try {
+    await action();
+    const hasScrolled = await listener.evaluate(({ ended }, timeout) => {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      return Promise.race([
+        ended.then(() => true),
+        new Promise<boolean>((resolve) => {
+          timer = setTimeout(() => resolve(false), timeout);
+        }),
+      ]).finally(() => clearTimeout(timer));
+    }, timeout);
+    if (!hasScrolled) {
+      throw new Error(`waitForScrollEnd: the action did not end a scroll within ${timeout} ms`);
+    }
+  } finally {
+    await listener.evaluate(({ stop }) => stop());
+    await listener.dispose();
+  }
 };
