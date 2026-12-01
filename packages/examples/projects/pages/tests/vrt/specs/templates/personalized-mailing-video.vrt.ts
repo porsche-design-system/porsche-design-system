@@ -20,7 +20,10 @@ import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
 const id = 'templates-personalized-mailing-video';
 const url = getExampleUrl(id);
 
-testInitialStates(id);
+testInitialStates(id, {
+  // The `no-video` variant is the same page without this hero and has both captures.
+  skipHcm: 'the hero is as tall as the viewport, so the page never fits into it, as forced colors need it to',
+});
 
 test.describe(() => {
   test.use({ externalRequests: youtubePlayerStub });
