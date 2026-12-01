@@ -2,7 +2,7 @@
 
 import { PButton, PHeading, PModal, PScroller } from '@porsche-design-system/components-react/ssr';
 import type React from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   groupSearchResults,
   pageNameFirstInCategory,
@@ -32,16 +32,19 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const resultsRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  useEffect(() => {
+  // A layout effect clears before the opened dialog is painted, so the old content never shows for a frame.
+  useLayoutEffect(() => {
     if (isSearchOpen) {
       // Only warms the cache. A search after a failed load starts a new load.
       loadPagefind().catch(() => undefined);
+      // Cleared on open and not on close, so the dialog keeps its content while it fades out.
+      setQuery('');
+      setCategory(undefined);
       requestAnimationFrame(() => {
         inputRef.current?.focus();
       });
     } else {
       setActiveIndex(-1);
-      setCategory(undefined);
     }
   }, [isSearchOpen]);
 
@@ -116,6 +119,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
         </PHeading>
         <SearchInput
           ref={inputRef}
+          isSearchOpen={isSearchOpen}
           onQueryChange={setQuery}
           onKeyDown={onInputKeyDown}
           // A new category searches the same text again, which is no progress the reader is waiting for.

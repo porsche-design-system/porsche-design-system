@@ -1,16 +1,27 @@
 import type { InputSearchInputEventDetail } from '@porsche-design-system/components-react';
 import { PInputSearch } from '@porsche-design-system/components-react/ssr';
-import { forwardRef, useState } from 'react';
+import { forwardRef, useLayoutEffect, useState } from 'react';
 
 type SearchInputProps = {
+  isSearchOpen: boolean;
   onQueryChange: (query: string) => void;
   onKeyDown: React.KeyboardEventHandler<HTMLElement>;
   isSearching: boolean;
 };
 
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
-  ({ onQueryChange, onKeyDown, isSearching }, ref) => {
+  ({ isSearchOpen, onQueryChange, onKeyDown, isSearching }, ref) => {
     const [inputValue, setInputValue] = useState('');
+
+    // A layout effect clears before the opened dialog is painted, so the old text never shows for a frame.
+    useLayoutEffect(() => {
+      if (isSearchOpen) {
+        setInputValue('');
+      } else {
+        // A delayed query that fires after the close would search the old text again.
+        clearTimeout(timerId);
+      }
+    }, [isSearchOpen]);
 
     function setQuery(newQuery: string) {
       setInputValue(newQuery);
