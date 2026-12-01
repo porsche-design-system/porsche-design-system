@@ -7,8 +7,8 @@
 # This file is the source of `bug-triage-agent.lock.yml`. Run `gh aw compile bug-triage-agent` after every change and
 # commit both files; never edit the lock file by hand.
 #
-# DRY RUN: `safe-outputs.staged: true` writes the comment and labels to the run summary instead of the issue. Remove
-# that line and recompile to go live.
+# To try a change without writing to issues, add `staged: true` under `safe-outputs` and recompile: the comment and
+# labels then go to the run summary instead of the issue.
 #
 # The Copilot requests are billed to the organization. That needs the organization policy "Allow use of Copilot CLI
 # billed to the organization" (Settings → Copilot → Policies); without it every run fails at its first request.
@@ -39,8 +39,14 @@ engine: copilot
 model: claude-fable-5.2
 strict: true
 
-# Per-run budget in AI Credits (1 AIC = 0.01 USD); 1000 is the default. Tune it with `gh aw logs bug-triage-agent`.
-max-ai-credits: 1000
+# Budgets in AI Credits (1 AIC = 0.01 USD). The first run used 84 for the triage and 74 for the scan of its output;
+# `gh aw logs bug-triage-agent` shows what later runs use.
+#
+# Per run, for the triage itself; the default is 1000. The scan has its own budget of 400.
+max-ai-credits: 300
+# For all runs of this workflow within 24 hours, whoever triggers them; the default is 5000. Once it is reached, bug
+# reports are not triaged until earlier runs have left the window.
+max-daily-ai-credits: 2000
 
 # Anyone can open an issue, so cap what one account without write access can trigger per hour.
 user-rate-limit:
@@ -65,7 +71,9 @@ tools:
   bash: [cat, grep, head, ls, rg, tail, wc]
 
 safe-outputs:
-  staged: true
+  messages:
+    # Replaces gh-aw's footer, which shows the AI credits a run used and links to the run. The issue tracker is public.
+    footer: '> AI-generated first assessment, not yet reviewed by a maintainer.'
   # Consumers read the issue tracker, so this workflow opens no issues about itself. A failed run shows in the Actions
   # tab only.
   report-failure-as-issue: false
@@ -76,6 +84,11 @@ safe-outputs:
   report-incomplete:
     create-issue: false
   threat-detection:
+    # The scan would inherit `model` from above. `detection` is the alias gh-aw uses for it by default, a small model:
+    # the scan only judges one comment and a few labels, and on the triage model it cost as much as the triage.
+    engine:
+      id: copilot
+      model: detection
     report-as-issue: false
     # When the scan of the agent's output fails, write nothing. The default would write it anyway.
     continue-on-error: false

@@ -48,7 +48,7 @@
     "clean:stackblitz:build": "npm run clean:build --workspace=@porsche-design-system/stackblitz"
   },
   "dependencies": {
-    "@porsche-design-system/components-react": "4.11.0",
+    "@porsche-design-system/components-react": "4.12.0-rc.0",
     "@porsche-design-system/examples": "0.0.0",
     "@porsche-design-system/examples-pages": "0.0.0",
     "ag-grid-community": "36.2.0",
