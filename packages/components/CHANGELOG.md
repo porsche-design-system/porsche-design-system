@@ -14,6 +14,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Fixed
+
+- `Scroller`, `Segmented Control`, `Stepper Horizontal`, `Table`, `Tabs`, `Tabs Bar`: both scroll indicators were
+  visible for a moment and slid out each time a `display: none` ancestor, e.g. a tab panel, was shown again, although
+  the content did not overflow ([#4906](https://github.com/porsche-design-system/porsche-design-system/pull/4906))
+
+## [4.12.0-rc.0] - 2026-11-30
+
 ### Changed
 
 - **Shadow DOM**: a component that is created while the document is still loading, by the HTML parser or with
