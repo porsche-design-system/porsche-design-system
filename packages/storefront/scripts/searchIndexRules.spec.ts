@@ -67,6 +67,83 @@ describe('applyRules with searchIndexRules on headings', () => {
   });
 });
 
+describe('applyRules with searchIndexRules on group headings', () => {
+  const heading = (id: string, level: number, text: string) =>
+    `<p-heading id="${id}"><template shadowrootmode="open"><h${level} class="root"><slot></slot></h${level}></template>${text} <a href="#${id}">#</a></p-heading>`;
+  const titles = (body: string, tab = 'API') => {
+    const result = $(
+      applyRules(`<html><body><main id="main-content">${body}</main></body></html>`, searchIndexRules, {
+        ...context,
+        tab,
+      }).html
+    );
+    return result('p-heading[id]')
+      .map((_, el) => `${el.attribs.id}: ${el.attribs['data-pagefind-title'] ?? '-'}`)
+      .get();
+  };
+  const apiPage =
+    `${heading('main-heading', 1, 'Select')}${heading('select', 2, 'Select')}${heading('properties', 2, 'Properties')}<p>text</p>` +
+    `${heading('events', 2, 'Events')}<p>text</p>${heading('select-option', 2, 'Select Option')}${heading('properties', 2, 'Properties')}<p>text</p>`;
+
+  it('does not make a heading with nothing under it a section, and puts its text in front of the following titles', () => {
+    expect(titles(apiPage)).toEqual([
+      'main-heading: Select',
+      'select: -',
+      'properties: Select › Properties',
+      'events: Select › Events',
+      'select-option: -',
+      'properties: Select Option › Properties',
+    ]);
+  });
+
+  it('leaves headings with nothing under them unchanged outside an API tab', () => {
+    expect(titles(apiPage, 'Usage')).toEqual([
+      'main-heading: Select',
+      'select: Select',
+      'properties: Properties',
+      'events: Events',
+      'select-option: Select Option',
+      'properties: Properties',
+    ]);
+  });
+
+  it('ends a group at a heading of a higher level', () => {
+    expect(
+      titles(`${heading('group', 3, 'Group')}${heading('a', 3, 'A')}<p>text</p>${heading('b', 2, 'B')}<p>text</p>`)
+    ).toEqual(['group: -', 'a: Group › A', 'b: B']);
+  });
+
+  it('ends no group at a heading without a level', () => {
+    expect(
+      titles(
+        `${heading('group', 2, 'Group')}<p-heading id="plain">Plain</p-heading><p>text</p>${heading('a', 2, 'A')}<p>text</p>`
+      )
+    ).toEqual(['group: -', 'plain: Group › Plain', 'a: Group › A']);
+  });
+
+  it('groups lower-level headings until the next group heading', () => {
+    expect(
+      titles(
+        `${heading('v2', 2, 'V2')}${heading('added', 3, 'Added')}<p>text</p>${heading('fixed', 3, 'Fixed')}<p>text</p>` +
+          `${heading('v1', 2, 'V1')}${heading('added', 3, 'Added')}<p>text</p>`
+      )
+    ).toEqual(['v2: -', 'added: V2 › Added', 'fixed: V2 › Fixed', 'v1: -', 'added: V1 › Added']);
+  });
+
+  it('keeps the main heading a section when a heading follows it directly', () => {
+    expect(titles(`${heading('main-heading', 1, 'Accordion')}${heading('a', 2, 'A')}<p>text</p>`)).toEqual([
+      'main-heading: Accordion',
+      'a: A',
+    ]);
+  });
+
+  it('does not count playground text as text under a heading', () => {
+    expect(
+      titles(`${heading('group', 2, 'Group')}<div class="playground">demo</div>${heading('a', 2, 'A')}<p>text</p>`)
+    ).toEqual(['group: -', 'a: Group › A']);
+  });
+});
+
 describe('applyRules', () => {
   const weightRule: Rule = { enabled: true, action: 'weight', selector: 'p-heading[id]', value: '7' };
 
