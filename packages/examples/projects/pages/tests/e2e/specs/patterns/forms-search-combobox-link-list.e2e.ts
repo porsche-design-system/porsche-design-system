@@ -9,8 +9,6 @@ import { getExampleUrl, isOpen, setupExamplePage } from '../../helpers/index.ts'
 
 const url = getExampleUrl('patterns-forms-search-combobox-link-list');
 
-test.use({ motion: 'on' });
-
 const popover = (page: Page) => page.locator('#dealer-search-popover');
 const field = (page: Page) => page.locator('#dealer-search input');
 
@@ -79,7 +77,11 @@ test('filters dealer links and follows the highlighted one', async ({ page, brow
   await expect(field(page)).toHaveAttribute('aria-expanded', 'false');
   await expect(field(page)).toHaveValue('stu');
   await expect(page).toHaveURL(/#dealer-stuttgart$/);
-  await expect(stuttgart).toHaveAttribute('aria-current', 'page');
+  // The closed popover hides its links, so this lookup includes hidden ones.
+  await expect(page.getByRole('link', { name: 'Stuttgart', exact: true, includeHidden: true })).toHaveAttribute(
+    'aria-current',
+    'page'
+  );
 });
 
 test('follows an exact match on Enter when nothing is highlighted', async ({ page }) => {
