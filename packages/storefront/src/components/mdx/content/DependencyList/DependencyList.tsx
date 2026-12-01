@@ -1,12 +1,9 @@
 import { PTag } from '@porsche-design-system/components-react/ssr';
+import type { DependencyList as DependencyListContract } from '@porsche-design-system/docs-components/content/DependencyList';
+import type { ReactComponentOf } from '@/models/docsComponents';
 
-type DependencyListProps = {
-  /** Package specifiers with their version, e.g. `react@19`. */
-  items: string[];
-};
-
-/** The dependencies a guide is based on, as a row of tags. */
-export const DependencyList = ({ items }: DependencyListProps) => (
+/** A row of tags. */
+export const DependencyList: ReactComponentOf<typeof DependencyListContract> = ({ items }) => (
   <div className="flex flex-wrap gap-static-sm my-fluid-sm">
     {items.map((item) => (
       <PTag key={item} compact={true} variant="info">
