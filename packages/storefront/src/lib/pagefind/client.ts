@@ -20,7 +20,7 @@ export type SearchItem = { result: PagefindResult; data: PagefindFragment };
 type Pagefind = {
   options: (options: { baseUrl: string }) => Promise<void>;
   init: () => Promise<void>;
-  search: (query: string) => Promise<{ results: PagefindResult[] }>;
+  search: (query: string, options?: { filters?: Record<string, string> }) => Promise<{ results: PagefindResult[] }>;
 };
 
 export const SEARCH_RESULT_LIMIT = 30;
@@ -49,8 +49,11 @@ export const loadPagefind = (): Promise<Pagefind> => {
   return pagefind;
 };
 
-export const searchPagefind = async (query: string): Promise<{ items: SearchItem[]; total: number }> => {
-  const { results } = await (await loadPagefind()).search(query);
+export const searchPagefind = async (
+  query: string,
+  category?: string
+): Promise<{ items: SearchItem[]; total: number }> => {
+  const { results } = await (await loadPagefind()).search(query, category ? { filters: { category } } : undefined);
   const items = await Promise.all(
     results.slice(0, SEARCH_RESULT_LIMIT).map(async (result) => ({ result, data: await result.data() }))
   );

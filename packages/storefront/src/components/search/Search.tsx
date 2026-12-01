@@ -1,6 +1,6 @@
 'use client';
 
-import { PHeading, PModal } from '@porsche-design-system/components-react/ssr';
+import { PButton, PHeading, PModal, PScroller } from '@porsche-design-system/components-react/ssr';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -12,6 +12,9 @@ import {
 import { SearchInput } from '@/components/search/SearchInput';
 import { SearchResults, type SearchStatus } from '@/components/search/SearchResults';
 import { loadPagefind, searchPagefind } from '@/lib/pagefind/client';
+import { sitemap } from '@/sitemap';
+
+const categoryNames = Object.values(sitemap).map(({ name }) => name);
 
 type SearchProps = {
   isSearchOpen: boolean;
@@ -21,6 +24,7 @@ type SearchProps = {
 export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<string | undefined>();
   const [status, setStatus] = useState<SearchStatus>('idle');
   const [categories, setCategories] = useState<SearchCategory[]>([]);
   const [total, setTotal] = useState(0);
@@ -36,6 +40,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
       });
     } else {
       setActiveIndex(-1);
+      setCategory(undefined);
     }
   }, [isSearchOpen]);
 
@@ -76,7 +81,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
 
     let isCurrent = true;
     setStatus('searching');
-    searchPagefind(query)
+    searchPagefind(query, category)
       .then((found) => {
         if (isCurrent) {
           setCategories(pageNameFirstInCategory(tabNameFirstInPage(groupSearchResults(found.items))));
@@ -91,7 +96,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
     return () => {
       isCurrent = false;
     };
-  }, [query]);
+  }, [query, category]);
 
   return (
     <PModal
@@ -112,6 +117,25 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
           onKeyDown={onInputKeyDown}
           isSearching={status === 'searching'}
         />
+        {query && (
+          <div role="group" aria-label="Filter by category">
+            <PScroller compact>
+              {categoryNames.map((name) => (
+                <PButton
+                  key={name}
+                  variant={name === category ? 'primary' : 'secondary'}
+                  // Forced colors give every variant the same look, so the icon marks the chosen category there.
+                  icon={name === category ? 'check' : 'none'}
+                  compact
+                  aria={{ 'aria-pressed': name === category }}
+                  onClick={() => setCategory(name === category ? undefined : name)}
+                >
+                  {name}
+                </PButton>
+              ))}
+            </PScroller>
+          </div>
+        )}
         {/* The padding keeps a row's focus ring from being cut off at the edge of the scroll area. */}
         <div ref={resultsRef} className="flex-1 min-h-0 overflow-y-auto p-1 -m-1">
           <SearchResults
