@@ -7,12 +7,12 @@ export default mergeConfig(
   defineConfig({
     resolve: {
       alias: {
-        '@': resolve(__dirname, '../../../src'), // Adjust path as necessary based on your project structure
+        '@': resolve(import.meta.dirname, '../../../src'), // Adjust path as necessary based on your project structure
       },
     },
     test: {
       environment: 'jsdom',
-      root: resolve(__dirname, '../../../'),
+      root: resolve(import.meta.dirname, '../../../'),
       include: ['**/**/*.spec.{tsx,ts}'],
       exclude: ['projects/**'],
       testTimeout: 10000,

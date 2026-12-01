@@ -24,7 +24,7 @@ import { exampleAppPaths, sourceFiles, toFrameworkMarkup, toPreview } from '../l
  *   `Description`. A page imports the examples it shows, and so loads their previews only.
  */
 
-const projectDir = path.resolve(__dirname, '..');
+const projectDir = path.resolve(import.meta.dirname, '..');
 const srcDir = path.join(projectDir, 'src');
 const packagesDir = path.resolve(projectDir, '../../..');
 const generatedDir = path.join(projectDir, 'generated');

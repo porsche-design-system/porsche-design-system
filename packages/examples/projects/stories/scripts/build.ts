@@ -43,7 +43,7 @@ import {
  *   imports the examples it shows, and so loads their stories only.
  */
 
-const projectDir = path.resolve(__dirname, '..');
+const projectDir = path.resolve(import.meta.dirname, '..');
 const srcDir = path.join(projectDir, 'src');
 const generatedDir = path.join(projectDir, 'generated');
 

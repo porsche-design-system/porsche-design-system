@@ -1,13 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { glob as globby } from 'fast-glob';
+import fastGlob from 'fast-glob';
 import * as prettier from 'prettier';
 
 const tableOfContentsRegex = /<TableOfContents[^>]*>/;
 
 const getMdxFiles = async (dir: string): Promise<string[]> => {
   try {
-    return await globby(`${dir}/**/page.mdx`);
+    return await fastGlob.glob(`${dir}/**/page.mdx`);
   } catch (err) {
     throw new Error(`Error retrieving .mdx files: ${err}`);
   }
@@ -77,5 +77,5 @@ const processAppDirectory = async (appDirectory: string): Promise<void> => {
   }
 };
 
-const appDirectory = path.resolve(__dirname, '../src/app');
+const appDirectory = path.resolve(import.meta.dirname, '../src/app');
 processAppDirectory(appDirectory).then(() => console.log('Finished generating table of contents'));

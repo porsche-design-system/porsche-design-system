@@ -6,7 +6,7 @@ import { assertExampleId } from '../../../../../lib/ids';
 import type { FrameworkExampleMeta } from '../../../lib/meta';
 import { exampleAppPaths, sourceFiles } from '../../../lib/sources';
 
-const projectDir = path.resolve(__dirname, '../../..');
+const projectDir = path.resolve(import.meta.dirname, '../../..');
 const srcDir = path.join(projectDir, 'src');
 const packagesDir = path.resolve(projectDir, '../../..');
 

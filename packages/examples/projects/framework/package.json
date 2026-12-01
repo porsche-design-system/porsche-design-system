@@ -2,6 +2,7 @@
   "name": "@porsche-design-system/examples-framework",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "license": "UNLICENSED",
   "scope": "@porsche-design-system",
   "sideEffects": false,

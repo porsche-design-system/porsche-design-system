@@ -8,7 +8,7 @@ import { findBrokenReferences } from './htmlReferences';
  * Storefront with the slug it deploys it under, which is where a missing base path shows.
  */
 
-const outDir = path.resolve(__dirname, '../dist');
+const outDir = path.resolve(import.meta.dirname, '../dist');
 const broken = findBrokenReferences(outDir, getBasePath());
 
 if (broken.length > 0) {

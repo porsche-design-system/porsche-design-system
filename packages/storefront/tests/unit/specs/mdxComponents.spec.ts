@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getImportSources, getMdxFiles, toRelativePath } from '../helpers/mdxDocs';
 
-const mdxComponentsDir = path.resolve(__dirname, '../../../src/components/mdx');
+const mdxComponentsDir = path.resolve(import.meta.dirname, '../../../src/components/mdx');
 /** What Markdown syntax renders to, through `mdx-components.tsx`; MDX doesn't import it. */
 const ELEMENTS = 'elements';
 
