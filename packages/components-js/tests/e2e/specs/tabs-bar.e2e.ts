@@ -610,6 +610,25 @@ test.describe('tab visibility', () => {
     // page must not have scrolled vertically
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
+
+  test('should scroll active tab into view and show both scroll indicators when an initially hidden ancestor is shown', async ({
+    page,
+  }) => {
+    const tabs = Array.from(Array(8), (_, i) => `<button>Tab Button ${i + 1}</button>`).join('');
+    await setContentWithDesignSystem(
+      page,
+      `<div id="panel" style="width: 300px" hidden>
+  <p-tabs-bar active-tab-index="4">${tabs}</p-tabs-bar>
+</div>`
+    );
+
+    await page.locator('#panel').evaluate((el) => el.removeAttribute('hidden'));
+
+    await expect.poll(() => isTabInView(page, 4)).toBe(true);
+    // neither end of the tabs is in view, so the scroller gets no report about them unless it asks anew
+    await expect.poll(() => getElementStyle(page.locator('p-tabs-bar p-scroller .prev'), 'visibility')).toBe('visible');
+    await expect.poll(() => getElementStyle(page.locator('p-tabs-bar p-scroller .next'), 'visibility')).toBe('visible');
+  });
 });
 
 test.describe('when not wrapped', () => {
