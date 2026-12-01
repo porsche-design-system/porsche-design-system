@@ -1079,9 +1079,9 @@ test.describe('keyboard behavior', () => {
 
       expect(await getHighlightedSelectOptionProperty(page, 'textContent')).toBe(testValues[valueIndex + 1]);
 
+      // Select clears its search string 500ms after the last key press
       await sleep(500);
 
-      // Wait for searchString timeout
       await buttonElement.press('B');
       await waitForStencilLifecycle(page);
 
