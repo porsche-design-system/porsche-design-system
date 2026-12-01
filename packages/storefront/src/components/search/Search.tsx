@@ -13,11 +13,6 @@ import { SearchInput } from '@/components/search/SearchInput';
 import { SearchResults, type SearchStatus } from '@/components/search/SearchResults';
 import { loadPagefind, searchPagefind } from '@/lib/pagefind/client';
 
-const keyHints = [
-  ['↑↓', 'navigate'],
-  ['↵', 'select'],
-];
-
 type SearchProps = {
   isSearchOpen: boolean;
   onDismissSearch: () => void;
@@ -127,14 +122,6 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
             onResultClick={onDismissSearch}
           />
         </div>
-        <p className="search-hints flex flex-wrap gap-x-4 gap-y-2 text-xs text-contrast-medium">
-          {keyHints.map(([key, action]) => (
-            <span key={key} className="inline-flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded-sm border border-contrast-low font-sans">{key}</kbd>
-              {action}
-            </span>
-          ))}
-        </p>
       </div>
     </PModal>
   );
