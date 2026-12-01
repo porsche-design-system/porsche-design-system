@@ -11,11 +11,15 @@ export const setContentWithDesignSystem = async (
   const indexJsFile = require.resolve('@porsche-design-system/components-js');
   const indexJsCode = fs.readFileSync(indexJsFile, 'utf8');
 
-  await page.setContent(
-    `
+  // The page is navigated to, not set with `page.setContent()`: that writes the document from Playwright's isolated
+  // world, and Chromium does not use a preload of the page for a script that was requested from another world.
+  const url = 'https://porsche.com/';
+  await page.route(url, (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!DOCTYPE html>
 <html>
   <head>
-    <base href="https://porsche.com"> <!-- NOTE: we need a base tag so that document.baseURI returns something else than "about:blank" -->
     <script type="text/javascript">${indexJsCode || ''}</script>
     ${headContent || ''}
   </head>
@@ -27,7 +31,7 @@ export const setContentWithDesignSystem = async (
     ${content || ''}
   </body>
 </html>`,
-    { waitUntil: 'networkidle' }
+    })
   );
-  await page.waitForLoadState();
+  await page.goto(url, { waitUntil: 'networkidle' });
 };
