@@ -64,11 +64,6 @@ const addMessage = async (page: Page, message?: Partial<ToastMessage>): Promise<
   await waitForStencilLifecycle(page);
 };
 
-const waitForToastTimeout = async (page: Page): Promise<void> => {
-  await waitForAnimationFinish();
-  await waitForStencilLifecycle(page);
-};
-
 const waitForAnimationFinish = () => sleep(ANIMATION_DURATION);
 
 const getHost = (page: Page) => page.locator('p-toast');
@@ -104,8 +99,6 @@ test(`should automatically close toast-item after ${TOAST_TIMEOUT_DURATION_OVERR
 
   await expect(getToastItem(page)).toHaveCount(1);
   await expect(getToastItem(page)).toBeVisible();
-
-  await waitForToastTimeout(page);
 
   await expect(getToastItem(page)).toHaveCount(0);
 });
