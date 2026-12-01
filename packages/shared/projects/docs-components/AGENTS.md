@@ -12,6 +12,8 @@ resolve exactly as they do in the Storefront. It holds no React, no wrapper and 
 
 ```text
 src/
+├── aliases.mjs            # every component by its path, and the aliases to its React implementation
+├── components/            # per component: its contract and Markdown implementation
 ├── mdx-options.mjs        # the remark plugins every MDX file is compiled with, by Next and by the Markdown build
 └── renderer/
     ├── jsx-runtime.ts     # describes the element tree, calls nothing
@@ -24,7 +26,21 @@ src/
     └── register.mjs       # registers the hook, after tsx
 ```
 
-It exports its source; nothing is built. Next compiles it (`transpilePackages`), and Node runs it with `tsx`.
+It exports its source; nothing is built. Node runs it with `tsx`.
+
+## Components
+
+Every component MDX uses has a folder in `src/components/<topic>/<Name>/`, with the same path as its React
+implementation in `packages/storefront/src/components/mdx/`. The folder holds its contract and its Markdown
+implementation: the props, typed and documented for authors, and `defineMarkdownComponent(name, render)`. MDX imports it
+as `@porsche-design-system/docs-components/<topic>/<Name>`:
+
+- **Node** resolves that to this package, the Markdown implementation.
+- **The Storefront** aliases it to its React implementation (`getReactAliases` from `./aliases`, in `next.config.ts` and
+  the Storefront's Vitest config), typed against the contract with `ReactComponentOf<typeof <Name>>`.
+
+Keep everything the Storefront needs to render (state, links, StackBlitz, styling) out of this package; it belongs to
+the React implementation. Props that only one target uses are fine in the contract, e.g. `state` of `Notification`.
 
 ## Commands
 

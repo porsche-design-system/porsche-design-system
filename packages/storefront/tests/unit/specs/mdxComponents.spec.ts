@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { getComponentPaths } from '@porsche-design-system/docs-components/aliases';
 import { describe, expect, it } from 'vitest';
 import { getImportSources, getMdxFiles, toRelativePath } from '../helpers/mdxDocs';
 
@@ -20,6 +21,7 @@ const STOREFRONT_DEPENDENCIES = [
   '@/hooks/useStorefrontFramework',
   '@/lib/stackblitz/createStackblitzMarkupFromSample',
   '@/links',
+  '@/models/docsComponents',
   '@/models/framework',
   '@/models/partials',
   '@/utils/examples',
@@ -71,10 +73,21 @@ const getInventory = () => {
     .sort();
 };
 
+const DOCS_COMPONENTS = '@porsche-design-system/docs-components/';
+const STOREFRONT_COMPONENTS = '@/components/mdx/';
+
+/** The components with a contract in `@porsche-design-system/docs-components`: `content/Notification`, … */
+const contracts = getComponentPaths();
+
+/** Every import of a component by MDX, with the folder it names: `content/Notification`. */
 const componentImports = getMdxFiles().flatMap((file) =>
   getImportSources(file)
-    .filter((source) => source.startsWith('@/components/'))
-    .map((source) => ({ file: toRelativePath(file), source }))
+    .filter((source) => source.startsWith('@/components/') || source.startsWith(DOCS_COMPONENTS))
+    .map((source) => ({
+      file: toRelativePath(file),
+      source,
+      folder: source.replace(DOCS_COMPONENTS, '').replace(STOREFRONT_COMPONENTS, ''),
+    }))
 );
 
 const storefrontImports = fs
@@ -89,9 +102,7 @@ const storefrontImports = fs
 
 describe('MDX components', () => {
   it('are imported by MDX from their folder: @/components/mdx/<topic>/<Name>', () => {
-    const invalidImports = componentImports.filter(
-      ({ source }) => !componentFolders.includes(source.replace('@/components/mdx/', ''))
-    );
+    const invalidImports = componentImports.filter(({ folder }) => !componentFolders.includes(folder));
 
     expect(
       invalidImports.map(({ file, source }) => `${file}: ${source}`),
@@ -111,8 +122,33 @@ describe('MDX components', () => {
     ).toEqual([]);
   });
 
+  it('are imported from @porsche-design-system/docs-components once they have a contract there', () => {
+    expect(
+      componentImports
+        .filter(({ source, folder }) => source.startsWith(STOREFRONT_COMPONENTS) && contracts.includes(folder))
+        .map(({ file, source }) => `${file}: ${source}`),
+      'The Storefront aliases the package to its React implementation; the Markdown build needs the package.'
+    ).toEqual([]);
+  });
+
+  it('implement each contract of @porsche-design-system/docs-components in the folder of the same path', () => {
+    const unimplemented = contracts.filter((folder) => {
+      const name = path.basename(folder);
+      const file = path.join(mdxComponentsDir, folder, `${name}.tsx`);
+      return (
+        !fs.existsSync(file) ||
+        !fs.readFileSync(file, 'utf8').includes(`export const ${name}: ReactComponentOf<typeof ${name}Contract> =`)
+      );
+    });
+
+    expect(
+      unimplemented,
+      'Type the React implementation against its contract: `export const <Name>: ReactComponentOf<typeof <Name>Contract> = …`.'
+    ).toEqual([]);
+  });
+
   it('are all used by MDX', () => {
-    const usedFolders = new Set(componentImports.map(({ source }) => source.replace('@/components/mdx/', '')));
+    const usedFolders = new Set(componentImports.map(({ folder }) => folder));
 
     expect(componentFolders.filter((folder) => !usedFolders.has(folder))).toEqual([]);
   });

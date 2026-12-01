@@ -11,7 +11,9 @@
     "./markdown/jsx-runtime": "./src/renderer/jsx-runtime.ts",
     "./markdown/jsx-dev-runtime": "./src/renderer/jsx-dev-runtime.ts",
     "./register": "./src/renderer/register.mjs",
-    "./mdx-options": "./src/mdx-options.mjs"
+    "./mdx-options": "./src/mdx-options.mjs",
+    "./aliases": "./src/aliases.mjs",
+    "./*": "./src/components/*/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
