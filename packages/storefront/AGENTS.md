@@ -138,7 +138,7 @@ for its own base path, so all of it resolves at build time.
   base path to their previews: a story is rendered with `<StoryPreview baseUrl={withBasePath('/')}>`, which resolves its
   relative URLs as `<base>` would; the previews of the framework examples are generated code with their media from the
   root (`/assets/718.png`), into which the rule of `next.config.ts` inserts the base path when it compiles them
-  (`scripts/previewAssetsLoader.js`).
+  (`scripts/previewAssetsLoader.cjs`).
 - `DocsRoute` in `src/sitemap.ts` is the type of every route; a link to a page that doesn't exist fails the typecheck in
   TSX. A category or a page with tabs leads to its first entry (`getLandingPath()`), and its `page.tsx` redirects there.
 - MDX isn't typechecked, so `tests/unit/specs/links.spec.ts` checks every link and image in it: routes, trailing

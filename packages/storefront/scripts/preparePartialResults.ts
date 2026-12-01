@@ -11,10 +11,10 @@ export const metaTagsAndIconLinksDemo = ${JSON.stringify(metaTagsAndIconLinksDem
 `;
 
   const targetFolder = '../src/lib';
-  fs.mkdirSync(path.resolve(__dirname, targetFolder), { recursive: true });
+  fs.mkdirSync(path.resolve(import.meta.dirname, targetFolder), { recursive: true });
 
   const targetFileName = 'partialResults.ts';
-  const targetFilePath = path.resolve(__dirname, targetFolder, targetFileName);
+  const targetFilePath = path.resolve(import.meta.dirname, targetFolder, targetFileName);
   fs.writeFileSync(targetFilePath, content);
 
   console.log(`Generated: ${targetFolder}/${targetFileName}`);

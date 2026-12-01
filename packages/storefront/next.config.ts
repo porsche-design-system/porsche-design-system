@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       // The live previews of the framework examples write their media from the root; this inserts the base path.
       '*.tsx': {
         condition: { path: /framework\/generated\/previews\// },
-        loaders: [{ loader: require.resolve('./scripts/previewAssetsLoader.js'), options: { basePath } }],
+        loaders: [{ loader: require.resolve('./scripts/previewAssetsLoader.cjs'), options: { basePath } }],
       },
     },
   },
