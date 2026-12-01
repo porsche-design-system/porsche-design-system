@@ -158,6 +158,18 @@ describe('applyRules', () => {
     expect(reports[0].matches).toBe(0);
   });
 
+  it('writes the category of a filter rule as a Pagefind filter', () => {
+    const filterRule: Rule = {
+      enabled: true,
+      selector: '#main-content',
+      action: 'filter',
+      key: 'category',
+      value: '{category}',
+    };
+    const { html } = applyRules(page, [filterRule], { category: 'Patterns', page: 'Forms', tab: '' });
+    expect($(html)('#main-content').attr('data-pagefind-filter')).toBe('category:Patterns');
+  });
+
   it('reports an invalid selector instead of throwing', () => {
     const { reports } = applyRules(page, [{ ...weightRule, selector: 'p-heading[[' }], context);
     expect(reports[0].error).toBeDefined();
