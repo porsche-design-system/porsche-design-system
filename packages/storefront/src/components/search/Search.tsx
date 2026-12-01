@@ -24,6 +24,7 @@ type SearchProps = {
 export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = useState('');
+  const [searchedQuery, setSearchedQuery] = useState('');
   const [category, setCategory] = useState<string | undefined>();
   const [status, setStatus] = useState<SearchStatus>('idle');
   const [categories, setCategories] = useState<SearchCategory[]>([]);
@@ -74,6 +75,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
     setActiveIndex(-1);
     if (!query) {
       setStatus('idle');
+      setSearchedQuery('');
       setCategories([]);
       setTotal(0);
       return;
@@ -86,6 +88,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
         if (isCurrent) {
           setCategories(pageNameFirstInCategory(tabNameFirstInPage(groupSearchResults(found.items))));
           setTotal(found.total);
+          setSearchedQuery(query);
           setStatus('done');
           setActiveIndex(-1);
         }
@@ -115,7 +118,8 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
           ref={inputRef}
           onQueryChange={setQuery}
           onKeyDown={onInputKeyDown}
-          isSearching={status === 'searching'}
+          // A new category searches the same text again, which is no progress the reader is waiting for.
+          isSearching={status === 'searching' && query !== searchedQuery}
         />
         {query && (
           <div role="group" aria-label="Filter by category">
