@@ -94,5 +94,14 @@ export const pageNameFirstInCategory = (categories: SearchCategory[]): SearchCat
   return categories;
 };
 
+/** Drops the text of an excerpt up to the 3 words before its first `<mark>`, so a one line row shows the match. */
+export const excerptFromFirstMatch = (excerpt: string): string => {
+  const matchIndex = excerpt.indexOf('<mark>');
+  if (matchIndex === -1) return excerpt;
+  // The last word is the part glued to the mark, empty after a space. An entity holds no space, so none is split.
+  const words = excerpt.slice(0, matchIndex).split(/\s+/);
+  return words.length > 4 ? `… ${words.slice(-4).join(' ')}${excerpt.slice(matchIndex)}` : excerpt;
+};
+
 /** Turns a Pagefind address into a sitemap route, which has no slash before `#` or at the end. */
 export const toDocsHref = (url: string): DocsHref => url.replace(/\/(?=#|$)/, '') as DocsHref;

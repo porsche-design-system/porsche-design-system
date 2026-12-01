@@ -1,7 +1,7 @@
 import { PHeading } from '@porsche-design-system/components-react/ssr';
 import type React from 'react';
 import { DocsLink } from '@/components/common/DocsLink';
-import { type SearchCategory, toDocsHref } from '@/components/search/groupSearchResults';
+import { excerptFromFirstMatch, type SearchCategory, toDocsHref } from '@/components/search/groupSearchResults';
 import type { PagefindSubResult } from '@/lib/pagefind/client';
 import { SearchRecommendations } from './SearchRecommendations';
 
@@ -32,7 +32,7 @@ const ResultLink = ({ id, url, title, excerpt, onClick }: ResultLinkProps) => (
       <p
         id={`${id}-excerpt`}
         className="text-xs text-contrast-medium truncate [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-primary"
-        dangerouslySetInnerHTML={{ __html: excerpt }}
+        dangerouslySetInnerHTML={{ __html: excerptFromFirstMatch(excerpt) }}
       />
     )}
   </DocsLink>
