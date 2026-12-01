@@ -59,6 +59,29 @@ const openingTag = (tagName: string, attribs: Record<string, string>): string =>
     240
   );
 
+const headingLevel = (template: string | null | undefined): string | undefined =>
+  template?.match(/<h([1-6])[\s>]/)?.[1];
+
+type ChildNode = ReturnType<cheerio.CheerioAPI['root']>[number]['children'][number];
+
+/** Whether each heading has text Pagefind indexes before the next heading, in document order. */
+const hasTextUnder = ($: cheerio.CheerioAPI, headings: unknown[]): boolean[] => {
+  const result = headings.map(() => false);
+  const indexes = new Map(headings.map((heading, index) => [heading, index]));
+  let current = -1;
+  const walk = (nodes: ChildNode[]) => {
+    for (const node of nodes) {
+      const index = indexes.get(node);
+      if (index !== undefined) current = index;
+      else if (node.type === 'text' && current >= 0 && node.data.trim()) result[current] = true;
+      // Script and style nodes have their own type, so only a tag is walked into.
+      else if (node.type === 'tag' && !$(node).is('template, [data-pagefind-ignore]')) walk(node.children);
+    }
+  };
+  walk($.root()[0].children);
+  return result;
+};
+
 export const applyRules = (
   html: string,
   rules: Rule[],
@@ -71,8 +94,12 @@ export const applyRules = (
 
     try {
       const matched = $(rule.selector);
+      // Only an API tab has component headings that group tables.
+      // Elsewhere an empty heading is a release or an example.
+      const textUnder = rule.action === 'section' && context.tab === 'API' ? hasTextUnder($, matched.get()) : undefined;
+      let group: { title: string; level: number } | undefined;
 
-      matched.each((_, el) => {
+      matched.each((index, el) => {
         const element = $(el);
 
         switch (rule.action) {
@@ -87,7 +114,16 @@ export const applyRules = (
             clone.find('template').remove();
             // An anchored heading ends with its own "#" link.
             const title = clone.text().replace(/\s+/g, ' ').trim().replace(/\s*#$/, '');
-            element.attr('data-pagefind-title', title);
+            // A heading without a level is NaN, so it ends no group.
+            const level = Number(headingLevel(element.children('template').html()));
+            if (group && level < group.level) group = undefined;
+            // A heading with nothing under it only groups the headings after it.
+            // The main heading keeps the tab's excerpt.
+            if (textUnder && !textUnder[index] && element.attr('id') !== 'main-heading') {
+              group = { title, level };
+              break;
+            }
+            element.attr('data-pagefind-title', group ? `${group.title} › ${title}` : title);
             break;
           }
           case 'field': {
@@ -105,10 +141,7 @@ export const applyRules = (
           }
           case 'weight': {
             // The real heading sits in the template, which Pagefind skips, so its text would count as plain text.
-            const level = element
-              .children('template')
-              .html()
-              ?.match(/<h([1-6])[\s>]/)?.[1];
+            const level = headingLevel(element.children('template').html());
             const weight = rule.value || (level && `${8 - Number(level)}`);
             if (weight) element.attr('data-pagefind-weight', weight);
             break;
