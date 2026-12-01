@@ -105,8 +105,9 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
       onDismiss={onDismissSearch}
       aria={{ 'aria-label': 'Search' }}
     >
-      {/* Only the results scroll. A low window has no room for that, so there the whole modal scrolls. */}
-      <div className="flex flex-col gap-fluid-sm [@media(min-height:40rem)]:max-h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))]">
+      {/* The dialog keeps one height so the input does not move, and only the results scroll.
+          A low window has no room for that, so there the whole modal scrolls. */}
+      <div className="flex flex-col gap-fluid-sm min-h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))] [@media(min-height:40rem)]:h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))]">
         <PHeading size="md" tag="h2">
           Search
         </PHeading>
@@ -117,7 +118,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
           isSearching={status === 'searching'}
         />
         {/* The padding keeps a row's focus ring from being cut off at the edge of the scroll area. */}
-        <div ref={resultsRef} className="min-h-0 overflow-y-auto p-1 -m-1">
+        <div ref={resultsRef} className="flex-1 min-h-0 overflow-y-auto p-1 -m-1">
           <SearchResults
             query={query}
             status={status}
