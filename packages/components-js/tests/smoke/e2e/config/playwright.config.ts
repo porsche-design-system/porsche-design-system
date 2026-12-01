@@ -16,6 +16,7 @@ export default defineConfig<TestOptions>({
   use: {
     ...playwrightConfigE2E.use,
     externalRequests: false,
+    // The smoke pages never loaded the shared motion stylesheet, so they keep the components' own motion.
     motion: 'on',
   },
   projects: [

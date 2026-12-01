@@ -165,6 +165,7 @@ test.describe('motion', () => {
   });
 
   test.describe('switched on', () => {
+    // These tests check the option itself.
     test.use({ motion: 'on' });
 
     test('is on after goto', async ({ page }) => {

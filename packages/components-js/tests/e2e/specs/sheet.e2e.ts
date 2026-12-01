@@ -644,6 +644,7 @@ test.describe('slotted header', () => {
 });
 
 test.describe('events', () => {
+  // The motion events fire from a transitionend, which a 0s transition never fires.
   test.use({ motion: 'on' });
   skipInBrowsers(['firefox', 'webkit']);
   test('should call motionVisibleEnd event when opening transition is finished', async ({ page }) => {
@@ -821,6 +822,7 @@ test.describe('swipe handle', () => {
   });
 
   test.describe('with motion', () => {
+    // The glide-out ends on a transitionend, which a 0s transition never fires.
     test.use({ motion: 'on' });
 
     test('should drop the glide-out transform of a swipe dismiss once the sheet is closed, so the next open starts from the closed offset', async ({
@@ -900,6 +902,7 @@ test.describe('swipe handle', () => {
       };
 
       test.describe('with motion', () => {
+        // motionHiddenEnd fires from a transitionend, which a 0s transition never fires.
         test.use({ motion: 'on' });
 
         test('should fade the backdrop while dragging, dismiss on a downward swipe, and still emit motionHiddenEnd', async ({

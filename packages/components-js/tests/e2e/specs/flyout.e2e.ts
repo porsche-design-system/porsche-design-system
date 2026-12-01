@@ -903,6 +903,7 @@ test.describe('after dynamic slot change', () => {
 });
 
 test.describe('events', () => {
+  // The motion events fire from a transitionend, which a 0s transition never fires.
   test.use({ motion: 'on' });
   skipInBrowsers(['firefox', 'webkit']);
   test('should call motionVisibleEnd event when opening transition is finished', async ({ page }) => {
