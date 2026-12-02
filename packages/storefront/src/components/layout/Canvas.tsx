@@ -88,6 +88,8 @@ export const Canvas = ({ children }: PropsWithChildren) => {
     setSearchShortcutKeys(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K');
 
     const onKeyDown = (event: KeyboardEvent) => {
+      // Shift and Alt make other shortcuts, such as the web console in Firefox.
+      if (event.defaultPrevented || event.shiftKey || event.altKey) return;
       if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
         setIsSearchModalOpen(true);
