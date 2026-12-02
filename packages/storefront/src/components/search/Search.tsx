@@ -24,6 +24,7 @@ type SearchProps = {
 export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = useState('');
+  const [typedQuery, setTypedQuery] = useState('');
   const [searchedQuery, setSearchedQuery] = useState('');
   const [category, setCategory] = useState<string | undefined>();
   const [status, setStatus] = useState<SearchStatus>('idle');
@@ -39,6 +40,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
       loadPagefind().catch(() => undefined);
       // Cleared on open and not on close, so the dialog keeps its content while it fades out.
       setQuery('');
+      setTypedQuery('');
       setCategory(undefined);
       requestAnimationFrame(() => {
         inputRef.current?.focus();
@@ -104,6 +106,9 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
     };
   }, [query, category]);
 
+  // The rows on screen belong to an older text or category until the search for the current ones has finished.
+  const areResultsStale = status === 'searching' || typedQuery !== query;
+
   return (
     <PModal
       className="[--p-modal-spacing-top:10vh] [--p-modal-spacing-bottom:10vh] [--p-modal-width:clamp(276px,45.25vw+131px,640px)]"
@@ -121,6 +126,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
           ref={inputRef}
           isSearchOpen={isSearchOpen}
           onQueryChange={setQuery}
+          onType={setTypedQuery}
           onKeyDown={onInputKeyDown}
           // A new category searches the same text again, which is no progress the reader is waiting for.
           isSearching={status === 'searching' && query !== searchedQuery}
@@ -145,7 +151,12 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
           </div>
         )}
         {/* The padding keeps a row's focus ring from being cut off at the edge of the scroll area. */}
-        <div ref={resultsRef} className="flex-1 min-h-0 overflow-y-auto p-1 -m-1">
+        <div
+          ref={resultsRef}
+          className="flex-1 min-h-0 overflow-y-auto p-1 -m-1"
+          inert={areResultsStale}
+          aria-busy={areResultsStale}
+        >
           <SearchResults
             query={query}
             status={status}

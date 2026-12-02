@@ -5,12 +5,13 @@ import { forwardRef, useLayoutEffect, useState } from 'react';
 type SearchInputProps = {
   isSearchOpen: boolean;
   onQueryChange: (query: string) => void;
+  onType: (query: string) => void;
   onKeyDown: React.KeyboardEventHandler<HTMLElement>;
   isSearching: boolean;
 };
 
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
-  ({ isSearchOpen, onQueryChange, onKeyDown, isSearching }, ref) => {
+  ({ isSearchOpen, onQueryChange, onType, onKeyDown, isSearching }, ref) => {
     const [inputValue, setInputValue] = useState('');
 
     // A layout effect clears before the opened dialog is painted, so the old text never shows for a frame.
@@ -25,6 +26,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 
     function setQuery(newQuery: string) {
       setInputValue(newQuery);
+      onType(newQuery.trim());
 
       if (timerId) {
         clearTimeout(timerId);
