@@ -51,6 +51,19 @@ const watchSearchingText = (page: Page) =>
   });
 const wasSearchingTextShown = (page: Page) =>
   page.evaluate(() => (window as Window & { wasSearchingShown?: boolean }).wasSearchingShown);
+// The rows are blocked only for a moment, so an observer records every time the results area is blocked.
+const watchBlockedResults = (page: Page) =>
+  page.evaluate(() => {
+    const area = document.querySelector('p-modal .overflow-y-auto');
+    const win = window as Window & { wereResultsBlocked?: boolean };
+    win.wereResultsBlocked = false;
+    if (!area) throw new Error('The dialog has no results area');
+    new MutationObserver(() => {
+      if (area.hasAttribute('inert') && area.getAttribute('aria-busy') === 'true') win.wereResultsBlocked = true;
+    }).observe(area, { attributeFilter: ['inert', 'aria-busy'] });
+  });
+const wereResultsBlocked = (page: Page) =>
+  page.evaluate(() => (window as Window & { wereResultsBlocked?: boolean }).wereResultsBlocked);
 // Checks every frame before it is painted, so results shown for a single frame are recorded too.
 const watchResultsInOpenModal = (page: Page) =>
   page.evaluate(() => {
@@ -164,6 +177,44 @@ test.describe('search', () => {
     ).toBeVisible();
   });
 
+  test('should open the table of Select Option for "Select Option › Properties"', async ({ page }) => {
+    await searchFor(page, 'select api');
+
+    await page
+      .locator('.search-section')
+      .getByRole('link', { name: /^#\s*Select Option › Properties$/ })
+      .first()
+      .click();
+
+    await expect(page).toHaveURL(/\/components\/select\/api\/#select-option-properties$/);
+    await expect(page.locator('p-heading#select-option-properties')).toHaveCount(1);
+    await expect(page.locator('p-heading#properties')).toHaveCount(1);
+  });
+
+  test('should give each heading of a page with several component APIs its own id', async ({ page }) => {
+    const components = [
+      'drilldown',
+      'multi-select',
+      'radio-group',
+      'segmented-control',
+      'select',
+      'stepper-horizontal',
+      'table',
+      'tabs',
+      'text-list',
+    ];
+    for (const component of components) {
+      await page.goto(`/components/${component}/api`);
+      const ids = await page.locator('p-heading[id]').evaluateAll((headings) => headings.map(({ id }) => id));
+
+      expect(ids.length).toBeGreaterThan(0);
+      expect(
+        ids.filter((id, index) => ids.indexOf(id) !== index),
+        component
+      ).toEqual([]);
+    }
+  });
+
   test('should close the dialog and open the page after clicking on a result', async ({ page }) => {
     await openSearchModal(page);
     await getSearchInput(page).fill('button');
@@ -203,6 +254,15 @@ test.describe('search', () => {
     }
   });
 
+  test('should close the dialog on the first Escape with text in the input', async ({ page }) => {
+    await searchFor(page, 'button');
+    await expect(getSearchInput(page)).toBeFocused();
+
+    await page.keyboard.press('Escape');
+
+    await expect(getSearchModal(page)).toBeHidden();
+  });
+
   test('should not bring the text back from a search that was still waiting at close', async ({ page }) => {
     await openSearchModal(page);
     // The page clock times the last input against the close, without the time Playwright needs for its commands.
@@ -211,7 +271,6 @@ test.describe('search', () => {
       document.addEventListener('input', () => (win.inputAt = performance.now()), true);
       document.addEventListener('click', () => (win.closeAt = performance.now()), true);
     });
-    // Escape would only clear the filled input, so the X closes the dialog.
     const dismissButton = page.getByRole('button', { name: 'Dismiss modal' });
     // A trial waits for the dialog to stand still, so the real click lands within the wait.
     await dismissButton.click({ trial: true });
@@ -242,6 +301,18 @@ test.describe('search', () => {
     await expect(getSearchPages(page).first()).toBeVisible();
 
     expect(await wasSearchingTextShown(page)).toBe(true);
+  });
+
+  test('should block the rows of the previous text until the new text is searched', async ({ page }) => {
+    await searchFor(page, 'form');
+    await watchBlockedResults(page);
+
+    await getSearchInput(page).fill('input');
+    await expect(page.getByText(/^\d+ results? for input$/)).toBeVisible();
+
+    expect(await wereResultsBlocked(page)).toBe(true);
+    await expect(getResultsArea(page)).not.toHaveAttribute('inert');
+    await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'false');
   });
 
   test('should remove results after clearing the search', async ({ page }) => {
@@ -302,6 +373,17 @@ test.describe('search', () => {
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
 
       expect(await wasSearchingTextShown(page)).toBe(false);
+    });
+
+    test('should block the rows of all categories until Patterns is searched', async ({ page }) => {
+      await searchFor(page, 'form');
+      await watchBlockedResults(page);
+
+      await getCategoryButton(page, 'Patterns').click();
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+
+      expect(await wereResultsBlocked(page)).toBe(true);
+      await expect(getResultsArea(page)).not.toHaveAttribute('inert');
     });
 
     test('should name the category buttons as a group', async ({ page }) => {
@@ -473,7 +555,6 @@ test.describe('search', () => {
 
       await getSearchInput(page).press('ArrowDown');
       await expect(getActiveLink(page)).toHaveCount(1);
-      // Escape would clear the filled input first, and with it the results.
       await page.getByRole('button', { name: 'Dismiss modal' }).click();
       await expect(getSearchModal(page)).toBeHidden();
       await openSearchModal(page);
@@ -632,6 +713,23 @@ test.describe('search', () => {
       await expect(getSearchInput(page)).toHaveValue('');
     });
 
+    for (const keys of ['Control+Shift+K', 'Meta+Shift+K', 'Control+Alt+K']) {
+      test(`should leave ${keys} to the browser`, async ({ page }) => {
+        await page.locator('body').click({ position: { x: 1, y: 1 } });
+        // Added after the page's own listener, so it sees whether that listener took the key.
+        await page.evaluate(() =>
+          window.addEventListener('keydown', (event) => {
+            (window as Window & { wasKeyTaken?: boolean }).wasKeyTaken = event.defaultPrevented;
+          })
+        );
+
+        await page.keyboard.press(keys);
+
+        expect(await page.evaluate(() => (window as Window & { wasKeyTaken?: boolean }).wasKeyTaken)).toBe(false);
+        await expect(getSearchModal(page)).toBeHidden();
+      });
+    }
+
     test('should keep the search open and the typed text on Control+K', async ({ page }) => {
       await openSearchModal(page);
       await getSearchInput(page).fill('button');
@@ -681,6 +779,29 @@ test.describe('search', () => {
       await expect(page.getByText('The search index is not available.')).toBeVisible();
 
       await page.unroute('**/pagefind/pagefind.js*');
+      await input.fill('accordion');
+
+      await expect(getSearchPages(page).first()).toBeVisible();
+    });
+  });
+
+  test.describe('without index entry', () => {
+    test.use({
+      // Playwright reads an array of two as a value and its options, so both messages share one pattern.
+      expectedConsole: [
+        /Failed to load resource: net::ERR_FAILED .*\/pagefind\/pagefind-entry\.json\?ts=\d+$|^Failed to load Pagefind metadata/,
+      ],
+    });
+
+    test('should say the index is not available and recover', async ({ page }) => {
+      await page.route('**/pagefind/pagefind-entry.json*', (route) => route.abort());
+      await openSearchModal(page);
+      const input = getSearchInput(page);
+      await input.fill('button');
+
+      await expect(page.getByText('The search index is not available.')).toBeVisible();
+
+      await page.unroute('**/pagefind/pagefind-entry.json*');
       await input.fill('accordion');
 
       await expect(getSearchPages(page).first()).toBeVisible();
