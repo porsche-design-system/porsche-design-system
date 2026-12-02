@@ -53,9 +53,19 @@ export const searchPagefind = async (
   query: string,
   category?: string
 ): Promise<{ items: SearchItem[]; total: number }> => {
-  const { results } = await (await loadPagefind()).search(query, category ? { filters: { category } } : undefined);
-  const items = await Promise.all(
-    results.slice(0, SEARCH_RESULT_LIMIT).map(async (result) => ({ result, data: await result.data() }))
-  );
-  return { items, total: results.length };
+  const loading = loadPagefind();
+  try {
+    const { results } = await (await loading).search(query, category ? { filters: { category } } : undefined);
+    const items = await Promise.all(
+      results.slice(0, SEARCH_RESULT_LIMIT).map(async (result) => ({ result, data: await result.data() }))
+    );
+    return { items, total: results.length };
+  } catch (error) {
+    // Pagefind keeps a failed index load and throws it on every search. A new import gets a new instance.
+    if (pagefind === loading) {
+      failedLoads++;
+      pagefind = undefined;
+    }
+    throw error;
+  }
 };
