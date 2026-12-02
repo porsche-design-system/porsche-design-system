@@ -140,9 +140,9 @@ const hastToMdast = (children: ElementContent[]): RootContent[] =>
     ) as Root
   ).children;
 
-const createContext = ({ framework }: MarkdownOptions): MarkdownContext => {
+const createContext = (options: MarkdownOptions): MarkdownContext => {
   const context: MarkdownContext = {
-    framework,
+    ...options,
     renderChildren: (children) => hastToMdast(toHast(children, context)),
   };
   return context;

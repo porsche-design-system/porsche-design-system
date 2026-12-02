@@ -1,0 +1,14 @@
+---
+title: 'Next.js: Demo'
+description: Start developing in Next.js with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/next-js/demo/
+version: <version>
+framework: react
+---
+
+# Next.js
+
+We've created a public GitHub repository with a basic sample project to demonstrate how Next.js is managed in real-world code. Explore the Next.js example project here:
+
+- Live: [Next.js: Demo application](https://porsche-design-system.github.io/examples/v4/next-js)
+- Source code: [frameworks/next-js](https://github.com/porsche-design-system/examples/tree/v4/frameworks/next-js)

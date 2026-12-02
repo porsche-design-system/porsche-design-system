@@ -4,6 +4,7 @@ import { FRAMEWORKS, type Framework, isFramework } from '@porsche-design-system/
 import { slug } from 'github-slugger';
 import type { Nodes, Root } from 'mdast';
 import { toString as toText } from 'mdast-util-to-string';
+import type { MarkdownOptions } from './define';
 import { importMdx, type PageMetadata, renderMdxModule } from './mdx';
 import { serializeMarkdown } from './render';
 
@@ -139,7 +140,10 @@ export const createSite = (
  * whether a page depends on the framework is found by comparing the results; only a page written for one framework
  * names it.
  */
-export const collectPages = async (sources: readonly PageSource[]): Promise<Page[]> => {
+export const collectPages = async (
+  sources: readonly PageSource[],
+  { version }: Pick<MarkdownOptions, 'version'> = {}
+): Promise<Page[]> => {
   const pages: Page[] = [];
   for (const source of sources) {
     const mdxModule = await importMdx(source.file);
@@ -150,13 +154,13 @@ export const collectPages = async (sources: readonly PageSource[]): Promise<Page
         throw new Error(`${source.file}: \`framework\` must be one of ${FRAMEWORKS.join(', ')}.`);
       }
       const { framework } = source;
-      const trees = { [framework]: renderMdxModule(source.file, mdxModule, framework) };
+      const trees = { [framework]: renderMdxModule(source.file, mdxModule, { framework, version }) };
       pages.push({ ...source, metadata, kind: 'specific', frameworks: [framework], trees });
       continue;
     }
 
     const trees = Object.fromEntries(
-      FRAMEWORKS.map((framework) => [framework, renderMdxModule(source.file, mdxModule, framework)])
+      FRAMEWORKS.map((framework) => [framework, renderMdxModule(source.file, mdxModule, { framework, version })])
     ) as Record<Framework, Root>;
     const [first, ...rest] = FRAMEWORKS.map((framework) => serializeMarkdown(trees[framework]));
     const kind = rest.every((markdown) => markdown === first) ? 'independent' : 'switchable';

@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { Framework } from '@porsche-design-system/shared/models';
 import type { Root } from 'mdast';
+import type { MarkdownOptions } from './define';
 import { jsx } from './jsx-runtime';
 import { renderToMdast } from './render';
 
@@ -30,9 +30,9 @@ export const importMdx = async (file: string): Promise<MdxModule> => {
 };
 
 /** Renders an imported MDX file for one framework, naming the file in any error. */
-export const renderMdxModule = (file: string, mdxModule: MdxModule, framework: Framework): Root => {
+export const renderMdxModule = (file: string, mdxModule: MdxModule, options: MarkdownOptions): Root => {
   try {
-    return renderToMdast(jsx(mdxModule.default, {}), { framework });
+    return renderToMdast(jsx(mdxModule.default, {}), options);
   } catch (error) {
     throw new Error(`${file}: ${(error as Error).message}`, { cause: error });
   }

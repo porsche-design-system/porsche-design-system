@@ -12,7 +12,7 @@ import {
 import { FRAMEWORKS, type Framework, frameworkNameMap } from '@porsche-design-system/shared/models';
 import { getHeadingAnchorId } from '../src/links';
 import { markdownLinks, markdownMap } from '../src/utils/markdownMap';
-import { getPublicFiles, getStorefrontPages } from '../src/utils/markdownPages';
+import { BUILT_FILES, getPublicFiles, getStorefrontPages } from '../src/utils/markdownPages';
 import { localPorscheDesignSystemVersion } from '../src/utils/porscheDesignSystemVersion';
 import { getStorefrontUrl } from '../src/utils/storefrontUrl';
 
@@ -123,8 +123,11 @@ const buildMarkdown = async (): Promise<void> => {
   }
 
   const { routes, markdownPages, landingRoutes } = getStorefrontPages();
-  const pages = await collectPages(markdownPages);
-  const site = createSite(routes, pages, { files: getPublicFiles(), headingAnchor: getHeadingAnchorId });
+  const pages = await collectPages(markdownPages, { version: localPorscheDesignSystemVersion });
+  const site = createSite(routes, pages, {
+    files: [...getPublicFiles(), ...BUILT_FILES],
+    headingAnchor: getHeadingAnchorId,
+  });
 
   const landingOf = (route: string): Page | undefined => site.pages.get(landingRoutes.get(route) ?? '');
   const resolve = markdownLinks(baseUrl, landingOf);

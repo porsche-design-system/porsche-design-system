@@ -1,4 +1,4 @@
-import type { Framework } from '@porsche-design-system/shared/models';
+import type { MarkdownOptions } from './define';
 import { importMdx, renderMdxModule } from './mdx';
 import { serializeMarkdown } from './render';
 
@@ -25,5 +25,5 @@ export { collectPages, createSite, findPages, pageTitle, pageToMarkdown } from '
 export { renderToMarkdown, renderToMdast, serializeMarkdown } from './render';
 
 /** Imports an MDX file and renders it to Markdown for one framework, leaving its links as they are. */
-export const renderMdxFileToMarkdown = async (file: string, framework: Framework): Promise<string> =>
-  serializeMarkdown(renderMdxModule(file, await importMdx(file), framework));
+export const renderMdxFileToMarkdown = async (file: string, options: MarkdownOptions): Promise<string> =>
+  serializeMarkdown(renderMdxModule(file, await importMdx(file), options));
