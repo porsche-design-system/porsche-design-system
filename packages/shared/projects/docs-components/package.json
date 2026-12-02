@@ -13,7 +13,8 @@
     "./register": "./src/renderer/register.mjs",
     "./mdx-options": "./src/mdx-options.mjs",
     "./aliases": "./src/aliases.mjs",
-    "./*": "./src/components/*/index.ts"
+    "./*": "./src/components/*/index.ts",
+    "./*/data": "./src/components/*/data.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",

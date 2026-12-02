@@ -43,6 +43,10 @@ A contract whose Markdown implementation is still to come is declared with `decl
 can use it and the Storefront renders it, but rendering it to Markdown fails with its name and line. Replace it with
 `defineMarkdownComponent` once the component renders to Markdown.
 
+Values both implementations need, such as the texts of `Pangram`, go into `data.ts` next to the contract, exported as
+`<topic>/<Name>/data`. The React implementation imports only types from `<topic>/<Name>`, because Next aliases that path
+to the React implementation itself.
+
 Keep everything the Storefront needs to render (state, links, StackBlitz, styling) out of this package; it belongs to
 the React implementation. Props that only one target uses are fine in the contract, e.g. `state` of `Notification`.
 

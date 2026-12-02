@@ -9,21 +9,13 @@ import {
   PTableHeadRow,
   PTableRow,
 } from '@porsche-design-system/components-react/ssr';
+import type {
+  BrowserSupport as BrowserSupportContract,
+  BrowserSupportStatus as Status,
+} from '@porsche-design-system/docs-components/widgets/BrowserSupport';
+import type { ReactComponentOf } from '@/models/docsComponents';
 
-type Status = { version: string; support: 'full' | 'partial'; message: string };
-
-type BrowserSupportProps = {
-  support: {
-    chrome: string | Status;
-    edge: string | Status;
-    safari: string | Status;
-    firefox: string | Status;
-    chromeForAndroid: string | Status;
-    safariForIOS: string | Status;
-  };
-};
-
-export const BrowserSupport = ({ support }: BrowserSupportProps) => {
+export const BrowserSupport: ReactComponentOf<typeof BrowserSupportContract> = ({ support }) => {
   return (
     <PTable className="mt-fluid-md" caption="Browser support">
       <PTableHead>
