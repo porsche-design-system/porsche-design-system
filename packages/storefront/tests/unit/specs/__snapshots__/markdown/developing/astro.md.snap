@@ -1,3 +1,11 @@
+---
+title: Astro
+description: Start developing in Astro with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/astro/
+version: <version>
+framework: vanilla-js
+---
+
 # Astro
 
 The tabs of Astro:

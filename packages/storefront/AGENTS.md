@@ -172,8 +172,9 @@ its dependencies on the Storefront.
 
 A page or tab flagged with `markdown: true` in `src/sitemap.ts` is also written as Markdown, next to its HTML, by
 `npm run build:markdown`, the `postbuild` of the Storefront (`scripts/buildMarkdown.ts`). It writes a file per tab, one
-per framework where a tab differs per framework, an index of the tabs of every page with tabs, `llms.txt`, and a
-`<link rel="alternate" type="text/markdown">` into the HTML of each page. `next dev` serves none of it. The design is in
+per framework where a tab differs per framework, an index of the tabs of every page with tabs, each with YAML
+frontmatter, `llms.txt`, and a `<link rel="alternate" type="text/markdown">` and a `<link rel="describedby">` to
+`llms.txt` into the HTML of each page. `next dev` serves none of it. The design is in
 [`docs/docs-components-design.md`](../../docs/docs-components-design.md).
 
 - Every component a flagged page uses needs a Markdown implementation in `@porsche-design-system/docs-components`; the
@@ -182,7 +183,9 @@ per framework where a tab differs per framework, an index of the tabs of every p
   pages get a file per framework where their Markdown differs.
 - Every link in the Markdown is absolute, below the deployment's base path, and a broken one fails the build.
 - `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
-  agents read it. Update the snapshots with `-u` after `npm run build`.
+  agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters,
+  and for one over 50,000 not listed in its `LARGE_FILES` with a reason, because fetch tools truncate or summarize
+  larger files.
 
 ## File Structure
 

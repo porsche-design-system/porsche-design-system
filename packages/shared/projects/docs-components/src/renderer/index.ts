@@ -4,6 +4,8 @@ import { serializeMarkdown } from './render';
 
 export type { MarkdownComponent, MarkdownContext, MarkdownOptions, MarkdownRenderer } from './define';
 export { declareMarkdownComponent, defineMarkdownComponent } from './define';
+export type { Frontmatter } from './frontmatter';
+export { frontmatter } from './frontmatter';
 export type { PageMetadata } from './mdx';
 export type { Location, OutputMap } from './outputs';
 export { htmlLink, mapLinks } from './outputs';

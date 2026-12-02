@@ -2,7 +2,13 @@
 
 > Design tokens, web components and framework wrappers for building Porsche web applications.
 
-Each entry links a page, or the index of its tabs.
+Each entry below links a page, or the index of its tabs. The Markdown follows the routes of the HTML pages:
+
+- `<route>.md`: a page, e.g. https://designsystem.porsche.com/developing/angular/getting-started.md for https://designsystem.porsche.com/developing/angular/getting-started/.
+- `<page>.md`: the index of a page's tabs, with their descriptions and sections.
+- `<route>.<framework>.md`: a page that differs per framework, for `vanilla-js`, `angular`, `react`, `vue`; its `<route>.md` lists them.
+
+Every file starts with YAML frontmatter: its `title` and `description`, the `url` of its HTML page, the `version` of the Porsche Design System it describes and, for a page written for one framework, its `framework`. Pages with two or more sections start with a table of contents.
 
 ## Developing
 

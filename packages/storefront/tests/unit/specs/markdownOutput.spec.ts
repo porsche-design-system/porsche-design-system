@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getStorefrontPages } from '@/utils/markdownPages';
+import { localPorscheDesignSystemVersion } from '@/utils/porscheDesignSystemVersion';
 
 /**
  * The Markdown `build:markdown` wrote into the export, which `test:unit` builds first: a file for every page flagged in
@@ -19,6 +20,20 @@ const markdownFiles = fs
 
 const { markdownPages } = getStorefrontPages();
 
+const read = (file: string): string => fs.readFileSync(path.join(distDir, file), 'utf8');
+
+/**
+ * Fetch tools pass Markdown under 100,000 characters on as it is and truncate it above; between 50,000 and 100,000
+ * some route it through a summarizing model first (`docs/docs-components-design.md`, Output). A file may exceed
+ * 50,000 characters only when it is listed here with its reason.
+ */
+const SIZE_LIMIT = 100_000;
+const SIZE_BUDGET = 50_000;
+const LARGE_FILES: Record<string, string> = {};
+
+/** The version changes with every release, so the snapshots hold a placeholder; a test checks the version itself. */
+const VERSION_IN_FRONTMATTER = /^(---\n(?:.*\n)*?)version: .*\n/;
+
 describe('Storefront Markdown', () => {
   it('has a file for every page flagged in the sitemap', () => {
     expect(markdownPages.length).toBeGreaterThan(0);
@@ -28,15 +43,38 @@ describe('Storefront Markdown', () => {
   it('is linked from the HTML of every page flagged in the sitemap', () => {
     const unlinked = markdownPages.filter(({ route }) => {
       const html = fs.readFileSync(path.join(distDir, route, 'index.html'), 'utf8');
-      return !new RegExp(`<link rel="alternate" type="text/markdown" href="[^"]*/${route}\\.md"`).test(html);
+      return (
+        !new RegExp(`<link rel="alternate" type="text/markdown" href="[^"]*/${route}\\.md"`).test(html) ||
+        !/<link rel="describedby" href="[^"]*\/llms\.txt"/.test(html)
+      );
     });
 
     expect(unlinked.map(({ route }) => route)).toEqual([]);
   });
 
+  it('starts every file but llms.txt with frontmatter for the current version', () => {
+    const expected = `version: ${localPorscheDesignSystemVersion}\n`;
+    const without = markdownFiles.filter(
+      (file) => file !== 'llms.txt' && !read(file).match(VERSION_IN_FRONTMATTER)?.[0].endsWith(expected)
+    );
+
+    expect(without).toEqual([]);
+  });
+
+  it('keeps every file within the size budget', () => {
+    const sizes = Object.fromEntries(markdownFiles.map((file) => [file, read(file).length]));
+    const over = markdownFiles.filter(
+      (file) => sizes[file] > SIZE_LIMIT || (sizes[file] > SIZE_BUDGET && !(file in LARGE_FILES))
+    );
+    const stale = Object.keys(LARGE_FILES).filter((file) => !(sizes[file] > SIZE_BUDGET));
+
+    expect(over.map((file) => `${file}: ${sizes[file]} characters`)).toEqual([]);
+    expect(stale).toEqual([]);
+  });
+
   // `.snap`, so no formatter rewrites the Markdown as written.
   it.each(markdownFiles)('writes %s', async (file) => {
-    await expect(fs.readFileSync(path.join(distDir, file), 'utf8')).toMatchFileSnapshot(
+    await expect(read(file).replace(VERSION_IN_FRONTMATTER, '$1version: <version>\n')).toMatchFileSnapshot(
       `__snapshots__/markdown/${file}.snap`
     );
   });
