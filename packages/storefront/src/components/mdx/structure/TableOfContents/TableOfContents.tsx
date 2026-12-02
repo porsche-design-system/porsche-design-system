@@ -4,9 +4,10 @@ import { getHeadingAnchorId } from '@/links';
 
 type TableOfContentsProps = {
   headings: string[];
+  headingIdPrefix?: string;
 };
 
-export const TableOfContents = ({ headings }: TableOfContentsProps) => {
+export const TableOfContents = ({ headings, headingIdPrefix }: TableOfContentsProps) => {
   if (headings.length === 0) {
     return null;
   }
@@ -20,7 +21,9 @@ export const TableOfContents = ({ headings }: TableOfContentsProps) => {
         {headings.map((heading) => (
           <li key={heading}>
             <PLinkPure iconSource="assets/icon-return.svg">
-              <DocsLink href={`#${getHeadingAnchorId(heading)}`}>{heading}</DocsLink>
+              <DocsLink href={`#${headingIdPrefix ? `${headingIdPrefix}-` : ''}${getHeadingAnchorId(heading)}`}>
+                {heading}
+              </DocsLink>
             </PLinkPure>
           </li>
         ))}

@@ -5,11 +5,12 @@ import { MetaTable } from '../MetaTable';
 
 type ApiCssVariablesProps = {
   cssVariablesMeta: NonNullable<ComponentMeta['cssVariablesMeta']>;
+  headingId?: string;
 };
 
-export const ApiCssVariables = ({ cssVariablesMeta }: ApiCssVariablesProps) => (
+export const ApiCssVariables = ({ cssVariablesMeta, headingId }: ApiCssVariablesProps) => (
   <>
-    <H2>CSS Variables</H2>
+    <H2 id={headingId}>CSS Variables</H2>
     <MetaTable<[string, CssVariableMeta]>
       caption="CSS Variables"
       className="mt-static-md"
