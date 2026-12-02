@@ -246,3 +246,16 @@ export default function Home() {
   );
 }
 ```
+
+### Step 8 (recommended)
+
+Give your AI coding agent the knowledge of the Porsche Design System version you installed: link the
+[Agent Skills](/skills/introduction/installation) bundled with the package into the skills directory your agent reads,
+`.agents/skills` for Codex and GitHub Copilot or `.claude/skills` for Claude Code.
+
+```bash
+npx pds-skill --package @porsche-design-system/components-react --location .agents/skills
+```
+
+Agents without skills can read this documentation as Markdown: every page is available at its URL with `.md` instead of
+the trailing slash, and [`llms.txt`](/llms.txt) lists them all.

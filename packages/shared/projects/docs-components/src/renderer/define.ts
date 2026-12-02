@@ -2,11 +2,14 @@ import type { Framework } from '@porsche-design-system/shared/models';
 import type { RootContent } from 'mdast';
 
 /**
- * Rendering depends only on the framework. Where the Markdown is read changes only where its links point, so links keep
- * their Storefront routes here and are resolved per destination afterwards (`pageToMarkdown`).
+ * Rendering depends only on the framework and the version described. Where the Markdown is read changes only where its
+ * links point, so links keep their Storefront routes here and are resolved per destination afterwards
+ * (`pageToMarkdown`).
  */
 export type MarkdownOptions = {
   framework: Framework;
+  /** The version of the Porsche Design System the pages describe, e.g. `4.12.0`, for links that depend on it. */
+  version?: string;
 };
 
 export type MarkdownContext = MarkdownOptions & {

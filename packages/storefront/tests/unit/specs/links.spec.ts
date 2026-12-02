@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getHeadingAnchorId } from '@/links';
 import { getLandingPath } from '@/sitemap';
+import { BUILT_FILES } from '@/utils/markdownPages';
 import { isDocsRoute, parseHref } from '../helpers/links';
 import {
   type DocsPage,
@@ -35,6 +36,9 @@ const links = getMdxFiles().flatMap(getLinks);
 const getPagesRendering = (file: string): DocsPage[] => pages.filter((page) => page.renderedFiles.includes(file));
 
 const describeLink = ({ file, line, href }: MdxLink): string => `${file}:${line} → ${href}`;
+
+/** A file `build:markdown` writes, by its path with or without the leading slash: `llms.txt`. */
+const isBuiltFile = (file: string): boolean => (BUILT_FILES as readonly string[]).includes(file.replace(/^\//, ''));
 
 const routeLinks = links.flatMap((link) => {
   const parsed = parseHref(link.href);
@@ -96,20 +100,24 @@ describe('links in MDX', () => {
     expect(broken).toEqual([]);
   });
 
-  it('link to files in public/ that exist, from the root: /assets/…', () => {
+  it('link to files in public/ that exist, or that the Markdown build writes, from the root: /assets/…', () => {
     const broken = links
       .filter((link) => {
         const parsed = parseHref(link.href);
-        return parsed.kind === 'file' && !fs.existsSync(path.join(publicDir, parsed.path.split(/[?#]/)[0]));
+        const file = parsed.kind === 'file' ? parsed.path.split(/[?#]/)[0] : '';
+        return parsed.kind === 'file' && !isBuiltFile(file) && !fs.existsSync(path.join(publicDir, file));
       })
       .map(describeLink);
 
     expect(broken).toEqual([]);
   });
 
-  it('show a file of public/ as an image or offer it with DownloadList, which add the base path', () => {
+  it('show a file of public/ as an image or offer it with DownloadList, and link only a file the Markdown build writes', () => {
     const linkingFile = links
-      .filter((link) => parseHref(link.href).kind === 'file')
+      .filter((link) => {
+        const parsed = parseHref(link.href);
+        return parsed.kind === 'file' && !(link.element === 'markdown' && isBuiltFile(parsed.path));
+      })
       .filter((link) => link.element !== 'image' && link.element !== 'DownloadList')
       .map((link) => `${describeLink(link)} (${link.element})`);
 

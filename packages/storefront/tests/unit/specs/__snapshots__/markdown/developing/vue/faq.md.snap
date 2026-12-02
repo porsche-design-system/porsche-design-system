@@ -1,0 +1,22 @@
+---
+title: 'Vue: FAQ'
+description: Start developing in Vue with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/vue/faq/
+version: <version>
+framework: vue
+---
+
+# Vue
+
+**Table of Contents**
+
+- [When are Porsche Design System components (re-)hydrated?](#when-are-porsche-design-system-components-re-hydrated)
+- [How do Porsche Design System components work in detail?](#how-do-porsche-design-system-components-work-in-detail)
+
+## When are Porsche Design System components (re-)hydrated?
+
+See [componentsReady()](https://designsystem.porsche.com/developing/components-ready.md) for further information.
+
+## How do Porsche Design System components work in detail?
+
+See [Initialization](https://designsystem.porsche.com/must-know/initialization/introduction/) for further information.

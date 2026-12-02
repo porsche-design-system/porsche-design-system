@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { getComponentPaths, getReactAliases } from '../../../src/aliases.mjs';
 import { DependencyList } from '../../../src/components/content/DependencyList';
 import { Notification } from '../../../src/components/content/Notification';
+import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
+import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
+import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
 import { renderToMarkdown } from '../../../src/renderer/render';
@@ -50,6 +53,37 @@ describe('TableOfContents', () => {
 
   it('renders nothing without headings', () => {
     expect(renderToMarkdown(jsx(TableOfContents, { headings: [] }), react)).toBe('\n');
+  });
+});
+
+describe('ElementInternalsComponents', () => {
+  it('renders the tag names as inline code within the sentence', () => {
+    const tagNames = getElementInternalsTagNames();
+    const tree = jsx('p', { children: ['Affected Components: ', jsx(ElementInternalsComponents, {})] });
+
+    expect(tagNames).toContain('p-checkbox');
+    expect(renderToMarkdown(tree, react)).toBe(
+      `Affected Components: ${tagNames.map((tagName) => `\`${tagName}\``).join(', ')}\n`
+    );
+  });
+});
+
+describe('WebsiteViewer', () => {
+  const demo = jsx(WebsiteViewer, {
+    sourceCodePath: 'frameworks/react',
+    viewPath: 'react',
+    title: 'React: Demo application',
+  });
+
+  it('links a demo app and its source of the major version described', () => {
+    expect(renderToMarkdown(demo, { ...react, version: '4.12.0' })).toBe(
+      '- Live: [React: Demo application](https://porsche-design-system.github.io/examples/v4/react)\n' +
+        '- Source code: [frameworks/react](https://github.com/porsche-design-system/examples/tree/v4/frameworks/react)\n'
+    );
+  });
+
+  it('fails without the version', () => {
+    expect(() => renderToMarkdown(demo, react)).toThrow('render with the `version` option');
   });
 });
 

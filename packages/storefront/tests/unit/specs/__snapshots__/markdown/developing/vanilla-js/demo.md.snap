@@ -1,0 +1,14 @@
+---
+title: 'Vanilla JS: Demo'
+description: Start developing in Vanilla JS with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/vanilla-js/demo/
+version: <version>
+framework: vanilla-js
+---
+
+# Vanilla JS
+
+We've created a public GitHub repository with a basic sample project to demonstrate how Vanilla JS is managed in real-world code. Explore the Vanilla JS example project here:
+
+- Live: [Vanilla JS: Demo application](https://porsche-design-system.github.io/examples/v4/vanilla-js)
+- Source code: [frameworks/vanilla-js](https://github.com/porsche-design-system/examples/tree/v4/frameworks/vanilla-js)

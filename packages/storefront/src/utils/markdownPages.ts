@@ -64,6 +64,9 @@ export const getStorefrontPages = (): {
   return { routes: routeSources.map(({ route }) => route), markdownPages, landingRoutes };
 };
 
+/** The files `build:markdown` writes at the root of the export, which pages may link like the files in `public/`. */
+export const BUILT_FILES = ['llms.txt'] as const;
+
 /** Every file in `public/`, by its path below it: `assets/pds-architecture.png`. */
 export const getPublicFiles = (): string[] =>
   fs

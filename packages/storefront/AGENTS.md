@@ -114,12 +114,12 @@ is added in one place, never by a `<base>` element: `next/link` adds it and the 
 to files, and the skills generator turns the same routes into references or Storefront URLs. Each deployment is built
 for its own base path, so all of it resolves at build time.
 
-| Link to       | Write                                                    | Notes                                                                                             |
-| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| A page        | `[Button](/components/button/usage)`                     | A route of the sitemap, without a trailing slash. In TSX, use `DocsLink`, typed with `DocsHref`.  |
-| A section     | `[Do](/components/button/usage#do)` or `[Setup](#setup)` | The anchor of an `##` heading on that page, from `getHeadingAnchorId()` (GitHub-style slugs).     |
-| A file        | `![Architecture](/assets/pds-architecture.png)`          | From the root, in `public/`: an image, or a download with `DownloadList`. Not as a Markdown link. |
-| Anything else | `[MDN](https://developer.mozilla.org)`                   | With its scheme.                                                                                  |
+| Link to       | Write                                                    | Notes                                                                                                                                                         |
+| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A page        | `[Button](/components/button/usage)`                     | A route of the sitemap, without a trailing slash. In TSX, use `DocsLink`, typed with `DocsHref`.                                                              |
+| A section     | `[Do](/components/button/usage#do)` or `[Setup](#setup)` | The anchor of an `##` heading on that page, from `getHeadingAnchorId()` (GitHub-style slugs).                                                                 |
+| A file        | `![Architecture](/assets/pds-architecture.png)`          | From the root, in `public/`: an image, or a download with `DownloadList`. As a Markdown link, only a file the Markdown build writes: `[llms.txt](/llms.txt)`. |
+| Anything else | `[MDN](https://developer.mozilla.org)`                   | With its scheme.                                                                                                                                              |
 
 - Use Markdown links in MDX, and `DocsLink` in JSX and TSX, for internal and external links alike. `next/link` is off
   limits: Biome rejects importing it in TSX, and the link test in MDX. Elements that render their own `<a>` (`PLink`,
@@ -184,9 +184,9 @@ redirect. `next dev` serves none of it. The design is in
   pages get a file per framework where their Markdown differs.
 - Every link in the Markdown is absolute, below the deployment's base path, and a broken one fails the build.
 - `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
-  agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters,
-  and for one over 50,000 not listed in its `LARGE_FILES` with a reason, because fetch tools truncate or summarize
-  larger files.
+  agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters, and
+  for one over 50,000 not listed in its `LARGE_FILES` with a reason, because fetch tools truncate or summarize larger
+  files.
 
 ## File Structure
 
