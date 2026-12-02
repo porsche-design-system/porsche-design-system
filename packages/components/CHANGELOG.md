@@ -14,6 +14,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Changed
+
+- `Knowledge Skill`: refined tile patterns – the vehicle listing gets a `New` tag, more space above the vehicle and a
+  price line that only wraps between the price and the financing example, and the spacing of the equipment, model
+  selection, model teaser and video tiles is more consistent
+  ([#4894](https://github.com/porsche-design-system/porsche-design-system/pull/4894))
+
 ### Fixed
 
 - `Scroller`, `Segmented Control`, `Stepper Horizontal`, `Table`, `Tabs`, `Tabs Bar`: both scroll indicators were
@@ -38,10 +45,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   initializes once React has hydrated it or the document is parsed. Remove `data-ssr-props` from HTML of an untrusted
   source, since it sets props and HTML sanitizers keep it.
   ([#4875](https://github.com/porsche-design-system/porsche-design-system/pull/4875))
-- `Knowledge Skill`: refined tile patterns – the vehicle listing gets a `New` tag, more space above the vehicle and a
-  price line that only wraps between the price and the financing example, and the spacing of the equipment, model
-  selection, model teaser and video tiles is more consistent
-  ([#4894](https://github.com/porsche-design-system/porsche-design-system/pull/4894))
 
 ### Fixed
 
