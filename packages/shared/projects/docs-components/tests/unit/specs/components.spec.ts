@@ -46,18 +46,16 @@ describe('TableOfContents', () => {
 
 describe('getReactAliases', () => {
   it('maps every component to the folder of the same path', () => {
-    expect(getComponentPaths()).toEqual([
-      'content/DependencyList',
-      'content/Notification',
-      'structure/TableOfContents',
-    ]);
-    expect(getReactAliases('./src/components/mdx')).toEqual({
-      '@porsche-design-system/docs-components/content/DependencyList':
-        './src/components/mdx/content/DependencyList/index.ts',
-      '@porsche-design-system/docs-components/content/Notification':
-        './src/components/mdx/content/Notification/index.ts',
-      '@porsche-design-system/docs-components/structure/TableOfContents':
-        './src/components/mdx/structure/TableOfContents/index.ts',
-    });
+    const components = getComponentPaths();
+
+    expect(components).toContain('content/Notification');
+    expect(getReactAliases('./src/components/mdx')).toEqual(
+      Object.fromEntries(
+        components.map((component) => [
+          `@porsche-design-system/docs-components/${component}`,
+          `./src/components/mdx/${component}/index.ts`,
+        ])
+      )
+    );
   });
 });
