@@ -172,9 +172,10 @@ its dependencies on the Storefront.
 
 A page or tab flagged with `markdown: true` in `src/sitemap.ts` is also written as Markdown, next to its HTML, by
 `npm run build:markdown`, the `postbuild` of the Storefront (`scripts/buildMarkdown.ts`). It writes a file per tab, one
-per framework where a tab differs per framework, an index of the tabs of every page with tabs, each with YAML
-frontmatter, `llms.txt`, and a `<link rel="alternate" type="text/markdown">` and a `<link rel="describedby">` to
-`llms.txt` into the HTML of each page. `next dev` serves none of it. The design is in
+per framework where a tab differs per framework, each with YAML frontmatter, `llms.txt`, which lists the sitemap pages
+with their tabs, and a `<link rel="alternate" type="text/markdown">` and a `<link rel="describedby">` to `llms.txt` into
+the HTML of each page. Routes that only redirect, such as a page with tabs, get no file; links to them lead where they
+redirect. `next dev` serves none of it. The design is in
 [`docs/docs-components-design.md`](../../docs/docs-components-design.md).
 
 - Every component a flagged page uses needs a Markdown implementation in `@porsche-design-system/docs-components`; the

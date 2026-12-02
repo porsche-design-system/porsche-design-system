@@ -1,10 +1,16 @@
-import { htmlLink, type LinkResolver, mapLinks, type OutputMap } from '@porsche-design-system/docs-components/markdown';
+import {
+  htmlLink,
+  type LinkResolver,
+  mapLinks,
+  type OutputMap,
+  type Page,
+} from '@porsche-design-system/docs-components/markdown';
 
 /**
- * The structure of the Storefront's Markdown, derived from the sitemap: each tab next to its HTML
+ * The structure of the Storefront's Markdown mirrors its HTML pages: each tab next to its HTML
  * (`developing/react/getting-started.md`), one file per framework for a tab that differs per framework
- * (`components/button/usage.react.md`), whose plain `.md` is then the index of those files. A page with tabs gets an
- * index of them at its own route (`components/button.md`), and `llms.txt` lists the pages.
+ * (`components/button/usage.react.md`), whose plain `.md` is then the index of those files. Routes that only redirect,
+ * such as a page with tabs (`components/button`), get no file; `llms.txt` lists the pages and names their tabs.
  */
 export const markdownMap: OutputMap = {
   locate: (page, framework) => ({
@@ -12,26 +18,27 @@ export const markdownMap: OutputMap = {
   }),
 };
 
-/** Where the index of a page with tabs lands: `components/button` → `components/button.md`. */
-export const pageIndexFile = (sitemapPageRoute: string): string => `${sitemapPageRoute}.md`;
-
 /**
  * Links within the Storefront's Markdown, absolute, so they work where the Markdown is read without its URL: to the
- * Markdown of the same deployment, to the index of a page with tabs, or to the HTML page of a route without Markdown.
+ * Markdown of the same deployment, or to the HTML page of a route without Markdown. A route that redirects, such as a
+ * category or a page with tabs, is linked where it leads, as in HTML.
  *
  * @param baseUrl the deployment, e.g. `https://designsystem.porsche.com/pr-4777`.
- * @param pageIndexes the routes of the pages with tabs that have an index.
+ * @param landingOf the page with Markdown a redirecting route leads to, if it has one.
  */
-export const markdownLinks = (baseUrl: string, pageIndexes: ReadonlySet<string>): LinkResolver =>
-  mapLinks({
+export const markdownLinks = (baseUrl: string, landingOf: (route: string) => Page | undefined): LinkResolver => {
+  const resolve: LinkResolver = mapLinks({
     map: markdownMap,
     href: (file) => `${baseUrl}/${file}`,
-    fallback: ({ kind, route, hash }) => {
-      if (kind === 'file') {
-        return `${baseUrl}/${route}`;
+    fallback: (target, source) => {
+      if (target.kind === 'file') {
+        return `${baseUrl}/${target.route}`;
       }
-      return pageIndexes.has(route)
-        ? `${baseUrl}/${pageIndexFile(route)}${hash}`
-        : `${htmlLink(baseUrl, route)}${hash}`;
+      const landing = landingOf(target.route);
+      return landing
+        ? resolve({ ...target, route: landing.route, page: landing }, source)
+        : `${htmlLink(baseUrl, target.route)}${target.hash}`;
     },
   });
+  return resolve;
+};
