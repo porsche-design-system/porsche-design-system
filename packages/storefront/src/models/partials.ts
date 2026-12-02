@@ -1,17 +1,9 @@
-export type Partials =
-  | 'getComponentChunkLinks'
-  | 'getFontLinks'
-  | 'getIconLinks'
-  | 'getLoaderScript'
-  | 'getMetaTagsAndIconLinks';
-export type PartialLocation = 'head' | 'body';
+import type { PartialName } from '@porsche-design-system/shared';
 
-export type PartialCall = {
-  params: PartialParam[];
-  comment?: string;
-};
+export type {
+  PartialCall,
+  PartialLocation,
+  PartialParam,
+} from '@porsche-design-system/docs-components/reference/PartialDocs';
 
-export type PartialParam = {
-  key: string;
-  value: string | string[];
-};
+export type Partials = PartialName;

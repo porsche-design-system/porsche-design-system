@@ -1,7 +1,7 @@
 'use client';
 
-import { StorefrontDirectionContext } from '@/components/providers/StorefrontDirectionProvider';
 import { useContext } from 'react';
+import { StorefrontDirectionContext } from '@/components/providers/StorefrontDirectionProvider';
 
 export const useDirection = () => {
   const context = useContext(StorefrontDirectionContext);
