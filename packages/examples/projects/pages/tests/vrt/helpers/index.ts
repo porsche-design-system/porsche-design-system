@@ -61,6 +61,23 @@ const fitViewportToPage = async (page: Page): Promise<void> => {
   );
 };
 
+/**
+ * Gives every empty `<input type="date">` a fixed date in WebKit, so a capture does not depend on the day it is taken.
+ *
+ * WebKit renders the current date into an empty date field and takes it from the system, not from a mocked clock. The
+ * value is set on the native input without an event, so the component around it keeps the state it is captured in.
+ */
+const fillEmptyDateInputs = async (page: Page): Promise<void> => {
+  if (page.context().browser()?.browserType().name() !== 'webkit') {
+    return;
+  }
+  await page.locator('input[type="date"]').evaluateAll((inputs: HTMLInputElement[]) => {
+    for (const input of inputs.filter((el) => !el.value)) {
+      input.value = '2025-07-22';
+    }
+  });
+};
+
 export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: InitialStatesOptions = {}): void => {
   const url = getExampleUrl(id);
 
@@ -68,6 +85,7 @@ export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: Init
   test('initial state', async ({ page }) => {
     const device = getDevice();
     await setupExamplePage(page, url);
+    await fillEmptyDateInputs(page);
     await expect(page).toHaveScreenshot(`${id}--${device}.png`, { fullPage: true });
   });
 
@@ -120,10 +138,11 @@ export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: Init
  *
  * What opened has to have upgraded and laid out like the initial page did in `setupExamplePage()`. The pointer is
  * parked in the corner, since it stays wherever the last click landed – and a hover style on the trigger that opened
- * a state is not part of that state.
+ * a state is not part of that state. An empty date field gets a fixed date, see `fillEmptyDateInputs()`.
  */
 export const waitForStableState = async (page: Page): Promise<void> => {
   await page.mouse.move(0, 0);
   await waitForComponentsHydrated(page);
+  await fillEmptyDateInputs(page);
   await waitForStableLayout(page);
 };

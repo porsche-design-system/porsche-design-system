@@ -355,6 +355,11 @@ reaches through interaction**.
   it: the hero of `patterns-header-stacked` and `templates-landing-page` is taller in these two captures than in the
   others. `templates-personalized-mailing-video` has none (`skipHcm`), because its hero is at least as tall as the
   viewport and the page never fits; the `no-video` variant is the same page without that hero.
+- **An empty date field is captured with a fixed date on mobile Safari.** WebKit renders the current date into an empty
+  `<input type="date">` and takes it from the system, not from a mocked clock, so the baseline would only match on the
+  day it was taken. `fillEmptyDateInputs()` sets a date on the native input before the initial capture and in
+  `waitForStableState()` – without an event, so the component keeps its state: the validation errors capture of
+  `patterns-forms-booking` shows a date in "Date of Birth" next to the error for the missing one.
 
 ## Conventions that are easy to get wrong
 
