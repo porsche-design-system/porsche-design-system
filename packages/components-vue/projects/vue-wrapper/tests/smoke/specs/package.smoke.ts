@@ -8,8 +8,8 @@ describe('package content', () => {
 
   const filePaths = globbySync([
     `${ESMBuildDir}/**/*.mjs`, // Include all .mjs files
-    `!${ESMBuildDir}/**/*.vue2.mjs`, // Exclude *.vue2.mjs files
-    `!${ESMBuildDir}/**/*.vue_vue_type_script_setup_true_lang.mjs`, // Exclude vue internal helper files
+    // rolldown names the module of a component `Name.vue.mjs` and the file that re-exports it `Name2.vue.mjs`
+    `!${ESMBuildDir}/**/*2.vue.mjs`,
   ]);
 
   test.each(filePaths)('should contain type definitions in bundled vue-wrapper for file: %s', (filePath) => {
