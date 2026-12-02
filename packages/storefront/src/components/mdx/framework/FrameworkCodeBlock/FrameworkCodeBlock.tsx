@@ -1,4 +1,4 @@
-import { type FrameworkRenderContext, resolveFrameworkValues } from '@/models/framework';
+import { type FrameworkRenderContext, resolveFrameworkValues } from '@porsche-design-system/shared';
 import { normalizeCodeBlock } from '@/utils/normalizeCodeBlock';
 import { CodeBlock, type CodeLanguage } from '../../elements/CodeBlock';
 import { FrameworkContent } from '../FrameworkContent';

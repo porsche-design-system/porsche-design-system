@@ -1,6 +1,6 @@
+import { type FrameworkRenderContext, resolveFrameworkValues } from '@porsche-design-system/shared';
 import type { ReactNode } from 'react';
 import type { DocsHref } from '@/links';
-import { type FrameworkRenderContext, resolveFrameworkValues } from '@/models/framework';
 import { InlineLink } from '../../elements/InlineLink';
 import { FrameworkContent } from '../FrameworkContent';
 

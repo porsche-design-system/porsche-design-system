@@ -1,5 +1,4 @@
-import type { SkillId } from '@porsche-design-system/skills/registry';
-import { type FrameworkRenderContext, resolveFrameworkValues } from '@/models/framework';
+import { type FrameworkRenderContext, resolveFrameworkValues, type SkillId } from '@porsche-design-system/shared';
 import { FrameworkContent } from '../FrameworkContent';
 
 const formatMap = {
