@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { findPages, type PageSource } from '@porsche-design-system/docs-components/markdown';
-import { type Category, getPath, sitemap } from '../sitemap';
+import { type Category, getLandingPath, getPath, sitemap } from '../sitemap';
 
 /**
  * The Storefront's tree (`src/sitemap.ts`) is the one structure its Markdown derives from: a page or tab flagged with
@@ -15,14 +15,26 @@ const PUBLIC_DIR = path.resolve(import.meta.dirname, '../../public');
 /** `/developing/react` → `developing/react`, a route as `@porsche-design-system/docs-components` writes it. */
 const toRoute = (sitemapPath: string): string => sitemapPath.replace(/^\/+|\/+$/g, '');
 
-/** Every route of the Storefront, to check links against, and the flagged pages in sitemap order. */
-export const getStorefrontPages = (): { routes: string[]; markdownPages: PageSource[] } => {
+/**
+ * Every route of the Storefront, to check links against, the flagged pages in sitemap order, and where each route that
+ * redirects leads: a category to its first page's first tab, a page with tabs to its first tab.
+ */
+export const getStorefrontPages = (): {
+  routes: string[];
+  markdownPages: PageSource[];
+  landingRoutes: ReadonlyMap<string, string>;
+} => {
   const routeSources = findPages(APP_DIR);
   const files = new Map(routeSources.map(({ route, file }) => [route, file]));
   const markdownPages: PageSource[] = [];
+  const landingRoutes = new Map<string, string>();
 
   for (const [categoryKey, category] of Object.entries(sitemap as Record<string, Category>)) {
+    landingRoutes.set(toRoute(getPath(categoryKey)), toRoute(getLandingPath(categoryKey)));
     for (const [pageKey, page] of Object.entries(category.pages)) {
+      if (page.tabs) {
+        landingRoutes.set(toRoute(getPath(categoryKey, pageKey)), toRoute(getLandingPath(categoryKey, pageKey)));
+      }
       const flagged = page.tabs
         ? Object.entries(page.tabs).flatMap(([tabKey, tab]) => (tab.markdown ? [{ tabKey, tab: tab.name }] : []))
         : page.markdown
@@ -49,7 +61,7 @@ export const getStorefrontPages = (): { routes: string[]; markdownPages: PageSou
     }
   }
 
-  return { routes: routeSources.map(({ route }) => route), markdownPages };
+  return { routes: routeSources.map(({ route }) => route), markdownPages, landingRoutes };
 };
 
 /** Every file in `public/`, by its path below it: `assets/pds-architecture.png`. */
