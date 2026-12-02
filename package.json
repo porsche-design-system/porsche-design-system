@@ -282,7 +282,7 @@
   "devDependencies": {
     "@axe-core/playwright": "~4.13.0",
     "@biomejs/biome": "^2.6.8",
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.65.1",
     "@porsche-design-system/prettier-config": "^1.0.1",
     "@porsche-design-system/testing": "0.0.0",
     "@rollup/plugin-commonjs": "^29.0.3",
@@ -335,7 +335,7 @@
     "madge": {
       "typescript": "$typescript"
     },
-    "playwright-core": "1.63.0"
+    "playwright-core": "1.65.1"
   },
   "volta": {
     "node": "24.15.0",

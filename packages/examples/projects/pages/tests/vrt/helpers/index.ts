@@ -23,6 +23,8 @@ import {
 export type InitialStatesOptions = {
   /** Why this page has no 200% font size capture – leave it out unless the page genuinely cannot settle there. */
   skipFontSize200?: string;
+  /** Why this page has no High Contrast Mode captures – leave it out unless the page genuinely cannot fit the viewport. */
+  skipHcm?: string;
 };
 
 // The 200% profile needs a context of its own. Handing it over as `context` keeps request routing and the console guard on it.
@@ -34,7 +36,32 @@ const testWithFontSize200 = test.extend({
   },
 });
 
-export const testInitialStates = (id: string, { skipFontSize200 }: InitialStatesOptions = {}): void => {
+/**
+ * Grows the viewport to the height of the page, so a full page capture stays inside it.
+ *
+ * Chromium paints a page without forced colors once a capture reaches beyond the viewport: the media query still
+ * matches, but the system colors are gone from the pixels. A section sized in viewport units grows with the viewport,
+ * so the page is measured again until it fits.
+ */
+const fitViewportToPage = async (page: Page): Promise<void> => {
+  for (let step = 0; step < 50; step++) {
+    const { width, height, viewportHeight } = await page.evaluate(() => ({
+      width: window.innerWidth,
+      height: document.documentElement.scrollHeight,
+      viewportHeight: window.innerHeight,
+    }));
+    if (height <= viewportHeight) {
+      return;
+    }
+    await page.setViewportSize({ width, height });
+    await waitForStableLayout(page);
+  }
+  throw new Error(
+    '[examples] the page does not fit into the viewport – a section of it is at least as tall as the viewport'
+  );
+};
+
+export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: InitialStatesOptions = {}): void => {
   const url = getExampleUrl(id);
 
   // executed in Chrome + Safari
@@ -54,13 +81,18 @@ export const testInitialStates = (id: string, { skipFontSize200 }: InitialStates
       await expect(page).toHaveScreenshot(`${id}--${device}-dark.png`, { fullPage: true });
     });
 
-    for (const scheme of schemes) {
-      test(`hcm ${scheme}`, async ({ page }) => {
-        const device = getDevice();
-        await setupExamplePage(page, url, { forcedColorsEnabled: true, prefersColorScheme: scheme });
-        await expect(page).toHaveScreenshot(`${id}--${device}-hcm-${scheme}.png`, { fullPage: true });
-      });
-    }
+    test.describe(() => {
+      test.skip(!!skipHcm, skipHcm);
+
+      for (const scheme of schemes) {
+        test(`hcm ${scheme}`, async ({ page }) => {
+          const device = getDevice();
+          await setupExamplePage(page, url, { forcedColorsEnabled: true, prefersColorScheme: scheme });
+          await fitViewportToPage(page);
+          await expect(page).toHaveScreenshot(`${id}--${device}-hcm-${scheme}.png`, { fullPage: true });
+        });
+      }
+    });
 
     test.describe(() => {
       // skipped here and not in the test, so a skipped page launches no browser

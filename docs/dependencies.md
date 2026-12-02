@@ -180,7 +180,7 @@ Current overrides:
 - `madge > typescript` is pinned to our root `typescript` version (`$typescript`). `madge` declares an optional peer on
   `typescript@^5.4.4`, which conflicts with our newer TypeScript. The override is safe because `madge` only uses
   TypeScript optionally for analyzing TS sources.
-- `playwright-core` is pinned to the exact `@playwright/test` version (currently `1.63.0`). `@axe-core/playwright`
+- `playwright-core` is pinned to the exact `@playwright/test` version (currently `1.65.1`). `@axe-core/playwright`
   declares a wide peer (`playwright-core >= 1.0.0`), so on a clean lockfile regeneration npm auto-installs the
   **latest** `playwright-core` at the root while the held-back `playwright` nests its own matching copy. The resulting
   two copies of the Playwright type definitions break the type check of `new AxeBuilder({ page })` in
@@ -426,6 +426,10 @@ places that must be kept in sync when adding a new entry:
   [Strict peer dependency resolution](#strict-peer-dependency-resolution)). `syncpack` scans `overrides` too, so without
   this entry every update round would offer to bump it independently and reintroduce duplicated Playwright type
   definitions. Bump it **only together with** `@playwright/test`.
+- `devtools-protocol` – its types must match the protocol types that the pinned `@playwright/test` ships for its
+  Chromium. `packages/components-js/tests/vrt/helpers/cdp-helper.ts` passes the nodes a Playwright `CDPSession` returns
+  to functions typed with `devtools-protocol`, so a release that is ahead of that Chromium fails the type check of the
+  tests (it dropped the pseudo type `overscroll-backdrop`, which Playwright 1.65.1 still reports).
 - `@stencil/core` – pinned because a `patch-package` patch (`patches/@stencil+core+5.0.0-rc.15.patch`) targets this
   exact version. Bumping it breaks `patch-package` on `postinstall`. Its packages `@stencil/cli`, `@stencil/dev-server`
   and `@stencil/mock-doc` are dependencies of `@stencil/core` with the same exact version, so they follow it.
@@ -440,6 +444,9 @@ places that must be kept in sync when adding a new entry:
 (`mcr.microsoft.com/playwright:vX.Y.Z-jammy`) in `docker-compose.yml` (×2) and `.github/workflows/contribution.yml` (×4)
 to match, and regenerate/verify the committed VRT snapshots so browser binaries and screenshots stay in sync. A mismatch
 between the installed Playwright and the Docker image makes CI fail.
+
+**`devtools-protocol`** — look at it whenever `@playwright/test` moves. Take the newest release that still passes
+`npm run typecheck:tests --workspace=@porsche-design-system/js`, and keep the current one when a newer one fails.
 
 **`@stencil/core`** — first regenerate `patches/@stencil+core+<version>.patch` for the new version, then bump the
 dependency; otherwise `patch-package` fails on `postinstall`. [`stencil-patch.md`](stencil-patch.md) describes every
