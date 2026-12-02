@@ -24,7 +24,9 @@ wrapper (`components-js/src/examples`, `components-angular/src/app/examples`, `c
     are built.
   - `@porsche-design-system/examples-framework/examples/<id>`: every example as a module of its own – its data, its live
     React preview (`Preview`), a client component, and its `example.mdx` (`Description`). A page imports the examples it
-    shows (through `@porsche-design-system/examples/<id>`), and so loads their previews only.
+    shows (through `@porsche-design-system/examples/<id>`), and so loads their previews only. Under the `markdown`
+    condition, which the Storefront's Markdown build sets, it resolves to `generated/markdown/<id>.ts` instead: the same
+    module without its `Preview`, so the build loads neither React nor a wrapper.
 
   The previews themselves (`generated/previews/`, named by their React source) are internal to the example modules. They
   import `react`, the React wrapper and, for AG Grid, `ag-grid-react` and `ag-grid-community` – peer dependencies, as

@@ -13,6 +13,7 @@
     },
     "./examples/*": {
       "types": "./generated/examples/*.ts",
+      "markdown": "./generated/markdown/*.ts",
       "default": "./generated/examples/*.ts"
     }
   },
