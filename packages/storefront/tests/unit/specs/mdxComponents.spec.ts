@@ -142,7 +142,7 @@ describe('MDX components', () => {
       const names = Array.from(contract.matchAll(/export \{([^}]+)\}/g), ([, list]) => list)
         .flatMap((list) => list.split(','))
         .map((name) => name.trim())
-        .filter((name) => name && !name.startsWith('type '));
+        .filter((name) => /^[A-Z][a-z]/.test(name));
       const file = path.join(mdxComponentsDir, folder, `${path.basename(folder)}.tsx`);
       const source = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
       return names
@@ -156,6 +156,26 @@ describe('MDX components', () => {
     expect(
       unimplemented,
       'Type the React implementation against its contract: `export const <Name>: ReactComponentOf<typeof <Name>Contract> = …`.'
+    ).toEqual([]);
+  });
+
+  it('import only types from the paths Next aliases to them', () => {
+    const runtimeImports = fs
+      .readdirSync(mdxComponentsDir, { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.tsx?$/.test(file))
+      .flatMap((file) =>
+        Array.from(
+          fs
+            .readFileSync(path.join(mdxComponentsDir, file), 'utf8')
+            .matchAll(/^import (?!type )[^;]* from '([^']+)';/gm),
+          ([, source]) => ({ file, source })
+        )
+      )
+      .filter(({ source }) => contracts.includes(source.replace(DOCS_COMPONENTS, '')));
+
+    expect(
+      runtimeImports.map(({ file, source }) => `${file}: ${source}`),
+      'Next resolves these to the React implementations; import values from `<path>/data` instead.'
     ).toEqual([]);
   });
 

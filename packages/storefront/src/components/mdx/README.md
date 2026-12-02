@@ -6,12 +6,12 @@ renders to Markdown too, see [`docs-components-design.md`](../../../../../docs/d
 
 ## Rules
 
-- MDX imports a component from its folder: `import { Notification } from '@/components/mdx/content/Notification';`. Each
-  folder has an `index.ts` that exports the component and nothing else.
-- A component with a contract in `@porsche-design-system/docs-components` is imported from there instead:
-  `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`. Next aliases that path
-  to the folder here (`getReactAliases` in `next.config.ts`), and its React implementation is typed against the
-  contract: `export const Notification: ReactComponentOf<typeof NotificationContract> = …`.
+- MDX imports a component from `@porsche-design-system/docs-components`, at the path of its folder here:
+  `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`. The package holds its
+  contract and Markdown implementation; Next aliases the path to the folder here (`getReactAliases` in
+  `next.config.ts`), whose `index.ts` exports the React implementation and nothing else. It is typed against the
+  contract, `export const Notification: ReactComponentOf<typeof NotificationContract> = …`, and imports only types from
+  the aliased path; values the two implementations share come from `<path>/data`.
 - A folder holds the component and the modules only it uses, such as its client part. A module several components of a
   topic use sits next to their folders, e.g. `framework/FrameworkContent.tsx`. `elements/` holds what Markdown syntax
   renders to, which `mdx-components.tsx` takes from `elements/mdxComponents.tsx`. MDX imports neither.
