@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router';
-import { styleSolutions, styles } from '../routes.tsx';
+import { styleSolutions, styles } from '../routeNames.ts';
 
 interface RouteSelectProps {
   className?: string;

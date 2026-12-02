@@ -349,6 +349,12 @@ reaches through interaction**.
 - `patterns-header-stacked` has no 200% font size capture: its category tabs flip between showing and hiding their
   scroll affordance while the suite runs in parallel, which changes the page height by 34px. Its other captures still
   cover it – see the comment in its spec.
+- **A High Contrast Mode capture is laid out on a viewport as tall as the page.** Chromium paints a page without forced
+  colors once a capture reaches beyond the viewport – the media query still matches, the system colors are gone from the
+  pixels – so `fitViewportToPage()` grows the viewport until the page fits. A section sized in viewport units grows with
+  it: the hero of `patterns-header-stacked` and `templates-landing-page` is taller in these two captures than in the
+  others. `templates-personalized-mailing-video` has none (`skipHcm`), because its hero is at least as tall as the
+  viewport and the page never fits; the `no-video` variant is the same page without that hero.
 
 ## Conventions that are easy to get wrong
 
