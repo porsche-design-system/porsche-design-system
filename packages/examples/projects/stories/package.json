@@ -30,6 +30,7 @@
   },
   "dependencies": {
     "@porsche-design-system/assets": "5.0.2",
+    "@porsche-design-system/docs-components": "0.0.0",
     "@porsche-design-system/flags": "0.0.0",
     "@porsche-design-system/story-generator": "0.0.0",
     "change-case": "^5.4.4"

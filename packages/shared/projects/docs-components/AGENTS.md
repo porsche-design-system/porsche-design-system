@@ -15,6 +15,7 @@ src/
 ├── aliases.mjs            # every component by its path, and the aliases to its React implementation
 ├── components/            # per component: its contract and Markdown implementation
 ├── mdx-options.mjs        # the remark plugins every MDX file is compiled with, by Next and by the Markdown build
+├── remark-components.mjs  # the rule that MDX imports its components from this package
 └── renderer/
     ├── jsx-runtime.ts     # describes the element tree, calls nothing
     ├── define.ts          # defineMarkdownComponent, the render context
@@ -65,6 +66,10 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
 
 ## Rules
 
+- **Components come from this package:** `remark-components.mjs`, one of the plugins of `mdx-options.mjs`, fails the
+  compilation of an MDX file, in Next and in the Markdown build, that renders a component not imported from
+  `@porsche-design-system/docs-components/<topic>/<Name>`. Composed MDX may come from anywhere: a default import of an
+  `.mdx` file or a fragment of a data module (`<buttonMeta.introduction />`).
 - **Strict by design:** an MDX file may only render the HTML elements MDX emits for Markdown syntax, plus `div` and
   `span`, components created with `defineMarkdownComponent` and composed MDX. Anything else throws with the file and
   line. Don't loosen this to make a page pass; give the component a Markdown implementation.

@@ -32,10 +32,10 @@ describe('MDX to Markdown', () => {
 
     expect(kind).toBe('switchable');
     expect(files).toEqual({
-      'switchable.vanilla-js.md': '# Switchable\n\n`vanilla-js`\n',
-      'switchable.angular.md': '# Switchable\n\n`angular`\n',
-      'switchable.react.md': '# Switchable\n\n`react`\n',
-      'switchable.vue.md': '# Switchable\n\n`vue`\n',
+      'switchable.vanilla-js.md': '# Switchable\n',
+      'switchable.angular.md': '# Switchable\n',
+      'switchable.react.md': '# Switchable\n\n> Only for React.\n',
+      'switchable.vue.md': '# Switchable\n',
     });
   });
 
@@ -43,7 +43,7 @@ describe('MDX to Markdown', () => {
     const { kind, frameworks, files } = await renderFixture('specific');
 
     expect({ kind, frameworks }).toEqual({ kind: 'specific', frameworks: ['react'] });
-    expect(files).toEqual({ 'specific.md': '# Specific\n\n`react`\n' });
+    expect(files).toEqual({ 'specific.md': '# Specific\n\n> Only for React.\n' });
   });
 
   it('fails for a framework that does not exist', async () => {
@@ -52,9 +52,15 @@ describe('MDX to Markdown', () => {
     );
   });
 
-  it('fails the build for a component that is not registered', async () => {
+  it('fails the build for a component that is not imported from the package', async () => {
     await expect(renderFixture('unregistered')).rejects.toThrow(
-      /Unregistered component "LiveDemo" in MDX \(.*unregistered\.mdx:5:1\)/
+      /unregistered\.mdx:5:1.*<LiveDemo> must be imported from @porsche-design-system\/docs-components\/<topic>\/<Name>, not from \.\/LiveDemo/
+    );
+  });
+
+  it('fails the build for a component whose Markdown implementation is still to come', async () => {
+    await expect(renderFixture('pending')).rejects.toThrow(
+      /Component "ComponentStatus" in MDX \(.*pending\.mdx:5:1\) has no Markdown implementation yet\./
     );
   });
 });
