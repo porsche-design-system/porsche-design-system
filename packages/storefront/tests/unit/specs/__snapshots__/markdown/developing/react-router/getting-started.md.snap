@@ -1,5 +1,10 @@
 # React Router
 
+**Table of Contents**
+
+- [Quick start](#quick-start)
+- [Integration](#integration)
+
 ## Quick start
 
 To build a [React Router](https://reactrouter.com/start/framework/installation) application using the Porsche Design System, follow these steps. This guide is based on the following dependencies:

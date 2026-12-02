@@ -1,5 +1,10 @@
 # Vue
 
+**Table of Contents**
+
+- [Quick start](#quick-start)
+- [Integration](#integration)
+
 ## Quick start
 
 To build a [Vue](https://vuejs.org/guide/quick-start.html) application using the Porsche Design System, follow these steps. This guide is based on the following dependencies:
