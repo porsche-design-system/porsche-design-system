@@ -1,9 +1,10 @@
+import type { A11yIntegrationExamples as A11yIntegrationExamplesContract } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
 import { type Example, type ExampleId, examples } from '@porsche-design-system/examples';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { H2 } from '../../elements/Typography';
 import { A11yIntegrationExamplesClient, type ResolvedAccessibilityExample } from './A11yIntegrationExamplesClient';
 
 type A11yIntegrationExamplesProps = {
-  /** The accessibility examples of the component, by id, in their order. */
   examples: Extract<ExampleId, `components/${string}/accessibility/${string}`>[];
 };
 
@@ -17,11 +18,14 @@ const toResolved = (id: ExampleId): ResolvedAccessibilityExample => {
 };
 
 /**
- * The accessibility examples of a component under their heading. Their snippets are resolved when the catalogue is
- * built – failing on an empty or imperative variant – so only serializable strings reach the client-side framework
- * selector. Snippets carry no scaffolding, so they are color-scheme independent.
+ * Their snippets are resolved when the catalogue is built – failing on an empty or imperative variant – so only
+ * serializable strings reach the client-side framework selector. Snippets carry no scaffolding, so they are color-scheme
+ * independent.
  */
-export const A11yIntegrationExamples = ({ examples: ids }: A11yIntegrationExamplesProps) => {
+export const A11yIntegrationExamples: ReactComponentOf<
+  typeof A11yIntegrationExamplesContract,
+  A11yIntegrationExamplesProps
+> = ({ examples: ids }) => {
   if (ids.length === 0) {
     return null;
   }

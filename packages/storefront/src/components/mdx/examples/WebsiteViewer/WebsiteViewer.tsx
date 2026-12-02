@@ -7,6 +7,7 @@ import {
   PTabsBar,
   type TabsBarUpdateEventDetail,
 } from '@porsche-design-system/components-react/ssr';
+import type { WebsiteViewer as WebsiteViewerContract } from '@porsche-design-system/docs-components/examples/WebsiteViewer';
 // Types only: the package exports every example, and a client component is handed the one it shows.
 import type { PageExample } from '@porsche-design-system/examples';
 import { COLOR_SCHEMES } from '@porsche-design-system/shared';
@@ -15,6 +16,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DocsLink } from '@/components/common/DocsLink';
 import { useResizeHandle } from '@/hooks/useResizeHandle';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { followsStorefrontColorScheme, withColorScheme } from '@/utils/exampleColorScheme';
 import { withMediaOrigin } from '@/utils/exampleMediaOrigin';
 import { withBasePath } from '@/utils/getBasePath';
@@ -91,7 +93,7 @@ const ExampleCode = ({
   </CodeBlock>
 );
 
-export const WebsiteViewer = (props: WebsiteViewerProps) => {
+export const WebsiteViewer: ReactComponentOf<typeof WebsiteViewerContract, WebsiteViewerProps> = (props) => {
   const isExample = 'example' in props;
   const title = isExample ? props.example.title : props.title;
   const viewUrl = isExample

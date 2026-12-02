@@ -148,7 +148,7 @@ describe('MDX components', () => {
       return names
         .filter(
           (name) =>
-            !new RegExp(`export const ${name}: (Async)?ReactComponentOf<typeof ${name}Contract[,>]`).test(source)
+            !new RegExp(`export const ${name}: (Async)?ReactComponentOf<\\s*typeof ${name}Contract[,>]`).test(source)
         )
         .map((name) => `${folder}: ${name}`);
     });
