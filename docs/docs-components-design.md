@@ -110,8 +110,9 @@ node --conditions=markdown --import tsx --import @porsche-design-system/docs-com
   `examples/projects/framework` are ES modules for that reason.
 - **Example modules:** a page imports an example as a module (`@porsche-design-system/examples/components/button/form`)
   and passes it to `<Example>`. For a framework example that module holds its React preview, which loads the wrapper.
-  The examples package exports a second, data-only module per example under the `markdown` condition: the catalogue
-  entry and the description. Next and the editor resolve the default as before.
+  The framework examples project exports a second module per example under the `markdown` condition: the catalogue entry
+  and the description, without the preview. Stories, accessibility examples, patterns and templates load no React
+  anyway. Next and the editor resolve the default as before.
 - **One set of MDX options** (`docs-components/mdx-options`) for Next and the hook, so both outputs parse a page the
   same way.
 
