@@ -9,7 +9,7 @@ import {
   viewportWidthXXS,
 } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
-import { styleSolutions, styles } from '../../../src/routes';
+import { styleSolutions, styles } from '../../../src/routeNames';
 
 const stylesToExclude: (typeof styles)[number][] = ['motion', 'focus-visible'];
 

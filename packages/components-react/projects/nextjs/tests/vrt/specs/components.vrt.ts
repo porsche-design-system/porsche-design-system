@@ -36,6 +36,13 @@ const pageConsole: Record<string, RegExp[]> = {
   'link-tile-product': [/status of 400 \(Bad Request\) http:\/\/localhost:3000\/_next\/image\?url=nonexistent\.png&/],
 };
 
+// Chromium 159 does not rasterize the text next to an icon the same on every machine: with one and the same build, a
+// CI runner either matches the baseline or differs in 937 pixels. The page is compared without a tolerance in the VRT
+// of components-js.
+const maxDiffPixels: Record<string, number> = {
+  'tag-480': 1000,
+};
+
 for (const component of components) {
   test.describe(component, async () => {
     test.use({
@@ -61,7 +68,9 @@ for (const component of components) {
           height: await page.evaluate(() => document.body.clientHeight),
         });
         await page.mouse.click(0, 0); // click top left corner of the page to remove autofocus
-        await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidth}.png`);
+        await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidth}.png`, {
+          maxDiffPixels: maxDiffPixels[`${component}-${viewportWidth}`],
+        });
       });
     }
   });
