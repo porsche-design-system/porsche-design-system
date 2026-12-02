@@ -150,14 +150,17 @@ for its own base path, so all of it resolves at build time.
 
 ### MDX components
 
-Every component MDX imports lives in `src/components/mdx/`, in a topic folder by how pages use it (`structure`,
+Every component MDX uses has a contract and a Markdown implementation in `@porsche-design-system/docs-components`, and
+its React implementation in `src/components/mdx/`, at the same path: a topic folder by how pages use it (`structure`,
 `content`, `framework`, `playground`, `examples`, `reference`, `widgets`), one folder per component. MDX imports it from
-that folder: `import { Notification } from '@/components/mdx/content/Notification';`. The
-[`README.md`](src/components/mdx/README.md) is the inventory: what each component is for, its planned Markdown output
-and its dependencies on the Storefront. It is the migration list for the dual-target registry (#4142).
+the package: `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`, and Next
+aliases that to the React implementation. A component not imported from the package fails the compilation of the page.
+The [`README.md`](src/components/mdx/README.md) is the inventory: what each component is for, its Markdown output and
+its dependencies on the Storefront.
 
-- A new component gets a folder in its topic with a module of the same name, an `index.ts` and a row in the inventory.
-  `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront dependency is added on purpose.
+- A new component gets its contract in the package and a folder in its topic here with a module of the same name, an
+  `index.ts` and a row in the inventory. `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront
+  dependency is added on purpose.
 - Write Markdown wherever it can express something: links, inline code, bold. Use an MDX component instead of a PDS
   component or raw HTML, e.g. `DependencyList` instead of a row of `PTag`s. `tests/unit/specs/mdxPages.spec.ts` checks
   this, unused imports, tables of contents (from two `##` sections) and notification heading levels.

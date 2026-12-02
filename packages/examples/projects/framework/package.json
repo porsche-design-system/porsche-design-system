@@ -29,6 +29,7 @@
     "test:unit": "npm run typecheck:tests && vitest run"
   },
   "dependencies": {
+    "@porsche-design-system/docs-components": "0.0.0",
     "change-case": "^5.4.4"
   },
   "devDependencies": {
