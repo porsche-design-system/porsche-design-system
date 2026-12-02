@@ -68,6 +68,18 @@ const revertAutoFocus = async (page: Page, component: string): Promise<void> => 
   }
 };
 
+// WebKit renders the current date into an empty `<input type="date">` and takes it from the system, not from a mocked
+// clock, so a screenshot of such a field only matches on the day it was taken
+const fillEmptyDateInputs = async (page: Page, browserName: string): Promise<void> => {
+  if (browserName === 'webkit') {
+    await page.locator('input[type="date"]').evaluateAll((inputs: HTMLInputElement[]) => {
+      for (const input of inputs.filter((el) => !el.value)) {
+        input.value = '2025-07-22';
+      }
+    });
+  }
+};
+
 for (const component of components) {
   // executed in Chrome + Safari
   test.describe(component, () => {
@@ -77,9 +89,10 @@ for (const component of components) {
     });
 
     for (const scheme of schemes) {
-      test(`color-scheme ${scheme}`, async ({ page }) => {
+      test(`color-scheme ${scheme}`, async ({ page, browserName }) => {
         await setupScenario(page, `/${component}?scheme=${scheme}`, viewportWidthM);
         await revertAutoFocus(page, component);
+        await fillEmptyDateInputs(page, browserName);
         await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-${scheme}.png`);
       });
     }
