@@ -1,5 +1,5 @@
 import { componentMeta } from '@porsche-design-system/component-meta';
-import type { TagName, TagNameWithChunk } from '@porsche-design-system/shared';
+import type { Framework, TagName, TagNameWithChunk } from '@porsche-design-system/shared';
 import { capitalCase } from 'change-case';
 
 /**
@@ -16,6 +16,11 @@ export type Page = {
   name: string;
   /** The component the page documents */
   tagName?: TagName;
+  /**
+   * The framework the page and its tabs are written for, e.g. `react` for the React Router guide. Its Markdown is written
+   * for that framework only; every other page gets a variant per framework where its Markdown differs.
+   */
+  framework?: Framework;
   tabs?: Record<string, Tab>;
 };
 
@@ -109,6 +114,7 @@ export const sitemap = {
       introduction: { name: 'Introduction' },
       angular: {
         name: 'Angular',
+        framework: 'angular',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -120,6 +126,7 @@ export const sitemap = {
       },
       astro: {
         name: 'Astro',
+        framework: 'vanilla-js',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -128,6 +135,7 @@ export const sitemap = {
       },
       'next-js': {
         name: 'Next.js',
+        framework: 'react',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           form: { name: 'Form' },
@@ -139,6 +147,7 @@ export const sitemap = {
       },
       react: {
         name: 'React',
+        framework: 'react',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -150,6 +159,7 @@ export const sitemap = {
       },
       'react-router': {
         name: 'React Router',
+        framework: 'react',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -161,6 +171,7 @@ export const sitemap = {
       remix: { name: 'Remix' },
       'vanilla-js': {
         name: 'Vanilla JS',
+        framework: 'vanilla-js',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -171,6 +182,7 @@ export const sitemap = {
       },
       vue: {
         name: 'Vue',
+        framework: 'vue',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
