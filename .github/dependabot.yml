@@ -62,6 +62,8 @@ updates:
       - dependency-name: "@axe-core/playwright"
       # Pinned and upgraded by hand, so the Figma Code Connect templates are checked by hand (see docs/dependencies.md)
       - dependency-name: "@figma/code-connect"
+      # Its types must match the protocol types of the pinned @playwright/test; bump it together with Playwright (see docs/dependencies.md)
+      - dependency-name: "devtools-protocol"
     groups:
       # Version-update groups don't apply while version updates are disabled, so
       # group SECURITY updates instead (one PR per batch of advisories).

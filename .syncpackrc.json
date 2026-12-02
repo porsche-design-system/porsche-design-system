@@ -52,7 +52,8 @@
         "playwright-core",
         "@stencil/core",
         "@axe-core/playwright",
-        "@figma/code-connect"
+        "@figma/code-connect",
+        "devtools-protocol"
       ],
       "isIgnored": true
     },
