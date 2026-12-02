@@ -168,6 +168,22 @@ its dependencies on the Storefront.
 - Framework-aware content (`FrameworkCodeBlock`, `FrameworkLink`, `FrameworkName`, `Notification` with `frameworks`) is
   resolved for every framework on the server; `framework/FrameworkContent` renders the selected one.
 
+### Markdown for agents
+
+A page or tab flagged with `markdown: true` in `src/sitemap.ts` is also written as Markdown, next to its HTML, by
+`npm run build:markdown`, the `postbuild` of the Storefront (`scripts/buildMarkdown.ts`). It writes a file per tab, one
+per framework where a tab differs per framework, an index of the tabs of every page with tabs, `llms.txt`, and a
+`<link rel="alternate" type="text/markdown">` into the HTML of each page. `next dev` serves none of it. The design is in
+[`docs/docs-components-design.md`](../../docs/docs-components-design.md).
+
+- Every component a flagged page uses needs a Markdown implementation in `@porsche-design-system/docs-components`; the
+  build fails for one without, naming it and its line.
+- The framework guides name their framework on their sitemap page (`framework: 'react'`) and get one file for it. Other
+  pages get a file per framework where their Markdown differs.
+- Every link in the Markdown is absolute, below the deployment's base path, and a broken one fails the build.
+- `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
+  agents read it. Update the snapshots with `-u` after `npm run build`.
+
 ## File Structure
 
 ```
