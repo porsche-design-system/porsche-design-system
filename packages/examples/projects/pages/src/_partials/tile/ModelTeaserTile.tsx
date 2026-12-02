@@ -54,7 +54,7 @@ export const ModelTeaserTile = ({
         scale.
       </Comment>
       <ModelStage
-        class="w-full @xs:w-4/5"
+        class="w-full @xs:w-4/5 mt-fluid-lg"
         model={model}
         signature={joinClasses(signatureWidth, '[--p-model-signature-color:var(--color-canvas)]')}
         image={image}
@@ -68,7 +68,7 @@ export const ModelTeaserTile = ({
         </p-text>
       </div>
       <Comment>Stacked at full width in a narrow tile, where two buttons side by side would not fit.</Comment>
-      <div class="flex flex-col w-full gap-static-md @xs:w-auto @xs:flex-row @xs:flex-wrap @xs:justify-center">
+      <div class="flex flex-col w-full gap-static-sm @xs:w-auto @xs:flex-row @xs:flex-wrap @xs:justify-center">
         <Comment>{tileComments.coverLink}</Comment>
         <p-link variant="primary" cover={true}>
           <a href={link.href}>{link.label}</a>
