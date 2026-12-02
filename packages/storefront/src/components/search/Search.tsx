@@ -64,7 +64,11 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
     if (event.nativeEvent.isComposing) return;
     const links = resultsRef.current?.querySelectorAll('a') ?? [];
 
-    if (event.key === 'ArrowDown') {
+    if (event.key === 'Escape') {
+      // A filled search input would clear its text on the first Escape and close only on the second.
+      event.preventDefault();
+      onDismissSearch();
+    } else if (event.key === 'ArrowDown') {
       event.preventDefault();
       setActiveIndex((index) => Math.min(index + 1, links.length - 1));
     } else if (event.key === 'ArrowUp') {
