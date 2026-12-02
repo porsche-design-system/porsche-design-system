@@ -42,16 +42,16 @@
     "@porsche-design-system/tokens": "0.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
+    "@biomejs/biome": "^2.6.8",
     "@porsche-design-system/testing": "0.0.0",
     "@rollup/plugin-typescript": "^12.3.1",
     "@types/node": "^26.6.6",
-    "prettier": "^3.9.10",
-    "rollup": "^4.66.0",
-    "sass": "^1.107.0",
+    "prettier": "^3.10.1",
+    "rollup": "^4.68.8",
+    "sass": "^1.108.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.1"
   },
   "volta": {
     "extends": "../../../../package.json"

@@ -42,7 +42,7 @@
     "@rollup/plugin-typescript": "^12.3.1",
     "change-case": "^5.4.4",
     "jss": "^10.10.0",
-    "rollup": "^4.66.0",
+    "rollup": "^4.68.8",
     "rollup-plugin-dts": "^6.5.1",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"

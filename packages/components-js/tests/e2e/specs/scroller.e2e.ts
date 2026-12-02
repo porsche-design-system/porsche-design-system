@@ -1,5 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 import type { Components } from '@porsche-design-system/components';
+import { assertDefined } from '@porsche-design-system/testing/assert-defined';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import {
   CSS_ANIMATION_DURATION,
@@ -67,6 +68,32 @@ const addNewButton = async (page: Page) => {
 
 const getPrevIndicator = (page: Page) => page.locator('p-scroller .prev');
 const getNextIndicator = (page: Page) => page.locator('p-scroller .next');
+
+const initScrollerInPanel = (page: Page, opts: { amount: number; isHidden?: boolean }) => {
+  const elements = Array.from(Array(opts.amount), (_, i) => `<button>Button ${i + 1}</button>`).join('');
+
+  return setContentWithDesignSystem(
+    page,
+    `<div id="panel" style="width: 200px"${opts.isHidden ? ' hidden' : ''}>
+  <p-scroller>${elements}</p-scroller>
+</div>`
+  );
+};
+// the observers of the scroller report after the frame that follows a change
+const waitForObservers = async (page: Page) => {
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(undefined))))
+  );
+  await waitForStencilLifecycle(page);
+};
+const setPanelHidden = async (page: Page, isHidden: boolean) => {
+  await page.locator('#panel').evaluate((el, isHidden) => el.toggleAttribute('hidden', isHidden), isHidden);
+  await waitForObservers(page);
+};
+const expectIndicators = async (page: Page, prev: 'hidden' | 'visible', next: 'hidden' | 'visible') => {
+  await expect.poll(() => getElementStyle(getPrevIndicator(page), 'visibility'), { message: 'prev' }).toBe(prev);
+  await expect.poll(() => getElementStyle(getNextIndicator(page), 'visibility'), { message: 'next' }).toBe(next);
+};
 
 test.describe('scroll indicator', () => {
   test('should hide both indicators when content does not overflow', async ({ page }) => {
@@ -188,6 +215,108 @@ test.describe('scroll indicator', () => {
 
     expect(await getElementStyle(prevIndicator, 'visibility')).toBe('hidden');
     expect(await getElementStyle(nextIndicator, 'visibility')).toBe('visible');
+  });
+
+  test('should show next indicator when content that causes overflow is added while scroller is removed from the DOM', async ({
+    page,
+  }) => {
+    await initScrollerInPanel(page, { amount: 1 });
+    await expectIndicators(page, 'hidden', 'hidden');
+    const host = await getHost(page).elementHandle();
+    assertDefined(host);
+
+    await host.evaluate((el) => {
+      el.remove();
+      for (let i = 0; i < 6; i++) {
+        el.append(Object.assign(document.createElement('button'), { textContent: 'Added Element Text' }));
+      }
+    });
+    await waitForObservers(page);
+    await host.evaluate((el) => document.getElementById('panel')?.append(el));
+
+    await expectIndicators(page, 'hidden', 'visible');
+  });
+});
+
+test.describe('scroll indicator within an ancestor that is hidden and shown', () => {
+  test('should keep both indicators hidden when content does not overflow', async ({ page }) => {
+    await initScrollerInPanel(page, { amount: 1 });
+    await expectIndicators(page, 'hidden', 'hidden');
+
+    await setPanelHidden(page, true);
+    await expectIndicators(page, 'hidden', 'hidden');
+
+    await setPanelHidden(page, false);
+    await expectIndicators(page, 'hidden', 'hidden');
+  });
+
+  test('should keep only next indicator visible when content overflows to the right', async ({ page }) => {
+    await initScrollerInPanel(page, { amount: 8 });
+    await expectIndicators(page, 'hidden', 'visible');
+
+    await setPanelHidden(page, true);
+    await expectIndicators(page, 'hidden', 'visible');
+
+    await setPanelHidden(page, false);
+    await expectIndicators(page, 'hidden', 'visible');
+  });
+
+  test('should keep both indicators visible when scrolled to the middle', async ({ page }) => {
+    await initScrollerInPanel(page, { amount: 8 });
+    await getScrollArea(page).evaluate((el) => el.scrollTo({ left: el.scrollWidth / 2, behavior: 'instant' }));
+    await expectIndicators(page, 'visible', 'visible');
+
+    await setPanelHidden(page, true);
+    await expectIndicators(page, 'visible', 'visible');
+
+    await setPanelHidden(page, false);
+    await expectIndicators(page, 'visible', 'visible');
+  });
+
+  test('should keep both indicators hidden when ancestor is hidden initially and content does not overflow', async ({
+    page,
+  }) => {
+    await initScrollerInPanel(page, { amount: 1, isHidden: true });
+    await expectIndicators(page, 'hidden', 'hidden');
+
+    await setPanelHidden(page, false);
+    await expectIndicators(page, 'hidden', 'hidden');
+  });
+
+  test('should show only next indicator when ancestor is hidden initially and content overflows to the right', async ({
+    page,
+  }) => {
+    await initScrollerInPanel(page, { amount: 8, isHidden: true });
+    await expectIndicators(page, 'hidden', 'hidden');
+
+    await setPanelHidden(page, false);
+    await expectIndicators(page, 'hidden', 'visible');
+  });
+
+  test('should show next indicator when content that causes overflow is added while ancestor is hidden', async ({
+    page,
+  }) => {
+    await initScrollerInPanel(page, { amount: 1 });
+    await setPanelHidden(page, true);
+
+    for (let i = 0; i < 6; i++) {
+      await addNewButton(page);
+    }
+    await setPanelHidden(page, false);
+
+    await expectIndicators(page, 'hidden', 'visible');
+  });
+
+  test('should hide next indicator when content that causes overflow is removed while ancestor is hidden', async ({
+    page,
+  }) => {
+    await initScrollerInPanel(page, { amount: 8 });
+    await setPanelHidden(page, true);
+
+    await getHost(page).evaluate((el) => el.replaceChildren(...Array.from(el.children).slice(0, 1)));
+    await setPanelHidden(page, false);
+
+    await expectIndicators(page, 'hidden', 'hidden');
   });
 });
 
