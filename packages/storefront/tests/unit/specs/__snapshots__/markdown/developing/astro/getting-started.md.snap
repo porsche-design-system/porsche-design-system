@@ -1,5 +1,11 @@
 # Astro
 
+**Table of Contents**
+
+- [Quick start](#quick-start)
+- [Integration](#integration)
+- [Astro + Vue (optional)](#astro--vue-optional)
+
 ## Quick start
 
 To build an [Astro](https://astro.build) application using the Porsche Design System, follow these steps. This guide is based on the following dependencies:

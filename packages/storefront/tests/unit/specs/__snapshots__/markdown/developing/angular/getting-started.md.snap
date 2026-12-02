@@ -1,5 +1,10 @@
 # Angular
 
+**Table of Contents**
+
+- [Quick start](#quick-start)
+- [Integration](#integration)
+
 ## Quick start
 
 To build an [Angular](https://angular.dev/installation) application using the Porsche Design System, follow these steps. This guide is based on the following dependencies:

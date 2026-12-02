@@ -35,12 +35,21 @@ describe('DependencyList', () => {
 });
 
 describe('TableOfContents', () => {
-  it('renders nothing, as the headings are the structure', () => {
+  it('renders links to the anchors of the headings under a bold label', () => {
     const tree = jsx(Fragment, {
-      children: [jsx(TableOfContents, { headings: ['Quick start'] }), jsx('h2', { children: 'Quick start' })],
+      children: [
+        jsx(TableOfContents, { headings: ['Quick start', 'Step 1: Install'] }),
+        jsx('h2', { children: 'Quick start' }),
+      ],
     });
 
-    expect(renderToMarkdown(tree, react)).toBe('## Quick start\n');
+    expect(renderToMarkdown(tree, react)).toBe(
+      '**Table of Contents**\n\n- [Quick start](#quick-start)\n- [Step 1: Install](#step-1-install)\n\n## Quick start\n'
+    );
+  });
+
+  it('renders nothing without headings', () => {
+    expect(renderToMarkdown(jsx(TableOfContents, { headings: [] }), react)).toBe('\n');
   });
 });
 
