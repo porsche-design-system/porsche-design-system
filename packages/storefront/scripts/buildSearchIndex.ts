@@ -22,7 +22,19 @@ const buildSearchIndex = async () => {
         continue;
       }
 
-      const { html } = applyRules(fs.readFileSync(file, 'utf8'), searchIndexRules, context);
+      const { html, reports } = applyRules(fs.readFileSync(file, 'utf8'), searchIndexRules, context);
+      // Pagefind drops a page without a body, since the other pages have one.
+      const ruleFailures = searchIndexRules.flatMap(({ enabled, selector, action }, ruleIndex) => {
+        const { matches, error } = reports[ruleIndex];
+        if (error) return [`${route} rule ${selector} failed. ${error}`];
+        if (enabled && action === 'body' && matches !== 1) return [`${route} has ${matches} body elements ${selector}`];
+        return [];
+      });
+      if (ruleFailures.length) {
+        failures.push(...ruleFailures);
+        continue;
+      }
+
       const { errors } = await index.addHTMLFile({ url: `${route}/`, content: html });
       failures.push(...errors.map((error) => `${route} ${error}`));
       if (!errors.length) indexed += 1;
