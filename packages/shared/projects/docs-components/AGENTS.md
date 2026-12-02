@@ -39,6 +39,10 @@ as `@porsche-design-system/docs-components/<topic>/<Name>`:
 - **The Storefront** aliases it to its React implementation (`getReactAliases` from `./aliases`, in `next.config.ts` and
   the Storefront's Vitest config), typed against the contract with `ReactComponentOf<typeof <Name>>`.
 
+A contract whose Markdown implementation is still to come is declared with `declareMarkdownComponent<Props>(name)`: MDX
+can use it and the Storefront renders it, but rendering it to Markdown fails with its name and line. Replace it with
+`defineMarkdownComponent` once the component renders to Markdown.
+
 Keep everything the Storefront needs to render (state, links, StackBlitz, styling) out of this package; it belongs to
 the React implementation. Props that only one target uses are fine in the contract, e.g. `state` of `Notification`.
 

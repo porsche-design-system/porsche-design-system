@@ -1,10 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { getComponentPaths } from '@porsche-design-system/docs-components/aliases';
 import { describe, expect, it } from 'vitest';
 import { getImportSources, getMdxFiles, toRelativePath } from '../helpers/mdxDocs';
 
 const mdxComponentsDir = path.resolve(import.meta.dirname, '../../../src/components/mdx');
+const docsComponentsDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.resolve('@porsche-design-system/docs-components/aliases'))),
+  'components'
+);
 /** What Markdown syntax renders to, through `mdx-components.tsx`; MDX doesn't import it. */
 const ELEMENTS = 'elements';
 
@@ -132,13 +137,20 @@ describe('MDX components', () => {
   });
 
   it('implement each contract of @porsche-design-system/docs-components in the folder of the same path', () => {
-    const unimplemented = contracts.filter((folder) => {
-      const name = path.basename(folder);
-      const file = path.join(mdxComponentsDir, folder, `${name}.tsx`);
-      return (
-        !fs.existsSync(file) ||
-        !fs.readFileSync(file, 'utf8').includes(`export const ${name}: ReactComponentOf<typeof ${name}Contract> =`)
-      );
+    const unimplemented = contracts.flatMap((folder) => {
+      const contract = fs.readFileSync(path.join(docsComponentsDir, folder, 'index.ts'), 'utf8');
+      const names = Array.from(contract.matchAll(/export \{([^}]+)\}/g), ([, list]) => list)
+        .flatMap((list) => list.split(','))
+        .map((name) => name.trim())
+        .filter((name) => name && !name.startsWith('type '));
+      const file = path.join(mdxComponentsDir, folder, `${path.basename(folder)}.tsx`);
+      const source = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+      return names
+        .filter(
+          (name) =>
+            !new RegExp(`export const ${name}: (Async)?ReactComponentOf<typeof ${name}Contract[,>]`).test(source)
+        )
+        .map((name) => `${folder}: ${name}`);
     });
 
     expect(

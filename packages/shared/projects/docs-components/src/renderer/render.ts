@@ -119,7 +119,10 @@ const toHast = (node: unknown, context: MarkdownContext): ElementContent[] => {
     return toHast((type as (props: unknown) => unknown)(props), context);
   }
   const definition = getMarkdownDefinition(type);
-  if (definition) {
+  if (definition && !definition.render) {
+    throw new Error(`Component "${definition.name}" in MDX${position(node)} has no Markdown implementation yet.`);
+  }
+  if (definition?.render) {
     const embedded: EmbeddedMdast = { type: 'mdast', nodes: definition.render(props, context) };
     return [embedded as unknown as ElementContent];
   }

@@ -3,7 +3,7 @@ import { importMdx, renderMdxModule } from './mdx';
 import { serializeMarkdown } from './render';
 
 export type { MarkdownComponent, MarkdownContext, MarkdownOptions, MarkdownRenderer } from './define';
-export { defineMarkdownComponent } from './define';
+export { declareMarkdownComponent, defineMarkdownComponent } from './define';
 export type { PageMetadata } from './mdx';
 export type { Location, OutputMap } from './outputs';
 export { htmlLink, mapLinks } from './outputs';
