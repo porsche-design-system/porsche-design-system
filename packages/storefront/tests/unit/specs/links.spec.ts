@@ -59,7 +59,7 @@ describe('links in MDX', () => {
     expect(withTrailingSlash).toEqual([]);
   });
 
-  it('link to a route or an anchor as a Markdown link or with DocsLink, which add the base path and the current page', () => {
+  it('link to a route or an anchor as a Markdown link or with DocsLink, which adds the base path', () => {
     const bypassingDocsLink = links
       .filter((link) => ['route', 'anchor'].includes(parseHref(link.href).kind))
       .filter((link) => link.element !== 'markdown' && link.element !== 'DocsLink')
@@ -107,7 +107,7 @@ describe('links in MDX', () => {
     expect(broken).toEqual([]);
   });
 
-  it('write no relative paths, which the Storefront and its Markdown resolve differently', () => {
+  it('write no relative paths, which resolve against each page they are on', () => {
     expect(links.filter((link) => parseHref(link.href).kind === 'relative').map(describeLink)).toEqual([]);
   });
 });

@@ -109,8 +109,10 @@ page's title differs, and its error lists the expected one.
 
 ### Links and anchors
 
-Links are written in one form and resolved for each output: `next/link` adds the base path and the trailing slash in the
-Storefront, and the skills generator turns the same routes into references or Storefront URLs.
+Every internal URL is written from the root, and the base path the Storefront is deployed under (`/v4`, `/pr-4777`, …)
+is added in one place, never by a `<base>` element: `next/link` adds it and the trailing slash to routes, `withBasePath`
+to files, and the skills generator turns the same routes into references or Storefront URLs. Each deployment is built
+for its own base path, so all of it resolves at build time.
 
 | Link to       | Write                                                    | Notes                                                                                               |
 | ------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -121,10 +123,14 @@ Storefront, and the skills generator turns the same routes into references or St
 
 - Use Markdown links in MDX, and `DocsLink` in JSX and TSX, for internal and external links alike. `next/link` is off
   limits: Biome rejects importing it in TSX, and the link test in MDX. Elements that render their own `<a>` (`PLink`,
-  `PLinkPure`, `PLinkTile`, `<a>`) skip the base path; for a route, wrap a `DocsLink` in them, or give them a relative
-  path with a trailing slash where they can't take one: `components/introduction/`.
-- `DocsLink` also takes an anchor on the current page (`#do`) and adds the current path to it: a bare `#do` resolves
-  against the `<base>` of the root layout, which leads to the home page.
+  `PLinkPure`, `PLinkTile`, `<a>`) skip the base path; for a route, wrap a `DocsLink` in them, or pass
+  `getRouteHref('/components/introduction')` where they can't take one.
+- In TSX, everything else `next/link` doesn't render gets the base path from `withBasePath`: images, `iconSource`s,
+  downloads, files. `next/image` doesn't add it to a string `src` either. An absolute URL, such as `og:image`, comes
+  from `getStorefrontUrl`.
+- The live examples write their media as an app does, `assets/lights.jpg`, and show that code. Their previews resolve it
+  below the base path themselves (`resolveExampleAsset` of `@porsche-design-system/story-generator/assets`, with the
+  base path `next.config.ts` inlines as `STOREFRONT_BASE_PATH`).
 - `DocsRoute` in `src/sitemap.ts` is the type of every route; a link to a page that doesn't exist fails the typecheck in
   TSX. A category or a page with tabs leads to its first entry (`getLandingPath()`), and its `page.tsx` redirects there.
 - MDX isn't typechecked, so `tests/unit/specs/links.spec.ts` checks every link and image in it: routes, trailing
