@@ -26,7 +26,7 @@ src/
 │   └── harnessPageConsole.ts   # messages the components-js harness pages log on purpose
 ├── vitest.ts                   # `./vitest`: vitestConfig, the base every Vitest config merges
 └── vitestConsoleGuard.ts       # `./vitest-console-guard`: the setup file vitestConfig adds
-tests/unit/                     # the specs of assertDefined, normalizeCssNamespace, testCoverage, consoleGuard and externalRequests, the Vitest base config and its console guard
+tests/unit/                     # the specs of assertDefined, normalizeCssNamespace, testCoverage, validateCssWithW3C, consoleGuard and externalRequests, the Vitest base config and its console guard
 biome-plugins/                  # the lint rules that require this package's Playwright test and vitestConfig
 ```
 
@@ -185,6 +185,16 @@ fails on a request to that origin.
   `route.continue()` sends them straight to the network.
 - **`browser.newContext()` bypasses all three fixtures.** They are attached to the test's `context`, so a context a spec
   creates itself is not routed, not guarded and keeps its motion.
+
+## W3C CSS validator
+
+`validateCssWithW3C` sends CSS to the public validator at `jigsaw.w3.org`, which limits the requests of an address. CI
+runners share theirs with others, so the validator sometimes answers HTTP 429, and the helper then rejects with a
+`W3CRateLimitError`.
+
+**A spec skips its test on a `W3CRateLimitError` and fails on every other error**, as the `w3c-validation.spec.ts` of
+`stylesheets` and `tailwindcss` do. The note of the skip names the file that was not validated. Invalid CSS that comes
+in while the validator refuses requests therefore fails a later run, not the one that introduced it.
 
 ## `normalizeCssNamespace` ships in a published bundle
 
