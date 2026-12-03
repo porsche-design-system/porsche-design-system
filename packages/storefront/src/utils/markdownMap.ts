@@ -37,3 +37,25 @@ export const markdownLinks =
     const file = markdownFile(target, source.framework);
     return hash && file === markdownFile(source.page, source.framework) ? hash : `${baseUrl}/${file}${hash}`;
   };
+
+/**
+ * The line of a sitemap page in `llms.txt`: its name, linking its first tab, its description and the keys of its tabs,
+ * which are their paths. A tab or page that differs per framework is marked, so an agent knows where
+ * `<route>.<framework>.md` exists.
+ *
+ * @example
+ * - [Select](…/components/select/configurator.md): … Tabs: `configurator` (per framework), `usage`, `api`.
+ */
+export const llmsTxtEntry = (baseUrl: string, title: string, sitemapRoute: string, pages: readonly Page[]): string => {
+  const [first] = pages;
+  const perFramework = (page: Page): string => (page.kind === 'switchable' ? ' (per framework)' : '');
+  const notes = [
+    first.metadata.description,
+    first.place.tab
+      ? `Tabs: ${pages.map((tab) => `\`${tab.route.slice(sitemapRoute.length + 1)}\`${perFramework(tab)}`).join(', ')}.`
+      : first.kind === 'switchable'
+        ? 'Per framework.'
+        : undefined,
+  ].filter(Boolean);
+  return `- [${title}](${baseUrl}/${markdownFile(first)})${notes.length > 0 ? `: ${notes.join(' ')}` : ''}`;
+};
