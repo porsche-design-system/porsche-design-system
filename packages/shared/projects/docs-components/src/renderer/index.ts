@@ -1,9 +1,9 @@
-import type { MarkdownOptions } from './define';
-import { importMdx, renderMdxModule } from './mdx';
-import { serializeMarkdown } from './render';
+/**
+ * The API of the Markdown build: collecting pages, resolving their links per output and writing them. Components are
+ * defined within this package (`renderer/define.ts`), next to their contracts.
+ */
 
 export type { MarkdownComponent, MarkdownContext, MarkdownOptions, MarkdownRenderer } from './define';
-export { declareMarkdownComponent, defineMarkdownComponent } from './define';
 export type { Frontmatter } from './frontmatter';
 export { frontmatter } from './frontmatter';
 export type { PageMetadata } from './mdx';
@@ -22,8 +22,3 @@ export type {
   SiteOptions,
 } from './pages';
 export { collectPages, createSite, findPages, pageTitle, pageToMarkdown } from './pages';
-export { renderToMarkdown, renderToMdast, serializeMarkdown } from './render';
-
-/** Imports an MDX file and renders it to Markdown for one framework, leaving its links as they are. */
-export const renderMdxFileToMarkdown = async (file: string, options: MarkdownOptions): Promise<string> =>
-  serializeMarkdown(renderMdxModule(file, await importMdx(file), options));
