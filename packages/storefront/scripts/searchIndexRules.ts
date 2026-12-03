@@ -26,6 +26,7 @@ export type RuleReport = { matches: number; samples: string[]; error?: string };
 export const searchIndexRules: Rule[] = [
   { enabled: true, selector: '#main-content', action: 'body' },
   { enabled: true, selector: '.playground', action: 'ignore' },
+  { enabled: true, selector: 'p-heading > p-link-pure[title="Link to this heading"]', action: 'ignore' },
   { enabled: true, selector: 'p-heading[id]', action: 'section' },
   { enabled: true, selector: 'p-heading', action: 'weight' },
   { enabled: true, selector: '#main-heading', action: 'field', key: 'title' },
