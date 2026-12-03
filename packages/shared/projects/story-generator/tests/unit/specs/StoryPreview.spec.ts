@@ -3,7 +3,7 @@ import { INTERNAL_TAG_NAMES, TAG_NAMES } from '@porsche-design-system/shared';
 import { pascalCase } from 'change-case';
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import type { HTMLTagOrComponent, Story } from '../../../src';
 import { StoryPreview } from '../../../src/react';
 
@@ -46,24 +46,49 @@ describe('StoryPreview', () => {
     expect(markup).toContain('is open</div>');
   });
 
-  it('should render images lazily, with their media below the base path of the Storefront', () => {
-    const imageStory: Story<HTMLTagOrComponent> = {
+  const imageStory: Story<HTMLTagOrComponent> = {
+    generator: () => [
+      {
+        tag: 'img',
+        properties: {
+          src: 'assets/lights.jpg',
+          srcSet: 'assets/lights.jpg 1x, assets/lights@2x.jpg 2x',
+          alt: 'Example from assets/lights.jpg',
+        },
+      },
+    ],
+  };
+
+  it('should render images lazily, with the URLs the story writes', () => {
+    expect(render(createElement(StoryPreview, { story: imageStory }))).toBe(
+      '<img loading="lazy" src="assets/lights.jpg" srcSet="assets/lights.jpg 1x, assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
+    );
+  });
+
+  it('should resolve the relative URLs of a story against baseUrl, each candidate of a srcSet included', () => {
+    expect(render(createElement(StoryPreview, { story: imageStory, baseUrl: '/pr-4777/' }))).toBe(
+      '<img loading="lazy" src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights.jpg 1x, /pr-4777/assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
+    );
+  });
+
+  it('should leave URLs that are not relative as they are, also in nested elements', () => {
+    const linkStory: Story<HTMLTagOrComponent> = {
       generator: () => [
         {
-          tag: 'img',
-          properties: {
-            src: 'assets/lights.jpg',
-            srcSet: 'assets/lights@2x.jpg 2x',
-            alt: 'Example from assets/lights.jpg',
-          },
+          tag: 'nav',
+          children: [
+            { tag: 'a', properties: { href: 'https://porsche.com' }, children: ['Absolute'] },
+            { tag: 'a', properties: { href: '/components/button' }, children: ['From the root'] },
+            { tag: 'a', properties: { href: '#top' }, children: ['Anchor'] },
+            { tag: 'a', properties: { href: 'assets/download.pdf' }, children: ['Relative'] },
+          ],
         },
       ],
     };
 
-    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', 'pr-4777');
-    expect(render(createElement(StoryPreview, { story: imageStory }))).toBe(
-      '<img loading="lazy" src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
+    expect(render(createElement(StoryPreview, { story: linkStory, baseUrl: '/' }))).toBe(
+      '<nav><a href="https://porsche.com">Absolute</a><a href="/components/button">From the root</a>' +
+        '<a href="#top">Anchor</a><a href="/assets/download.pdf">Relative</a></nav>'
     );
-    vi.unstubAllEnvs();
   });
 });

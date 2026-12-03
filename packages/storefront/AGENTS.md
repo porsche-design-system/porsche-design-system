@@ -133,10 +133,12 @@ for its own base path, so all of it resolves at build time.
 - Link previews need absolute URLs. The root layout sets `metadataBase` to `getStorefrontUrl()`, the origin with the
   base path, so URLs in `metadata`, such as the image of `openGraph`, are written from the root as well.
 - The base path is the slug of the deployment, which the workflows pass as `NEXT_PUBLIC_BASE_PATH`; `getBasePath()`
-  returns it, in the sources and in the scripts.
-- The live examples write their media as an app does, `assets/lights.jpg`, and show that code. Their previews resolve it
-  below the base path themselves (`resolveExampleAsset` of `@porsche-design-system/story-generator/assets`, which reads
-  `NEXT_PUBLIC_BASE_PATH` too).
+  returns it, in the sources and in the scripts. No other package reads it.
+- The live examples write their media as an app does, `assets/lights.jpg`, and show that code. The Storefront adds the
+  base path to their previews: a story is rendered with `<StoryPreview baseUrl={withBasePath('/')}>`, which resolves its
+  relative URLs as `<base>` would; the previews of the framework examples are generated code with their media from the
+  root (`/assets/718.png`), into which the rule of `next.config.ts` inserts the base path when it compiles them
+  (`scripts/previewAssetsLoader.js`).
 - `DocsRoute` in `src/sitemap.ts` is the type of every route; a link to a page that doesn't exist fails the typecheck in
   TSX. A category or a page with tabs leads to its first entry (`getLandingPath()`), and its `page.tsx` redirects there.
 - MDX isn't typechecked, so `tests/unit/specs/links.spec.ts` checks every link and image in it: routes, trailing

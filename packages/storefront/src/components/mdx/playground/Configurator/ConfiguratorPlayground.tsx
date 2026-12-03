@@ -13,6 +13,7 @@ import { StoryPreview } from '@porsche-design-system/story-generator/react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
 import { useStorefrontFramework } from '@/hooks/useStorefrontFramework';
+import { withBasePath } from '@/utils/getBasePath';
 import { Playground } from '../Playground';
 import { ConfiguratorControls } from './ConfiguratorControls';
 import type { ConfiguratorMode } from './ConfigureBehavior';
@@ -67,7 +68,12 @@ export const ConfiguratorPlayground = <T extends HTMLTagOrComponent>({
   return (
     <>
       <Playground frameworkMarkup={exampleMarkup} onOpenInStackblitz={() => onOpenInStackblitz()}>
-        <StoryPreview story={activeStory} state={exampleState} onStateChange={setExampleState} />
+        <StoryPreview
+          story={activeStory}
+          state={exampleState}
+          onStateChange={setExampleState}
+          baseUrl={withBasePath('/')}
+        />
       </Playground>
       <ConfiguratorControls
         tagName={tagName as ConfiguratorTagNames}

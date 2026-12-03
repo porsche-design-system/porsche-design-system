@@ -3,8 +3,7 @@
  * for a build at the root, as in local development.
  *
  * It is the slug of the deployment, which the workflows resolve once and pass as `NEXT_PUBLIC_BASE_PATH`. Next inlines
- * that expression into the client bundles too, so the live examples read the same variable
- * (`@porsche-design-system/story-generator/assets`).
+ * that expression into the client bundles too.
  */
 export const getBasePath = (): string => process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 

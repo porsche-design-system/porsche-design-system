@@ -22,7 +22,7 @@ type PublicFile = { file: string; line: number; path: string; node: ts.Node };
 
 /**
  * The sources of the Storefront, without their tests and without its stories: those write their media as an app does,
- * `assets/lights.jpg`, which the preview resolves (`resolveExampleAsset`).
+ * `assets/lights.jpg`, which `StoryPreview` resolves against its `baseUrl`.
  */
 const sourceFiles = fs
   .readdirSync(srcDir, { recursive: true, encoding: 'utf8' })
