@@ -10,7 +10,7 @@ import {
 } from '@porsche-design-system/docs-components/markdown';
 import { FRAMEWORKS, type Framework, frameworkNameMap } from '@porsche-design-system/shared/models';
 import { getHeadingAnchorId } from '../src/links';
-import { htmlLink, markdownFile, markdownLinks } from '../src/utils/markdownMap';
+import { htmlLink, llmsTxtEntry, markdownFile, markdownLinks } from '../src/utils/markdownMap';
 import { BUILT_FILES, getPublicFiles, getStorefrontPages } from '../src/utils/markdownPages';
 import { localPorscheDesignSystemVersion } from '../src/utils/porscheDesignSystemVersion';
 import { getStorefrontUrl } from '../src/utils/storefrontUrl';
@@ -80,7 +80,8 @@ const paths = (example: Page): string[] => [
   '',
   `- \`<route>.md\`: a page, or one of its tabs as \`<page>/<tab>.md\`, e.g. ${url(markdownFile(example))} for ` +
     `${htmlLink(baseUrl, example.route)}.`,
-  `- \`<route>.<framework>.md\`: a page that differs per framework, for ${FRAMEWORKS.map((framework) => `\`${framework}\``).join(', ')}; its \`<route>.md\` lists them.`,
+  `- \`<route>.<framework>.md\`: a page or tab marked *per framework* below, which differs per framework, for ` +
+    `${FRAMEWORKS.map((framework) => `\`${framework}\``).join(', ')}; its \`<route>.md\` lists them.`,
   '',
   'Every file starts with YAML frontmatter: its `title` and `description`, the `url` of its HTML page, the `version` of ' +
     'the Porsche Design System it describes and, for a page written for one framework, its `framework`. Pages with ' +
@@ -162,16 +163,12 @@ const buildMarkdown = async (): Promise<void> => {
     }
   }
 
-  /** One entry per sitemap page: its first tab, named after the page, and the keys of its tabs, which are their paths. */
+  /** One entry per sitemap page, in sitemap order. */
   const sections = new Map<string, { description?: string; entries: string[] }>();
-  for (const [route, [first, ...rest]] of tabsBySitemapPage) {
-    const { category, sitemapPage } = first.place;
-    const tabs = first.place.tab
-      ? ` Tabs: ${[first, ...rest].map((tab) => `\`${tab.route.slice(route.length + 1)}\``).join(', ')}.`
-      : '';
-    const description = first.metadata.description ? `: ${first.metadata.description}${tabs}` : tabs && `:${tabs}`;
+  for (const [route, tabs] of tabsBySitemapPage) {
+    const { category, sitemapPage } = tabs[0].place;
     const section = sections.get(category.title) ?? { description: category.description, entries: [] };
-    section.entries.push(`- ${link(sitemapPage.title, markdownFile(first))}${description}`);
+    section.entries.push(llmsTxtEntry(baseUrl, sitemapPage.title, route, tabs));
     sections.set(category.title, section);
   }
 

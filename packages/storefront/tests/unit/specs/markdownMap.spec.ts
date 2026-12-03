@@ -1,6 +1,6 @@
 import type { Page } from '@porsche-design-system/docs-components/markdown';
 import { describe, expect, it } from 'vitest';
-import { htmlLink, markdownFile, markdownLinks } from '@/utils/markdownMap';
+import { htmlLink, llmsTxtEntry, markdownFile, markdownLinks } from '@/utils/markdownMap';
 
 const page = (route: string, kind: Page['kind']): Page => ({
   route,
@@ -74,5 +74,37 @@ describe('htmlLink', () => {
   it('links the HTML page of a route below the base path', () => {
     expect(htmlLink('/pr-4777', 'partials/introduction')).toBe('/pr-4777/partials/introduction/');
     expect(htmlLink('', '')).toBe('/');
+  });
+});
+
+describe('llmsTxtEntry', () => {
+  const base = 'https://designsystem.porsche.com/v4';
+  const withTab = (route: string, kind: Page['kind'], tab: string, description?: string): Page => ({
+    ...page(route, kind),
+    metadata: { description },
+    place: { ...page(route, kind).place, tab },
+  });
+
+  it('links the first tab and names the tabs, marking those that differ per framework', () => {
+    const tabs = [
+      withTab('components/button/configurator', 'switchable', 'Configurator', 'Explore the Button component.'),
+      withTab('components/button/usage', 'independent', 'Usage'),
+    ];
+
+    expect(llmsTxtEntry(base, 'Button', 'components/button', tabs)).toBe(
+      `- [Button](${base}/components/button/configurator.md): Explore the Button component. ` +
+        'Tabs: `configurator` (per framework), `usage`.'
+    );
+  });
+
+  it('marks a page without tabs that differs per framework', () => {
+    const changelog = { ...page('news/changelog', 'switchable'), metadata: { description: 'Every release.' } };
+
+    expect(llmsTxtEntry(base, 'Changelog', 'news/changelog', [changelog])).toBe(
+      `- [Changelog](${base}/news/changelog.md): Every release. Per framework.`
+    );
+    expect(llmsTxtEntry(base, 'Changelog', 'news/changelog', [{ ...changelog, kind: 'independent' }])).toBe(
+      `- [Changelog](${base}/news/changelog.md): Every release.`
+    );
   });
 });
