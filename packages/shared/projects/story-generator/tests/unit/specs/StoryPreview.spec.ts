@@ -59,15 +59,17 @@ describe('StoryPreview', () => {
     ],
   };
 
-  it('should render images lazily, with the URLs the story writes', () => {
+  it('should render an image as the story writes it, which React preloads', () => {
     expect(render(createElement(StoryPreview, { story: imageStory }))).toBe(
-      '<img loading="lazy" src="assets/lights.jpg" srcSet="assets/lights.jpg 1x, assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
+      '<link rel="preload" as="image" imageSrcSet="assets/lights.jpg 1x, assets/lights@2x.jpg 2x"/>' +
+        '<img src="assets/lights.jpg" srcSet="assets/lights.jpg 1x, assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
     );
   });
 
-  it('should resolve the relative URLs of a story against baseUrl, each candidate of a srcSet included', () => {
+  it('should resolve the relative URLs of a story against baseUrl, each candidate of a srcSet and the preload included', () => {
     expect(render(createElement(StoryPreview, { story: imageStory, baseUrl: '/pr-4777/' }))).toBe(
-      '<img loading="lazy" src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights.jpg 1x, /pr-4777/assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
+      '<link rel="preload" as="image" imageSrcSet="/pr-4777/assets/lights.jpg 1x, /pr-4777/assets/lights@2x.jpg 2x"/>' +
+        '<img src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights.jpg 1x, /pr-4777/assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
     );
   });
 

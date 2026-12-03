@@ -72,15 +72,13 @@ const renderElement = (
             URL_PROPERTIES.has(name) && typeof value === 'string' ? resolveUrlProperty(name, value, baseUrl) : value,
           ])
         );
-  // A page shows many stories, so their images load once they are scrolled into view instead of being preloaded.
-  const previewProperties = tag === 'img' ? { loading: 'lazy', ...resolvedProperties } : resolvedProperties;
   const eventHandlers = Object.fromEntries(
     Object.entries(events).map(([eventName, eventConfig]) => [eventName, createEventHandler(eventConfig, setState)])
   );
 
   return createElement(
     tag.startsWith('p-') ? getComponent(tag) : tag,
-    { key, ...previewProperties, ...eventHandlers },
+    { key, ...resolvedProperties, ...eventHandlers },
     ...children.map((child, index) => renderElement(child, index, setState, baseUrl))
   );
 };
