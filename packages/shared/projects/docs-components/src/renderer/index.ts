@@ -7,8 +7,6 @@ export type { MarkdownComponent, MarkdownContext, MarkdownOptions, MarkdownRende
 export type { Frontmatter } from './frontmatter';
 export { frontmatter } from './frontmatter';
 export type { PageMetadata } from './mdx';
-export type { Location, OutputMap } from './outputs';
-export { htmlLink, mapLinks } from './outputs';
 export type {
   LinkResolver,
   LinkSource,
@@ -17,8 +15,7 @@ export type {
   PageKind,
   PagePlace,
   PageSource,
-  RouteSource,
   Site,
   SiteOptions,
 } from './pages';
-export { collectPages, createSite, findPages, pageTitle, pageToMarkdown } from './pages';
+export { collectPages, createSite, pageTitle, pageToMarkdown } from './pages';

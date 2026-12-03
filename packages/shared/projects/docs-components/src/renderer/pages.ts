@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { FRAMEWORKS, type Framework, isFramework } from '@porsche-design-system/shared/models';
 import { slug } from 'github-slugger';
 import type { Nodes, Root } from 'mdast';
@@ -9,13 +7,10 @@ import { importMdx, type PageMetadata, renderMdxModule } from './mdx';
 import { serializeMarkdown } from './render';
 
 /**
- * Collects pages into a manifest and turns them into Markdown for a destination. Rendering keeps the Storefront's
- * routes in every link; they are resolved here, once every page is known, because where a link points depends on its
- * target: whether it has Markdown, and whether that differs per framework.
+ * Collects pages and turns them into Markdown for a destination. Rendering keeps the Storefront's routes in every link;
+ * they are checked here, once every page is known, and rewritten by the destination's resolver, because where a link
+ * points depends on its target: whether it has Markdown, and whether that differs per framework.
  */
-
-/** A route of the Storefront without slashes (`developing/react/getting-started`) and the file it is rendered from. */
-export type RouteSource = { route: string; file: string };
 
 /**
  * Where a page sits in the Storefront's tree (`src/sitemap.ts`), which every output derives its structure from.
@@ -30,10 +25,10 @@ export type PagePlace = {
 };
 
 /**
- * A page written as Markdown: its route, its source file, its place in the tree and, for a page written for one
- * framework, that framework (`framework` on its sitemap page).
+ * A page written as Markdown: its route without slashes (`developing/react/getting-started`), its source file, its
+ * place in the tree and, for a page written for one framework, that framework (`framework` on its sitemap page).
  */
-export type PageSource = RouteSource & { place: PagePlace; framework?: Framework };
+export type PageSource = { route: string; file: string; place: PagePlace; framework?: Framework };
 
 /**
  * - `specific`: written for one framework, which its source names.
@@ -80,47 +75,17 @@ export type LinkSource = { page: Page; framework?: Framework };
 
 export type LinkResolver = (target: LinkTarget, source: LinkSource) => string;
 
-const PAGE_FILE = /^page\.(mdx|tsx|ts|jsx|js)$/;
-const ROUTE_GROUP = /^\(.*\)$/;
-const DYNAMIC_SEGMENT = /^\[.+\]$/;
-
-/**
- * Every page of a Next.js app directory. Route groups like `(main)` are not part of the route, so
- * `app/(main)/developing/react/getting-started/page.mdx` is `developing/react/getting-started`.
- */
-export const findPages = (appDir: string): RouteSource[] =>
-  fs
-    .readdirSync(appDir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && PAGE_FILE.test(entry.name))
-    .map((entry) => ({
-      route: path
-        .relative(appDir, entry.parentPath)
-        .split(path.sep)
-        .filter((segment) => segment && !ROUTE_GROUP.test(segment))
-        .join('/'),
-      file: path.join(entry.parentPath, entry.name),
-    }))
-    .sort((a, b) => a.route.localeCompare(b.route));
-
-/** A site from every route of the app and the pages collected for Markdown. Dynamic segments match any segment. */
+/** A site from every route that can be linked and the pages collected for Markdown. */
 export const createSite = (
   routes: readonly string[],
   pages: readonly Page[],
   { files = [], headingAnchor = slug }: SiteOptions = {}
 ): Site => {
+  const routeSet: ReadonlySet<string> = new Set(routes);
   const fileSet: ReadonlySet<string> = new Set(files);
-  const staticRoutes = new Set(routes.filter((route) => !route.split('/').some((s) => DYNAMIC_SEGMENT.test(s))));
-  const dynamicRoutes = routes
-    .filter((route) => !staticRoutes.has(route))
-    .map((route) => route.split('/').map((segment) => (DYNAMIC_SEGMENT.test(segment) ? null : segment)));
 
   return {
-    hasRoute: (route) =>
-      staticRoutes.has(route) ||
-      dynamicRoutes.some((pattern) => {
-        const segments = route.split('/');
-        return segments.length === pattern.length && pattern.every((s, i) => s === null || s === segments[i]);
-      }),
+    hasRoute: (route) => routeSet.has(route),
     hasFile: (path) => fileSet.has(path),
     pages: new Map(pages.map((page) => [page.route, page])),
     anchorsOf: (page) => {
