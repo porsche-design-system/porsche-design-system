@@ -1,13 +1,10 @@
 analyzer:
   skip_excluded: true
   enabled_package_managers: [NPM]
-  package_managers:
-    NPM:
-      options:
-        # Required to match the `legacy-peer-deps=true` setting in `.npmrc`;
-        # without it, ORT surfaces transitive peer-dependency mismatches that
-        # npm itself ignores during install.
-        legacyPeerDeps: "true"
+  # Do not set the NPM option `legacyPeerDeps`. `.npmrc` resolves peer dependencies
+  # strictly, and ORT passes the option to `npm ci` only, not to the `npm list` it
+  # runs afterwards. `npm ci` then skips packages that are installed solely as a
+  # peer of an optional package, and `npm list` reports them as `missing: …`.
 
 excludes:
   # -----------------------------
@@ -75,12 +72,8 @@ excludes:
 # -----------------------------
 # Issue resolutions
 # -----------------------------
-# `analyzer.package_managers.NPM.options.legacyPeerDeps: "true"` only controls how
-# ORT installs the dependency tree (equivalent to `npm install --legacy-peer-deps`).
-# After install, ORT still runs an `npm list`-style validation whose output surfaces
-# peer-dependency mismatches as ERROR issues. Those cannot be silenced via the
-# analyzer option, so we resolve them here — matching what npm itself ignores at
-# install time thanks to `legacy-peer-deps=true` in `.npmrc`.
+# After `npm ci`, ORT runs `npm list` and turns every problem it prints into an
+# ERROR issue. No analyzer option silences those, so we resolve them here.
 #
 # The `invalid: …` markers are, by design, the byproduct of the intentional
 # security `overrides` in the root `package.json` (e.g. `koa`, `@tootallnate/once`,
