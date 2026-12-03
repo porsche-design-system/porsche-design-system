@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { STOREFRONT_ORIGIN as ORIGIN } from './storefrontUrl';
+import { STOREFRONT_ORIGIN as ORIGIN } from '../src/utils/storefrontUrl';
 
 /**
  * Checks that every reference in the exported HTML of the Storefront resolves to a file of the export, the way a browser

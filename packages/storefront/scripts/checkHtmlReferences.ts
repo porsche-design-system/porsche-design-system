@@ -1,10 +1,10 @@
 import path from 'node:path';
 import { getBasePath } from '../src/utils/getBasePath';
-import { findBrokenReferences } from '../src/utils/htmlReferences';
+import { findBrokenReferences } from './htmlReferences';
 
 /**
  * Fails the build for a reference in the exported HTML that doesn't resolve to a file of the export below this build's
- * base path (`src/utils/htmlReferences.ts`). Runs after `next build`, whose export it reads; CI builds the production
+ * base path (`htmlReferences.ts`). Runs after `next build`, whose export it reads; CI builds the production
  * Storefront with the slug it deploys it under, which is where a missing base path shows.
  */
 
