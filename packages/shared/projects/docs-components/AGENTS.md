@@ -21,8 +21,7 @@ src/
     ├── define.ts          # defineMarkdownComponent, the render context
     ├── render.ts          # element tree → hast → mdast → Markdown
     ├── mdx.ts             # imports and renders one MDX file
-    ├── pages.ts           # the page manifest, page kinds, link resolution and the link check
-    ├── outputs.ts         # output maps (OutputMap, mapLinks)
+    ├── pages.ts           # collects pages and their kinds, checks their links, rewrites them with the output's resolver
     ├── hooks.mjs          # Node hook that compiles .mdx against the Markdown runtime
     └── register.mjs       # registers the hook, after tsx
 ```

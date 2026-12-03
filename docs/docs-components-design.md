@@ -48,11 +48,11 @@ lossy path for the Storefront now and for the skills later.
                                                                                      Skills (their own pull request)
 ```
 
-| Package                                     | Holds                                                                                                                                                                                                                  |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shared/projects/docs-components` (private) | The Markdown JSX runtime, the renderer, the Node hook, the page manifest, output maps and link resolution; per component its contract and Markdown implementation. No React, no wrapper, no Next, no Storefront logic. |
-| `storefront`                                | The React implementations (`src/components/mdx/`), the alias that wires them in, the sitemap, the Markdown build (`build:markdown`).                                                                                   |
-| `examples`                                  | The example descriptions (`example.mdx`), which import their components from `docs-components`, and the data-only example modules.                                                                                     |
+| Package                                     | Holds                                                                                                                                                                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `shared/projects/docs-components` (private) | The Markdown JSX runtime, the renderer, the Node hook, collecting pages, the link check and the frontmatter; per component its contract and Markdown implementation. No React, no wrapper, no Next, no Storefront logic. |
+| `storefront`                                | The React implementations (`src/components/mdx/`), the alias that wires them in, the sitemap, the Markdown build (`build:markdown`).                                                                                     |
+| `examples`                                  | The example descriptions (`example.mdx`), which import their components from `docs-components`, and the data-only example modules.                                                                                       |
 
 **Why `shared/projects`:** examples, the Storefront and later the skills import the package. Under `storefront/` it
 would make examples depend on the last package of the build order, and the Storefront already depends on the skills.
@@ -207,10 +207,10 @@ dist/
   build is deployed under (`https://designsystem.porsche.com/v4/…`). An agent that gets the text without its URL,
   through a fetch tool or pasted, can still follow it. Each build is deployed under exactly one slug, which is baked in.
 - **The same files in the skills:** a knowledge skill holds the same files, limited to its framework. One render serves
-  both; only the links differ, resolved through each output's map: absolute URLs on the web, relative paths in a skill,
+  both; only the links differ, rewritten by each output's resolver: absolute URLs on the web, relative paths in a skill,
   which works offline and at the installed version. Its layout is decided in the skills' pull request, with agent evals
   comparing it with today's skill, which keeps each example in a file of its own. Should they show that separate example
-  files matter, the output map can place examples in files of their own without changing a page.
+  files matter, the build can place examples in files of their own without changing a page.
 - **Not written:** the home page and the pages that only redirect. `llms.txt` is the entry point for agents.
 - **Served** as `text/markdown; charset=utf-8` and `text/plain; charset=utf-8` (`.github/actions/s3-deploy`), because
   the pages contain non-ASCII characters.
@@ -228,6 +228,10 @@ Authors write one form per kind of target. Each output resolves it once every pa
 
 - **Routes are the identity.** They come from the sitemap; TSX types them with `DocsHref`. A typed link object
   (`components.select.api`) would resolve the same way, but turn the Markdown links of MDX into JSX.
+- **The Markdown's `DocsLink`** is one function in the Storefront, `markdownLinks`, over the sitemap and the rendered
+  pages: a page with Markdown is linked at its `.md`, or at its variant for the framework being written where it differs
+  per framework; a route that only redirects where it leads (`getLandingPath`); anything else at its HTML page. The
+  valid routes are the sitemap's.
 - **Files** used to be written relative (`assets/x.png`) and resolved through the `<base>` of the root layout, which
   React 19's image preloads, emitted before `<base>`, don't respect. Root-relative paths work without it.
 - **One link check, on the output:** the Markdown build fails for a link to a route that doesn't exist, an anchor that
@@ -296,7 +300,7 @@ its own.
 | Page files           | None: `llms.txt` names the tabs, each tab has a table of contents      | **A page index** at the route of a page with tabs, listing its tabs with descriptions and sections: a third fetch on the way to a tab, 122 more files, and a file for a route that only redirects. **The page with all its tabs:** one read, but 20–50 KB for many component pages, which fetch tools truncate or summarize.                                                                                                                               |
 | Examples             | Inline in the tab or page that shows them, as in HTML                  | **One file per example, pattern and template, indexed by its tab,** like today's skill: smaller files, but a second structure next to the sitemap, files without an HTML page, slugs, anchors and a shared setup to generate, about 1,600 files instead of 1,000. Measured, only three pattern and template pages exceed 50,000 characters. **Rendered separately from the examples catalogue:** the drift between pages and Markdown this design removes. |
 | Frontmatter          | `title`, `description`, `url`, `version`, `framework`                  | **Also `kind` and `components`:** only useful to filter example files, which there are none of. **None:** an agent couldn't tell the version or the canonical page of a file it got without its URL.                                                                                                                                                                                                                                                       |
-| Links per output     | One render, links resolved per output map                              | **Relative links everywhere:** byte-identical files on the web and in the skills, but agents resolve `../` less reliably, and pasted text loses its base.                                                                                                                                                                                                                                                                                                  |
+| Links per output     | One render, links rewritten by each output's resolver                  | **Relative links everywhere:** byte-identical files on the web and in the skills, but agents resolve `../` less reliably, and pasted text loses its base.                                                                                                                                                                                                                                                                                                  |
 | `llms.txt`           | Sitemap pages, each linking its first tab and naming its tabs          | **Every tab linked:** about 80 KB, above the size budget; with every variant about 200 KB. **The tabs named once per category:** shorter, but wrong wherever a page's tabs differ, as in Developing and Must Know. **One `llms.txt` per category:** not part of the convention.                                                                                                                                                                            |
 | Links in MDX         | Storefront routes as Markdown links                                    | **A typed link object:** resolves the same way, but every internal link becomes JSX.                                                                                                                                                                                                                                                                                                                                                                       |
 

@@ -1,6 +1,6 @@
 import type { Page } from '@porsche-design-system/docs-components/markdown';
 import { describe, expect, it } from 'vitest';
-import { markdownLinks } from '@/utils/markdownMap';
+import { htmlLink, markdownFile, markdownLinks } from '@/utils/markdownMap';
 
 const page = (route: string, kind: Page['kind']): Page => ({
   route,
@@ -48,5 +48,31 @@ describe('markdownLinks', () => {
     expect(resolve({ kind: 'file', route: 'assets/pds-architecture.png', hash: '' }, source)).toBe(
       'https://designsystem.porsche.com/v4/assets/pds-architecture.png'
     );
+  });
+
+  it('links the variant of a page that differs per framework from a page written for one framework', () => {
+    const gettingStarted = page('developing/react/getting-started', 'specific');
+
+    expect(
+      resolve(
+        { kind: 'page', route: CONFIGURATOR.route, hash: '#slots', page: CONFIGURATOR },
+        { page: gettingStarted, framework: 'react' }
+      )
+    ).toBe('https://designsystem.porsche.com/v4/components/button/configurator.react.md#slots');
+  });
+});
+
+describe('markdownFile', () => {
+  it('places a page at its route, and its variant for a framework where it differs per framework', () => {
+    expect(markdownFile(USAGE, 'react')).toBe('components/button/usage.md');
+    expect(markdownFile(CONFIGURATOR)).toBe('components/button/configurator.md');
+    expect(markdownFile(CONFIGURATOR, 'vue')).toBe('components/button/configurator.vue.md');
+  });
+});
+
+describe('htmlLink', () => {
+  it('links the HTML page of a route below the base path', () => {
+    expect(htmlLink('/pr-4777', 'partials/introduction')).toBe('/pr-4777/partials/introduction/');
+    expect(htmlLink('', '')).toBe('/');
   });
 });

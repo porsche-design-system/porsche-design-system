@@ -1,15 +1,15 @@
 import path from 'node:path';
 import { FRAMEWORKS, type Framework } from '@porsche-design-system/shared/models';
-import { collectPages, createSite, htmlLink, mapLinks, type OutputMap, pageToMarkdown } from '../../../src/renderer';
+import { collectPages, createSite, type LinkResolver, type Page, pageToMarkdown } from '../../../src/renderer';
 
 /**
  * Renders one fixture page within a small site of fixtures and prints its kind, metadata and the files written for it,
- * as JSON. The other routes stand for Storefront pages without Markdown, one of them dynamic.
+ * as JSON. The other route stands for a Storefront page without Markdown.
  */
 
 const [target] = process.argv.slice(2);
 const SITE_PAGES = ['page', 'switchable', 'specific', 'links'];
-const OTHER_ROUTES = ['partials/introduction', 'components/[component]'];
+const OTHER_ROUTES = ['partials/introduction'];
 
 /** What the sitemap would name for the fixtures written for one framework. */
 const FRAMEWORK_OF: Record<string, string> = { specific: 'react', links: 'react', 'invalid-framework': 'js' };
@@ -32,21 +32,25 @@ if (!page) {
 }
 
 /** Like the Storefront's Markdown: a file per page, one per framework where the page differs. */
-const webMap: OutputMap = {
-  locate: (page, framework) => ({
-    file: page.kind === 'switchable' && framework ? `${page.route}.${framework}.md` : `${page.route}.md`,
-  }),
+const fileOf = (page: Page, framework?: string): string =>
+  page.kind === 'switchable' && framework ? `${page.route}.${framework}.md` : `${page.route}.md`;
+
+/** Like the Storefront's resolver: a page's Markdown or, without Markdown, its HTML page; a file as it is. */
+const resolve: LinkResolver = ({ kind, route, hash, page }, source) => {
+  if (kind === 'file') {
+    return `/v4/${route}`;
+  }
+  if (!page) {
+    return `/v4/${route}/${hash}`;
+  }
+  const file = fileOf(page, source.framework);
+  return hash && file === fileOf(source.page, source.framework) ? hash : `/v4/${file}${hash}`;
 };
-const resolve = mapLinks({
-  map: webMap,
-  href: (file) => `/v4/${file}`,
-  fallback: ({ kind, route, hash }) => (kind === 'file' ? `/v4/${route}` : `${htmlLink('/v4', route)}${hash}`),
-});
 
 const variants = page.kind === 'switchable' ? FRAMEWORKS : [page.kind === 'specific' ? page.frameworks[0] : undefined];
 const files = Object.fromEntries(
   variants.map((framework) => [
-    webMap.locate(page, page.kind === 'switchable' ? framework : undefined)?.file,
+    fileOf(page, page.kind === 'switchable' ? framework : undefined),
     pageToMarkdown(page, framework, site, resolve),
   ])
 );

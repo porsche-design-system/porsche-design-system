@@ -4,14 +4,13 @@ import {
   collectPages,
   createSite,
   frontmatter,
-  htmlLink,
   type Page,
   pageTitle,
   pageToMarkdown,
 } from '@porsche-design-system/docs-components/markdown';
 import { FRAMEWORKS, type Framework, frameworkNameMap } from '@porsche-design-system/shared/models';
 import { getHeadingAnchorId } from '../src/links';
-import { markdownLinks, markdownMap } from '../src/utils/markdownMap';
+import { htmlLink, markdownFile, markdownLinks } from '../src/utils/markdownMap';
 import { BUILT_FILES, getPublicFiles, getStorefrontPages } from '../src/utils/markdownPages';
 import { localPorscheDesignSystemVersion } from '../src/utils/porscheDesignSystemVersion';
 import { getStorefrontUrl } from '../src/utils/storefrontUrl';
@@ -41,14 +40,6 @@ const write = (file: string, content: string): void => {
   fs.writeFileSync(target, content);
 };
 
-const fileOf = (page: Page, framework?: Framework): string => {
-  const location = markdownMap.locate(page, framework);
-  if (!location) {
-    throw new Error(`[storefront] ${page.route} is flagged for Markdown, but the Markdown map leaves it out`);
-  }
-  return location.file;
-};
-
 const url = (file: string): string => `${baseUrl}/${file}`;
 
 const link = (title: string, file: string): string => `[${title}](${url(file)})`;
@@ -68,7 +59,7 @@ const pageMeta = (page: Page, framework?: Framework): string =>
   meta({ title: pageTitle(page), description: page.metadata.description, route: page.route, framework });
 
 const variantLinks = (page: Page): string[] =>
-  FRAMEWORKS.map((framework) => link(frameworkNameMap[framework], fileOf(page, framework)));
+  FRAMEWORKS.map((framework) => link(frameworkNameMap[framework], markdownFile(page, framework)));
 
 /** The plain `.md` of a tab with framework variants, so a guessed URL never returns code for the wrong framework. */
 const variantIndex = (page: Page): string =>
@@ -87,7 +78,7 @@ const paths = (example: Page): string[] => [
   'Each entry below links a page, or its first tab and names its tabs. The Markdown follows the routes of the HTML ' +
     'pages:',
   '',
-  `- \`<route>.md\`: a page, or one of its tabs as \`<page>/<tab>.md\`, e.g. ${url(fileOf(example))} for ` +
+  `- \`<route>.md\`: a page, or one of its tabs as \`<page>/<tab>.md\`, e.g. ${url(markdownFile(example))} for ` +
     `${htmlLink(baseUrl, example.route)}.`,
   `- \`<route>.<framework>.md\`: a page that differs per framework, for ${FRAMEWORKS.map((framework) => `\`${framework}\``).join(', ')}; its \`<route>.md\` lists them.`,
   '',
@@ -133,22 +124,25 @@ const buildMarkdown = async (): Promise<void> => {
   const resolve = markdownLinks(baseUrl, landingOf);
 
   for (const page of pages) {
-    const markdown = { href: url(fileOf(page)), title: 'Markdown' };
+    const markdown = { href: url(markdownFile(page)), title: 'Markdown' };
     if (page.kind === 'switchable') {
-      write(fileOf(page), variantIndex(page));
+      write(markdownFile(page), variantIndex(page));
       for (const framework of FRAMEWORKS) {
-        write(fileOf(page, framework), pageMeta(page, framework) + pageToMarkdown(page, framework, site, resolve));
+        write(
+          markdownFile(page, framework),
+          pageMeta(page, framework) + pageToMarkdown(page, framework, site, resolve)
+        );
       }
       addAlternateLinks(page.route, [
         markdown,
         ...FRAMEWORKS.map((framework) => ({
-          href: url(fileOf(page, framework)),
+          href: url(markdownFile(page, framework)),
           title: `Markdown for ${frameworkNameMap[framework]}`,
         })),
       ]);
     } else {
       const framework = page.kind === 'specific' ? page.frameworks[0] : undefined;
-      write(fileOf(page), pageMeta(page, framework) + pageToMarkdown(page, framework, site, resolve));
+      write(markdownFile(page), pageMeta(page, framework) + pageToMarkdown(page, framework, site, resolve));
       addAlternateLinks(page.route, [markdown]);
     }
   }
@@ -164,7 +158,7 @@ const buildMarkdown = async (): Promise<void> => {
   for (const route of tabsBySitemapPage.keys()) {
     const landing = landingOf(route);
     if (landing) {
-      addAlternateLinks(route, [{ href: url(fileOf(landing)), title: 'Markdown' }]);
+      addAlternateLinks(route, [{ href: url(markdownFile(landing)), title: 'Markdown' }]);
     }
   }
 
@@ -177,7 +171,7 @@ const buildMarkdown = async (): Promise<void> => {
       : '';
     const description = first.metadata.description ? `: ${first.metadata.description}${tabs}` : tabs && `:${tabs}`;
     const section = sections.get(category.title) ?? { description: category.description, entries: [] };
-    section.entries.push(`- ${link(sitemapPage.title, fileOf(first))}${description}`);
+    section.entries.push(`- ${link(sitemapPage.title, markdownFile(first))}${description}`);
     sections.set(category.title, section);
   }
 

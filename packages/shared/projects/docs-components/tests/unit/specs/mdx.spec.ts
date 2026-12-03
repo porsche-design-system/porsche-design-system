@@ -79,7 +79,6 @@ describe('links', () => {
         '- [Switchable](/v4/switchable.react.md#usage)',
         '- [Independent](/v4/page.md#setup)',
         '- [Without Markdown](/v4/partials/introduction/)',
-        '- [Dynamic](/v4/components/button/)',
         '- [External](https://react.dev)',
         '- [Anchor](#usage)',
         '- [File](/v4/assets/compulsory-statement.txt)',
