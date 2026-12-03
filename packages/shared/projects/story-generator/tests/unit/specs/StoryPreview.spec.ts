@@ -3,7 +3,7 @@ import { INTERNAL_TAG_NAMES, TAG_NAMES } from '@porsche-design-system/shared';
 import { pascalCase } from 'change-case';
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { HTMLTagOrComponent, Story } from '../../../src';
 import { StoryPreview } from '../../../src/react';
 
@@ -46,13 +46,17 @@ describe('StoryPreview', () => {
     expect(markup).toContain('is open</div>');
   });
 
-  it('should render images without a preload that would bypass <base href>', () => {
+  it('should render images lazily, with their media below the base path of the Storefront', () => {
     const imageStory: Story<HTMLTagOrComponent> = {
-      generator: () => [{ tag: 'img', properties: { src: 'assets/lights.jpg', srcSet: 'assets/lights@2x.jpg 2x' } }],
+      generator: () => [
+        { tag: 'img', properties: { src: 'assets/lights.jpg', srcSet: 'assets/lights@2x.jpg 2x', alt: '' } },
+      ],
     };
 
+    vi.stubEnv('STOREFRONT_BASE_PATH', 'pr-4777');
     expect(render(createElement(StoryPreview, { story: imageStory }))).toBe(
-      '<img loading="lazy" src="assets/lights.jpg" srcSet="assets/lights@2x.jpg 2x"/>'
+      '<img loading="lazy" src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights@2x.jpg 2x" alt=""/>'
     );
+    vi.unstubAllEnvs();
   });
 });

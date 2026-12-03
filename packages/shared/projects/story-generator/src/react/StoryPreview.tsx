@@ -3,6 +3,7 @@
 import * as components from '@porsche-design-system/components-react/ssr';
 import { pascalCase } from 'change-case';
 import { createElement, type Dispatch, type ElementType, type ReactNode, type SetStateAction, useState } from 'react';
+import { resolveExampleAsset } from '../assets';
 import type { ElementConfig, EventConfig, HTMLTagOrComponent } from '../element';
 import type { Story, StoryState } from '../story';
 
@@ -42,8 +43,15 @@ const renderElement = (
   if (typeof config === 'string') return config;
 
   const { tag, properties = {}, events = {}, children = [] } = config;
-  // React SSR writes an image preload above <base href>, so a relative `assets/…` would resolve against the page URL.
-  const previewProperties = tag === 'img' ? { loading: 'lazy', ...properties } : properties;
+  // The media of the story (`src`, `srcSet`, `poster`, `iconSource`, …) below the Storefront's base path.
+  const resolvedProperties = Object.fromEntries(
+    Object.entries(properties).map(([name, value]) => [
+      name,
+      typeof value === 'string' ? resolveExampleAsset(value) : value,
+    ])
+  );
+  // A page shows many stories, so their images load once they are scrolled into view instead of being preloaded.
+  const previewProperties = tag === 'img' ? { loading: 'lazy', ...resolvedProperties } : resolvedProperties;
   const eventHandlers = Object.fromEntries(
     Object.entries(events).map(([eventName, eventConfig]) => [eventName, createEventHandler(eventConfig, setState)])
   );
