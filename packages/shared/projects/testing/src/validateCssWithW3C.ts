@@ -1,5 +1,5 @@
-import https from 'node:https';
 import type { IncomingMessage } from 'node:http';
+import https from 'node:https';
 
 /**
  * Validates a CSS string against the W3C CSS Validation Service (Jigsaw)
@@ -60,6 +60,14 @@ type W3CJsonResponse = {
   };
 };
 
+/**
+ * The validator refused the request with HTTP 429. It limits the requests of an address, which CI runners share with
+ * others, so this says nothing about the CSS. A spec skips its test on it instead of failing.
+ */
+export class W3CRateLimitError extends Error {
+  override name = 'W3CRateLimitError';
+}
+
 // ---------------------------------------------------------------------------
 // Multipart form-data helpers (RFC 7578)
 //
@@ -113,11 +121,7 @@ const buildFormData = (fields: Record<string, string>): string => {
  * @param formData - The multipart/form-data encoded body string.
  * @param timeout  - Maximum time in ms before the request is aborted.
  */
-const retrieve = (
-  endpoint: string,
-  formData: string,
-  timeout: number
-): Promise<W3CJsonResponse['cssvalidation']> =>
+const retrieve = (endpoint: string, formData: string, timeout: number): Promise<W3CJsonResponse['cssvalidation']> =>
   new Promise((resolve, reject) => {
     const boundaryValue = formData.slice(2, 2 + 4 + 'CSSValidatorBoundary'.length + BOUNDARY_LENGTH);
 
@@ -134,7 +138,8 @@ const retrieve = (
       (res: IncomingMessage) => {
         if (typeof res.statusCode === 'number' && (res.statusCode < 200 || res.statusCode >= 300)) {
           res.resume();
-          reject(new Error(`W3C CSS validator returned HTTP ${res.statusCode} ${res.statusMessage ?? ''}`));
+          const message = `W3C CSS validator returned HTTP ${res.statusCode} ${res.statusMessage ?? ''}`;
+          reject(res.statusCode === 429 ? new W3CRateLimitError(message) : new Error(message));
           return;
         }
 
@@ -184,6 +189,8 @@ const normalizeMessages = (msgs?: W3CJsonError[]): W3CValidationMessage[] =>
  * Please be considerate: the W3C recommends self-hosting Jigsaw for heavy use
  * (see https://jigsaw.w3.org/css-validator/DOWNLOAD.html).
  *
+ * Rejects with a {@link W3CRateLimitError} when the service answers HTTP 429.
+ *
  * @param css     - The raw CSS string to validate.
  * @param options - Optional overrides for profile, warning level, medium, endpoint, and timeout.
  * @returns A promise resolving to the validation result with errors and warnings.
@@ -223,9 +230,5 @@ export const validateCssWithW3C = async (
  */
 export const formatW3CMessages = (messages: W3CValidationMessage[]): string =>
   messages
-    .map(
-      (m, i) =>
-        `#${i + 1}${m.line ? ` (line ${m.line})` : ''}: ${m.message}${m.context ? ` — ${m.context}` : ''}`
-    )
+    .map((m, i) => `#${i + 1}${m.line ? ` (line ${m.line})` : ''}: ${m.message}${m.context ? ` — ${m.context}` : ''}`)
     .join('\n');
-
