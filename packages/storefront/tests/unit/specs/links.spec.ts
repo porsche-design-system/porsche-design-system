@@ -96,7 +96,7 @@ describe('links in MDX', () => {
     expect(broken).toEqual([]);
   });
 
-  it('link to files in public/ with a relative path, which the <base> of the root layout resolves', () => {
+  it('link to files in public/ that exist, from the root: /assets/…', () => {
     const broken = links
       .filter((link) => {
         const parsed = parseHref(link.href);
@@ -105,6 +105,10 @@ describe('links in MDX', () => {
       .map(describeLink);
 
     expect(broken).toEqual([]);
+  });
+
+  it('write no relative paths, which the Storefront and its Markdown resolve differently', () => {
+    expect(links.filter((link) => parseHref(link.href).kind === 'relative').map(describeLink)).toEqual([]);
   });
 });
 

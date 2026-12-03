@@ -19,3 +19,13 @@ export const getBasePath = (): string => {
   }
   return '';
 };
+
+/**
+ * A path from the root, below the deployment's base path: `/assets/stackblitz-fork.png` →
+ * `/pr-4777/assets/stackblitz-fork.png`. For every URL `next/link` doesn't render: images, icons, downloads and files.
+ * Each deployment is built with its own base path, so this resolves at build time and needs no `<base>`.
+ *
+ * @param basePath the deployment's; this build's by default.
+ */
+export const withBasePath = (path: `/${string}`, basePath = getBasePath()): string =>
+  basePath ? `/${basePath}${path}` : path;

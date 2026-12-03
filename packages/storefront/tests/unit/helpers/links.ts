@@ -30,14 +30,16 @@ export const isDocsRoute = (path: string): path is DocsRoute => docsRoutes.has(p
  * - `route`: a Storefront page, root-absolute and without a trailing slash: `/components/button/usage#do`. `next/link`
  *   adds the base path and the trailing slash.
  * - `anchor`: a heading on the same page: `#do`.
- * - `file`: a file in `public/`, relative: `assets/compulsory-statement.txt`. The `<base>` of the root layout resolves it
- *   against the deployment's base path, which a root-absolute `/assets/…` would miss.
+ * - `file`: a file in `public/`, root-relative like a route, but with an extension: `/assets/compulsory-statement.txt`.
+ *   Its `path` has no leading slash. `next/link` adds the base path; other elements add it with `withBasePath`.
+ * - `relative`: anything else, which neither output resolves the same way.
  * - `external`: anything with a scheme: `https:`, `mailto:`.
  */
 export type ParsedHref =
   | { kind: 'route'; path: string; anchor?: string }
   | { kind: 'anchor'; anchor: string }
   | { kind: 'file'; path: string }
+  | { kind: 'relative'; path: string }
   | { kind: 'external' };
 
 export const parseHref = (href: string): ParsedHref => {
@@ -49,7 +51,10 @@ export const parseHref = (href: string): ParsedHref => {
   }
   if (href.startsWith('/')) {
     const [path, anchor] = href.split('#');
+    if (/\.[a-z\d]+$/i.test(path.split('?')[0])) {
+      return { kind: 'file', path: path.slice(1) };
+    }
     return anchor === undefined ? { kind: 'route', path } : { kind: 'route', path, anchor };
   }
-  return { kind: 'file', path: href };
+  return { kind: 'relative', path: href };
 };

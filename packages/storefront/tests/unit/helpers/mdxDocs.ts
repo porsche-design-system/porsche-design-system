@@ -313,13 +313,13 @@ export const getImportSources = (file: string): string[] =>
   );
 
 /**
- * The links written in an MDX file: Markdown links, `href` attributes with a string value, and `href` properties with a
- * string value in attribute expressions, e.g. `<DownloadList items={[{ href: 'assets/…', label: '…' }]} />`.
+ * The links written in an MDX file: Markdown links and images, `href` attributes with a string value, and `href` properties with a
+ * string value in attribute expressions, e.g. `<DownloadList items={[{ href: '/assets/…', label: '…' }]} />`.
  */
 export const getLinks = (file: string): MdxLink[] => {
   const links: MdxLink[] = [];
   visit(parseMdx(file).tree, (node) => {
-    if (node.type === 'link' || node.type === 'definition') {
+    if (node.type === 'link' || node.type === 'definition' || node.type === 'image') {
       links.push({ file: toRelativePath(file), line: lineOf(node), href: node.url, element: 'markdown' });
     }
     if (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') {
