@@ -3,7 +3,12 @@ name: 'OSS Review Toolkit'
 on:
   schedule:
     - cron: "0 0 1 * *" # at 00:00 on day-of-month 1
-  workflow_dispatch: # enables manual run (it won't send the ORT result to OSO Jenkins)
+  workflow_dispatch: # enables manual run (it sends the ORT result to OSO Jenkins only when `send` is set)
+    inputs:
+      send:
+        description: 'Send the result to OSO Jenkins'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -66,8 +71,8 @@ jobs:
           fi
         shell: bash
       - name: "Send"
-        # Only on scheduled runs.
-        if: github.event_name == 'schedule'
+        # On scheduled runs, and on manual runs that set `send`.
+        if: github.event_name == 'schedule' || inputs.send
         run: |
           zip \
             -j analyzer-result.zip ort/analyzer-result.yml
