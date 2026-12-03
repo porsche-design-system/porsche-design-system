@@ -8,7 +8,6 @@
   "type": "module",
   "exports": {
     "./markdown": "./src/renderer/index.ts",
-    "./markdown/jsx-runtime": "./src/renderer/jsx-runtime.ts",
     "./markdown/jsx-dev-runtime": "./src/renderer/jsx-dev-runtime.ts",
     "./register": "./src/renderer/register.mjs",
     "./mdx-options": "./src/mdx-options.mjs",
