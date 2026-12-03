@@ -6,9 +6,6 @@ const basePath = getBasePath();
 
 const nextConfig: NextConfig = {
   basePath: basePath ? `/${basePath}` : '',
-  // Inlined at build time, for the live examples, which resolve their media below the base path themselves
-  // (`resolveExampleAsset` of `@porsche-design-system/story-generator/assets`).
-  env: { STOREFRONT_BASE_PATH: basePath },
   output: 'export',
   trailingSlash: true, // Change links `/me` -> `/me/` and emit `/me.html` -> `/me/index.html`
   // Optional: Prevent automatic `/me` -> `/me/`, instead preserve `href`

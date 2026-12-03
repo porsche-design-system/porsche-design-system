@@ -60,7 +60,7 @@ describe('StoryPreview', () => {
       ],
     };
 
-    vi.stubEnv('STOREFRONT_BASE_PATH', 'pr-4777');
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', 'pr-4777');
     expect(render(createElement(StoryPreview, { story: imageStory }))).toBe(
       '<img loading="lazy" src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
     );

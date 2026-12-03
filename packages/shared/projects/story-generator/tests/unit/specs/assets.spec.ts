@@ -7,7 +7,7 @@ afterEach(() => {
 
 describe('resolveExampleAsset', () => {
   it('resolves the media of an example below the base path of the Storefront', () => {
-    vi.stubEnv('STOREFRONT_BASE_PATH', 'pr-4777');
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', 'pr-4777');
 
     expect(getExampleAssetsPath()).toBe('/pr-4777/assets');
     expect(resolveExampleAsset('assets/lights.jpg')).toBe('/pr-4777/assets/lights.jpg');
@@ -17,13 +17,13 @@ describe('resolveExampleAsset', () => {
   });
 
   it('resolves them from the root without a base path', () => {
-    vi.stubEnv('STOREFRONT_BASE_PATH', '');
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '');
 
     expect(resolveExampleAsset('assets/lights.jpg')).toBe('/assets/lights.jpg');
   });
 
   it('leaves anything else as it is', () => {
-    vi.stubEnv('STOREFRONT_BASE_PATH', 'pr-4777');
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', 'pr-4777');
 
     expect(resolveExampleAsset('https://example.com/assets/x.jpg')).toBe('https://example.com/assets/x.jpg');
     expect(resolveExampleAsset('Some label')).toBe('Some label');

@@ -1,24 +1,12 @@
 /**
- * Returns the base path for the application based on the GitHub branch.
+ * The base path this build of the Storefront is deployed under, without slashes: `pr-4777`, `nightly`, `v4`. Or `''`
+ * for a build at the root, as in local development.
  *
- * Behavior:
- * - If the GitHub branch is `'main'`, returns `'nightly'`.
- * - Otherwise, returns the current branch name from `process.env.NEXT_PUBLIC_BASE_PATH`.
- * - If `NEXT_PUBLIC_BASE_PATH` is not defined, returns empty string ''.
- *
- * Notes:
- * - The returned path does **not** include leading or trailing slashes.
- *
- * @returns {string} The base path to use in routing or deployment, or '' if the branch name is not available.
+ * It is the slug of the deployment, which the workflows resolve once and pass as `NEXT_PUBLIC_BASE_PATH`. Next inlines
+ * that expression into the client bundles too, so the live examples read the same variable
+ * (`@porsche-design-system/story-generator/assets`).
  */
-export const getBasePath = (): string => {
-  if (process.env.NEXT_PUBLIC_BASE_PATH) {
-    // Use branch name as base path expect for main where it needs to be nightly
-    if (process.env.NEXT_PUBLIC_BASE_PATH === 'main') return 'nightly';
-    return process.env.NEXT_PUBLIC_BASE_PATH;
-  }
-  return '';
-};
+export const getBasePath = (): string => process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 /**
  * A path from the root, below the deployment's base path: `/assets/stackblitz-fork.png` →
