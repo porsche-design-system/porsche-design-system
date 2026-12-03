@@ -1,7 +1,8 @@
 # Design: Markdown for every Storefront page
 
-> **Status:** agreed, implemented in #4777. Tracked in #4142, umbrella #4771. The knowledge skills keep their own
-> pipeline until a pull request of their own moves them over (see [Later](#later)).
+> **Status:** agreed, implemented in a stack of pull requests starting with #4777, merged together. Tracked in #4142,
+> umbrella #4771. The knowledge skills keep their own pipeline until a pull request of their own moves them over (see
+> [Later](#later)).
 
 ## Summary
 
@@ -21,7 +22,7 @@ lossy path for the Storefront now and for the skills later.
 
 | Topic           | Decision                                                                                                                                                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Scope           | Every Storefront page gets Markdown in #4777. The skills move over in a pull request of their own.                                                                                                                              |
+| Scope           | Every Storefront page gets Markdown, in a stack of pull requests merged together. The skills move over later.                                                                                                                   |
 | Package         | `packages/shared/projects/docs-components`: the engine, and per component its contract and Markdown implementation.                                                                                                             |
 | React side      | The Storefront owns every React implementation. Next aliases each component of the package to it.                                                                                                                               |
 | Imports         | All MDX, wherever it lives, imports components only from `@porsche-design-system/docs-components`. A remark plugin enforces it.                                                                                                 |
@@ -248,24 +249,23 @@ Authors write one form per kind of target. Each output resolves it once every pa
   files, and the size budget.
 - **Storefront:** the e2e, VRT and accessibility tests must not change, which shows the React output is the same.
 
-## This pull request
+## Pull requests
 
-Commits in order, each building and passing its tests on its own:
+A stack of pull requests, each based on the one before and reviewed on its own, merged together once the last is
+approved, so the Storefront publishes its Markdown and `llms.txt` complete. Each commit builds and passes its tests on
+its own.
 
-1. This design.
-2. The Storefront, the stories and the framework examples as ES modules.
-3. The engine in `shared/projects/docs-components`.
-4. Component contracts, the alias to the Storefront's React implementations, the pairing test, MDX imports rewritten.
-5. The import rule; example descriptions import `Notification`.
-6. The `markdown` condition of the examples package.
-7. Frameworks on sitemap pages.
-8. Links: root-relative files, absolute URLs, the link check on the output.
-9. The output layout: tab files, variant indexes, `llms.txt`, alternate links.
-10. One commit per area, with its Markdown implementations and snapshots: Developing, Must Know and the other guides,
-    partials, patterns and templates, tokens and stylesheets, each styling solution, skills and AG Grid, components.
-11. Every page migrated: the sitemap's `markdown` flag goes, and a test checks every sitemap leaf.
-12. The UTF-8 charset in the deploy action.
-13. The `AGENTS.md` files and the component inventory.
+1. **#4777, engine, output and Developing:** this design; the Storefront, the stories and the framework examples as ES
+   modules; the engine in `shared/projects/docs-components`; component contracts, the alias to the Storefront's React
+   implementations, the pairing test, MDX imports rewritten; the import rule; the `markdown` condition of the examples
+   package; frameworks on sitemap pages; links; the output (tab files, variant indexes, frontmatter, tables of contents,
+   `llms.txt`, alternate links, size budget); the UTF-8 charset in the deploy action; the getting-started guides and the
+   rest of Developing.
+2. **One pull request per area,** with its Markdown implementations and snapshots: Must Know, News, Help and the legal
+   pages; partials, patterns and templates; tokens and stylesheets; the styling solutions; Skills and AG Grid;
+   components.
+3. **Every page migrated:** the sitemap's `markdown` flag goes, a test checks every sitemap leaf, `links.spec.ts` keeps
+   the authoring rules only, and the `AGENTS.md` files and the component inventory are completed.
 
 ## Later
 
