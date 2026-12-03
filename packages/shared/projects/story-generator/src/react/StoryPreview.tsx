@@ -34,6 +34,9 @@ const createEventHandler =
     }));
   };
 
+/** URL-bearing properties whose `assets/…` values resolve below the Storefront's base path. */
+const ASSET_PROPERTIES = new Set(['src', 'srcSet', 'poster', 'source', 'iconSource', 'href']);
+
 const renderElement = (
   config: string | ElementConfig<HTMLTagOrComponent> | undefined,
   key: number,
@@ -43,11 +46,10 @@ const renderElement = (
   if (typeof config === 'string') return config;
 
   const { tag, properties = {}, events = {}, children = [] } = config;
-  // The media of the story (`src`, `srcSet`, `poster`, `iconSource`, …) below the Storefront's base path.
   const resolvedProperties = Object.fromEntries(
     Object.entries(properties).map(([name, value]) => [
       name,
-      typeof value === 'string' ? resolveExampleAsset(value) : value,
+      ASSET_PROPERTIES.has(name) && typeof value === 'string' ? resolveExampleAsset(value) : value,
     ])
   );
   // A page shows many stories, so their images load once they are scrolled into view instead of being preloaded.

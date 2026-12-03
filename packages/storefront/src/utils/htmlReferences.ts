@@ -68,8 +68,9 @@ export const findBrokenReferences = (outDir: string, basePath: string): BrokenRe
     const html = baseMatch ? source.replace(baseMatch[0], '') : source;
 
     for (const match of html.matchAll(ATTRIBUTE)) {
+      const attribute = match[1];
       const resolveAgainst = baseMatch && match.index >= baseMatch.index ? base : page;
-      for (const reference of urlsOf(match[1], match[2])) {
+      for (const reference of urlsOf(attribute, match[2])) {
         if (!reference || reference.startsWith('#') || /^(mailto|tel|data|javascript):/i.test(reference)) {
           continue;
         }
@@ -77,7 +78,7 @@ export const findBrokenReferences = (outDir: string, basePath: string): BrokenRe
         const isAbsolute = /^[a-z][a-z\d+.-]*:/i.test(reference);
         if (
           url.origin !== ORIGIN ||
-          (isAbsolute && (!basePath || !url.pathname.startsWith(prefix))) ||
+          (isAbsolute && attribute !== 'content' && (!basePath || !url.pathname.startsWith(prefix))) ||
           LEAVES_THE_DEPLOYMENT.has(reference) ||
           broken.has(url.pathname)
         ) {

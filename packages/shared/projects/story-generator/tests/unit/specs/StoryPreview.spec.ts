@@ -49,13 +49,20 @@ describe('StoryPreview', () => {
   it('should render images lazily, with their media below the base path of the Storefront', () => {
     const imageStory: Story<HTMLTagOrComponent> = {
       generator: () => [
-        { tag: 'img', properties: { src: 'assets/lights.jpg', srcSet: 'assets/lights@2x.jpg 2x', alt: '' } },
+        {
+          tag: 'img',
+          properties: {
+            src: 'assets/lights.jpg',
+            srcSet: 'assets/lights@2x.jpg 2x',
+            alt: 'Example from assets/lights.jpg',
+          },
+        },
       ],
     };
 
     vi.stubEnv('STOREFRONT_BASE_PATH', 'pr-4777');
     expect(render(createElement(StoryPreview, { story: imageStory }))).toBe(
-      '<img loading="lazy" src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights@2x.jpg 2x" alt=""/>'
+      '<img loading="lazy" src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
     );
     vi.unstubAllEnvs();
   });

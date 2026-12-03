@@ -8,19 +8,19 @@ type SearchRecommendationsProps = {
 };
 
 export const SearchRecommendations = ({ onRecommendationClick }: SearchRecommendationsProps) => {
-  const recommendations: { name: string; imageSrc: string; href: DocsHref }[] = [
+  const recommendations: { name: string; imageSrc: `/${string}`; href: DocsHref }[] = [
     {
       name: 'Start Coding',
-      imageSrc: 'assets/code.png',
+      imageSrc: '/assets/code.png',
       href: '/developing/introduction#start-coding',
     },
-    { name: 'Start Designing', imageSrc: 'assets/design.png', href: '/designing/introduction#start-designing' },
-    { name: 'Components', imageSrc: 'assets/components.png', href: '/components/introduction' },
-    { name: 'Tokens', imageSrc: 'assets/styles-tokens.png', href: '/tokens/introduction' },
-    { name: 'Stylesheets', imageSrc: 'assets/assets.png', href: '/stylesheets/introduction' },
-    { name: 'Templates', imageSrc: 'assets/templates.png', href: '/templates/landing-page' },
-    { name: 'Release Notes', imageSrc: 'assets/release-notes.png', href: '/news/changelog' },
-    { name: 'Help', imageSrc: 'assets/feedback.png', href: '/help/support' },
+    { name: 'Start Designing', imageSrc: '/assets/design.png', href: '/designing/introduction#start-designing' },
+    { name: 'Components', imageSrc: '/assets/components.png', href: '/components/introduction' },
+    { name: 'Tokens', imageSrc: '/assets/styles-tokens.png', href: '/tokens/introduction' },
+    { name: 'Stylesheets', imageSrc: '/assets/assets.png', href: '/stylesheets/introduction' },
+    { name: 'Templates', imageSrc: '/assets/templates.png', href: '/templates/landing-page' },
+    { name: 'Release Notes', imageSrc: '/assets/release-notes.png', href: '/news/changelog' },
+    { name: 'Help', imageSrc: '/assets/feedback.png', href: '/help/support' },
   ];
 
   return (

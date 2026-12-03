@@ -31,7 +31,7 @@ export const isDocsRoute = (path: string): path is DocsRoute => docsRoutes.has(p
  *   adds the base path and the trailing slash.
  * - `anchor`: a heading on the same page: `#do`.
  * - `file`: a file in `public/`, root-relative like a route, but with an extension: `/assets/compulsory-statement.txt`.
- *   Its `path` has no leading slash. `next/link` adds the base path; other elements add it with `withBasePath`.
+ *   Its `path` has no leading slash. `InlineLink`, `DownloadList`, `img` and TSX add the base path with `withBasePath`.
  * - `relative`: anything else, which neither output resolves the same way.
  * - `external`: anything with a scheme: `https:`, `mailto:`.
  */

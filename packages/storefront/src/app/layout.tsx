@@ -96,7 +96,7 @@ export default function RootLayout({
     <html lang="en" className="scheme-light-dark">
       <head>
         {getCSPMetaTag()}
-        <meta property="og:image" content={getStorefrontUrl('assets/og-image.png')} />
+        <meta property="og:image" content={getStorefrontUrl('/assets/og-image.png')} />
         <meta property="og:image:alt" content="Porsche Wordmark" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Porsche Design System" />
@@ -110,7 +110,7 @@ export default function RootLayout({
           name="twitter:description"
           content="Find all the fundamental UXI guidelines and pattern-based web components to build brand driven, consistent and intuitive designs for digital Porsche products."
         />
-        <meta name="twitter:image" content={getStorefrontUrl('assets/og-image.png')} />
+        <meta name="twitter:image" content={getStorefrontUrl('/assets/og-image.png')} />
       </head>
       <body>
         <StorefrontColorSchemeProvider>
