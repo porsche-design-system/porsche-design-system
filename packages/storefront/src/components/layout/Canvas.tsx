@@ -28,6 +28,7 @@ import { useStorefrontVersion } from '@/hooks/useStorefrontVersion';
 import { useTextZoom } from '@/hooks/useTextZoom';
 import type { StorefrontDirection } from '@/models/dir';
 import type { StorefrontTextZoom } from '@/models/textZoom';
+import { withBasePath } from '@/utils/getBasePath';
 
 declare global {
   interface Window {
@@ -129,7 +130,7 @@ export const Canvas = ({ children }: PropsWithChildren) => {
       </PButton>
       <PLink
         slot="header-end"
-        iconSource="assets/github.svg"
+        iconSource={withBasePath('/assets/github.svg')}
         variant="secondary"
         compact={true}
         hideLabel={true}

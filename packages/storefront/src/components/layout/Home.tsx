@@ -15,7 +15,8 @@ import { DocsLink } from '@/components/common/DocsLink';
 import { StickyBenefitsSection } from '@/components/layout/StickyBenefitsSection';
 import { useParallax } from '@/hooks/useParallax';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
-import { getVersionAnchorId } from '@/links';
+import { getRouteHref, getVersionAnchorId } from '@/links';
+import { withBasePath } from '@/utils/getBasePath';
 import { localPorscheDesignSystemVersion } from '@/utils/porscheDesignSystemVersion';
 import AppearAnimation from './appearAnimation';
 
@@ -113,7 +114,7 @@ export const Home = () => {
             <div className="relative p-fluid-md flex items-center gap-static-md rounded-3xl bg-frosted backdrop-blur-frosted transition-colors hover:bg-frosted-soft">
               <DocsLink href="/designing/introduction" className="absolute inset-0" tabIndex={-1} aria-hidden="true" />
               <Image
-                src={isDark ? 'assets/design_dark.webp' : 'assets/design_light.webp'}
+                src={isDark ? withBasePath('/assets/design_dark.webp') : withBasePath('/assets/design_light.webp')}
                 alt=""
                 width={160}
                 height={160}
@@ -132,7 +133,7 @@ export const Home = () => {
             <div className="relative p-fluid-md flex items-center gap-static-md rounded-3xl bg-frosted backdrop-blur-frosted transition-colors hover:bg-frosted-soft">
               <DocsLink href="/developing/introduction" className="absolute inset-0" tabIndex={-1} aria-hidden="true" />
               <Image
-                src={isDark ? 'assets/coding_dark.webp' : 'assets/coding_light.webp'}
+                src={isDark ? withBasePath('/assets/coding_dark.webp') : withBasePath('/assets/coding_light.webp')}
                 alt=""
                 width={160}
                 height={160}
@@ -155,7 +156,7 @@ export const Home = () => {
             <PLinkTile
               style={{ colorScheme: 'inherit' }}
               className="bg-frosted backdrop-blur-frosted rounded-3xl"
-              href="components/introduction/"
+              href={getRouteHref('/components/introduction')}
               label="Coded component library"
               description="Components"
               size="medium"
@@ -166,7 +167,11 @@ export const Home = () => {
             >
               <div className="flex items-center justify-center w-full h-full pb-fluid-lg @md:p-fluid-lg">
                 <Image
-                  src={isDark ? 'assets/components_dark.webp' : 'assets/components_light.webp'}
+                  src={
+                    isDark
+                      ? withBasePath('/assets/components_dark.webp')
+                      : withBasePath('/assets/components_light.webp')
+                  }
                   alt=""
                   width={512}
                   height={288}
@@ -179,7 +184,7 @@ export const Home = () => {
             <PLinkTile
               style={{ colorScheme: 'inherit' }}
               className="bg-frosted backdrop-blur-frosted rounded-3xl"
-              href="tokens/introduction/"
+              href={getRouteHref('/tokens/introduction')}
               label="Overview of tokens"
               description="Tokens"
               size="medium"
@@ -190,7 +195,7 @@ export const Home = () => {
             >
               <div className="flex items-center justify-center w-full h-full pb-fluid-lg @md:p-fluid-lg">
                 <Image
-                  src={isDark ? 'assets/tokens_dark.webp' : 'assets/tokens_light.webp'}
+                  src={isDark ? withBasePath('/assets/tokens_dark.webp') : withBasePath('/assets/tokens_light.webp')}
                   alt=""
                   width={400}
                   height={400}
@@ -203,7 +208,7 @@ export const Home = () => {
             <PLinkTile
               style={{ colorScheme: 'inherit' }}
               className="bg-frosted backdrop-blur-frosted rounded-3xl"
-              href="patterns/"
+              href={getRouteHref('/patterns')}
               label="Overview of patterns"
               description="Patterns"
               size="medium"
@@ -214,7 +219,7 @@ export const Home = () => {
             >
               <div className="flex items-center justify-center w-full h-full pb-fluid-lg @md:p-fluid-lg">
                 <Image
-                  src={isDark ? 'assets/assets_dark.webp' : 'assets/assets_light.webp'}
+                  src={isDark ? withBasePath('/assets/assets_dark.webp') : withBasePath('/assets/assets_light.webp')}
                   alt=""
                   width={512}
                   height={288}
@@ -227,7 +232,7 @@ export const Home = () => {
             <PLinkTile
               style={{ colorScheme: 'inherit' }}
               className="bg-frosted backdrop-blur-frosted rounded-3xl"
-              href="templates/"
+              href={getRouteHref('/templates')}
               label="Overview of templates"
               description="Templates"
               size="medium"
@@ -238,7 +243,9 @@ export const Home = () => {
             >
               <div className="flex items-center justify-center w-full h-full pb-fluid-lg @md:p-fluid-lg">
                 <Image
-                  src={isDark ? 'assets/templates_dark.webp' : 'assets/templates_light.webp'}
+                  src={
+                    isDark ? withBasePath('/assets/templates_dark.webp') : withBasePath('/assets/templates_light.webp')
+                  }
                   alt=""
                   width={512}
                   height={288}
@@ -251,7 +258,7 @@ export const Home = () => {
             <PLinkTile
               style={{ colorScheme: 'inherit' }}
               className="bg-frosted backdrop-blur-frosted rounded-3xl"
-              href="news/changelog/"
+              href={getRouteHref('/news/changelog')}
               label="Find latest release notes"
               description="Release Notes"
               size="medium"
@@ -262,7 +269,7 @@ export const Home = () => {
             >
               <div className="flex items-center justify-center w-full h-full pb-fluid-lg @md:p-fluid-lg">
                 <Image
-                  src={isDark ? 'assets/release_dark.webp' : 'assets/release_light.webp'}
+                  src={isDark ? withBasePath('/assets/release_dark.webp') : withBasePath('/assets/release_light.webp')}
                   alt=""
                   width={512}
                   height={288}
@@ -275,7 +282,7 @@ export const Home = () => {
             <PLinkTile
               style={{ colorScheme: 'inherit' }}
               className="bg-frosted backdrop-blur-frosted rounded-3xl"
-              href="help/support/"
+              href={getRouteHref('/help/support')}
               label="How to provide feedback and make requests"
               description="Feedback & Requests"
               size="medium"
@@ -286,7 +293,9 @@ export const Home = () => {
             >
               <div className="flex items-center justify-center w-full h-full pb-fluid-lg @md:p-fluid-lg">
                 <Image
-                  src={isDark ? 'assets/feedback_dark.webp' : 'assets/feedback_light.webp'}
+                  src={
+                    isDark ? withBasePath('/assets/feedback_dark.webp') : withBasePath('/assets/feedback_light.webp')
+                  }
                   alt=""
                   width={512}
                   height={288}
@@ -303,7 +312,7 @@ export const Home = () => {
             <PLinkTile
               style={{ colorScheme: 'inherit' }}
               className="bg-frosted backdrop-blur-frosted rounded-3xl"
-              href="must-know/accessibility/introduction/"
+              href={getRouteHref('/must-know/accessibility/introduction')}
               label="How the Porsche Design System respects accessibility"
               description="Accessibility"
               size="large"
@@ -314,7 +323,7 @@ export const Home = () => {
             >
               <div className="flex items-center justify-center w-full h-full py-fluid-xl @lg:px-fluid-xl">
                 <Image
-                  src="assets/accessibility-circles.png"
+                  src={withBasePath('/assets/accessibility-circles.png')}
                   alt=""
                   width={985}
                   height={289}

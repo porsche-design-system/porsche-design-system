@@ -1,6 +1,7 @@
 import { PHeading, PLinkPure } from '@porsche-design-system/components-react/ssr';
 import { DocsLink } from '@/components/common/DocsLink';
 import { getHeadingAnchorId } from '@/links';
+import { withBasePath } from '@/utils/getBasePath';
 
 type TableOfContentsProps = {
   headings: string[];
@@ -19,7 +20,7 @@ export const TableOfContents = ({ headings }: TableOfContentsProps) => {
       <ul className="toc mt-fluid-sm mb-fluid-lg">
         {headings.map((heading) => (
           <li key={heading}>
-            <PLinkPure iconSource="assets/icon-return.svg">
+            <PLinkPure iconSource={withBasePath('/assets/icon-return.svg')}>
               <DocsLink href={`#${getHeadingAnchorId(heading)}`}>{heading}</DocsLink>
             </PLinkPure>
           </li>
