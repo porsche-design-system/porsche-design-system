@@ -10,6 +10,12 @@ compliance checks, especially for Free and Open Source Software dependencies.
 A zipped ORT analysis file, `analyzer-result.yml`, is generated on every first day of month and is sent by GitHub
 Actions to OSO automatically.
 
+### How can I run the ORT - Analyzer manually?
+
+Start the `OSS Review Toolkit` workflow with **Run workflow** or `gh workflow run ort.yml --ref main`. A manual run
+analyzes and uploads the result as the artifact `ort-analysis`, but does not send it to OSO. To send it as well, e.g.
+after a scheduled run failed, tick **Send the result to OSO Jenkins** or add `-f send=true`.
+
 ### Where can I check FOSS status report?
 
 [OSO service desk](https://skyway.porsche.com/jira/plugins/servlet/desk/portal/261)
