@@ -5,7 +5,8 @@
   "license": "UNLICENSED",
   "scope": "@porsche-design-system",
   "scripts": {
-    "dev": "NEXT_PUBLIC_PDS_ENV=development npm run prebuild && concurrently -k -s 'first' -n 'cdn,next' 'serve-cdn' 'next dev'",
+    "dev": "NEXT_PUBLIC_PDS_ENV=development npm run build && npm run dev:copySearchIndex && concurrently -k -s 'first' -n 'cdn,next' 'serve-cdn' 'next dev'",
+    "dev:copySearchIndex": "rm -rf public/pagefind && cp -R dist/pagefind public/pagefind",
     "prebuild": "npm run build:stackblitz && npm run build:generateTableOfContents && npm run build:preparePartialResults && npm run build:prepareChangelog && npm run build:copyLicense && npm run build:copyExamples",
     "build": "npm run typecheck:skills && npm run typecheck:story-generator && next build",
     "postbuild": "tsx --tsconfig tsconfig.json scripts/buildSearchIndex.ts",

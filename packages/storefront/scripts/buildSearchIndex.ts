@@ -48,7 +48,10 @@ const buildSearchIndex = async () => {
       return;
     }
 
-    const { errors: writeErrors } = await index.writeFiles({ outputPath: path.join(distDir, 'pagefind') });
+    const outputPath = path.join(distDir, 'pagefind');
+    // `next build` copies `public/` into `dist/`, so the dev copy of an older index would end up in this one.
+    fs.rmSync(outputPath, { recursive: true, force: true });
+    const { errors: writeErrors } = await index.writeFiles({ outputPath });
     if (writeErrors.length) throw new Error(writeErrors.join('\n'));
   } finally {
     await close();
