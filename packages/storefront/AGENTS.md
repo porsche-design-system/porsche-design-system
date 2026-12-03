@@ -25,7 +25,8 @@ accessible usage of PDS components and must comply with **WCAG 2.2 AA**.
 # Their pages render <Example example={…} />, with each example imported by its id from @porsche-design-system/examples.
 npm run build:examples
 
-# Start dev server
+# Start dev server. It builds the storefront first and copies the search index into public/pagefind,
+# because `next dev` renders no HTML for Pagefind to index.
 npm run start:storefront
 
 # Build storefront
