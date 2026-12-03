@@ -7,7 +7,8 @@ const page = `<html><body><header>Repository</header><main id="main-content">
   <p-heading id="main-heading">Accordion</p-heading>
   <div class="playground">demo</div>
   <p-heading id="sticky-summary"><template shadowrootmode="open"><slot></slot>shadow</template>Sticky   summary
-    <a href="#sticky-summary">#</a></p-heading>
+    <p-link-pure title="Link to this heading"><a href="#sticky-summary">#</a></p-link-pure></p-heading>
+  <p-heading>Fixed a bug <p-link-pure><a href="https://github.com/porsche-design-system/porsche-design-system/pull/2418">#2418</a></p-link-pure></p-heading>
   <p>text</p></main></body></html>`;
 const $ = (html: string) => cheerio.load(html);
 
@@ -21,6 +22,14 @@ describe('applyRules with searchIndexRules', () => {
 
   it('ignores the playground', () => {
     expect(result('.playground').attr('data-pagefind-ignore')).toBe('');
+  });
+
+  it('ignores the anchor link of a heading, so its # is not in the excerpt', () => {
+    expect(result('#sticky-summary p-link-pure').attr('data-pagefind-ignore')).toBe('');
+  });
+
+  it('keeps any other link in a heading searchable', () => {
+    expect(result('p-link-pure:not([title])').attr('data-pagefind-ignore')).toBeUndefined();
   });
 
   it('titles a section by the heading text without the anchor and the template', () => {

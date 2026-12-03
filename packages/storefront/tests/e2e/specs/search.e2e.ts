@@ -177,6 +177,15 @@ test.describe('search', () => {
     ).toBeVisible();
   });
 
+  test('should leave the # of the heading link out of the section excerpts', async ({ page }) => {
+    await searchFor(page, 'select api');
+
+    const excerpts = await page.locator('.search-section [id$="-excerpt"]').allTextContents();
+    expect(excerpts.length).toBeGreaterThan(0);
+    // The link renders as a # right after the heading text, as in "Properties# Property".
+    expect(excerpts.filter((excerpt) => /\S#(\s|$)/.test(excerpt))).toEqual([]);
+  });
+
   test('should open the table of Select Option for "Select Option › Properties"', async ({ page }) => {
     await searchFor(page, 'select api');
 
