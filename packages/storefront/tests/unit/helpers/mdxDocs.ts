@@ -30,7 +30,7 @@ export type Location = { file: string; line: number };
 
 export type MdxLink = Location & {
   href: string;
-  /** `markdown` for `[text](href)`, else the name of the JSX element with the `href` */
+  /** `markdown` for `[text](href)`, `image` for `![alt](href)`, else the name of the JSX element with the `href` */
   element: string;
 };
 
@@ -320,7 +320,8 @@ export const getLinks = (file: string): MdxLink[] => {
   const links: MdxLink[] = [];
   visit(parseMdx(file).tree, (node) => {
     if (node.type === 'link' || node.type === 'definition' || node.type === 'image') {
-      links.push({ file: toRelativePath(file), line: lineOf(node), href: node.url, element: 'markdown' });
+      const element = node.type === 'image' ? 'image' : 'markdown';
+      links.push({ file: toRelativePath(file), line: lineOf(node), href: node.url, element });
     }
     if (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') {
       for (const attribute of node.attributes) {

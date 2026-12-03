@@ -107,6 +107,15 @@ describe('links in MDX', () => {
     expect(broken).toEqual([]);
   });
 
+  it('show a file of public/ as an image or offer it with DownloadList, which add the base path', () => {
+    const linkingFile = links
+      .filter((link) => parseHref(link.href).kind === 'file')
+      .filter((link) => link.element !== 'image' && link.element !== 'DownloadList')
+      .map((link) => `${describeLink(link)} (${link.element})`);
+
+    expect(linkingFile).toEqual([]);
+  });
+
   it('write no relative paths, which resolve against each page they are on', () => {
     expect(links.filter((link) => parseHref(link.href).kind === 'relative').map(describeLink)).toEqual([]);
   });

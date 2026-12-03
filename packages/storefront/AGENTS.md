@@ -114,12 +114,12 @@ is added in one place, never by a `<base>` element: `next/link` adds it and the 
 to files, and the skills generator turns the same routes into references or Storefront URLs. Each deployment is built
 for its own base path, so all of it resolves at build time.
 
-| Link to       | Write                                                    | Notes                                                                                               |
-| ------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| A page        | `[Button](/components/button/usage)`                     | A route of the sitemap, without a trailing slash. In TSX, use `DocsLink`, typed with `DocsHref`.    |
-| A section     | `[Do](/components/button/usage#do)` or `[Setup](#setup)` | The anchor of an `##` heading on that page, from `getHeadingAnchorId()` (GitHub-style slugs).       |
-| A file        | `![Architecture](/assets/pds-architecture.png)`          | From the root, in `public/`. Elements `next/link` doesn't render add the base path: `withBasePath`. |
-| Anything else | `[MDN](https://developer.mozilla.org)`                   | With its scheme.                                                                                    |
+| Link to       | Write                                                    | Notes                                                                                             |
+| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A page        | `[Button](/components/button/usage)`                     | A route of the sitemap, without a trailing slash. In TSX, use `DocsLink`, typed with `DocsHref`.  |
+| A section     | `[Do](/components/button/usage#do)` or `[Setup](#setup)` | The anchor of an `##` heading on that page, from `getHeadingAnchorId()` (GitHub-style slugs).     |
+| A file        | `![Architecture](/assets/pds-architecture.png)`          | From the root, in `public/`: an image, or a download with `DownloadList`. Not as a Markdown link. |
+| Anything else | `[MDN](https://developer.mozilla.org)`                   | With its scheme.                                                                                  |
 
 - Use Markdown links in MDX, and `DocsLink` in JSX and TSX, for internal and external links alike. `next/link` is off
   limits: Biome rejects importing it in TSX, and the link test in MDX. Elements that render their own `<a>` (`PLink`,
