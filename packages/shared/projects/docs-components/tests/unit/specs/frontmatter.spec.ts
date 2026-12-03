@@ -1,23 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { frontmatter } from '../../../src/renderer/frontmatter';
+import { type Frontmatter, frontmatter } from '../../../src/renderer/frontmatter';
+
+const URL = 'https://designsystem.porsche.com/v4/developing/react/';
+const required: Frontmatter = { title: 'React', url: URL, version: '4.12.0-rc.0' };
+
+/** The block of the required fields, with `lines` in place of the title. */
+const block = (...lines: string[]): string => `---\n${lines.join('\n')}\nurl: ${URL}\nversion: 4.12.0-rc.0\n---\n\n`;
 
 describe('frontmatter', () => {
-  it('writes the fields with a value in their order, followed by a blank line', () => {
+  it('writes the fields with a value, followed by a blank line', () => {
+    expect(frontmatter({ ...required, description: undefined })).toBe(block('title: React'));
+  });
+
+  it('writes the fields in a fixed order, whatever order they are passed in', () => {
     expect(
-      frontmatter({
-        title: 'React',
-        description: undefined,
-        url: 'https://designsystem.porsche.com/v4/developing/react/',
-        version: '4.12.0-rc.0',
-      })
-    ).toBe(
-      '---\ntitle: React\nurl: https://designsystem.porsche.com/v4/developing/react/\nversion: 4.12.0-rc.0\n---\n\n'
-    );
+      frontmatter({ framework: 'react', version: '4.12.0-rc.0', url: URL, description: 'Guide.', title: 'React' })
+    ).toBe(`---\ntitle: React\ndescription: Guide.\nurl: ${URL}\nversion: 4.12.0-rc.0\nframework: react\n---\n\n`);
   });
 
   it('keeps descriptions with commas and apostrophes unquoted', () => {
-    expect(frontmatter({ description: "Set up, check and update a project's setup." })).toBe(
-      "---\ndescription: Set up, check and update a project's setup.\n---\n\n"
+    expect(frontmatter({ ...required, description: "Set up, check and update a project's setup." })).toBe(
+      block('title: React', "description: Set up, check and update a project's setup.")
     );
   });
 
@@ -30,11 +33,11 @@ describe('frontmatter', () => {
     ['true', "'true'"],
     ['', "''"],
   ])('quotes %j, which YAML would misread', (value, expected) => {
-    expect(frontmatter({ title: value })).toBe(`---\ntitle: ${expected}\n---\n\n`);
+    expect(frontmatter({ ...required, title: value })).toBe(block(`title: ${expected}`));
   });
 
   it('fails for a value of more than one line', () => {
-    expect(() => frontmatter({ description: 'One\nTwo' })).toThrow(
+    expect(() => frontmatter({ ...required, description: 'One\nTwo' })).toThrow(
       'Frontmatter field "description" must be a single line'
     );
   });
