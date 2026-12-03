@@ -16,6 +16,8 @@ import { isDevEnvironment } from '@/utils/isDev';
 import { getStorefrontUrl } from '@/utils/storefrontUrl';
 
 const title = 'Porsche Design System';
+const description =
+  'Find all the fundamental UXI guidelines and pattern-based web components to build brand driven, consistent and intuitive designs for digital Porsche products.';
 
 const { themeColor, appleWebApp, icons } = getMetaTagsAndIconLinks({
   appTitle: title,
@@ -30,12 +32,25 @@ export const viewport: Viewport = {
 
 /* injects favicon, apple touch icons, android touch icons, etc. */
 export const metadata: Metadata = {
+  // Link previews need absolute URLs: Next resolves the paths below against the deployment, base path included.
+  metadataBase: new URL(getStorefrontUrl()),
   // Pages name themselves after their place in the sitemap (`Button: Usage - Components`); `sitemap.spec.ts` checks it.
   title: { default: title, template: `%s - ${title}` },
-  description:
-    'Find all the fundamental UXI guidelines and pattern-based web components to build brand driven, consistent and intuitive designs for digital Porsche products.',
+  description,
   appleWebApp,
   icons: isDevEnvironment ? undefined : icons,
+  openGraph: {
+    type: 'website',
+    title,
+    description,
+    images: [{ url: '/assets/og-image.png', alt: 'Porsche Wordmark' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: ['/assets/og-image.png'],
+  },
 };
 
 const getCSPMetaTag = (): ReactNode => {
@@ -94,24 +109,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="scheme-light-dark">
-      <head>
-        {getCSPMetaTag()}
-        <meta property="og:image" content={getStorefrontUrl('/assets/og-image.png')} />
-        <meta property="og:image:alt" content="Porsche Wordmark" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Porsche Design System" />
-        <meta
-          property="og:description"
-          content="Find all the fundamental UXI guidelines and pattern-based web components to build brand driven, consistent and intuitive designs for digital Porsche products."
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Porsche Design System" />
-        <meta
-          name="twitter:description"
-          content="Find all the fundamental UXI guidelines and pattern-based web components to build brand driven, consistent and intuitive designs for digital Porsche products."
-        />
-        <meta name="twitter:image" content={getStorefrontUrl('/assets/og-image.png')} />
-      </head>
+      <head>{getCSPMetaTag()}</head>
       <body>
         <StorefrontColorSchemeProvider>
           <Providers>
