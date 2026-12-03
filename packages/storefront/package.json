@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "NEXT_PUBLIC_PDS_ENV=development npm run build && npm run dev:copySearchIndex && concurrently -k -s 'first' -n 'cdn,next' 'serve-cdn' 'next dev'",
     "dev:copySearchIndex": "rm -rf public/pagefind && cp -R dist/pagefind public/pagefind",
-    "prebuild": "npm run build:stackblitz && npm run build:generateTableOfContents && npm run build:preparePartialResults && npm run build:prepareChangelog && npm run build:copyLicense && npm run build:copyExamples",
+    "prebuild": "npm run build:stackblitz && npm run build:generateTableOfContents && npm run build:preparePartialResults && npm run build:prepareChangelog && npm run build:copyLicense && npm run build:copyOssNotice && npm run build:copyExamples",
     "build": "npm run typecheck:skills && npm run typecheck:story-generator && next build",
     "postbuild": "tsx --tsconfig tsconfig.json scripts/buildSearchIndex.ts",
     "build:stackblitz": "npm run build --workspace=@porsche-design-system/stackblitz",
@@ -15,6 +15,7 @@
     "build:preparePartialResults": "tsx --tsconfig tsconfig.node.json scripts/preparePartialResults.ts",
     "build:prepareChangelog": "tsx --tsconfig tsconfig.node.json scripts/prepareChangelog.ts",
     "build:copyLicense": "cp ../../LICENSE.md './src/app/(main)/license/license.mdx'",
+    "build:copyOssNotice": "cp ../../OSS_NOTICE ./public/assets/compulsory-statement.txt",
     "build:copyExamples": "tsx --tsconfig tsconfig.node.json scripts/copyExamples.ts",
     "typecheck": "npm run typecheck:self && npm run typecheck:skills && npm run typecheck:stackblitz",
     "typecheck:self": "tsc --noEmit -p tsconfig.json",
