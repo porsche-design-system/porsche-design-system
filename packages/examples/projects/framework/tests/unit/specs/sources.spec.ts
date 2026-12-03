@@ -60,7 +60,7 @@ describe('toPreview()', () => {
     );
   });
 
-  it('serves the media of the example below the base path of the Storefront, in attributes, strings and templates', () => {
+  it('writes the media of the example from the root, where the app that renders the preview serves them', () => {
     const preview = toPreview(
       [
         `const cars = [{ imageUrl: 'http://localhost:3002/718.png' }, { imageUrl: "http://localhost:3002/911.png" }];`,
@@ -72,10 +72,9 @@ describe('toPreview()', () => {
     expect(preview).toBe(
       [
         `'use client';`,
-        `import { getExampleAssetsPath } from '@porsche-design-system/story-generator/assets';`,
-        'const cars = [{ imageUrl: `${getExampleAssetsPath()}/718.png` }, { imageUrl: `${getExampleAssetsPath()}/911.png` }];',
-        'const src = (model: string) => `${getExampleAssetsPath()}/${model}.png`;',
-        'const Example = () => <img src={`${getExampleAssetsPath()}/963.webp`} srcSet={`${getExampleAssetsPath()}/963@2x.webp 2x`} alt="" />;',
+        `const cars = [{ imageUrl: '/assets/718.png' }, { imageUrl: "/assets/911.png" }];`,
+        'const src = (model: string) => `/assets/${model}.png`;',
+        `const Example = () => <img src="/assets/963.webp" srcSet="/assets/963@2x.webp 2x" alt="" />;`,
         '',
         'export default Example;',
         '',

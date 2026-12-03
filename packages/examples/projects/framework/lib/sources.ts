@@ -43,40 +43,18 @@ export const toFrameworkMarkup = (sources: Record<Framework, string>): Record<Fr
   };
 };
 
-const DEV_ASSETS = 'http://localhost:3002';
-// biome-ignore lint/suspicious/noTemplateCurlyInString: an expression of the generated preview's template literals
-const ASSETS_EXPRESSION = '${getExampleAssetsPath()}';
-
-/**
- * The media of the example below the base path the Storefront is deployed under, which only its build knows
- * (`getExampleAssetsPath` of `@porsche-design-system/story-generator/assets`): every URL of the apps' dev server becomes a
- * template literal, in a JSX attribute (`src="…"` → `` src={`…`} ``), a string (`'…'` → `` `…` ``) or a template.
- */
-const toPreviewAssets = (code: string): string =>
-  code
-    .replace(
-      /(\w+)="([^"]*http:\/\/localhost:3002[^"]*)"/g,
-      (_, attribute: string, value: string) => `${attribute}={\`${value.replaceAll(DEV_ASSETS, ASSETS_EXPRESSION)}\`}`
-    )
-    .replace(
-      /(['"])([^'"\n]*http:\/\/localhost:3002[^'"\n]*)\1/g,
-      (_, _quote: string, value: string) => `\`${value.replaceAll(DEV_ASSETS, ASSETS_EXPRESSION)}\``
-    )
-    .replaceAll(DEV_ASSETS, ASSETS_EXPRESSION);
-
 /**
  * The live preview the Storefront renders, from the React source: a client module whose default export is the example,
- * importing the server-renderable components of `@porsche-design-system/components-react/ssr`, with its media below the
- * Storefront's base path.
+ * importing the server-renderable components of `@porsche-design-system/components-react/ssr`. Its media, which the
+ * source loads from the dev server of the wrapper apps, are written from the root, `/assets/718.png`; the app that
+ * renders the preview serves them there, and inserts the base path it is deployed under when it compiles the preview.
  */
 export const toPreview = (reactSource: string): string => {
-  const source = reactSource.trim();
-  const code = toPreviewAssets(source)
+  const code = reactSource
+    .trim()
+    .replace(/http:\/\/localhost:3002/g, '/assets')
     .replace("@porsche-design-system/components-react'", "@porsche-design-system/components-react/ssr'")
     .replace(/export const (\w+)\s*=/, 'const Example =');
-  const assetsImport = source.includes(DEV_ASSETS)
-    ? "import { getExampleAssetsPath } from '@porsche-design-system/story-generator/assets';\n"
-    : '';
 
-  return `'use client';\n${assetsImport}${code}\n\nexport default Example;\n`;
+  return `'use client';\n${code}\n\nexport default Example;\n`;
 };
