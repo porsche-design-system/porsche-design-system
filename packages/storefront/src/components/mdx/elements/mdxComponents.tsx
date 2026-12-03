@@ -10,10 +10,9 @@ import {
   PTextListItem,
 } from '@porsche-design-system/components-react/ssr';
 import type { MDXComponents } from 'mdx/types';
-import Image from 'next/image';
 import React from 'react';
+import { DocsImage, type DocsImageProps } from '@/components/common/DocsImage';
 import type { DocsHref } from '@/links';
-import { withBasePath } from '@/utils/getBasePath';
 import { CodeBlock } from './CodeBlock';
 import { InlineLink } from './InlineLink';
 import { H1, H2, H3, H4, H5, H6, P } from './Typography';
@@ -71,10 +70,10 @@ export const mdxComponents: MDXComponents = {
   },
   code: ({ children }) => <code className="my-fluid-md rounded-lg">{children as React.ReactNode}</code>,
   img: ({ src, alt }) => (
-    <Image
+    <DocsImage
       className="w-full h-auto rounded-lg"
-      // A file of `public/`, root-relative like every link of MDX; `next/image` doesn't add the base path.
-      src={typeof src === 'string' && src.startsWith('/') ? withBasePath(src as `/${string}`) : (src as string)}
+      // A file of `public/`, from the root like every link of MDX; `links.spec.ts` checks it.
+      src={src as DocsImageProps['src']}
       alt={alt as string}
       width={0}
       height={0}

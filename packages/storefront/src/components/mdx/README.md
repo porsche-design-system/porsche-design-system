@@ -26,7 +26,7 @@ The Markdown column is the output planned in the design. _Proposed_ marks compon
 
 | Module              | Purpose                                                                      | Storefront dependencies          |
 | ------------------- | ---------------------------------------------------------------------------- | -------------------------------- |
-| `mdxComponents.tsx` | The mapping of Markdown syntax to React: headings, lists, tables, links, …   | `DocsHref`                       |
+| `mdxComponents.tsx` | The mapping of Markdown syntax to React: headings, lists, tables, links, …   | `DocsHref`, `DocsImage`          |
 | `Typography.tsx`    | Headings `H1`–`H6` and paragraphs `P`, also for components that match prose. | `DocsLink`, `getHeadingAnchorId` |
 | `CodeBlock.tsx`     | Highlighted, scrollable code, for code blocks and components.                | –                                |
 | `InlineLink.tsx`    | A link within prose, for Markdown links and components.                      | `DocsLink`                       |

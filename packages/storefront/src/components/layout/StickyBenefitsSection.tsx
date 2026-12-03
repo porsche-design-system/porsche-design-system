@@ -1,10 +1,9 @@
 'use client';
 
 import { PHeading, PText } from '@porsche-design-system/components-react/ssr';
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { DocsImage } from '@/components/common/DocsImage';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
-import { withBasePath } from '@/utils/getBasePath';
 
 const BENEFITS = [
   {
@@ -61,72 +60,72 @@ export function StickyBenefitsSection() {
   const wrapperRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const illustrations = [
-    <Image
+    <DocsImage
       key="efficiency"
-      src={isDark ? withBasePath('/assets/efficiency_dark.webp') : withBasePath('/assets/efficiency_light.webp')}
+      src={isDark ? '/assets/efficiency_dark.webp' : '/assets/efficiency_light.webp'}
       alt=""
       width={240}
       height={220}
       loading="eager"
       className="w-auto h-auto max-w-[160px] max-h-[140px] @xl:max-w-[240px] @xl:max-h-[220px] object-contain"
     />,
-    <Image
+    <DocsImage
       key="brand-fit"
-      src={isDark ? withBasePath('/assets/brand-fit_dark.webp') : withBasePath('/assets/brand-fit_light.webp')}
+      src={isDark ? '/assets/brand-fit_dark.webp' : '/assets/brand-fit_light.webp'}
       alt=""
       width={240}
       height={220}
       loading="eager"
       className="w-auto h-auto max-w-[160px] max-h-[140px] @xl:max-w-[240px] @xl:max-h-[220px] object-contain"
     />,
-    <Image
+    <DocsImage
       key="accessible"
-      src={isDark ? withBasePath('/assets/accessible_dark.webp') : withBasePath('/assets/accessible_light.webp')}
+      src={isDark ? '/assets/accessible_dark.webp' : '/assets/accessible_light.webp'}
       alt=""
       width={240}
       height={220}
       loading="eager"
       className="w-auto h-auto max-w-[160px] max-h-[140px] @xl:max-w-[240px] @xl:max-h-[220px] object-contain"
     />,
-    <Image
+    <DocsImage
       key="agnostic"
-      src={isDark ? withBasePath('/assets/agnostic_dark.webp') : withBasePath('/assets/agnostic_light.webp')}
+      src={isDark ? '/assets/agnostic_dark.webp' : '/assets/agnostic_light.webp'}
       alt=""
       width={240}
       height={220}
       loading="eager"
       className="w-auto h-auto max-w-[160px] max-h-[140px] @xl:max-w-[240px] @xl:max-h-[220px] object-contain"
     />,
-    <Image
+    <DocsImage
       key="responsive"
-      src={isDark ? withBasePath('/assets/responsive_dark.webp') : withBasePath('/assets/responsive_light.webp')}
+      src={isDark ? '/assets/responsive_dark.webp' : '/assets/responsive_light.webp'}
       alt=""
       width={240}
       height={220}
       loading="eager"
       className="w-auto h-auto max-w-[160px] max-h-[140px] @xl:max-w-[240px] @xl:max-h-[220px] object-contain"
     />,
-    <Image
+    <DocsImage
       key="quality"
-      src={isDark ? withBasePath('/assets/quality_dark.webp') : withBasePath('/assets/quality_light.webp')}
+      src={isDark ? '/assets/quality_dark.webp' : '/assets/quality_light.webp'}
       alt=""
       width={240}
       height={220}
       loading="eager"
       className="w-auto h-auto max-w-[160px] max-h-[140px] @xl:max-w-[240px] @xl:max-h-[220px] object-contain"
     />,
-    <Image
+    <DocsImage
       key="update"
-      src={isDark ? withBasePath('/assets/update_dark.webp') : withBasePath('/assets/update_light.webp')}
+      src={isDark ? '/assets/update_dark.webp' : '/assets/update_light.webp'}
       alt=""
       width={240}
       height={220}
       loading="eager"
       className="w-auto h-auto max-w-[160px] max-h-[140px] @xl:max-w-[240px] @xl:max-h-[220px] object-contain"
     />,
-    <Image
+    <DocsImage
       key="open-source"
-      src={isDark ? withBasePath('/assets/open-source_dark.webp') : withBasePath('/assets/open-source_light.webp')}
+      src={isDark ? '/assets/open-source_dark.webp' : '/assets/open-source_light.webp'}
       alt=""
       width={240}
       height={220}

@@ -1,5 +1,4 @@
 import { PHeading, PText } from '@porsche-design-system/components-react/ssr';
-import Image from 'next/image';
 import { DocsLink } from '@/components/common/DocsLink';
 import type { DocsHref } from '@/links';
 
@@ -37,7 +36,7 @@ export const SearchRecommendations = ({ onRecommendationClick }: SearchRecommend
             onClick={onRecommendationClick}
           >
             {/*<div className="relative w-18 h-18">*/}
-            {/*<Image*/}
+            {/*<DocsImage*/}
             {/*  src={imageSrc}*/}
             {/*  layout="fill"*/}
             {/*  objectFit="contain"*/}
