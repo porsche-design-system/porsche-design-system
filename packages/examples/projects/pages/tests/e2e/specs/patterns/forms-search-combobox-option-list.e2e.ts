@@ -86,7 +86,11 @@ test('filters dealer choices and writes the highlighted one into the field', asy
   await expect.poll(() => isOpen(popover(page))).toBe(false);
   await expect(field(page)).toHaveAttribute('aria-expanded', 'false');
   await expect(field(page)).toHaveValue('Stuttgart');
-  await expect(stuttgart).toHaveAttribute('aria-selected', 'true');
+  // The closed popover hides its options, so this lookup includes hidden ones.
+  await expect(page.getByRole('option', { name: 'Stuttgart', exact: true, includeHidden: true })).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
 
   await page.keyboard.press('ArrowDown');
   expect(await isOpen(popover(page))).toBe(true);

@@ -77,7 +77,11 @@ test('filters dealer links and follows the highlighted one', async ({ page, brow
   await expect(field(page)).toHaveAttribute('aria-expanded', 'false');
   await expect(field(page)).toHaveValue('stu');
   await expect(page).toHaveURL(/#dealer-stuttgart$/);
-  await expect(stuttgart).toHaveAttribute('aria-current', 'page');
+  // The closed popover hides its links, so this lookup includes hidden ones.
+  await expect(page.getByRole('link', { name: 'Stuttgart', exact: true, includeHidden: true })).toHaveAttribute(
+    'aria-current',
+    'page'
+  );
 });
 
 test('follows an exact match on Enter when nothing is highlighted', async ({ page }) => {
