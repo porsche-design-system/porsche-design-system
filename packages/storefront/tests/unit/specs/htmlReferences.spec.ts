@@ -127,4 +127,56 @@ describe('findBrokenReferences', () => {
       },
     ]);
   });
+
+  it('checks the candidates of srcSet and imageSrcSet, as React writes them', () => {
+    const head =
+      '<link rel="preload" as="image" imageSrcSet="/pr-4777/assets/x.png 1x, /pr-4777/assets/preload@2x.png 2x"/>';
+    const body = '<img src="/pr-4777/assets/x.png" srcSet="/pr-4777/assets/x.png 1x, /assets/x@2x.png 2x"/>';
+
+    expect(
+      findBrokenReferences(createExport({ 'index.html': { head, body } }), 'pr-4777').map(({ reason }) => reason)
+    ).toEqual([
+      'resolves to /pr-4777/assets/preload@2x.png, which the export lacks',
+      'resolves to /assets/x@2x.png, outside /pr-4777/',
+    ]);
+  });
+
+  it('checks an absolute URL to the origin, unless it leads to its root or to another deployment', () => {
+    const leaving = [
+      '<a href="https://designsystem.porsche.com">The latest release</a>',
+      '<a href="https://designsystem.porsche.com/">The latest release</a>',
+      '<a href="https://designsystem.porsche.com/v3/must-know/performance/cdn">CDN in v3</a>',
+      '<a href="https://designsystem.porsche.com/v4.11.0/">A release</a>',
+      '<a href="https://designsystem.porsche.com/v4-preview/">A preview</a>',
+      '<a href="https://designsystem.porsche.com/pr-47770/">Another pull request</a>',
+      '<a href="https://designsystem.porsche.com/nightly/">Nightly</a>',
+    ].join('');
+    const missing = '<a href="https://designsystem.porsche.com/components/missing/">Missing</a>';
+    const dir = createExport({ 'index.html': { body: `${leaving}${missing}` } });
+
+    expect(findBrokenReferences(dir, '')).toEqual([
+      {
+        reference: 'https://designsystem.porsche.com/components/missing/',
+        file: 'index.html',
+        reason: 'resolves to /components/missing/, which the export lacks',
+      },
+    ]);
+    expect(findBrokenReferences(dir, 'pr-4777')).toEqual([
+      {
+        reference: 'https://designsystem.porsche.com/components/missing/',
+        file: 'index.html',
+        reason: 'resolves to /components/missing/, outside /pr-4777/',
+      },
+    ]);
+  });
+
+  it('checks an absolute URL into the deployment of a release, whose base path is a deployment slug itself', () => {
+    const body =
+      '<a href="https://designsystem.porsche.com/v4/components/introduction/">Components</a>' +
+      '<a href="https://designsystem.porsche.com/v4/components/missing/">Missing</a>';
+
+    expect(findBrokenReferences(createExport({ 'index.html': { body } }), 'v4').map(({ reason }) => reason)).toEqual([
+      'resolves to /v4/components/missing/, which the export lacks',
+    ]);
+  });
 });
