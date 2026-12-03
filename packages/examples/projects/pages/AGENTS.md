@@ -344,6 +344,10 @@ reaches through interaction**.
   has not started, and fallback metrics wrap a line differently), images complete, videos reset to their poster, the
   focus a pattern took on load released, and a one pixel viewport nudge so self-measuring components measure with the
   final layout.
+- **An empty date field is captured empty on mobile Safari.** WebKit renders the current date into an `<input>` of type
+  `date`, `datetime-local` or `month` without a value, taken from the system and not from a mocked clock, so the
+  baseline would only match on the day it was taken. The initial capture and `waitForStableState()` make that text
+  transparent right before the screenshot; a state a spec captures without `waitForStableState()` is not covered.
 - **Third-party images are stubbed.** The footer loads three payment logos from a Porsche CDN; the run answers every
   non-local request itself, so a baseline records the layout of the page rather than the availability of a network.
 - `patterns-header-stacked` has no 200% font size capture: its category tabs flip between showing and hiding their

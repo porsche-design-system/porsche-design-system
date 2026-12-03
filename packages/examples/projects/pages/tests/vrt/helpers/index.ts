@@ -61,6 +61,35 @@ const fitViewportToPage = async (page: Page): Promise<void> => {
   );
 };
 
+/**
+ * Hides the date WebKit renders into an empty date field.
+ *
+ * WebKit shows the current date in an `<input>` of type `date`, `datetime-local` or `month` that has no value. It takes
+ * that date from the system, not from a clock a test can mock, so a capture of such a field only matches on the day it
+ * was taken. The text is made transparent rather than replaced by a value: the capture keeps showing the field in the
+ * state the page left it in, empty and with its error once it has been validated. Chromium renders the format there
+ * (`mm/dd/yyyy`), which is the same every day.
+ *
+ * It has to run right before a capture, because a field may have been filled or cleared since the page was set up.
+ */
+const hideDateOfEmptyDateInputs = async (page: Page): Promise<void> => {
+  if (page.context().browser()?.browserType().name() !== 'webkit') {
+    return;
+  }
+
+  await page
+    .locator('input[type="date"], input[type="datetime-local"], input[type="month"]')
+    .evaluateAll((inputs: HTMLInputElement[]) => {
+      for (const input of inputs) {
+        if (input.value) {
+          input.style.removeProperty('color');
+        } else {
+          input.style.setProperty('color', 'transparent');
+        }
+      }
+    });
+};
+
 export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: InitialStatesOptions = {}): void => {
   const url = getExampleUrl(id);
 
@@ -68,6 +97,7 @@ export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: Init
   test('initial state', async ({ page }) => {
     const device = getDevice();
     await setupExamplePage(page, url);
+    await hideDateOfEmptyDateInputs(page);
     await expect(page).toHaveScreenshot(`${id}--${device}.png`, { fullPage: true });
   });
 
@@ -120,10 +150,12 @@ export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: Init
  *
  * What opened has to have upgraded and laid out like the initial page did in `setupExamplePage()`. The pointer is
  * parked in the corner, since it stays wherever the last click landed – and a hover style on the trigger that opened
- * a state is not part of that state.
+ * a state is not part of that state. The date WebKit renders into an empty date field is hidden, since it is the date
+ * of the run.
  */
 export const waitForStableState = async (page: Page): Promise<void> => {
   await page.mouse.move(0, 0);
   await waitForComponentsHydrated(page);
   await waitForStableLayout(page);
+  await hideDateOfEmptyDateInputs(page);
 };
