@@ -5,9 +5,11 @@
   "license": "UNLICENSED",
   "scope": "@porsche-design-system",
   "scripts": {
-    "dev": "NEXT_PUBLIC_PDS_ENV=development npm run prebuild && concurrently -k -s 'first' -n 'cdn,next' 'serve-cdn' 'next dev'",
+    "dev": "NEXT_PUBLIC_PDS_ENV=development npm run build && npm run dev:copySearchIndex && concurrently -k -s 'first' -n 'cdn,next' 'serve-cdn' 'next dev'",
+    "dev:copySearchIndex": "rm -rf public/pagefind && cp -R dist/pagefind public/pagefind",
     "prebuild": "npm run build:stackblitz && npm run build:generateTableOfContents && npm run build:preparePartialResults && npm run build:prepareChangelog && npm run build:copyLicense && npm run build:copyOssNotice && npm run build:copyExamples",
     "build": "npm run typecheck:skills && npm run typecheck:story-generator && next build",
+    "postbuild": "tsx --tsconfig tsconfig.json scripts/buildSearchIndex.ts",
     "build:stackblitz": "npm run build --workspace=@porsche-design-system/stackblitz",
     "build:generateTableOfContents": "tsx --tsconfig tsconfig.node.json scripts/generateTableOfContents.ts",
     "build:preparePartialResults": "tsx --tsconfig tsconfig.node.json scripts/preparePartialResults.ts",
@@ -25,7 +27,6 @@
     "typecheck:tests:vrt": "tsc --noEmit -p tsconfig.vrt.json",
     "typecheck:tests:a11y": "tsc --noEmit -p tsconfig.a11y.json",
     "start-app": "concurrently -k -s 'first' -n 'cdn,app' 'serve-cdn' 'ws -p 8080 -d ./dist'",
-    "updateAlgolia": "tsx --tsconfig tsconfig.json scripts/updateAlgoliaIndex.tsx",
     "lint": "biome lint",
     "test": "npm run test:unit",
     "test:unit": "npm run typecheck:tests && NEXT_PUBLIC_PDS_ENV=development npm run build && vitest --config tests/unit/config/vitest.config.ts",
@@ -49,18 +50,15 @@
     "clean:stackblitz:build": "npm run clean:build --workspace=@porsche-design-system/stackblitz"
   },
   "dependencies": {
-    "@algolia/cache-in-memory": "^4.27.0",
     "@porsche-design-system/components-react": "4.12.0-rc.0",
     "@porsche-design-system/examples": "0.0.0",
     "@porsche-design-system/examples-pages": "0.0.0",
     "ag-grid-community": "36.3.0",
     "ag-grid-react": "36.3.0",
-    "algoliasearch": "^5.65.0",
     "github-slugger": "^2.0.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-instantsearch": "^7.55.1",
     "react-syntax-highlighter": "^16.1.2"
   },
   "devDependencies": {
@@ -95,6 +93,7 @@
     "concurrently": "^10.0.7",
     "fast-glob": "^3.3.3",
     "local-web-server": "^5.4.2",
+    "pagefind": "^1.6.0",
     "postcss": "^8",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.3.5",

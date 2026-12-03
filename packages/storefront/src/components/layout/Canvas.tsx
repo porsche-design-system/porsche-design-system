@@ -49,6 +49,7 @@ export const Canvas = ({ children }: PropsWithChildren) => {
   const [isSidebarStartOpen, setIsSidebarStartOpen] = useState(false);
   const [isSidebarEndOpen, setIsSidebarEndOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState<boolean>(false);
+  const [searchShortcutKeys, setSearchShortcutKeys] = useState<string>('');
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const isDesktop = typeof window !== 'undefined' && window.matchMedia(`(min-width: ${breakpointMd}px)`).matches;
 
@@ -81,6 +82,22 @@ export const Canvas = ({ children }: PropsWithChildren) => {
   useEffect(() => {
     setIsSidebarEndOpen((isDesktop && pathname?.includes('configurator')) ?? false);
   }, [pathname, isDesktop]);
+
+  useEffect(() => {
+    // Decided after mount, so the static HTML never shows the keys of the wrong platform.
+    setSearchShortcutKeys(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K');
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      // Shift and Alt make other shortcuts, such as the web console in Firefox.
+      if (event.defaultPrevented || event.shiftKey || event.altKey) return;
+      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        setIsSearchModalOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const onNavigationChange = () => {
     if (!isDesktop && isSidebarStartOpen) {
@@ -121,11 +138,12 @@ export const Canvas = ({ children }: PropsWithChildren) => {
         variant="secondary"
         type="button"
         compact={true}
-        hideLabel={true}
+        hideLabel={{ base: true, s: false }}
         onClick={onOpenSearch}
-        aria={{ 'aria-haspopup': 'dialog' }}
+        aria={{ 'aria-haspopup': 'dialog', 'aria-label': 'Search' }}
       >
         Search
+        {searchShortcutKeys && <kbd className="ms-2 font-sans">{searchShortcutKeys}</kbd>}
       </PButton>
       <PLink
         slot="header-end"
