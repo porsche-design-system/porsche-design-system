@@ -1,5 +1,5 @@
 {
-  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
     "types": ["node"]
   },

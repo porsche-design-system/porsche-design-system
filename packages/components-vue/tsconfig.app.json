@@ -1,12 +1,14 @@
 {
-  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]
     },
     "types": ["vite/client"],
-    "noEmit": false
+    // The examples under src/examples ship as written in the skills folder of the published Vue wrapper.
+    // Turning it on would make the type check demand edits to that folder.
+    "noUnusedLocals": false
   },
 
   "references": [
