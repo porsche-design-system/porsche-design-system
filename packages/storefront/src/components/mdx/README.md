@@ -112,9 +112,9 @@ The tables render their entries through `MetaTable.tsx` and their descriptions t
 
 Candidates for plain Markdown before they get a Markdown implementation of their own.
 
-| Component                     | Purpose                                       | Markdown                         | Storefront dependencies |
-| ----------------------------- | --------------------------------------------- | -------------------------------- | ----------------------- |
-| `BrowserSupport`              | The browser versions a component needs.       | A table.                         | –                       |
-| `SkillFacts`                  | What a skill may do, on every skill page.     | _Proposed:_ a table.             | –                       |
-| `Pangram`                     | A pangram in a script, in three font weights. | _Proposed:_ the pangram as text. | –                       |
-| `OpenBugTemplateInStackBlitz` | Opens a bug report template in StackBlitz.    | A link.                          | `ThemeSelect`           |
+| Component                     | Purpose                                       | Markdown                                                    | Storefront dependencies |
+| ----------------------------- | --------------------------------------------- | ----------------------------------------------------------- | ----------------------- |
+| `BrowserSupport`              | The browser versions a component needs.       | A table.                                                    | –                       |
+| `SkillFacts`                  | What a skill may do, on every skill page.     | _Proposed:_ a table.                                        | –                       |
+| `Pangram`                     | A pangram in a script, in three font weights. | Nothing; the text around it names the script and its fonts. | –                       |
+| `OpenBugTemplateInStackBlitz` | Opens a bug report template in StackBlitz.    | A link.                                                     | `ThemeSelect`           |

@@ -7,6 +7,7 @@ import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
+import { Pangram } from '../../../src/components/widgets/Pangram';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
 import { renderToMarkdown } from '../../../src/renderer/render';
 
@@ -91,6 +92,12 @@ describe('WebsiteViewer', () => {
 
   it('fails without the version', () => {
     expect(() => renderToMarkdown(demo, react)).toThrow('render with the `version` option');
+  });
+});
+
+describe('Pangram', () => {
+  it('renders nothing, as it only shows how a font looks', () => {
+    expect(renderToMarkdown(jsx(Pangram, { lang: 'en' }), react)).toBe('\n');
   });
 });
 
