@@ -1,7 +1,8 @@
-import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
-import { formatPartialParams } from '@/utils/partials/formatPartialParams';
+import type { PartialName } from '@porsche-design-system/shared';
+import { formatPartialParams } from './formatPartialParams';
+import type { PartialCall, PartialLocation } from './PartialDocs';
 
-export const getAngularPartialExample = (name: Partials, location: PartialLocation, partialCalls: PartialCall[]) => {
+export const getAngularPartialExample = (name: PartialName, location: PartialLocation, partialCalls: PartialCall[]) => {
   const partialImportPath = '@porsche-design-system/components-angular/partials';
   const glue = '\n  ';
 

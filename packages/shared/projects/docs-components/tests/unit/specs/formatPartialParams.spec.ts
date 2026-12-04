@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { PartialParam } from '@/models/partials';
-import { formatPartialParams } from '@/utils/partials/formatPartialParams';
+import type { PartialParam } from '../../../src/components/reference/PartialDocs';
+import { formatPartialParams } from '../../../src/components/reference/PartialDocs/formatPartialParams';
 
 describe('formatPartialParams', () => {
   it('should return an empty string for an empty param array', () => {

@@ -1,8 +1,9 @@
+import type { PartialName } from '@porsche-design-system/shared';
 import { camelCase } from 'change-case';
-import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
-import { formatPartialParams } from '@/utils/partials/formatPartialParams';
+import { formatPartialParams } from './formatPartialParams';
+import type { PartialCall, PartialLocation } from './PartialDocs';
 
-export const getVuePartialExample = (name: Partials, location: PartialLocation, partialCalls: PartialCall[]) => {
+export const getVuePartialExample = (name: PartialName, location: PartialLocation, partialCalls: PartialCall[]) => {
   const partialImportPath = '@porsche-design-system/components-vue/partials';
   const partialRequirePath = `require('${partialImportPath}').${name}`;
   const glue = '\n  ';

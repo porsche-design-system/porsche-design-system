@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { getReactPartialExample } from '@/utils/partials/getReactPartialExample';
+import { getVuePartialExample } from '../../../src/components/reference/PartialDocs/getVuePartialExample';
 
 it('should return correct partial markup for getVanillaJsPartialExample', () => {
   const partialCalls = [
@@ -25,6 +25,6 @@ it('should return correct partial markup for getVanillaJsPartialExample', () => 
       ],
     },
   ];
-  const partialExample = getReactPartialExample('getFontLinks', 'head', partialCalls);
+  const partialExample = getVuePartialExample('getFontLinks', 'head', partialCalls);
   expect(partialExample).toMatchSnapshot();
 });

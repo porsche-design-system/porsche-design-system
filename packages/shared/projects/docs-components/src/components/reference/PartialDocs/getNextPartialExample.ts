@@ -1,11 +1,11 @@
-import type { Partials } from '@/models/partials';
+import type { PartialName } from '@porsche-design-system/shared';
 
-export const getNextPartialExample = (name: Partials) => {
+export const getNextPartialExample = (name: PartialName) => {
   return nextExamples[name];
 };
 
 const nextExamples: {
-  [partial in Partials]: string;
+  [partial in PartialName]: string;
 } = {
   getMetaTagsAndIconLinks: `/* ./app/layout.tsx */
 import type { Metadata, Viewport } from "next";

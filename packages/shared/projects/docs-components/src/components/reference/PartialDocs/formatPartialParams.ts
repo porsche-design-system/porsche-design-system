@@ -1,4 +1,4 @@
-import type { PartialParam } from '@/models/partials';
+import type { PartialParam } from './PartialDocs';
 
 /**
  * Formats an array of `PartialParam` objects into a string representation.

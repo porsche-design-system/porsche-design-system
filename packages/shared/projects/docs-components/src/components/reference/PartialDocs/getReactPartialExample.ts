@@ -1,7 +1,8 @@
-import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
-import { formatPartialParams } from '@/utils/partials/formatPartialParams';
+import type { PartialName } from '@porsche-design-system/shared';
+import { formatPartialParams } from './formatPartialParams';
+import type { PartialCall, PartialLocation } from './PartialDocs';
 
-export const getReactPartialExample = (name: Partials, location: PartialLocation, partialCall: PartialCall[]) => {
+export const getReactPartialExample = (name: PartialName, location: PartialLocation, partialCall: PartialCall[]) => {
   const partialImportPath = '@porsche-design-system/components-react/partials';
   const partialRequirePath = `require('${partialImportPath}').${name}`;
   const glue = '\n  ';

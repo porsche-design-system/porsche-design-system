@@ -36,6 +36,7 @@
     "@porsche-design-system/tailwindcss": "0.0.0",
     "@porsche-design-system/tokens-meta": "0.0.0",
     "@porsche-design-system/vanilla-extract": "0.0.0",
+    "change-case": "^5.4.4",
     "github-slugger": "^2.0.0",
     "hast-util-to-mdast": "^10.1.2",
     "mdast-util-gfm": "^3.1.0",

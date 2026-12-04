@@ -1,8 +1,13 @@
+import type { PartialName } from '@porsche-design-system/shared';
 import { constantCase } from 'change-case';
-import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
-import { formatPartialParams } from '@/utils/partials/formatPartialParams';
+import { formatPartialParams } from './formatPartialParams';
+import type { PartialCall, PartialLocation } from './PartialDocs';
 
-export const getVanillaJsPartialExample = (name: Partials, location: PartialLocation, partialCalls: PartialCall[]) => {
+export const getVanillaJsPartialExample = (
+  name: PartialName,
+  location: PartialLocation,
+  partialCalls: PartialCall[]
+) => {
   const partialImportPath = '@porsche-design-system/components-js/partials';
   const glue = '\n  ';
   const placeholder = `PLACEHOLDER_${constantCase(name.replace('get', ''))}`;

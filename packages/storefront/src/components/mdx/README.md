@@ -90,23 +90,23 @@ Each component resolves its content for every framework on the server and render
 
 The tables render their entries through `MetaTable.tsx` and their descriptions through `InlineMarkdown.tsx`.
 
-| Component                    | Purpose                                                            | Markdown                                                        | Storefront dependencies                                                 |
-| ---------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `ComponentApi`               | Props, events, slots and CSS variables of a component.             | The skill's existing generator (`knowledge/components/api.ts`). | `getFlags`                                                              |
-| `ComponentOverview`          | The props, events and slots of every component, side by side.      | A table generated from the same data.                           | `getFlags`                                                              |
-| `ElementInternalsComponents` | The components that take part in forms through `ElementInternals`. | Inline code per tag name, from the same data (`data.ts`).       | –                                                                       |
-| `TokensTable`                | Design tokens.                                                     | The skill's existing generator (the package skill serializers). | –                                                                       |
-| `StylesTable`                | The Emotion and vanilla-extract styles.                            | The skill's existing generator (the package skill serializers). | –                                                                       |
-| `ScssVariablesTable`         | SCSS variables.                                                    | The skill's existing generator (the package skill serializers). | –                                                                       |
-| `ScssMixinsTable`            | SCSS mixins.                                                       | The skill's existing generator (the package skill serializers). | –                                                                       |
-| `TailwindVariablesTable`     | Tailwind CSS theme variables.                                      | The skill's existing generator (the package skill serializers). | –                                                                       |
-| `TailwindUtilitiesTable`     | Tailwind CSS `@utility` classes.                                   | The skill's existing generator (the package skill serializers). | –                                                                       |
-| `CssVariablesTable`          | The CSS variables of the stylesheets.                              | The skill's existing generator (the package skill serializers). | –                                                                       |
-| `ColorSchemeClassesTable`    | The color scheme classes of the stylesheets.                       | The skill's existing generator (the package skill serializers). | –                                                                       |
-| `PartialDocs`                | The usage and output of a partial, per framework.                  | A table or list generated from the same data.                   | `FrameworkWithNext`, the partials models and `getXPartialExample` utils |
-| `StylesheetViewer`           | The formatted source of a published stylesheet.                    | A link.                                                         | –                                                                       |
-| `MetaTable.tsx`              | A table with one row per meta entry.                               | –                                                               | –                                                                       |
-| `InlineMarkdown.tsx`         | The bold, code and links of descriptions in the meta packages.     | –                                                               | –                                                                       |
+| Component                    | Purpose                                                            | Markdown                                                        | Storefront dependencies |
+| ---------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- | ----------------------- |
+| `ComponentApi`               | Props, events, slots and CSS variables of a component.             | The skill's existing generator (`knowledge/components/api.ts`). | `getFlags`              |
+| `ComponentOverview`          | The props, events and slots of every component, side by side.      | A table generated from the same data.                           | `getFlags`              |
+| `ElementInternalsComponents` | The components that take part in forms through `ElementInternals`. | Inline code per tag name, from the same data (`data.ts`).       | –                       |
+| `TokensTable`                | Design tokens.                                                     | The skill's existing generator (the package skill serializers). | –                       |
+| `StylesTable`                | The Emotion and vanilla-extract styles.                            | The skill's existing generator (the package skill serializers). | –                       |
+| `ScssVariablesTable`         | SCSS variables.                                                    | The skill's existing generator (the package skill serializers). | –                       |
+| `ScssMixinsTable`            | SCSS mixins.                                                       | The skill's existing generator (the package skill serializers). | –                       |
+| `TailwindVariablesTable`     | Tailwind CSS theme variables.                                      | The skill's existing generator (the package skill serializers). | –                       |
+| `TailwindUtilitiesTable`     | Tailwind CSS `@utility` classes.                                   | The skill's existing generator (the package skill serializers). | –                       |
+| `CssVariablesTable`          | The CSS variables of the stylesheets.                              | The skill's existing generator (the package skill serializers). | –                       |
+| `ColorSchemeClassesTable`    | The color scheme classes of the stylesheets.                       | The skill's existing generator (the package skill serializers). | –                       |
+| `PartialDocs`                | The usage and output of a partial, per framework.                  | A table or list generated from the same data.                   | –                       |
+| `StylesheetViewer`           | The formatted source of a published stylesheet.                    | A link.                                                         | –                       |
+| `MetaTable.tsx`              | A table with one row per meta entry.                               | –                                                               | –                       |
+| `InlineMarkdown.tsx`         | The bold, code and links of descriptions in the meta packages.     | –                                                               | –                       |
 
 ### `widgets/` Used on one or two pages
 
