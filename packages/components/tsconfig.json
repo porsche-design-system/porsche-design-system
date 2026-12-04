@@ -3,7 +3,6 @@
   "compilerOptions": {
     "useDefineForClassFields": false,
     "strict": false,
-    "verbatimModuleSyntax": false,
     "declaration": false,
     "experimentalDecorators": true,
     "jsx": "react",

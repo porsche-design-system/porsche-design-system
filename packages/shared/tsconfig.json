@@ -2,7 +2,6 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "strict": false, // 🙈 too many issues
-    "verbatimModuleSyntax": false,
     "types": ["node"]
   },
   "include": ["./src", "./scripts"],

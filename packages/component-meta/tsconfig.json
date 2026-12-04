@@ -2,7 +2,6 @@
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
     "strict": false, // 🙈 too many issues
-    "verbatimModuleSyntax": false,
     "moduleResolution": "bundler"
   },
   "exclude": ["**/*.spec.ts"]
