@@ -199,7 +199,10 @@ dist/
   The tabs are listed per page, from the sitemap, so the list holds however tabs differ between pages. The header
   explains the paths once instead of listing every tab and variant. With 174 sitemap pages and 492 tabs it stays around
   30 KB, and an agent reaches any tab in two fetches. `SKILL.md` needs the same shape, since a skill links its reference
-  files directly.
+  files directly. A last section, `Optional`, which the proposal keeps for what an agent can skip, lists the pages
+  outside the sitemap (`OPTIONAL_PAGES`: the license and the accessibility statement). A page whose Markdown is
+  published elsewhere keeps its place in the sitemap and links it there (`LINKED_PAGES`): the changelog, which agents
+  need for upgrades, links its `CHANGELOG.md` on GitHub from News.
 - **Alternate links:** every HTML page links its Markdown with `<link rel="alternate" type="text/markdown">`; a
   switchable page links its index and each variant, titled by framework. A page with tabs, which only redirects, links
   the Markdown of its first tab. Every page links `llms.txt` with `<link rel="describedby">`, as the `llms.txt` proposal
@@ -212,7 +215,8 @@ dist/
   which works offline and at the installed version. Its layout is decided in the skills' pull request, with agent evals
   comparing it with today's skill, which keeps each example in a file of its own. Should they show that separate example
   files matter, the build can place examples in files of their own without changing a page.
-- **Not written:** the home page and the pages that only redirect. `llms.txt` is the entry point for agents.
+- **Not written:** the home page and the pages that only redirect; `llms.txt` is the entry point for agents. Nor the
+  changelog, at about 270,000 characters too long for one file: `llms.txt` links its `CHANGELOG.md` on GitHub instead.
 - **Served** as `text/markdown; charset=utf-8` and `text/plain; charset=utf-8` (`.github/actions/s3-deploy`), because
   the pages contain non-ASCII characters.
 
@@ -266,11 +270,11 @@ its own.
    package; frameworks on sitemap pages; links; the output (tab files, variant indexes, frontmatter, tables of contents,
    `llms.txt`, alternate links, size budget); the UTF-8 charset in the deploy action; the getting-started guides and the
    rest of Developing.
-2. **One pull request per area,** with its Markdown implementations and snapshots: Must Know, News, Help and the legal
-   pages; partials, patterns and templates; tokens and stylesheets; the styling solutions; Skills and AG Grid;
+2. **One pull request per area,** with its Markdown implementations and snapshots: Designing, Must Know, News, Help and
+   the legal pages; partials, patterns and templates; tokens and stylesheets; the styling solutions; Skills and AG Grid;
    components.
-3. **Every page migrated:** the sitemap's `markdown` flag goes, a test checks every sitemap leaf, `links.spec.ts` keeps
-   the authoring rules only, and the `AGENTS.md` files and the component inventory are completed.
+3. **Every page migrated:** the sitemap's `markdown` flag goes, a test checks every sitemap leaf but the changelog,
+   `links.spec.ts` keeps the authoring rules only, and the `AGENTS.md` files and the component inventory are completed.
 
 ## Later
 
@@ -305,6 +309,7 @@ its own.
 | Links per output     | One render, links rewritten by each output's resolver                  | **Relative links everywhere:** byte-identical files on the web and in the skills, but agents resolve `../` less reliably, and pasted text loses its base.                                                                                                                                                                                                                                                                                                  |
 | `llms.txt`           | Sitemap pages, each linking its first tab and naming its tabs          | **Every tab linked:** about 80 KB, above the size budget; with every variant about 200 KB. **The tabs named once per category:** shorter, but wrong wherever a page's tabs differ, as in Developing and Must Know. **One `llms.txt` per category:** not part of the convention.                                                                                                                                                                            |
 | Links in MDX         | Storefront routes as Markdown links                                    | **A typed link object:** resolves the same way, but every internal link becomes JSX.                                                                                                                                                                                                                                                                                                                                                                       |
+| Changelog            | Linked on GitHub from News in `llms.txt`, no Markdown of its own       | **One file per major version:** v4 alone has about 98,000 characters, at the limit, and its version anchors read differently in Markdown. **Only the current major,** older ones on GitHub: the same limit.                                                                                                                                                                                                                                                |
 
 ## Risks and mitigations
 
