@@ -23,3 +23,10 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md): Start developing in Vanilla JS with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `advanced`, `faq`.
 - [Vue](https://designsystem.porsche.com/developing/vue/getting-started.md): Start developing in Vue with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
 - [Components Ready](https://designsystem.porsche.com/developing/components-ready.md): Find out when Porsche Design Systems components are fully initialized with `componentsReady()`.
+
+## Optional
+
+The license and the accessibility statement, which an agent rarely needs.
+
+- [License](https://designsystem.porsche.com/license.md): License of the Porsche Design System.
+- [Accessibility Statement](https://designsystem.porsche.com/accessibility-statement.md): Accessibility Statement of the Porsche Design System.
