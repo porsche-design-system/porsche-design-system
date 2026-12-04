@@ -4,14 +4,16 @@
 
 Each entry below links a page, or its first tab and names its tabs. The Markdown follows the routes of the HTML pages:
 
-- `<route>.md`: a page, or one of its tabs as `<page>/<tab>.md`, e.g. https://designsystem.porsche.com/developing/introduction.md for https://designsystem.porsche.com/developing/introduction/.
+- `<route>.md`: a page, or one of its tabs as `<page>/<tab>.md`, e.g. https://designsystem.porsche.com/news/migration-guide/porsche-design-system.md for https://designsystem.porsche.com/news/migration-guide/porsche-design-system/.
 - `<route>.<framework>.md`: a page or tab marked *per framework* below, which differs per framework, for `vanilla-js`, `angular`, `react`, `vue`; its `<route>.md` lists them.
 
 Every file starts with YAML frontmatter: its `title` and `description`, the `url` of its HTML page, the `version` of the Porsche Design System it describes and, for a page written for one framework, its `framework`. Pages with two or more sections start with a table of contents.
 
 ## News
 
+- [Migration Guide](https://designsystem.porsche.com/news/migration-guide/porsche-design-system.md): Learn how to migrate from Porsche Design System v3 to v4. Tabs: `porsche-design-system`, `tailwindcss`, `scss`, `emotion`, `vanilla-extract`.
 - [Changelog](https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/CHANGELOG.md): What every release added, changed, fixed, deprecated and removed, newest first: the `CHANGELOG.md` on GitHub.
+- [Roadmap](https://designsystem.porsche.com/news/roadmap.md): The roadmap for the Porsche Design System represents the chronological prioritization of the milestones and the backlog of enhancements we are working on.
 
 ## Developing
 
