@@ -103,7 +103,7 @@ The tables render their entries through `MetaTable.tsx` and their descriptions t
 | `TailwindUtilitiesTable`     | Tailwind CSS `@utility` classes.                                   | The skill's existing generator (the package skill serializers). | –                       |
 | `CssVariablesTable`          | The CSS variables of the stylesheets.                              | The skill's existing generator (the package skill serializers). | –                       |
 | `ColorSchemeClassesTable`    | The color scheme classes of the stylesheets.                       | The skill's existing generator (the package skill serializers). | –                       |
-| `PartialDocs`                | The usage and output of a partial, per framework.                  | A table or list generated from the same data.                   | –                       |
+| `PartialDocs`                | The usage and output of a partial, per framework.                  | The usage in the output's framework, with Next.js for React.    | –                       |
 | `StylesheetViewer`           | The formatted source of a published stylesheet.                    | A link.                                                         | –                       |
 | `MetaTable.tsx`              | A table with one row per meta entry.                               | –                                                               | –                       |
 | `InlineMarkdown.tsx`         | The bold, code and links of descriptions in the meta packages.     | –                                                               | –                       |

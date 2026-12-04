@@ -8,6 +8,8 @@ import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
+import { PartialDocs } from '../../../src/components/reference/PartialDocs';
+import { getPartialUsage } from '../../../src/components/reference/PartialDocs/data';
 import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
 import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
@@ -112,6 +114,31 @@ describe('ElementInternalsComponents', () => {
     expect(tagNames).toContain('p-checkbox');
     expect(renderToMarkdown(tree, react)).toBe(
       `Affected Components: ${tagNames.map((tagName) => `\`${tagName}\``).join(', ')}\n`
+    );
+  });
+});
+
+describe('PartialDocs', () => {
+  const partialCalls = [
+    { params: [] },
+    { comment: 'Alternative: Force using China CDN', params: [{ key: 'cdn', value: 'cn' }] },
+  ];
+  const partial = jsx(PartialDocs, { name: 'getFontLinks', location: 'head', partialCalls });
+  const usage = getPartialUsage('getFontLinks', 'head', partialCalls);
+  const note =
+    'The output of `getFontLinks()` contains hashed file names, which change with every release: generate it at build ' +
+    'time, as shown, and never copy it into your code.\n';
+
+  it('renders the usage for the framework, without the output of the partial', () => {
+    expect(renderToMarkdown(partial, { framework: 'vue' })).toBe(`\`\`\`ts\n${usage.vue}\n\`\`\`\n\n${note}`);
+    expect(renderToMarkdown(partial, { framework: 'vanilla-js' })).toBe(
+      `\`\`\`html\n${usage['vanilla-js']}\n\`\`\`\n\n${note}`
+    );
+  });
+
+  it('renders the usage for Next.js after the one for React', () => {
+    expect(renderToMarkdown(partial, react)).toBe(
+      `\`\`\`html\n${usage.react}\n\`\`\`\n\nWith Next.js:\n\n\`\`\`tsx\n${usage.next}\n\`\`\`\n\n${note}`
     );
   });
 });
