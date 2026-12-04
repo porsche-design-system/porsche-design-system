@@ -29,7 +29,10 @@ const read = (file: string): string => fs.readFileSync(path.join(distDir, file),
  */
 const SIZE_LIMIT = 100_000;
 const SIZE_BUDGET = 50_000;
-const LARGE_FILES: Record<string, string> = {};
+const LARGE_FILES: Record<string, string> = {
+  'news/migration-guide/porsche-design-system.md':
+    'The migration from v3 to v4 is one task, which an agent reads end to end; split, it would read only a part of it.',
+};
 
 /** The version changes with every release, so the snapshots hold a placeholder; a test checks the version itself. */
 const VERSION_IN_FRONTMATTER = /^(---\n(?:.*\n)*?)version: .*\n/;

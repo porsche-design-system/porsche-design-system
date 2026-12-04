@@ -99,15 +99,15 @@ export const sitemap = {
       'migration-guide': {
         name: 'Migration Guide',
         tabs: {
-          'porsche-design-system': { name: 'Porsche Design System' },
-          tailwindcss: { name: 'Tailwind CSS' },
-          scss: { name: 'SCSS' },
-          emotion: { name: 'Emotion' },
-          'vanilla-extract': { name: 'Vanilla Extract' },
+          'porsche-design-system': { name: 'Porsche Design System', markdown: true },
+          tailwindcss: { name: 'Tailwind CSS', markdown: true },
+          scss: { name: 'SCSS', markdown: true },
+          emotion: { name: 'Emotion', markdown: true },
+          'vanilla-extract': { name: 'Vanilla Extract', markdown: true },
         },
       },
       changelog: { name: 'Changelog' },
-      roadmap: { name: 'Roadmap' },
+      roadmap: { name: 'Roadmap', markdown: true },
     },
   },
   designing: {
