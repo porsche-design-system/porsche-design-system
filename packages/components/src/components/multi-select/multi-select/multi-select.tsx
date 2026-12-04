@@ -306,18 +306,8 @@ export class MultiSelect {
     this.selectedOptions = selectOptionsByValue(this.multiSelectOptions, this.value);
   }
 
-  public componentDidLoad(): void {
-    this.inputSearchElement = this.filterSlot
-      ? (this.filterSlot.assignedElements()[0] as HTMLPInputSearchElement)
-      : this.inputSearchElement;
-    this.filterSlot && this.inputSearchElement.addEventListener('keydown', this.onComboKeyDown);
-    const nativeInput = this.inputSearchElement.shadowRoot.querySelector('input');
-    // Avoid error in disconnectedCallback when inputSearchInputElement is not defined
-    if (nativeInput) {
-      (nativeInput as HTMLInputElement & { ariaControlsElements: HTMLElement[] }).ariaControlsElements = [
-        this.listboxElement,
-      ];
-    }
+  public componentDidRender(): void {
+    this.syncFilterInput();
   }
 
   public componentShouldUpdate(changes: ComponentShouldUpdateChanges): boolean {
@@ -488,6 +478,19 @@ export class MultiSelect {
     ) {
       this.isOpen = false;
       this.blur.emit();
+    }
+  };
+
+  // After every render, as a slotted filter input can come and go
+  private syncFilterInput = (): void => {
+    if (this.filterSlot) {
+      this.inputSearchElement = this.filterSlot.assignedElements()[0] as HTMLPInputSearchElement;
+      // Adding the same listener again is a no-op
+      this.inputSearchElement?.addEventListener('keydown', this.onComboKeyDown);
+    }
+    const nativeInput = this.inputSearchElement?.shadowRoot?.querySelector('input');
+    if (nativeInput && nativeInput.ariaControlsElements?.[0] !== this.listboxElement) {
+      nativeInput.ariaControlsElements = [this.listboxElement];
     }
   };
 

@@ -14,6 +14,7 @@ import {
   setContentWithDesignSystem,
   setProperty,
   skipInBrowsers,
+  waitForComponentsReady,
   waitForStencilLifecycle,
 } from '../helpers';
 
@@ -1189,6 +1190,58 @@ test.describe('filter', () => {
       await expect(options.nth(1)).toBeHidden();
       await expect(options.nth(2)).toBeHidden();
     });
+  });
+});
+
+test.describe('filter input controls listbox', () => {
+  test('should work', async ({ page }) => {
+    await initMultiSelect(page);
+
+    // aria-controls cannot name the listbox by id across the shadow root of p-input-search, so the element is set
+    const isListboxControlledByFilterInput = await getHost(page).evaluate((host) => {
+      const input = host.shadowRoot?.querySelector('p-input-search')?.shadowRoot?.querySelector('input') as
+        | (HTMLInputElement & { ariaControlsElements?: Element[] | null })
+        | null
+        | undefined;
+      const listbox = host.shadowRoot?.querySelector('[role="listbox"]');
+      return !!listbox && input?.ariaControlsElements?.length === 1 && input.ariaControlsElements[0] === listbox;
+    });
+    expect(isListboxControlledByFilterInput).toBe(true);
+  });
+
+  test('should not log an error when the slotted filter is removed before componentDidLoad', async ({ page }) => {
+    // p-multi-select waits for its p-icon before componentDidLoad, so a held icon chunk keeps it between first render and load
+    let releaseIconChunk = (): void => {};
+    const released = new Promise<void>((resolve) => {
+      releaseIconChunk = resolve;
+    });
+    await page.route('**/porsche-design-system.icon.*.js', async (route) => {
+      await released;
+      await route.fallback();
+    });
+    await setContentWithDesignSystem(
+      page,
+      `<p-multi-select name="options">
+        <p-input-search slot="filter" name="search" clear indicator compact autoComplete="off"></p-input-search>
+        <p-multi-select-option value="a">a</p-multi-select-option>
+        <p-multi-select-option value="b">b</p-multi-select-option>
+      </p-multi-select>`,
+      { waitUntil: 'domcontentloaded', withoutWaitForComponentsReady: true }
+    );
+    await expect(getButton(page)).toBeAttached();
+    expect(
+      (await getLifecycleStatus(page)).componentDidLoad['p-multi-select'],
+      'componentDidLoad: p-multi-select'
+    ).toBe(0);
+
+    await page.locator('p-input-search[slot="filter"]').evaluate((el) => el.remove());
+    releaseIconChunk();
+    await waitForComponentsReady(page);
+
+    expect(
+      (await getLifecycleStatus(page)).componentDidLoad['p-multi-select'],
+      'componentDidLoad: p-multi-select'
+    ).toBe(1);
   });
 });
 

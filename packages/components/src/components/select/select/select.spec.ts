@@ -130,6 +130,89 @@ describe('optionValueChangeHandler', () => {
   });
 });
 
+describe('componentDidRender', () => {
+  const createInputSearch = (): HTMLPInputSearchElement => {
+    const inputSearch = document.createElement('p-input-search') as HTMLPInputSearchElement;
+    inputSearch.attachShadow({ mode: 'open' }).append(document.createElement('input'));
+    return inputSearch;
+  };
+  const getFilterInput = (inputSearch: HTMLPInputSearchElement): HTMLInputElement =>
+    inputSearch.shadowRoot.querySelector('input');
+  const createFilterSlot = (assignedElements: Element[]): HTMLSlotElement =>
+    ({ assignedElements: () => assignedElements }) as unknown as HTMLSlotElement;
+
+  it('should not throw when filter is true but the filter input is not rendered yet', () => {
+    const component = initComponent();
+    component.filter = true;
+
+    expect(() => component.componentDidRender()).not.toThrow();
+  });
+
+  it('should not throw when the filter input has not rendered its input yet', () => {
+    const component = initComponent();
+    component.filter = true;
+    component['inputSearchElement'] = document.createElement('p-input-search') as HTMLPInputSearchElement;
+
+    expect(() => component.componentDidRender()).not.toThrow();
+  });
+
+  it('should set the listbox as ariaControlsElements of the filter input', () => {
+    const component = initComponent();
+    component.filter = true;
+    component['listboxElement'] = document.createElement('div');
+    component['inputSearchElement'] = createInputSearch();
+
+    component.componentDidRender();
+    expect(getFilterInput(component['inputSearchElement']).ariaControlsElements).toEqual([component['listboxElement']]);
+  });
+
+  it('should not set ariaControlsElements again when the filter input already controls the listbox', () => {
+    const component = initComponent();
+    component.filter = true;
+    component['listboxElement'] = document.createElement('div');
+    component['inputSearchElement'] = createInputSearch();
+
+    component.componentDidRender();
+    const { ariaControlsElements } = getFilterInput(component['inputSearchElement']);
+    component.componentDidRender();
+    expect(getFilterInput(component['inputSearchElement']).ariaControlsElements).toBe(ariaControlsElements);
+  });
+
+  it('should use the slotted filter and add the keydown event listener to it', () => {
+    const component = initComponent();
+    component['listboxElement'] = document.createElement('div');
+    const slottedFilter = createInputSearch();
+    const addEventListenerSpy = vi.spyOn(slottedFilter, 'addEventListener');
+    component['filterSlot'] = createFilterSlot([slottedFilter]);
+
+    component.componentDidRender();
+    expect(component['inputSearchElement']).toBe(slottedFilter);
+    expect(addEventListenerSpy).toHaveBeenCalledWith('keydown', component['onComboKeyDown']);
+    expect(getFilterInput(slottedFilter).ariaControlsElements).toEqual([component['listboxElement']]);
+  });
+
+  it('should use the filter that is slotted after an earlier render', () => {
+    const component = initComponent();
+    const assignedElements: Element[] = [];
+    component['filterSlot'] = createFilterSlot(assignedElements);
+    component.componentDidRender();
+    expect(component['inputSearchElement']).toBeUndefined();
+
+    const slottedFilter = createInputSearch();
+    assignedElements.push(slottedFilter);
+    component.componentDidRender();
+    expect(component['inputSearchElement']).toBe(slottedFilter);
+  });
+
+  it('should not throw when the filter slot is empty', () => {
+    const component = initComponent();
+    component['filterSlot'] = createFilterSlot([]);
+
+    expect(() => component.componentDidRender()).not.toThrow();
+    expect(component['inputSearchElement']).toBeUndefined();
+  });
+});
+
 describe('disconnectedCallback', () => {
   it('should remove event listener', () => {
     const component = initComponent();
