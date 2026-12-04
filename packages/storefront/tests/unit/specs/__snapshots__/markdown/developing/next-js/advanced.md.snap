@@ -30,7 +30,7 @@ The two environments are detected via the `process.browser` flag, which is repla
 
 On the server, the behavior differs: Relevant markup and styles are rendered into a Declarative Shadow DOM, which modern browsers convert to a real Shadow DOM without JavaScript. This handles the initial render efficiently. Once the client code loads and executes, the Porsche Design System components initialize as usual.
 
-The props that differ from their default are also passed in a `data-ssr-props` attribute. A component that initializes before React hydrates, e.g. when it is streamed in through a Suspense boundary or registered early by the [Loader Script](https://designsystem.porsche.com/partials/loader-script/), renders with these props instead of its defaults. The attribute is removed once the component or React has applied the props.
+The props that differ from their default are also passed in a `data-ssr-props` attribute. A component that initializes before React hydrates, e.g. when it is streamed in through a Suspense boundary or registered early by the [Loader Script](https://designsystem.porsche.com/partials/loader-script.react.md), renders with these props instead of its defaults. The attribute is removed once the component or React has applied the props.
 
 The attribute sets props directly, and an HTML sanitizer keeps `data-*` attributes by default without checking what is in them. If you render HTML from an untrusted source, e.g. user content, remove `data-ssr-props` from it, wherever it is rendered: on the server or in the browser. As a safeguard, a component ignores the attribute in markup that is inserted with `innerHTML`, and never applies a `javascript:` URL from it to a link.
 

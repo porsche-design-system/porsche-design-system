@@ -1,0 +1,15 @@
+---
+title: Loader Script
+description: Learn how to integrate the Porsche Design System loader script into your app.
+url: https://designsystem.porsche.com/partials/loader-script/
+version: <version>
+---
+
+# Loader Script
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/partials/loader-script.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/partials/loader-script.angular.md)
+- [React](https://designsystem.porsche.com/partials/loader-script.react.md)
+- [Vue](https://designsystem.porsche.com/partials/loader-script.vue.md)

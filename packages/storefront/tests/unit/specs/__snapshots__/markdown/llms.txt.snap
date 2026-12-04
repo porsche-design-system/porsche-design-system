@@ -34,6 +34,15 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Vue](https://designsystem.porsche.com/developing/vue/getting-started.md): Start developing in Vue with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
 - [Components Ready](https://designsystem.porsche.com/developing/components-ready.md): Find out when Porsche Design Systems components are fully initialized with `componentsReady()`.
 
+## Partials
+
+- [Introduction](https://designsystem.porsche.com/partials/introduction.md): Learn how to use partials to improve the loading and bootstrapping experience of the Porsche Design System.
+- [Component Chunk Links](https://designsystem.porsche.com/partials/component-chunk-links.md): Learn how to optimize the loading behaviour of Porsche Design System components in your app. Per framework.
+- [Font Links](https://designsystem.porsche.com/partials/font-links.md): Learn how to optimize font loading in your app using the Porsche Design System. Per framework.
+- [Icon Links](https://designsystem.porsche.com/partials/icon-links.md): Learn how to prefetch icons for the Porsche Design System in your app. Per framework.
+- [Loader Script](https://designsystem.porsche.com/partials/loader-script.md): Learn how to integrate the Porsche Design System loader script into your app. Per framework.
+- [Meta Tags And Icon Links](https://designsystem.porsche.com/partials/meta-tags-and-icon-links.md): Learn how to use the Meta Tags And Icon Links partial in the Porsche Design System. Per framework.
+
 ## Must Know
 
 - [Initialization](https://designsystem.porsche.com/must-know/initialization/introduction.md): Learn how to initialize and set up the Porsche Design System in your app. Tabs: `introduction`, `vanilla-js`, `angular`, `react`, `vue`, `next-js`, `remix`.

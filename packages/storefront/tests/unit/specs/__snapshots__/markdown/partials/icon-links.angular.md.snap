@@ -1,0 +1,74 @@
+---
+title: Icon Links
+description: Learn how to prefetch icons for the Porsche Design System in your app.
+url: https://designsystem.porsche.com/partials/icon-links/
+version: <version>
+framework: angular
+---
+
+# Icon Links
+
+**Table of Contents**
+
+- [Supported options](#supported-options)
+- [Examples](#examples)
+
+**Function name:** `getIconLinks()`
+
+Porsche Design System icons are loaded dynamically from a CDN as soon as they are used for the first time. This results in a waterfall like loading behaviour where your application is bootstrapped first, then loads the Porsche Design System Core and when any icon is rendered the corresponding icon is loaded afterwards. This can be optimized by prefetching used icons in parallel while the application is being bootstrapped. Keep in mind that prefetching is not yet supported on Safari and Safari on iOS, so you will not see a performance benefit there. [Current prefetch status on CanIUse](https://caniuse.com/link-rel-prefetch)
+
+Therefore, we provide a ready to use partial in all `@porsche-design-system/components-{js|angular|react|vue}` packages which needs to be injected into the `<head>` of your `index.html`.
+
+## Supported options
+
+Each entry is an [`IconName`](https://designsystem.porsche.com/components/icon/) — one of the Porsche Design System icon names (see the icon component for the complete list).
+
+| Option   | Description                                                                                                                                                                           | Type                      | Default           |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------- |
+| `icons`  | All icons listed in the array are loaded from the CDN.                                                                                                                                | `IconName[]`              | `['arrow-right']` |
+| `cdn`    | Decides from which CDN the resources are loaded.                                                                                                                                      | `'auto' \| 'cn'`          | `'auto'`          |
+| `format` | Defines the output format of the partial. By default, it returns a html string, with `jsx` it returns valid jsx elements. When using the `js` option a javascript object is returned. | `'html' \| 'jsx' \| 'js'` | `'html'`          |
+
+When using `jsx` in the `format` option, it is necessary to have `react/jsx-runtime` as a dependency in the project included.
+
+## Examples
+
+Project integration differs based on the project setup. The following showcases the most common ways.
+
+**Note:** Make sure to preload only icons which are really needed initially!
+
+```ts
+<!-- prerequisite -->
+<!-- docs: https://github.com/just-jeb/angular-builders/tree/master/packages/custom-webpack#index-transform -->
+npm install --save-dev @angular-builders/custom-webpack
+
+<!-- angular.json -->
+...
+"architect": {
+  "build": {
+-   "builder": "@angular-devkit/build-angular:browser",
++   "builder": "@angular-builders/custom-webpack:browser",
+    "options": {
+      "outputPath": "dist/components-angular",
++     "indexTransform": "./scripts/injectPartials.ts",
+    }
+  }
+  "serve": {
+-   "builder": "@angular-devkit/build-angular:dev-server",
++   "builder": "@angular-builders/custom-webpack:dev-server",
+
+<!-- ./scripts/injectPartials.ts -->
+import type { TargetOptions } from '@angular-builders/custom-webpack';
+import { getIconLinks } from '@porsche-design-system/components-angular/partials';
+
+export default (targetOptions: TargetOptions, indexHtml: string): string => {
+  let partialContent = getIconLinks({ icons: ['arrow-head-right', 'plus'] });
+
+  // Alternative: Force using China CDN
+  partialContent = getIconLinks({ icons: ['arrow-head-right', 'plus'], cdn: 'cn' });
+
+  return indexHtml.replace(/<\/head>/, `${partialContent}$&`);
+};
+```
+
+The output of `getIconLinks()` contains hashed file names, which change with every release: generate it at build time, as shown, and never copy it into your code.

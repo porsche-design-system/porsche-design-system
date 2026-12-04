@@ -1,0 +1,15 @@
+---
+title: Icon Links
+description: Learn how to prefetch icons for the Porsche Design System in your app.
+url: https://designsystem.porsche.com/partials/icon-links/
+version: <version>
+---
+
+# Icon Links
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/partials/icon-links.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/partials/icon-links.angular.md)
+- [React](https://designsystem.porsche.com/partials/icon-links.react.md)
+- [Vue](https://designsystem.porsche.com/partials/icon-links.vue.md)

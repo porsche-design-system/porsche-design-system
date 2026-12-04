@@ -1,0 +1,15 @@
+---
+title: Meta Tags And Icon Links
+description: Learn how to use the Meta Tags And Icon Links partial in the Porsche Design System.
+url: https://designsystem.porsche.com/partials/meta-tags-and-icon-links/
+version: <version>
+---
+
+# Meta Tags And Icon Links
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/partials/meta-tags-and-icon-links.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/partials/meta-tags-and-icon-links.angular.md)
+- [React](https://designsystem.porsche.com/partials/meta-tags-and-icon-links.react.md)
+- [Vue](https://designsystem.porsche.com/partials/meta-tags-and-icon-links.vue.md)
