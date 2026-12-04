@@ -52,7 +52,7 @@ The Markdown column is the output planned in the design. _Proposed_ marks compon
 | `PromptBox`      | A prompt for an AI agent, with a copy button.                                    | The prompt as a code block.                                                      | –                                             |
 | `Code`           | Inline code that doesn't wrap, or a value that isn't selectable.                 | _Proposed:_ inline code.                                                         | –                                             |
 | `DependencyList` | The dependencies a guide is based on, e.g. `react@19`.                           | A list of `name@version`.                                                        | –                                             |
-| `DownloadList`   | Files in `public/` to download.                                                  | _Proposed:_ a list of links to the files.                                        | –                                             |
+| `DownloadList`   | Files in `public/` to download.                                                  | A list of links to the files.                                                    | –                                             |
 | `Flag`           | A decorative flag in front of a heading, e.g. the script of a pangram.           | Nothing; the text names what it stands for.                                      | –                                             |
 
 ### `framework/` Content that follows the selected framework
@@ -74,8 +74,8 @@ Each component resolves its content for every framework on the server and render
 | Component                        | Purpose                                                                                                                                                           | Markdown                                                               | Storefront dependencies                                                                                        |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `Configurator`                   | The playground of a component's default example (`example={…}`): controls for its props, slots and CSS variables, or the code and preview of a framework example. | The default story as a code block, followed by a link to the API page. | `useStorefrontColorScheme`, `useStorefrontFramework`, `getFlags`, `withBasePath`                               |
-| `ComponentStory`                 | A story with its code for every framework; `Example` renders a story example with it, the styles pages and the accessibility statement their own stories.         | A code block in the output's framework.                                | `useStorefrontColorScheme`, `useStorefrontFramework`, `withBasePath`                                           |
-| `ComponentExamplePlayground.tsx` | A framework example's code with its live preview, which `Example` renders.                                                                                        | A code block in the output's framework.                                | `useStorefrontColorScheme`, `useStorefrontFramework`, `splitVanillaJsCode`, `createStackblitzMarkupFromSample` |
+| `ComponentStory`                 | A story with its code for every framework; `Example` renders a story example with it, the styles pages and the accessibility statement their own stories.         | The story's code in the output's framework; nothing without its code.  | `useStorefrontColorScheme`, `useStorefrontFramework`, `withBasePath`                                           |
+| `ComponentExamplePlayground.tsx` | A framework example's code with its live preview, which `Example` renders.                                                                                        | The story's code in the output's framework; nothing without its code.  | `useStorefrontColorScheme`, `useStorefrontFramework`, `splitVanillaJsCode`, `createStackblitzMarkupFromSample` |
 | `Playground.tsx`                 | A live demo above its code.                                                                                                                                       | –                                                                      | –                                                                                                              |
 
 ### `examples/` Framed pages and accessibility code pairs
@@ -112,9 +112,9 @@ The tables render their entries through `MetaTable.tsx` and their descriptions t
 
 Candidates for plain Markdown before they get a Markdown implementation of their own.
 
-| Component                     | Purpose                                       | Markdown                         | Storefront dependencies |
-| ----------------------------- | --------------------------------------------- | -------------------------------- | ----------------------- |
-| `BrowserSupport`              | The browser versions a component needs.       | A table.                         | –                       |
-| `SkillFacts`                  | What a skill may do, on every skill page.     | _Proposed:_ a table.             | –                       |
-| `Pangram`                     | A pangram in a script, in three font weights. | _Proposed:_ the pangram as text. | –                       |
-| `OpenBugTemplateInStackBlitz` | Opens a bug report template in StackBlitz.    | A link.                          | `ThemeSelect`           |
+| Component                     | Purpose                                       | Markdown                                                    | Storefront dependencies |
+| ----------------------------- | --------------------------------------------- | ----------------------------------------------------------- | ----------------------- |
+| `BrowserSupport`              | The browser versions a component needs.       | A table.                                                    | –                       |
+| `SkillFacts`                  | What a skill may do, on every skill page.     | _Proposed:_ a table.                                        | –                       |
+| `Pangram`                     | A pangram in a script, in three font weights. | Nothing; the text around it names the script and its fonts. | –                       |
+| `OpenBugTemplateInStackBlitz` | Opens a bug report template in StackBlitz.    | A sentence pointing to the HTML page, which opens it.       | `ThemeSelect`           |

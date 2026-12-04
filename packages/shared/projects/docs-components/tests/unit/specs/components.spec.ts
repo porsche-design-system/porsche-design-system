@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { getComponentPaths, getReactAliases } from '../../../src/aliases.mjs';
 import { DependencyList } from '../../../src/components/content/DependencyList';
+import { DownloadList } from '../../../src/components/content/DownloadList';
+import { Flag } from '../../../src/components/content/Flag';
 import { Notification } from '../../../src/components/content/Notification';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
+import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
+import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
+import { Pangram } from '../../../src/components/widgets/Pangram';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
 import { renderToMarkdown } from '../../../src/renderer/render';
 
@@ -37,6 +42,22 @@ describe('DependencyList', () => {
   });
 });
 
+describe('DownloadList', () => {
+  it('renders a list of links to the files', () => {
+    const items = [{ href: '/assets/compulsory-statement.txt', label: 'Compulsory Statement' }] as const;
+
+    expect(renderToMarkdown(jsx(DownloadList, { items: [...items] }), react)).toBe(
+      '- [Compulsory Statement](/assets/compulsory-statement.txt)\n'
+    );
+  });
+});
+
+describe('Flag', () => {
+  it('renders nothing, so a heading keeps only its text', () => {
+    expect(renderToMarkdown(jsx('h3', { children: [jsx(Flag, { name: 'gb' }), ' Latin'] }), react)).toBe('### Latin\n');
+  });
+});
+
 describe('TableOfContents', () => {
   it('renders links to the anchors of the headings under a bold label', () => {
     const tree = jsx(Fragment, {
@@ -53,6 +74,24 @@ describe('TableOfContents', () => {
 
   it('renders nothing without headings', () => {
     expect(renderToMarkdown(jsx(TableOfContents, { headings: [] }), react)).toBe('\n');
+  });
+});
+
+describe('ComponentStory', () => {
+  const story = { generator: () => [{ tag: 'p-button' as const, children: ['Save'] }] };
+
+  it("renders the story's code for the framework, fenced by the extension of its file", () => {
+    const markdown = (framework: 'vanilla-js' | 'angular' | 'react' | 'vue') =>
+      renderToMarkdown(jsx(ComponentStory, { story }), { framework });
+
+    expect(markdown('vanilla-js')).toMatch(/^```html\n[\s\S]*<p-button>\n\s*Save\n\s*<\/p-button>/);
+    expect(markdown('angular')).toMatch(/^```ts\n/);
+    expect(markdown('react')).toMatch(/^```tsx\n[\s\S]*<PButton>/);
+    expect(markdown('vue')).toMatch(/^```vue\n/);
+  });
+
+  it('renders nothing without its code block', () => {
+    expect(renderToMarkdown(jsx(ComponentStory, { story, showCodeBlock: false }), react)).toBe('\n');
   });
 });
 
@@ -84,6 +123,20 @@ describe('WebsiteViewer', () => {
 
   it('fails without the version', () => {
     expect(() => renderToMarkdown(demo, react)).toThrow('render with the `version` option');
+  });
+});
+
+describe('Pangram', () => {
+  it('renders nothing, as it only shows how a font looks', () => {
+    expect(renderToMarkdown(jsx(Pangram, { lang: 'en' }), react)).toBe('\n');
+  });
+});
+
+describe('OpenBugTemplateInStackBlitz', () => {
+  it('points to the HTML page, which opens the template', () => {
+    expect(renderToMarkdown(jsx(OpenBugTemplateInStackBlitz, {}), react)).toBe(
+      'The template opens from the HTML page this file mirrors, the `url` of its frontmatter.\n'
+    );
   });
 });
 
