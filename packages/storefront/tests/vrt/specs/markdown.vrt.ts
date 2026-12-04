@@ -1,12 +1,6 @@
-import {
-  schemes,
-  viewportWidthL,
-  viewportWidthM,
-  viewportWidths,
-  viewportWidthXL,
-} from '@porsche-design-system/testing';
+import { schemes, viewportWidthM, viewportWidths } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
-import { closeSidebars, resetAnimations, waitForImagesToBeLoaded } from '../helpers/helpers';
+import { closeSidebars, resetAnimations } from '../helpers/helpers';
 
 test.describe('markdown', async () => {
   schemes.forEach((scheme) => {
