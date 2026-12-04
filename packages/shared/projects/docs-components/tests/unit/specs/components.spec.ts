@@ -8,6 +8,7 @@ import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
+import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
 import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
 import { Pangram } from '../../../src/components/widgets/Pangram';
@@ -74,6 +75,14 @@ describe('TableOfContents', () => {
 
   it('renders nothing without headings', () => {
     expect(renderToMarkdown(jsx(TableOfContents, { headings: [] }), react)).toBe('\n');
+  });
+});
+
+describe('SubsectionHeading', () => {
+  it('renders a ### heading with its inline content', () => {
+    const tree = jsx(SubsectionHeading, { children: ['Call to ', jsx('code', { children: 'Action' })] });
+
+    expect(renderToMarkdown(tree, react)).toBe('### Call to `Action`\n');
   });
 });
 
