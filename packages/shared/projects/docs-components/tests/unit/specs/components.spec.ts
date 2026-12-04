@@ -4,6 +4,7 @@ import { DependencyList } from '../../../src/components/content/DependencyList';
 import { Flag } from '../../../src/components/content/Flag';
 import { Notification } from '../../../src/components/content/Notification';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
+import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
@@ -61,6 +62,24 @@ describe('TableOfContents', () => {
 
   it('renders nothing without headings', () => {
     expect(renderToMarkdown(jsx(TableOfContents, { headings: [] }), react)).toBe('\n');
+  });
+});
+
+describe('ComponentStory', () => {
+  const story = { generator: () => [{ tag: 'p-button' as const, children: ['Save'] }] };
+
+  it("renders the story's code for the framework, fenced by the extension of its file", () => {
+    const markdown = (framework: 'vanilla-js' | 'angular' | 'react' | 'vue') =>
+      renderToMarkdown(jsx(ComponentStory, { story }), { framework });
+
+    expect(markdown('vanilla-js')).toMatch(/^```html\n[\s\S]*<p-button>\n\s*Save\n\s*<\/p-button>/);
+    expect(markdown('angular')).toMatch(/^```ts\n/);
+    expect(markdown('react')).toMatch(/^```tsx\n[\s\S]*<PButton>/);
+    expect(markdown('vue')).toMatch(/^```vue\n/);
+  });
+
+  it('renders nothing without its code block', () => {
+    expect(renderToMarkdown(jsx(ComponentStory, { story, showCodeBlock: false }), react)).toBe('\n');
   });
 });
 
