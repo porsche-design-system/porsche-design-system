@@ -15,6 +15,10 @@ Every file starts with YAML frontmatter: its `title` and `description`, the `url
 - [Changelog](https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/CHANGELOG.md): What every release added, changed, fixed, deprecated and removed, newest first: the `CHANGELOG.md` on GitHub.
 - [Roadmap](https://designsystem.porsche.com/news/roadmap.md): The roadmap for the Porsche Design System represents the chronological prioritization of the milestones and the backlog of enhancements we are working on.
 
+## Designing
+
+- [Introduction](https://designsystem.porsche.com/designing/introduction.md): Start designing in Figma with the Porsche Design System.
+
 ## Developing
 
 Set up the Porsche Design System in a new or existing project, or check an existing setup, with the guide for its framework and build tool.

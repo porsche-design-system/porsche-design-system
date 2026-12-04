@@ -113,7 +113,7 @@ export const sitemap = {
   designing: {
     name: 'Designing',
     pages: {
-      introduction: { name: 'Introduction' },
+      introduction: { name: 'Introduction', markdown: true },
     },
   },
   developing: {
