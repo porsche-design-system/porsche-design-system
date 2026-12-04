@@ -139,13 +139,13 @@ const textareaChangeCounter = ref(0);
 
 // unused event parameters are used to verify that types can be imported from package root
 /* eslint-disable @typescript-eslint/no-unused-vars */
-const onAccordionUpdate = (e: CustomEvent<AccordionUpdateEventDetail>) => accordionUpdateEventCounter.value++;
-const onPaginationUpdate = (e: CustomEvent<PaginationUpdateEventDetail>) => paginationUpdateEventCounter.value++;
-const onTabsBarUpdate = (e: CustomEvent<TabsBarUpdateEventDetail>) => tabsBarUpdateEventCounter.value++;
-const onTabsUpdate = (e: CustomEvent<TabsUpdateEventDetail>) => tabsUpdateEventCounter.value++;
+const onAccordionUpdate = (_: CustomEvent<AccordionUpdateEventDetail>) => accordionUpdateEventCounter.value++;
+const onPaginationUpdate = (_: CustomEvent<PaginationUpdateEventDetail>) => paginationUpdateEventCounter.value++;
+const onTabsBarUpdate = (_: CustomEvent<TabsBarUpdateEventDetail>) => tabsBarUpdateEventCounter.value++;
+const onTabsUpdate = (_: CustomEvent<TabsUpdateEventDetail>) => tabsUpdateEventCounter.value++;
 const onTextFieldSearchChange = (e: CustomEvent<InputTextInputEventDetail>) =>
   (textFieldSearchValue.value = (e.target as HTMLInputElement).value);
-const onSwitchUpdate = (e: CustomEvent<SwitchUpdateEventDetail>) => switchUpdateEventCounter.value++;
+const onSwitchUpdate = (_: CustomEvent<SwitchUpdateEventDetail>) => switchUpdateEventCounter.value++;
 const onBannerDismiss = () => {
   bannerDismissEventCounter.value++;
   isBannerOpen.value = false;
@@ -154,8 +154,8 @@ const onModalDismiss = () => {
   modalDismissEventCounter.value++;
   isModalOpen.value = false;
 };
-const onTableUpdate = (e: CustomEvent<TableUpdateEventDetail>) => tableUpdateEventCounter.value++;
-const onCarouselUpdate = (e: CustomEvent<CarouselUpdateEventDetail>) => carouselUpdateEventCounter.value++;
+const onTableUpdate = (_: CustomEvent<TableUpdateEventDetail>) => tableUpdateEventCounter.value++;
+const onCarouselUpdate = (_: CustomEvent<CarouselUpdateEventDetail>) => carouselUpdateEventCounter.value++;
 
 // PInputDate
 const onInputDateInput = (e: CustomEvent<InputDateInputEventDetail>) => {
