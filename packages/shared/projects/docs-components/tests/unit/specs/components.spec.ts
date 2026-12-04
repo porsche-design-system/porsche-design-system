@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getComponentPaths, getReactAliases } from '../../../src/aliases.mjs';
 import { DependencyList } from '../../../src/components/content/DependencyList';
+import { DownloadList } from '../../../src/components/content/DownloadList';
 import { Flag } from '../../../src/components/content/Flag';
 import { Notification } from '../../../src/components/content/Notification';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
@@ -37,6 +38,16 @@ describe('DependencyList', () => {
   it('renders a list of specifiers', () => {
     expect(renderToMarkdown(jsx(DependencyList, { items: ['vite@8', 'react@19'] }), react)).toBe(
       '- `vite@8`\n- `react@19`\n'
+    );
+  });
+});
+
+describe('DownloadList', () => {
+  it('renders a list of links to the files', () => {
+    const items = [{ href: '/assets/compulsory-statement.txt', label: 'Compulsory Statement' }] as const;
+
+    expect(renderToMarkdown(jsx(DownloadList, { items: [...items] }), react)).toBe(
+      '- [Compulsory Statement](/assets/compulsory-statement.txt)\n'
     );
   });
 });
