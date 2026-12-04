@@ -20,7 +20,6 @@ import {
   getHTMLElementOfKind,
   getPrefixedTagNames,
   hasAnyPropValueChanged,
-  onCancelDialog,
   parseAndGetAriaAttributes,
   setScrollLock,
   validateProps,
@@ -153,7 +152,7 @@ export class Drilldown {
         inert={!this.open} // prevents focusable elements during fade-out transition + prevents focusable elements within nested open accordion
         ref={(ref) => (this.dialog = ref)}
         {...parseAndGetAriaAttributes(this.aria)}
-        onCancel={this.onDialogCancel}
+        onCancel={this.onCancelDialog}
         onMouseDown={this.onMouseDownDialog}
         onClick={this.onClickDialog}
       >
@@ -240,7 +239,16 @@ export class Drilldown {
     this.isPointerDownInside = e.target.tagName !== 'DIALOG';
   };
 
-  private onDialogCancel = (e: Event): void => onCancelDialog(e, () => this.dismissDialog('escape'));
+  private onCancelDialog = (e: Event): void => {
+    // The dialog's own `cancel` does not bubble, but slotted content can send one that does, e.g. an
+    // `<input type="file">` whose file picker gets dismissed. That one is not meant for the dialog.
+    if (e.target !== e.currentTarget) {
+      return;
+    }
+    // prevent closing the dialog uncontrolled by ESC (only relevant for browsers supporting <dialog/>)
+    e.preventDefault();
+    this.dismissDialog('escape');
+  };
 
   private onDismissButtonClick = (): void => this.dismissDialog('dismiss-button');
 
