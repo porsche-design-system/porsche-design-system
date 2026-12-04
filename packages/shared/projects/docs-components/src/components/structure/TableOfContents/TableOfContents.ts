@@ -1,4 +1,5 @@
 import { slug } from 'github-slugger';
+import type { RootContent } from 'mdast';
 import { defineMarkdownComponent } from '../../../renderer/define';
 
 export type TableOfContentsProps = {
@@ -6,19 +7,8 @@ export type TableOfContentsProps = {
   headings: string[];
 };
 
-/**
- * Links to the sections of a page.
- *
- * In Markdown, a list of links to the anchors of the headings under a bold label rather than a heading, so the page's
- * `##` headings stay its sections. An agent that reads only the first lines of a file still sees what it covers.
- *
- * @example
- * **Table of Contents**
- *
- * - [Quick start](#quick-start)
- * - [Integration](#integration)
- */
-export const TableOfContents = defineMarkdownComponent<TableOfContentsProps>('TableOfContents', ({ headings }) =>
+/** The table of contents of headings, for a component and for a document built without MDX. */
+export const tableOfContents = (headings: readonly string[]): RootContent[] =>
   headings.length === 0
     ? []
     : [
@@ -38,5 +28,20 @@ export const TableOfContents = defineMarkdownComponent<TableOfContentsProps>('Ta
             ],
           })),
         },
-      ]
+      ];
+
+/**
+ * Links to the sections of a page.
+ *
+ * In Markdown, a list of links to the anchors of the headings under a bold label rather than a heading, so the page's
+ * `##` headings stay its sections. An agent that reads only the first lines of a file still sees what it covers.
+ *
+ * @example
+ * **Table of Contents**
+ *
+ * - [Quick start](#quick-start)
+ * - [Integration](#integration)
+ */
+export const TableOfContents = defineMarkdownComponent<TableOfContentsProps>('TableOfContents', ({ headings }) =>
+  tableOfContents(headings)
 );

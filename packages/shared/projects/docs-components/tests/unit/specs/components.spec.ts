@@ -4,6 +4,8 @@ import { DependencyList } from '../../../src/components/content/DependencyList';
 import { DownloadList } from '../../../src/components/content/DownloadList';
 import { Flag } from '../../../src/components/content/Flag';
 import { Notification } from '../../../src/components/content/Notification';
+import { Example } from '../../../src/components/examples/Example';
+import type { DocsPageExample } from '../../../src/components/examples/types';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
@@ -143,6 +145,21 @@ describe('PartialDocs', () => {
   });
 });
 
+const OVERLAY: DocsPageExample = {
+  id: 'patterns/header/overlay',
+  kind: 'pattern',
+  title: 'Header: Overlay',
+  description: 'A header that overlays the hero.',
+  components: ['p-button', 'p-link-pure'],
+  files: { 'index.html': '<html></html>\n' },
+  url: '/examples/patterns/header/overlay/index.html',
+};
+
+const OVERLAY_LINKS =
+  '- Live: [Header: Overlay](/examples/patterns/header/overlay/index.html)\n' +
+  '- Source code: [examples/patterns/header/overlay.md](/examples/patterns/header/overlay.md)\n' +
+  '- Components: [`p-button`](/components/button), [`p-link-pure`](/components/link-pure)\n';
+
 describe('WebsiteViewer', () => {
   const demo = jsx(WebsiteViewer, {
     sourceCodePath: 'frameworks/react',
@@ -159,6 +176,28 @@ describe('WebsiteViewer', () => {
 
   it('fails without the version', () => {
     expect(() => renderToMarkdown(demo, react)).toThrow('render with the `version` option');
+  });
+
+  it('links the built page, the code and the components of a pattern or template', () => {
+    expect(renderToMarkdown(jsx(WebsiteViewer, { example: OVERLAY, src: '/v4/x', mediaPath: '/v4/y' }), react)).toBe(
+      OVERLAY_LINKS
+    );
+  });
+});
+
+describe('Example', () => {
+  it('renders the description of a pattern or template, followed by its links', () => {
+    expect(renderToMarkdown(jsx(Example, { example: OVERLAY }), react)).toBe(
+      `A header that overlays the hero.\n\n${OVERLAY_LINKS}`
+    );
+  });
+
+  it('fails for a story or a framework example, which have no Markdown implementation yet', () => {
+    const story = { id: 'components/button/form', kind: 'story', title: 'Form', code: {} } as never;
+
+    expect(() => renderToMarkdown(jsx(Example, { example: story }), react)).toThrow(
+      'no Markdown implementation for stories and framework examples yet ("components/button/form")'
+    );
   });
 });
 

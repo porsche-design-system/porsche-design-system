@@ -134,6 +134,19 @@ export const collectPages = async (
   return pages;
 };
 
+/**
+ * A page built from data instead of MDX, the same for every framework, e.g. the code of an example, which the page that
+ * shows it links. An output writes it like any other page, with its links checked and resolved; `file` names its
+ * source in an error.
+ */
+export const createPage = (source: Omit<PageSource, 'framework'>, metadata: PageMetadata, tree: Root): Page => ({
+  ...source,
+  metadata,
+  kind: 'independent',
+  frameworks: [...FRAMEWORKS],
+  trees: Object.fromEntries(FRAMEWORKS.map((framework) => [framework, tree])),
+});
+
 const ROOT_RELATIVE = /^\/(?!\/)/;
 
 const parseLink = (url: string): { route: string; hash: string } => {

@@ -80,6 +80,9 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
   relative path. Routes and files are written from the root; a path with a file extension is a file.
 - **Rendering depends only on the framework** (`MarkdownContext`): no global state, no knowledge of where the Markdown
   will be read.
+- **A file that is no MDX page** is built as mdast and made a page with `createPage`, so an output writes it with its
+  links checked and resolved like any other: the code of a pattern or template (`components/examples/pageExample.ts`),
+  which `Example` links at the path the output writes it to.
 - **Pages written for one framework** get it from their source (`PageSource.framework`, set from the sitemap), never
   from an export of the MDX file.
 - **The hook only compiles `.mdx`** and relies on Node's `module.register`, which sees `import` only. Code that imports
