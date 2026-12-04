@@ -1,13 +1,7 @@
 import * as partials from '@porsche-design-system/components-react/partials';
 import type { PartialDocs as PartialDocsContract } from '@porsche-design-system/docs-components/reference/PartialDocs';
+import { getPartialUsage } from '@porsche-design-system/docs-components/reference/PartialDocs/data';
 import type { ReactComponentOf } from '@/models/docsComponents';
-import type { FrameworkWithNext } from '@/models/framework';
-import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
-import { getAngularPartialExample } from '@/utils/partials/getAngularPartialExample';
-import { getNextPartialExample } from '@/utils/partials/getNextPartialExample';
-import { getReactPartialExample } from '@/utils/partials/getReactPartialExample';
-import { getVanillaJsPartialExample } from '@/utils/partials/getVanillaJsPartialExample';
-import { getVuePartialExample } from '@/utils/partials/getVuePartialExample';
 import { CodeBlock } from '../../elements/CodeBlock';
 import { H3, P } from '../../elements/Typography';
 import { FrameworkCodePreview } from '../../framework/FrameworkCodePreview';
@@ -18,14 +12,6 @@ const formatPartial = (partial: unknown): string =>
 
 /** Server component on purpose: partials may only be called at build time. */
 export const PartialDocs: ReactComponentOf<typeof PartialDocsContract> = ({ name, location, partialCalls }) => {
-  const frameworkMarkup: Record<FrameworkWithNext, string> = {
-    'vanilla-js': getVanillaJsPartialExample(name, location, partialCalls),
-    angular: getAngularPartialExample(name, location, partialCalls),
-    react: getReactPartialExample(name, location, partialCalls),
-    vue: getVuePartialExample(name, location, partialCalls),
-    next: getNextPartialExample(name),
-  };
-
   const partialOutput = partialCalls
     .map(({ comment, params }) => {
       const paramObj = Object.fromEntries(params.map(({ key, value }) => [key, value]));
@@ -36,7 +22,7 @@ export const PartialDocs: ReactComponentOf<typeof PartialDocsContract> = ({ name
 
   return (
     <>
-      <FrameworkCodePreview frameworkMarkup={frameworkMarkup} next={true} />
+      <FrameworkCodePreview frameworkMarkup={getPartialUsage(name, location, partialCalls)} next={true} />
       <H3>Output</H3>
       <P>The result of this partial looks like this:</P>
       <CodeBlock className="markup select-none" language="html" label={`${name} partial output`}>

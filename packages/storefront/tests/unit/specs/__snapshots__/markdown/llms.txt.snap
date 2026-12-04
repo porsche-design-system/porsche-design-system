@@ -6,6 +6,7 @@ Each entry below links a page, or its first tab and names its tabs. The Markdown
 
 - `<route>.md`: a page, or one of its tabs as `<page>/<tab>.md`, e.g. https://designsystem.porsche.com/news/migration-guide/porsche-design-system.md for https://designsystem.porsche.com/news/migration-guide/porsche-design-system/.
 - `<route>.<framework>.md`: a page or tab marked *per framework* below, which differs per framework, for `vanilla-js`, `angular`, `react`, `vue`; its `<route>.md` lists them.
+- `examples/<id>.md`: the code of a pattern or template, which the page that shows it links, e.g. https://designsystem.porsche.com/examples/patterns/feedback/dialog.md.
 
 Every file starts with YAML frontmatter: its `title` and `description`, the `url` of its HTML page, the `version` of the Porsche Design System it describes and, for a page written for one framework, its `framework`. Pages with two or more sections start with a table of contents.
 
@@ -33,6 +34,31 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md): Start developing in Vanilla JS with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `advanced`, `faq`.
 - [Vue](https://designsystem.porsche.com/developing/vue/getting-started.md): Start developing in Vue with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
 - [Components Ready](https://designsystem.porsche.com/developing/components-ready.md): Find out when Porsche Design Systems components are fully initialized with `componentsReady()`.
+
+## Partials
+
+- [Introduction](https://designsystem.porsche.com/partials/introduction.md): Learn how to use partials to improve the loading and bootstrapping experience of the Porsche Design System.
+- [Component Chunk Links](https://designsystem.porsche.com/partials/component-chunk-links.md): Learn how to optimize the loading behaviour of Porsche Design System components in your app. Per framework.
+- [Font Links](https://designsystem.porsche.com/partials/font-links.md): Learn how to optimize font loading in your app using the Porsche Design System. Per framework.
+- [Icon Links](https://designsystem.porsche.com/partials/icon-links.md): Learn how to prefetch icons for the Porsche Design System in your app. Per framework.
+- [Loader Script](https://designsystem.porsche.com/partials/loader-script.md): Learn how to integrate the Porsche Design System loader script into your app. Per framework.
+- [Meta Tags And Icon Links](https://designsystem.porsche.com/partials/meta-tags-and-icon-links.md): Learn how to use the Meta Tags And Icon Links partial in the Porsche Design System. Per framework.
+
+## Patterns
+
+- [Header](https://designsystem.porsche.com/patterns/header.md): Learn how to design a user-centric header for Porsche web applications.
+- [Footer](https://designsystem.porsche.com/patterns/footer.md): Learn how to design a user-centric footer for Porsche web applications.
+- [Tile](https://designsystem.porsche.com/patterns/tile.md): Learn how to build navigation tiles and content tiles for Porsche web applications with HTML and Tailwind CSS.
+- [Popover](https://designsystem.porsche.com/patterns/popover.md): Learn how to use a popover to guide users to their local market directly from the header.
+- [Feedback](https://designsystem.porsche.com/patterns/feedback.md): Learn how to implement accessible feedback patterns that let users rate their satisfaction on a five-point scale and add an optional comment, either inline or within a dialog.
+- [Forms](https://designsystem.porsche.com/patterns/forms.md): Discover code examples available for designing user-centric forms for Porsche web applications.
+- [Notifications](https://designsystem.porsche.com/patterns/notifications/introduction.md): Learn more about the different notification components in the Porsche Design System. Tabs: `introduction`, `decision-tree`.
+
+## Templates
+
+- [Landing Page](https://designsystem.porsche.com/templates/landing-page.md): Learn how to design a user-centric landing page for Porsche web applications.
+- [Admin Panel](https://designsystem.porsche.com/templates/admin-panel.md): Learn how to design a user-centric admin panel for Porsche web applications.
+- [Personalized Mailing](https://designsystem.porsche.com/templates/personalized-mailing.md): Learn how to design a personal follow-up page for a configured Porsche, linked from a mailing.
 
 ## Must Know
 

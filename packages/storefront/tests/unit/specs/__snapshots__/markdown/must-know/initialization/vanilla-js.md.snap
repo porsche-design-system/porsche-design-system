@@ -151,7 +151,7 @@ A classic waterfall like loading behavior that
 
 ### Preloading font files
 
-By applying the [getFontLinks()](https://designsystem.porsche.com/partials/font-links/) partial we can preload the font assets. As a default, both `regular` and `semi-bold` weights are preloaded since they are most commonly used but this can be customized.
+By applying the [getFontLinks()](https://designsystem.porsche.com/partials/font-links.md) partial we can preload the font assets. As a default, both `regular` and `semi-bold` weights are preloaded since they are most commonly used but this can be customized.
 
 ![Loading Behavior Vanilla JS 03](https://designsystem.porsche.com/assets/loading-behavior-vanilla-js-03.jpg)
 
@@ -159,7 +159,7 @@ As a result, both font files are additionally loaded in parallel, while earlier 
 
 ### Preloading component chunks
 
-The loading experience can be improved further by using the [getComponentChunkLinks()](https://designsystem.porsche.com/partials/component-chunk-links/) partial. Without any configuration it simply preloads the **core chunk**.
+The loading experience can be improved further by using the [getComponentChunkLinks()](https://designsystem.porsche.com/partials/component-chunk-links.md) partial. Without any configuration it simply preloads the **core chunk**.
 
 ![Loading Behavior Vanilla JS 04](https://designsystem.porsche.com/assets/loading-behavior-vanilla-js-04.jpg)
 
@@ -183,7 +183,7 @@ Now, everything is preloaded in parallel.
 
 ### Early initialization
 
-There is one more improvement we can do, and that is to skip loading the `index.js` file of `@porsche-design-system/components-js`. That can be achieved by using the [getLoaderScript()](https://designsystem.porsche.com/partials/loader-script/) partial which essentially produces a `script` with the code necessary to load the **core chunk** and it also takes care of calling `porscheDesignSystem.load()` so that the manual part from the initial setup is superfluous.
+There is one more improvement we can do, and that is to skip loading the `index.js` file of `@porsche-design-system/components-js`. That can be achieved by using the [getLoaderScript()](https://designsystem.porsche.com/partials/loader-script.md) partial which essentially produces a `script` with the code necessary to load the **core chunk** and it also takes care of calling `porscheDesignSystem.load()` so that the manual part from the initial setup is superfluous.
 
 ![Loading Behavior Vanilla JS 06](https://designsystem.porsche.com/assets/loading-behavior-vanilla-js-06.jpg)
 

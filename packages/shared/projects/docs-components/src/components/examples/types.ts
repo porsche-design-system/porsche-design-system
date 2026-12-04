@@ -24,10 +24,14 @@ export type DocsCodeExample = DocsExampleBase & {
 export type DocsPageExample = DocsExampleBase & {
   kind: 'pattern' | 'template';
   description: string;
+  /** The tag names of the components it is built from. */
+  components: string[];
   /** The files of its project: path in the project → content. */
   files: Record<string, string>;
   /** Where its built page is served, relative to the root of a site and without its base path. */
   url: string;
+  /** The color schemes it is built for; the light one only when left out. */
+  colorSchemes?: ('light' | 'dark')[];
 };
 
 /** An anti-pattern and its recommendation, as snippets for every framework. */

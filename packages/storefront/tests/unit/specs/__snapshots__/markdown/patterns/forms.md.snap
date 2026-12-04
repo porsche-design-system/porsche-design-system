@@ -1,0 +1,58 @@
+---
+title: Forms
+description: Discover code examples available for designing user-centric forms for Porsche web applications.
+url: https://designsystem.porsche.com/patterns/forms/
+version: <version>
+---
+
+# Forms
+
+**Table of Contents**
+
+- [Contact form](#contact-form)
+- [Personal details form](#personal-details-form)
+- [Booking form](#booking-form)
+- [Search combobox option list](#search-combobox-option-list)
+- [Search combobox link list](#search-combobox-link-list)
+
+Forms gather information from users and let them configure options across recurring flows such as contact inquiries, search, authentication, and checkout. Combining clear labels, logical field grouping, helpful feedback, and accessible controls keeps forms easy to scan and complete across devices.
+
+## Contact form
+
+A contact inquiry form combining optional call preferences, a free-text message, service checkboxes, personal details and legal consent.
+
+- Live: [Contact form](https://designsystem.porsche.com/examples/patterns/forms/contact/index.html)
+- Source code: [examples/patterns/forms/contact.md](https://designsystem.porsche.com/examples/patterns/forms/contact.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/), [`p-fieldset`](https://designsystem.porsche.com/components/fieldset/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-email`](https://designsystem.porsche.com/components/input-email/), [`p-input-text`](https://designsystem.porsche.com/components/input-text/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-radio-group`](https://designsystem.porsche.com/components/radio-group/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-textarea`](https://designsystem.porsche.com/components/textarea/)
+
+## Personal details form
+
+A personal details and address form combining contact information, an international phone number split into country code and national number, and a structured postal address.
+
+- Live: [Personal details form](https://designsystem.porsche.com/examples/patterns/forms/personal-details/index.html)
+- Source code: [examples/patterns/forms/personal-details.md](https://designsystem.porsche.com/examples/patterns/forms/personal-details.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/), [`p-fieldset`](https://designsystem.porsche.com/components/fieldset/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-email`](https://designsystem.porsche.com/components/input-email/), [`p-input-tel`](https://designsystem.porsche.com/components/input-tel/), [`p-input-text`](https://designsystem.porsche.com/components/input-text/), [`p-radio-group`](https://designsystem.porsche.com/components/radio-group/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-text`](https://designsystem.porsche.com/components/text/)
+
+## Booking form
+
+A three-step test drive booking flow with a horizontal stepper: date and time selection, personal details, and a confirmation summary with optional promotion code.
+
+- Live: [Booking form](https://designsystem.porsche.com/examples/patterns/forms/booking/index.html)
+- Source code: [examples/patterns/forms/booking.md](https://designsystem.porsche.com/examples/patterns/forms/booking.md)
+- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/), [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-date`](https://designsystem.porsche.com/components/input-date/), [`p-input-email`](https://designsystem.porsche.com/components/input-email/), [`p-input-tel`](https://designsystem.porsche.com/components/input-tel/), [`p-input-text`](https://designsystem.porsche.com/components/input-text/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-stepper-horizontal`](https://designsystem.porsche.com/components/stepper-horizontal/), [`p-text`](https://designsystem.porsche.com/components/text/)
+
+## Search combobox option list
+
+A search field filters a list of selectable options inside a popover. Focus stays in the field: the arrow keys move a highlight through the matches, and Enter or a click writes the highlighted option into the field. Searching for a dealer by city is used here as an integration example, and the pattern applies to any searchable option list.
+
+- Live: [Search: Combobox option list](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-option-list/index.html)
+- Source code: [examples/patterns/forms/search-combobox-option-list.md](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-option-list.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-icon`](https://designsystem.porsche.com/components/icon/), [`p-input-search`](https://designsystem.porsche.com/components/input-search/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-text`](https://designsystem.porsche.com/components/text/)
+
+## Search combobox link list
+
+A search field filters a list of navigation links inside a popover. Focus stays in the field: the arrow keys move a highlight through the matches, and Enter or a click opens the highlighted page. Searching for a dealer page by city is used here as an integration example, and the pattern applies whenever search results link to dedicated pages.
+
+- Live: [Search: Combobox link list](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-link-list/index.html)
+- Source code: [examples/patterns/forms/search-combobox-link-list.md](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-link-list.md)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-search`](https://designsystem.porsche.com/components/input-search/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-text`](https://designsystem.porsche.com/components/text/)

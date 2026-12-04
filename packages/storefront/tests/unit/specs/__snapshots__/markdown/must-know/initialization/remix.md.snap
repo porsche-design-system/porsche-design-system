@@ -70,7 +70,7 @@ By default, the network traffic looks something like this.
 
 ### Preloading font files
 
-By applying the [getFontLinks()](https://designsystem.porsche.com/partials/font-links/) partial we can preload the font assets. As a default, both `regular` and `semi-bold` weights are preloaded since they are most commonly used but this can be customized.
+By applying the [getFontLinks()](https://designsystem.porsche.com/partials/font-links.md) partial we can preload the font assets. As a default, both `regular` and `semi-bold` weights are preloaded since they are most commonly used but this can be customized.
 
 ![Loading Behavior Remix 03](https://designsystem.porsche.com/assets/loading-behavior-remix-04.jpg)
 
@@ -78,7 +78,7 @@ As a result, both font files are additionally loaded in parallel, while earlier 
 
 ### Preloading component chunks
 
-The loading experience can be improved further by using the [getComponentChunkLinks()](https://designsystem.porsche.com/partials/component-chunk-links/) partial. Without any configuration it simply preloads the **core chunk**.
+The loading experience can be improved further by using the [getComponentChunkLinks()](https://designsystem.porsche.com/partials/component-chunk-links.md) partial. Without any configuration it simply preloads the **core chunk**.
 
 ![Loading Behavior Remix 04](https://designsystem.porsche.com/assets/loading-behavior-remix-05.jpg)
 
@@ -102,7 +102,7 @@ Now, everything is preloaded in parallel while the Remix app chunks takes the lo
 
 ### Early initialization
 
-This is where it may be interesting to apply the [getLoaderScript()](https://designsystem.porsche.com/partials/loader-script/) partial.
+This is where it may be interesting to apply the [getLoaderScript()](https://designsystem.porsche.com/partials/loader-script.md) partial.
 
 ![Loading Behavior Remix 05](https://designsystem.porsche.com/assets/loading-behavior-remix-07.jpg)
 

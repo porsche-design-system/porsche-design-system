@@ -3,6 +3,8 @@
  * defined within this package (`renderer/define.ts`), next to their contracts.
  */
 
+export { getPageExampleCodePath, pageExampleCode } from '../components/examples/pageExample';
+export type { DocsPageExample } from '../components/examples/types';
 export type { MarkdownComponent, MarkdownContext, MarkdownOptions, MarkdownRenderer } from './define';
 export type { Frontmatter } from './frontmatter';
 export { frontmatter } from './frontmatter';
@@ -18,4 +20,4 @@ export type {
   Site,
   SiteOptions,
 } from './pages';
-export { collectPages, createSite, pageTitle, pageToMarkdown } from './pages';
+export { collectPages, createPage, createSite, pageTitle, pageToMarkdown } from './pages';

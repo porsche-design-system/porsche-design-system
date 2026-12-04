@@ -251,28 +251,28 @@ export const sitemap = {
   partials: {
     name: 'Partials',
     pages: {
-      introduction: { name: 'Introduction' },
-      'component-chunk-links': { name: 'Component Chunk Links' },
-      'font-links': { name: 'Font Links' },
-      'icon-links': { name: 'Icon Links' },
-      'loader-script': { name: 'Loader Script' },
-      'meta-tags-and-icon-links': { name: 'Meta Tags And Icon Links' },
+      introduction: { name: 'Introduction', markdown: true },
+      'component-chunk-links': { name: 'Component Chunk Links', markdown: true },
+      'font-links': { name: 'Font Links', markdown: true },
+      'icon-links': { name: 'Icon Links', markdown: true },
+      'loader-script': { name: 'Loader Script', markdown: true },
+      'meta-tags-and-icon-links': { name: 'Meta Tags And Icon Links', markdown: true },
     },
   },
   patterns: {
     name: 'Patterns',
     pages: {
-      header: { name: 'Header' },
-      footer: { name: 'Footer' },
-      tile: { name: 'Tile' },
-      popover: { name: 'Popover' },
-      feedback: { name: 'Feedback' },
-      forms: { name: 'Forms' },
+      header: { name: 'Header', markdown: true },
+      footer: { name: 'Footer', markdown: true },
+      tile: { name: 'Tile', markdown: true },
+      popover: { name: 'Popover', markdown: true },
+      feedback: { name: 'Feedback', markdown: true },
+      forms: { name: 'Forms', markdown: true },
       notifications: {
         name: 'Notifications',
         tabs: {
-          introduction: { name: 'Introduction' },
-          'decision-tree': { name: 'Decision Tree' },
+          introduction: { name: 'Introduction', markdown: true },
+          'decision-tree': { name: 'Decision Tree', markdown: true },
         },
       },
     },
@@ -280,9 +280,9 @@ export const sitemap = {
   templates: {
     name: 'Templates',
     pages: {
-      'landing-page': { name: 'Landing Page' },
-      'admin-panel': { name: 'Admin Panel' },
-      'personalized-mailing': { name: 'Personalized Mailing' },
+      'landing-page': { name: 'Landing Page', markdown: true },
+      'admin-panel': { name: 'Admin Panel', markdown: true },
+      'personalized-mailing': { name: 'Personalized Mailing', markdown: true },
     },
   },
   tokens: {
