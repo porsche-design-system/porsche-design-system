@@ -1,14 +1,10 @@
 {
+  "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compileOnSave": false,
   "compilerOptions": {
     "sourceMap": true,
     "declaration": false,
-    "esModuleInterop": true,
     "experimentalDecorators": true,
-    "skipLibCheck": true,
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "target": "ESNext",
     "paths": {
       "@porsche-design-system/components-angular": ["./dist/angular-wrapper"],
       "@angular/*": ["./node_modules/@angular/*"]

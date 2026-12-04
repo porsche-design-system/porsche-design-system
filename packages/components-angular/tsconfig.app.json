@@ -2,7 +2,11 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist/app",
-    "strict": true
+    "strict": true,
+    // The examples under src/app/examples ship as written in the skills folder of the published Angular wrapper.
+    // Either option on would make the type check demand edits to them.
+    "verbatimModuleSyntax": false,
+    "noUnusedLocals": false
   },
   "files": ["src/main.ts"],
   "angularCompilerOptions": {
