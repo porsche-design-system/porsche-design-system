@@ -17,6 +17,7 @@ export type {
   PageSource,
   RouteSource,
   Site,
+  SiteOptions,
 } from './pages';
 export { collectPages, createSite, findPages, pageTitle, pageToMarkdown } from './pages';
 export { renderToMarkdown, renderToMdast, serializeMarkdown } from './render';

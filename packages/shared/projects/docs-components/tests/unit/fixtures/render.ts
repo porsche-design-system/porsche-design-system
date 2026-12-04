@@ -23,7 +23,9 @@ const pages = await collectPages(
     framework: FRAMEWORK_OF[route] as Framework | undefined,
   }))
 );
-const site = createSite([...routes, ...OTHER_ROUTES], pages);
+const site = createSite([...routes, ...OTHER_ROUTES], pages, {
+  files: ['assets/compulsory-statement.txt', 'assets/architecture.png'],
+});
 const page = pages.find(({ route }) => route === target);
 if (!page) {
   throw new Error(`No fixture ${target}`);
@@ -38,7 +40,7 @@ const webMap: OutputMap = {
 const resolve = mapLinks({
   map: webMap,
   href: (file) => `/v4/${file}`,
-  fallback: ({ route, hash }) => `${htmlLink('/v4', route)}${hash}`,
+  fallback: ({ kind, route, hash }) => (kind === 'file' ? `/v4/${route}` : `${htmlLink('/v4', route)}${hash}`),
 });
 
 const variants = page.kind === 'switchable' ? FRAMEWORKS : [page.kind === 'specific' ? page.frameworks[0] : undefined];

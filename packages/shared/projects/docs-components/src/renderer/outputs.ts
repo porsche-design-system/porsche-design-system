@@ -15,15 +15,15 @@ export type OutputMap = {
 };
 
 /**
- * Links within an output: a target the map places in this output is linked at its file, everything else goes to the
- * fallback.
+ * Links within an output: a page the map places in this output is linked at its file, everything else – a page without
+ * Markdown, a file – goes to the fallback.
  *
  * @param href how a file of the output is linked, e.g. below a deployment's base path.
  */
 export const mapLinks =
   ({ map, href, fallback }: { map: OutputMap; href: (file: string) => string; fallback: LinkResolver }): LinkResolver =>
   (target, source) => {
-    const to = target.page && map.locate(target.page, source.framework);
+    const to = target.kind === 'page' && target.page && map.locate(target.page, source.framework);
     if (!to) {
       return fallback(target, source);
     }

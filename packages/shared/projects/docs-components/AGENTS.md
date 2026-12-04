@@ -76,6 +76,9 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
 - **Markdown implementations return mdast**, never Markdown strings, so nesting and escaping stay structural, and emit
   links with Storefront routes (`/components/button/usage#do`), never finished URLs. Each output resolves routes through
   its map once every page is known.
+- **Links are checked on the output:** `resolveLinks` fails for a route that doesn't exist, a file the site doesn't
+  serve (`SiteOptions.files`), an anchor that isn't a heading of its target where the target has Markdown, and a
+  relative path. Routes and files are written from the root; a path with a file extension is a file.
 - **Rendering depends only on the framework** (`MarkdownContext`): no global state, no knowledge of where the Markdown
   will be read.
 - **Pages written for one framework** get it from their source (`PageSource.framework`, set from the sitemap), never

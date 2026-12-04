@@ -142,7 +142,8 @@ for its own base path, so all of it resolves at build time.
 - `DocsRoute` in `src/sitemap.ts` is the type of every route; a link to a page that doesn't exist fails the typecheck in
   TSX. A category or a page with tabs leads to its first entry (`getLandingPath()`), and its `page.tsx` redirects there.
 - MDX isn't typechecked, so `tests/unit/specs/links.spec.ts` checks every link and image in it: routes, trailing
-  slashes, anchors, files, no relative paths, tables of contents, unique heading anchors and redirects.
+  slashes, anchors, files, no relative paths, tables of contents, unique heading anchors and redirects. The Markdown
+  build checks the links of the pages it writes once more, on its output.
 - After every build, `build:checkHtmlReferences` resolves each reference in the exported HTML the way a browser does,
   image preloads in `<head>` included, and fails for one that leaves the base path or misses its file. CI builds the
   production Storefront with the slug it deploys, so a missing base path fails there; locally, run
