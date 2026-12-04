@@ -1,7 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { PageSource } from '@porsche-design-system/docs-components/markdown';
-import { type Category, getLandingPath, getPath, ROUTES_WITHOUT_SITEMAP_ENTRY, sitemap } from '../sitemap';
+import type { PagePlace, PageSource } from '@porsche-design-system/docs-components/markdown';
+import {
+  type Category,
+  type DocsRoute,
+  getLandingPath,
+  getPath,
+  ROUTES_WITHOUT_SITEMAP_ENTRY,
+  sitemap,
+} from '../sitemap';
 
 /**
  * The Storefront's tree (`src/sitemap.ts`) is the one structure its Markdown derives from: a page or tab flagged with
@@ -31,25 +38,58 @@ export const OPTIONAL_PAGES = {
   'accessibility-statement': 'Accessibility Statement',
 } as const satisfies Partial<Record<RouteWithoutSitemapEntry, string>>;
 
+/** A sitemap page whose Markdown is published elsewhere: `llms.txt` links it there, in its place in the sitemap. */
+export type LinkedPage = { place: PagePlace; url: string; description: string };
+
+/**
+ * The sitemap pages whose Markdown is published elsewhere: the changelog, at about 270,000 characters too long for one
+ * file of the Storefront. The `CHANGELOG.md` on `main` lists every release, those after the version described too.
+ */
+const LINKED_PAGES: Partial<Record<DocsRoute extends `/${infer R}` ? R : never, Omit<LinkedPage, 'place'>>> = {
+  'news/changelog': {
+    url: 'https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/CHANGELOG.md',
+    description:
+      'What every release added, changed, fixed, deprecated and removed, newest first: the `CHANGELOG.md` on GitHub.',
+  },
+};
+
 /**
  * From the sitemap: every route of the Storefront, to check links against, the flagged pages in sitemap order, then the
- * optional pages, and where each route that redirects leads: a category to its first page's first tab, a page with tabs
- * to its first tab.
+ * optional pages, the pages linked elsewhere, the sitemap pages in their order, and where each route that redirects
+ * leads: a category to its first page's first tab, a page with tabs to its first tab.
  */
 export const getStorefrontPages = (): {
   routes: string[];
   markdownPages: PageSource[];
+  linkedPages: LinkedPage[];
+  sitemapPages: string[];
   landingRoutes: ReadonlyMap<string, string>;
 } => {
   const routes: string[] = ROUTES_WITHOUT_SITEMAP_ENTRY.map(toRoute);
   const markdownPages: PageSource[] = [];
+  const linkedPages: LinkedPage[] = [];
+  const sitemapPages: string[] = [];
   const landingRoutes = new Map<string, string>();
 
   for (const [categoryKey, category] of Object.entries(sitemap as Record<string, Category>)) {
     routes.push(toRoute(getPath(categoryKey)));
     landingRoutes.set(toRoute(getPath(categoryKey)), toRoute(getLandingPath(categoryKey)));
     for (const [pageKey, page] of Object.entries(category.pages)) {
-      routes.push(toRoute(getPath(categoryKey, pageKey)));
+      const pageRoute = toRoute(getPath(categoryKey, pageKey));
+      const categoryPlace = {
+        route: toRoute(getPath(categoryKey)),
+        title: category.name,
+        description: category.description,
+      };
+      routes.push(pageRoute);
+      sitemapPages.push(pageRoute);
+      const linked = LINKED_PAGES[pageRoute as keyof typeof LINKED_PAGES];
+      if (linked) {
+        linkedPages.push({
+          ...linked,
+          place: { category: categoryPlace, sitemapPage: { route: pageRoute, title: page.name } },
+        });
+      }
       if (page.tabs) {
         landingRoutes.set(toRoute(getPath(categoryKey, pageKey)), toRoute(getLandingPath(categoryKey, pageKey)));
         routes.push(...Object.keys(page.tabs).map((tabKey) => toRoute(getPath(categoryKey, pageKey, tabKey))));
@@ -60,6 +100,9 @@ export const getStorefrontPages = (): {
           ? [{ tabKey: undefined, tab: undefined }]
           : [];
 
+      if (linked && flagged.length > 0) {
+        throw new Error(`[storefront] /${pageRoute} is flagged for Markdown in the sitemap but linked elsewhere`);
+      }
       for (const { tabKey, tab } of flagged) {
         const route = toRoute(getPath(categoryKey, pageKey, tabKey));
         const file = path.join(PAGES_DIR, route, 'page.mdx');
@@ -70,11 +113,7 @@ export const getStorefrontPages = (): {
           route,
           file,
           framework: page.framework,
-          place: {
-            category: { route: toRoute(getPath(categoryKey)), title: category.name, description: category.description },
-            sitemapPage: { route: toRoute(getPath(categoryKey, pageKey)), title: page.name },
-            tab,
-          },
+          place: { category: categoryPlace, sitemapPage: { route: pageRoute, title: page.name }, tab },
         });
       }
     }
@@ -88,7 +127,7 @@ export const getStorefrontPages = (): {
     });
   }
 
-  return { routes, markdownPages, landingRoutes };
+  return { routes, markdownPages, linkedPages, sitemapPages, landingRoutes };
 };
 
 /** The files `build:markdown` writes at the root of the export, which pages may link like the files in `public/`. */
