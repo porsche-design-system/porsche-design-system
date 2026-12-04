@@ -34,6 +34,18 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Vue](https://designsystem.porsche.com/developing/vue/getting-started.md): Start developing in Vue with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
 - [Components Ready](https://designsystem.porsche.com/developing/components-ready.md): Find out when Porsche Design Systems components are fully initialized with `componentsReady()`.
 
+## Must Know
+
+- [Initialization](https://designsystem.porsche.com/must-know/initialization/introduction.md): Learn how to initialize and set up the Porsche Design System in your app. Tabs: `introduction`, `vanilla-js`, `angular`, `react`, `vue`, `next-js`, `remix`.
+- [Theme](https://designsystem.porsche.com/must-know/theme.md): Learn how to use the theming of the Porsche Design System.
+- [Typography](https://designsystem.porsche.com/must-know/typography.md): Porsche Next typeface and system font fallbacks for Latin, CJK, Thai, Arabic and more — selected automatically per language.
+- [Performance](https://designsystem.porsche.com/must-know/performance/cdn.md): Learn how the Porsche Design System uses a CDN to deliver its assets and how to configure it for maximum performance. Tabs: `cdn`, `loading-behaviour`.
+- [Accessibility](https://designsystem.porsche.com/must-know/accessibility/introduction.md): Accessibility is a key aspect of the Porsche Design System. Learn more about the importance of accessibility and how we ensure compliance. Tabs: `introduction`, `dos-and-donts`, `ai-agent-context`, `ai-accessibility-audit`, `statement` (per framework).
+- [Security](https://designsystem.porsche.com/must-know/security/vulnerabilities.md): Learn how the Porsche Design System protects your app from common vulnerabilities and exposures (CVE). Tabs: `vulnerabilities`, `content-security-policy`.
+- [Browser Compatibility](https://designsystem.porsche.com/must-know/browser-compatibility.md): Browser compatibility table for the Porsche Design System.
+- [Versioning](https://designsystem.porsche.com/must-know/versioning.md): Learn about the versioning strategy of the Porsche Design System.
+- [Definition of Done](https://designsystem.porsche.com/must-know/definition-of-done.md): We value high quality and transparency - our Definition of Done (DOD) criteria.
+
 ## Optional
 
 The license and the accessibility statement, which an agent rarely needs.
