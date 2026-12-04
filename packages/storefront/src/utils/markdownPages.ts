@@ -16,9 +16,25 @@ const PUBLIC_DIR = path.resolve(import.meta.dirname, '../../public');
 /** `/developing/react` → `developing/react`, a route as `@porsche-design-system/docs-components` writes it. */
 const toRoute = (sitemapPath: string): string => sitemapPath.replace(/^\/+|\/+$/g, '');
 
+type RouteWithoutSitemapEntry = (typeof ROUTES_WITHOUT_SITEMAP_ENTRY)[number] extends `/${infer R}` ? R : never;
+
+/** The last section of `llms.txt`, which the llms.txt proposal keeps for what an agent can skip for a shorter context. */
+const OPTIONAL_CATEGORY = {
+  route: '',
+  title: 'Optional',
+  description: 'The license and the accessibility statement, which an agent rarely needs.',
+};
+
+/** The pages outside the sitemap that have Markdown, with their titles; `llms.txt` lists them under `Optional`. */
+export const OPTIONAL_PAGES = {
+  license: 'License',
+  'accessibility-statement': 'Accessibility Statement',
+} as const satisfies Partial<Record<RouteWithoutSitemapEntry, string>>;
+
 /**
- * From the sitemap: every route of the Storefront, to check links against, the flagged pages in sitemap order, and
- * where each route that redirects leads: a category to its first page's first tab, a page with tabs to its first tab.
+ * From the sitemap: every route of the Storefront, to check links against, the flagged pages in sitemap order, then the
+ * optional pages, and where each route that redirects leads: a category to its first page's first tab, a page with tabs
+ * to its first tab.
  */
 export const getStorefrontPages = (): {
   routes: string[];
@@ -62,6 +78,14 @@ export const getStorefrontPages = (): {
         });
       }
     }
+  }
+
+  for (const [route, title] of Object.entries(OPTIONAL_PAGES)) {
+    markdownPages.push({
+      route,
+      file: path.join(PAGES_DIR, route, 'page.mdx'),
+      place: { category: OPTIONAL_CATEGORY, sitemapPage: { route, title } },
+    });
   }
 
   return { routes, markdownPages, landingRoutes };
