@@ -21,4 +21,6 @@ export const isDefaultValue = (propMeta: PropMeta, currentValue: string | boolea
   if (typeof defaultValue === 'number') {
     return defaultValue === currentValue;
   }
+
+  return undefined;
 };
