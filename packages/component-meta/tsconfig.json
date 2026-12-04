@@ -2,8 +2,7 @@
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
     // Strict mode reports 23 errors, all in scripts/generateComponentMeta.ts.
-    "strict": false,
-    "moduleResolution": "bundler"
+    "strict": false
   },
   "exclude": ["**/*.spec.ts"]
 }
