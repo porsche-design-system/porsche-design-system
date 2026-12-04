@@ -8,6 +8,7 @@ import { ComponentStory } from '../../../src/components/playground/ComponentStor
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
+import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
 import { Pangram } from '../../../src/components/widgets/Pangram';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
 import { renderToMarkdown } from '../../../src/renderer/render';
@@ -117,6 +118,14 @@ describe('WebsiteViewer', () => {
 describe('Pangram', () => {
   it('renders nothing, as it only shows how a font looks', () => {
     expect(renderToMarkdown(jsx(Pangram, { lang: 'en' }), react)).toBe('\n');
+  });
+});
+
+describe('OpenBugTemplateInStackBlitz', () => {
+  it('points to the HTML page, which opens the template', () => {
+    expect(renderToMarkdown(jsx(OpenBugTemplateInStackBlitz, {}), react)).toBe(
+      'The template opens from the HTML page this file mirrors, the `url` of its frontmatter.\n'
+    );
   });
 });
 
