@@ -370,19 +370,19 @@ export class EventsComponent {
   // TODO: inline-notification, segmented-control and stepper-horizontal are missing
 
   // unused event parameters are used to verify that types can be imported package root
-  public onAccordionUpdate(e: CustomEvent<AccordionUpdateEventDetail>) {
+  public onAccordionUpdate(_e: CustomEvent<AccordionUpdateEventDetail>) {
     this.accordionUpdateEventCounter++;
   }
 
-  public onPaginationUpdate(e: CustomEvent<PaginationUpdateEventDetail>) {
+  public onPaginationUpdate(_e: CustomEvent<PaginationUpdateEventDetail>) {
     this.paginationUpdateEventCounter++;
   }
 
-  public onTabsBarUpdate(e: CustomEvent<TabsBarUpdateEventDetail>) {
+  public onTabsBarUpdate(_e: CustomEvent<TabsBarUpdateEventDetail>) {
     this.tabsBarUpdateEventCounter++;
   }
 
-  public onTabsUpdate(e: CustomEvent<TabsUpdateEventDetail>) {
+  public onTabsUpdate(_e: CustomEvent<TabsUpdateEventDetail>) {
     this.tabsUpdateEventCounter++;
   }
 
@@ -390,7 +390,7 @@ export class EventsComponent {
     this.textFieldSearchValue = (e.target as HTMLInputElement).value;
   }
 
-  public onSwitchUpdate(e: CustomEvent<SwitchUpdateEventDetail>) {
+  public onSwitchUpdate(_e: CustomEvent<SwitchUpdateEventDetail>) {
     this.switchUpdateEventCounter++;
   }
 
@@ -412,11 +412,11 @@ export class EventsComponent {
     this.isModalOpen = false;
   }
 
-  public onTableUpdate(e: CustomEvent<TableUpdateEventDetail>) {
+  public onTableUpdate(_e: CustomEvent<TableUpdateEventDetail>) {
     this.tableUpdateEventCounter++;
   }
 
-  public onCarouselUpdate(e: CustomEvent<CarouselUpdateEventDetail>) {
+  public onCarouselUpdate(_e: CustomEvent<CarouselUpdateEventDetail>) {
     this.carouselUpdateEventCounter++;
   }
 
@@ -424,10 +424,10 @@ export class EventsComponent {
   public onInputDateInput(e: CustomEvent<InputDateInputEventDetail>) {
     this.inputDateValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputDateBlur(e: CustomEvent<InputDateBlurEventDetail>) {
+  public onInputDateBlur(_e: CustomEvent<InputDateBlurEventDetail>) {
     this.inputDateBlurCounter++;
   }
-  public onInputDateChange(e: CustomEvent<InputDateChangeEventDetail>) {
+  public onInputDateChange(_e: CustomEvent<InputDateChangeEventDetail>) {
     this.inputDateChangeCounter++;
   }
 
@@ -435,10 +435,10 @@ export class EventsComponent {
   public onInputMonthInput(e: CustomEvent<InputMonthInputEventDetail>) {
     this.inputMonthValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputMonthBlur(e: CustomEvent<InputMonthBlurEventDetail>) {
+  public onInputMonthBlur(_e: CustomEvent<InputMonthBlurEventDetail>) {
     this.inputMonthBlurCounter++;
   }
-  public onInputMonthChange(e: CustomEvent<InputMonthChangeEventDetail>) {
+  public onInputMonthChange(_e: CustomEvent<InputMonthChangeEventDetail>) {
     this.inputMonthChangeCounter++;
   }
 
@@ -446,10 +446,10 @@ export class EventsComponent {
   public onInputWeekInput(e: CustomEvent<InputWeekInputEventDetail>) {
     this.inputWeekValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputWeekBlur(e: CustomEvent<InputWeekBlurEventDetail>) {
+  public onInputWeekBlur(_e: CustomEvent<InputWeekBlurEventDetail>) {
     this.inputWeekBlurCounter++;
   }
-  public onInputWeekChange(e: CustomEvent<InputWeekChangeEventDetail>) {
+  public onInputWeekChange(_e: CustomEvent<InputWeekChangeEventDetail>) {
     this.inputWeekChangeCounter++;
   }
 
@@ -457,10 +457,10 @@ export class EventsComponent {
   public onInputEmailInput(e: CustomEvent<InputEmailInputEventDetail>) {
     this.inputEmailValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputEmailBlur(e: CustomEvent<InputEmailBlurEventDetail>) {
+  public onInputEmailBlur(_e: CustomEvent<InputEmailBlurEventDetail>) {
     this.inputEmailBlurCounter++;
   }
-  public onInputEmailChange(e: CustomEvent<InputEmailChangeEventDetail>) {
+  public onInputEmailChange(_e: CustomEvent<InputEmailChangeEventDetail>) {
     this.inputEmailChangeCounter++;
   }
 
@@ -468,10 +468,10 @@ export class EventsComponent {
   public onInputNumberInput(e: CustomEvent<InputNumberInputEventDetail>) {
     this.inputNumberValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputNumberBlur(e: CustomEvent<InputNumberBlurEventDetail>) {
+  public onInputNumberBlur(_e: CustomEvent<InputNumberBlurEventDetail>) {
     this.inputNumberBlurCounter++;
   }
-  public onInputNumberChange(e: CustomEvent<InputNumberChangeEventDetail>) {
+  public onInputNumberChange(_e: CustomEvent<InputNumberChangeEventDetail>) {
     this.inputNumberChangeCounter++;
   }
 
@@ -479,10 +479,10 @@ export class EventsComponent {
   public onInputPasswordInput(e: CustomEvent<InputPasswordInputEventDetail>) {
     this.inputPasswordValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputPasswordBlur(e: CustomEvent<InputPasswordBlurEventDetail>) {
+  public onInputPasswordBlur(_e: CustomEvent<InputPasswordBlurEventDetail>) {
     this.inputPasswordBlurCounter++;
   }
-  public onInputPasswordChange(e: CustomEvent<InputPasswordChangeEventDetail>) {
+  public onInputPasswordChange(_e: CustomEvent<InputPasswordChangeEventDetail>) {
     this.inputPasswordChangeCounter++;
   }
 
@@ -490,10 +490,10 @@ export class EventsComponent {
   public onInputSearchInput(e: CustomEvent<InputSearchInputEventDetail>) {
     this.inputSearchValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputSearchBlur(e: CustomEvent<InputSearchBlurEventDetail>) {
+  public onInputSearchBlur(_e: CustomEvent<InputSearchBlurEventDetail>) {
     this.inputSearchBlurCounter++;
   }
-  public onInputSearchChange(e: CustomEvent<InputSearchChangeEventDetail>) {
+  public onInputSearchChange(_e: CustomEvent<InputSearchChangeEventDetail>) {
     this.inputSearchChangeCounter++;
   }
 
@@ -501,10 +501,10 @@ export class EventsComponent {
   public onInputTelInput(e: CustomEvent<InputTelInputEventDetail>) {
     this.inputTelValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputTelBlur(e: CustomEvent<InputTelBlurEventDetail>) {
+  public onInputTelBlur(_e: CustomEvent<InputTelBlurEventDetail>) {
     this.inputTelBlurCounter++;
   }
-  public onInputTelChange(e: CustomEvent<InputTelChangeEventDetail>) {
+  public onInputTelChange(_e: CustomEvent<InputTelChangeEventDetail>) {
     this.inputTelChangeCounter++;
   }
 
@@ -512,10 +512,10 @@ export class EventsComponent {
   public onInputTextInput(e: CustomEvent<InputTextInputEventDetail>) {
     this.inputTextValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputTextBlur(e: CustomEvent<InputTextBlurEventDetail>) {
+  public onInputTextBlur(_e: CustomEvent<InputTextBlurEventDetail>) {
     this.inputTextBlurCounter++;
   }
-  public onInputTextChange(e: CustomEvent<InputTextChangeEventDetail>) {
+  public onInputTextChange(_e: CustomEvent<InputTextChangeEventDetail>) {
     this.inputTextChangeCounter++;
   }
 
@@ -523,10 +523,10 @@ export class EventsComponent {
   public onInputTimeInput(e: CustomEvent<InputTimeInputEventDetail>) {
     this.inputTimeValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputTimeBlur(e: CustomEvent<InputTimeBlurEventDetail>) {
+  public onInputTimeBlur(_e: CustomEvent<InputTimeBlurEventDetail>) {
     this.inputTimeBlurCounter++;
   }
-  public onInputTimeChange(e: CustomEvent<InputTimeChangeEventDetail>) {
+  public onInputTimeChange(_e: CustomEvent<InputTimeChangeEventDetail>) {
     this.inputTimeChangeCounter++;
   }
 
@@ -534,10 +534,10 @@ export class EventsComponent {
   public onInputUrlInput(e: CustomEvent<InputUrlInputEventDetail>) {
     this.inputUrlValue = (e.detail.target as HTMLInputElement).value;
   }
-  public onInputUrlBlur(e: CustomEvent<InputUrlBlurEventDetail>) {
+  public onInputUrlBlur(_e: CustomEvent<InputUrlBlurEventDetail>) {
     this.inputUrlBlurCounter++;
   }
-  public onInputUrlChange(e: CustomEvent<InputUrlChangeEventDetail>) {
+  public onInputUrlChange(_e: CustomEvent<InputUrlChangeEventDetail>) {
     this.inputUrlChangeCounter++;
   }
 
@@ -545,10 +545,10 @@ export class EventsComponent {
   public onTextareaInput(e: CustomEvent<TextareaInputEventDetail>) {
     this.textareaValue = (e.detail.target as HTMLTextAreaElement).value;
   }
-  public onTextareaBlur(e: CustomEvent<TextareaBlurEventDetail>) {
+  public onTextareaBlur(_e: CustomEvent<TextareaBlurEventDetail>) {
     this.textareaBlurCounter++;
   }
-  public onTextareaChange(e: CustomEvent<TextareaChangeEventDetail>) {
+  public onTextareaChange(_e: CustomEvent<TextareaChangeEventDetail>) {
     this.textareaChangeCounter++;
   }
 }
