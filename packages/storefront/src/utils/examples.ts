@@ -1,5 +1,6 @@
 import type { PageExample } from '@porsche-design-system/examples';
 import { mediaPath } from '@porsche-design-system/examples-pages';
+import { withBasePath } from './getBasePath';
 
 /**
  * The patterns and templates of the catalogue (`@porsche-design-system/examples`), as the storefront serves them.
@@ -18,10 +19,8 @@ import { mediaPath } from '@porsche-design-system/examples-pages';
  * `exampleMediaOrigin.ts`.
  */
 
-const withBasePath = (pathname: string, basePath: string): string => (basePath ? `/${basePath}${pathname}` : pathname);
-
 /** Where this deployment serves the media of the examples: `/examples/media/` → `/v4/examples/media/`. */
-export const getExampleMediaPath = (basePath: string): string => withBasePath(mediaPath, basePath);
+export const getExampleMediaPath = (basePath: string): string => withBasePath(mediaPath as `/${string}`, basePath);
 
 /**
  * Puts the storefront slug in front of every media path: `/examples/media/718.webp` → `/v4/examples/media/718.webp`.
@@ -37,11 +36,10 @@ export const insertBasePath = (content: string, basePath: string): string =>
  * `/v4/examples/patterns/header/overlay/index.html`.
  *
  * The file is named, not the folder: the examples are static files in `public/`, and `next dev` serves those by their
- * exact path only – `/examples/…/overlay/` answers 404 there, while the static hosts would resolve it. Root-absolute
- * rather than relative to `<base href>`, so it means the same wherever it is used.
+ * exact path only – `/examples/…/overlay/` answers 404 there, while the static hosts would resolve it.
  */
 export const getExampleUrl = ({ url }: Pick<PageExample, 'url'>, basePath: string): string =>
-  withBasePath(url, basePath);
+  withBasePath(url as `/${string}`, basePath);
 
 /** A pattern or template as this deployment shows it: the media of its files below the slug. */
 export const toDeployedExample = <Example extends PageExample>(example: Example, basePath: string): Example => {

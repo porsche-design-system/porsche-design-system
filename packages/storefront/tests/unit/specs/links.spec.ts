@@ -59,7 +59,7 @@ describe('links in MDX', () => {
     expect(withTrailingSlash).toEqual([]);
   });
 
-  it('link to a route or an anchor as a Markdown link or with DocsLink, which add the base path and the current page', () => {
+  it('link to a route or an anchor as a Markdown link or with DocsLink, which adds the base path', () => {
     const bypassingDocsLink = links
       .filter((link) => ['route', 'anchor'].includes(parseHref(link.href).kind))
       .filter((link) => link.element !== 'markdown' && link.element !== 'DocsLink')
@@ -96,7 +96,7 @@ describe('links in MDX', () => {
     expect(broken).toEqual([]);
   });
 
-  it('link to files in public/ with a relative path, which the <base> of the root layout resolves', () => {
+  it('link to files in public/ that exist, from the root: /assets/…', () => {
     const broken = links
       .filter((link) => {
         const parsed = parseHref(link.href);
@@ -105,6 +105,19 @@ describe('links in MDX', () => {
       .map(describeLink);
 
     expect(broken).toEqual([]);
+  });
+
+  it('show a file of public/ as an image or offer it with DownloadList, which add the base path', () => {
+    const linkingFile = links
+      .filter((link) => parseHref(link.href).kind === 'file')
+      .filter((link) => link.element !== 'image' && link.element !== 'DownloadList')
+      .map((link) => `${describeLink(link)} (${link.element})`);
+
+    expect(linkingFile).toEqual([]);
+  });
+
+  it('write no relative paths, which resolve against each page they are on', () => {
+    expect(links.filter((link) => parseHref(link.href).kind === 'relative').map(describeLink)).toEqual([]);
   });
 });
 

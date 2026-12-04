@@ -46,13 +46,51 @@ describe('StoryPreview', () => {
     expect(markup).toContain('is open</div>');
   });
 
-  it('should render images without a preload that would bypass <base href>', () => {
-    const imageStory: Story<HTMLTagOrComponent> = {
-      generator: () => [{ tag: 'img', properties: { src: 'assets/lights.jpg', srcSet: 'assets/lights@2x.jpg 2x' } }],
+  const imageStory: Story<HTMLTagOrComponent> = {
+    generator: () => [
+      {
+        tag: 'img',
+        properties: {
+          src: 'assets/lights.jpg',
+          srcSet: 'assets/lights.jpg 1x, assets/lights@2x.jpg 2x',
+          alt: 'Example from assets/lights.jpg',
+        },
+      },
+    ],
+  };
+
+  it('should render an image as the story writes it, which React preloads', () => {
+    expect(render(createElement(StoryPreview, { story: imageStory }))).toBe(
+      '<link rel="preload" as="image" imageSrcSet="assets/lights.jpg 1x, assets/lights@2x.jpg 2x"/>' +
+        '<img src="assets/lights.jpg" srcSet="assets/lights.jpg 1x, assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
+    );
+  });
+
+  it('should resolve the relative URLs of a story against baseUrl, each candidate of a srcSet and the preload included', () => {
+    expect(render(createElement(StoryPreview, { story: imageStory, baseUrl: '/pr-4777/' }))).toBe(
+      '<link rel="preload" as="image" imageSrcSet="/pr-4777/assets/lights.jpg 1x, /pr-4777/assets/lights@2x.jpg 2x"/>' +
+        '<img src="/pr-4777/assets/lights.jpg" srcSet="/pr-4777/assets/lights.jpg 1x, /pr-4777/assets/lights@2x.jpg 2x" alt="Example from assets/lights.jpg"/>'
+    );
+  });
+
+  it('should leave URLs that are not relative as they are, also in nested elements', () => {
+    const linkStory: Story<HTMLTagOrComponent> = {
+      generator: () => [
+        {
+          tag: 'nav',
+          children: [
+            { tag: 'a', properties: { href: 'https://porsche.com' }, children: ['Absolute'] },
+            { tag: 'a', properties: { href: '/components/button' }, children: ['From the root'] },
+            { tag: 'a', properties: { href: '#top' }, children: ['Anchor'] },
+            { tag: 'a', properties: { href: 'assets/download.pdf' }, children: ['Relative'] },
+          ],
+        },
+      ],
     };
 
-    expect(render(createElement(StoryPreview, { story: imageStory }))).toBe(
-      '<img loading="lazy" src="assets/lights.jpg" srcSet="assets/lights@2x.jpg 2x"/>'
+    expect(render(createElement(StoryPreview, { story: linkStory, baseUrl: '/' }))).toBe(
+      '<nav><a href="https://porsche.com">Absolute</a><a href="/components/button">From the root</a>' +
+        '<a href="#top">Anchor</a><a href="/assets/download.pdf">Relative</a></nav>'
     );
   });
 });

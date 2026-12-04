@@ -33,25 +33,53 @@ const createEventHandler =
     }));
   };
 
+/** The properties that hold a URL; `srcSet` holds several. */
+const URL_PROPERTIES = new Set(['src', 'srcSet', 'poster', 'source', 'iconSource', 'href']);
+
+/** `assets/lights.jpg`, but not `/assets/lights.jpg`, `#top`, `?page=2`, `https://…` or `data:…`. */
+const isRelativeUrl = (url: string): boolean => url !== '' && !/^(?:[a-z][a-z\d+.-]*:|[/#?])/i.test(url);
+
+const resolveUrl = (url: string, baseUrl: string): string => (isRelativeUrl(url) ? `${baseUrl}${url}` : url);
+
+/** The value of a URL property with its relative URLs below `baseUrl`, each candidate of a `srcSet` included. */
+const resolveUrlProperty = (name: string, value: string, baseUrl: string): string =>
+  name === 'srcSet'
+    ? value
+        .split(',')
+        .map((candidate) => {
+          const [url, ...descriptors] = candidate.trim().split(/\s+/);
+          return [resolveUrl(url, baseUrl), ...descriptors].join(' ');
+        })
+        .join(', ')
+    : resolveUrl(value, baseUrl);
+
 const renderElement = (
   config: string | ElementConfig<HTMLTagOrComponent> | undefined,
   key: number,
-  setState: SetState
+  setState: SetState,
+  baseUrl: string | undefined
 ): ReactNode => {
   if (!config) return null;
   if (typeof config === 'string') return config;
 
   const { tag, properties = {}, events = {}, children = [] } = config;
-  // React SSR writes an image preload above <base href>, so a relative `assets/…` would resolve against the page URL.
-  const previewProperties = tag === 'img' ? { loading: 'lazy', ...properties } : properties;
+  const resolvedProperties =
+    baseUrl === undefined
+      ? properties
+      : Object.fromEntries(
+          Object.entries(properties).map(([name, value]) => [
+            name,
+            URL_PROPERTIES.has(name) && typeof value === 'string' ? resolveUrlProperty(name, value, baseUrl) : value,
+          ])
+        );
   const eventHandlers = Object.fromEntries(
     Object.entries(events).map(([eventName, eventConfig]) => [eventName, createEventHandler(eventConfig, setState)])
   );
 
   return createElement(
     tag.startsWith('p-') ? getComponent(tag) : tag,
-    { key, ...previewProperties, ...eventHandlers },
-    ...children.map((child, index) => renderElement(child, index, setState))
+    { key, ...resolvedProperties, ...eventHandlers },
+    ...children.map((child, index) => renderElement(child, index, setState, baseUrl))
   );
 };
 
@@ -61,14 +89,19 @@ export type StoryPreviewProps = {
   state?: State;
   /** Receives the state changes the story's `events` make, e.g. `open: false` when a modal is dismissed. */
   onStateChange?: SetState;
+  /**
+   * What the relative URLs of the story resolve against, as `<base href>` does for a page: with `/docs/`, the story's
+   * `assets/lights.jpg` loads `/docs/assets/lights.jpg`. Ends with a slash. Without it, they stay relative to the page.
+   */
+  baseUrl?: string;
 };
 
 /** Renders a story with the React components of the Porsche Design System. */
-export const StoryPreview = ({ story, state, onStateChange }: StoryPreviewProps) => {
+export const StoryPreview = ({ story, state, onStateChange, baseUrl }: StoryPreviewProps) => {
   const [ownState, setOwnState] = useState<State>(story.state ?? {});
   const isControlled = state !== undefined;
   const currentState = isControlled ? state : ownState;
   const setState: SetState = isControlled ? (onStateChange ?? (() => {})) : setOwnState;
 
-  return <>{story.generator(currentState).map((config, index) => renderElement(config, index, setState))}</>;
+  return <>{story.generator(currentState).map((config, index) => renderElement(config, index, setState, baseUrl))}</>;
 };

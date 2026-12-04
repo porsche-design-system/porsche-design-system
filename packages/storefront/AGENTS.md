@@ -109,42 +109,60 @@ page's title differs, and its error lists the expected one.
 
 ### Links and anchors
 
-Links are written in one form and resolved for each output: `next/link` adds the base path and the trailing slash in the
-Storefront, and the skills generator turns the same routes into references or Storefront URLs.
+Every internal URL is written from the root, and the base path the Storefront is deployed under (`/v4`, `/pr-4777`, …)
+is added in one place, never by a `<base>` element: `next/link` adds it and the trailing slash to routes, `withBasePath`
+to files, and the skills generator turns the same routes into references or Storefront URLs. Each deployment is built
+for its own base path, so all of it resolves at build time.
 
-| Link to       | Write                                                     | Notes                                                                                            |
-| ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| A page        | `[Button](/components/button/usage)`                      | A route of the sitemap, without a trailing slash. In TSX, use `DocsLink`, typed with `DocsHref`. |
-| A section     | `[Do](/components/button/usage#do)` or `[Setup](#setup)`  | The anchor of an `##` heading on that page, from `getHeadingAnchorId()` (GitHub-style slugs).    |
-| A file        | `[Compulsory Statement](assets/compulsory-statement.txt)` | Relative, from `public/`; the `<base>` of the root layout adds the base path.                    |
-| Anything else | `[MDN](https://developer.mozilla.org)`                    | With its scheme.                                                                                 |
+| Link to       | Write                                                    | Notes                                                                                             |
+| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A page        | `[Button](/components/button/usage)`                     | A route of the sitemap, without a trailing slash. In TSX, use `DocsLink`, typed with `DocsHref`.  |
+| A section     | `[Do](/components/button/usage#do)` or `[Setup](#setup)` | The anchor of an `##` heading on that page, from `getHeadingAnchorId()` (GitHub-style slugs).     |
+| A file        | `![Architecture](/assets/pds-architecture.png)`          | From the root, in `public/`: an image, or a download with `DownloadList`. Not as a Markdown link. |
+| Anything else | `[MDN](https://developer.mozilla.org)`                   | With its scheme.                                                                                  |
 
 - Use Markdown links in MDX, and `DocsLink` in JSX and TSX, for internal and external links alike. `next/link` is off
   limits: Biome rejects importing it in TSX, and the link test in MDX. Elements that render their own `<a>` (`PLink`,
-  `PLinkPure`, `PLinkTile`, `<a>`) skip the base path; for a route, wrap a `DocsLink` in them, or give them a relative
-  path with a trailing slash where they can't take one: `components/introduction/`.
-- `DocsLink` also takes an anchor on the current page (`#do`) and adds the current path to it: a bare `#do` resolves
-  against the `<base>` of the root layout, which leads to the home page.
+  `PLinkPure`, `PLinkTile`, `<a>`) skip the base path; for a route, wrap a `DocsLink` in them, or pass
+  `getRouteHref('/components/introduction')` where they can't take one.
+- An image in TSX is a `DocsImage`, which takes a file of `public/` from the root and adds the base path. `next/image`
+  doesn't add it to a `src` that is a string, so it is off limits like `next/link`: Biome rejects importing it.
+- In TSX, everything else `next/link` doesn't render gets the base path from `withBasePath`: `iconSource`s, downloads,
+  files. `tests/unit/specs/publicFiles.spec.ts` checks the sources: every file of `public/assets` they name exists, is
+  written from the root and is passed to an element through `DocsImage`, `withBasePath` or `getStorefrontUrl`.
+- Link previews need absolute URLs. The root layout sets `metadataBase` to `getStorefrontUrl()`, the origin with the
+  base path, so URLs in `metadata`, such as the image of `openGraph`, are written from the root as well.
+- The base path is the slug of the deployment, which the workflows pass as `NEXT_PUBLIC_BASE_PATH`; `getBasePath()`
+  returns it, in the sources and in the scripts. No other package reads it.
+- The live examples write their media as an app does, `assets/lights.jpg`, and show that code. The Storefront adds the
+  base path to their previews: a story is rendered with `<StoryPreview baseUrl={withBasePath('/')}>`, which resolves its
+  relative URLs as `<base>` would; the previews of the framework examples are generated code with their media from the
+  root (`/assets/718.png`), into which the rule of `next.config.ts` inserts the base path when it compiles them
+  (`scripts/previewAssetsLoader.js`).
 - `DocsRoute` in `src/sitemap.ts` is the type of every route; a link to a page that doesn't exist fails the typecheck in
   TSX. A category or a page with tabs leads to its first entry (`getLandingPath()`), and its `page.tsx` redirects there.
-- MDX isn't typechecked, so `tests/unit/specs/links.spec.ts` checks every link in it: routes, trailing slashes, anchors,
-  files, tables of contents, unique heading anchors and redirects.
+- MDX isn't typechecked, so `tests/unit/specs/links.spec.ts` checks every link and image in it: routes, trailing
+  slashes, anchors, files, no relative paths, tables of contents, unique heading anchors and redirects.
+- After every build, `build:checkHtmlReferences` resolves each reference in the exported HTML the way a browser does,
+  image preloads in `<head>` included, and fails for one that leaves the base path or misses its file. CI builds the
+  production Storefront with the slug it deploys, so a missing base path fails there; locally, run
+  `NEXT_PUBLIC_BASE_PATH=pr-1 npm run build` to see the same.
 
 ### MDX components
 
 Every component MDX imports lives in `src/components/mdx/`, in a topic folder by how pages use it (`structure`,
-`content`, `framework`, `playground`, `examples`, `reference`, `widgets`), one folder per component. MDX imports
-it from that folder: `import { Notification } from '@/components/mdx/content/Notification';`. The
+`content`, `framework`, `playground`, `examples`, `reference`, `widgets`), one folder per component. MDX imports it from
+that folder: `import { Notification } from '@/components/mdx/content/Notification';`. The
 [`README.md`](src/components/mdx/README.md) is the inventory: what each component is for, its planned Markdown output
 and its dependencies on the Storefront. It is the migration list for the dual-target registry (#4142).
 
 - A new component gets a folder in its topic with a module of the same name, an `index.ts` and a row in the inventory.
   `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront dependency is added on purpose.
 - Write Markdown wherever it can express something: links, inline code, bold. Use an MDX component instead of a PDS
-  component or raw HTML, e.g. `DependencyList` instead of a row of `PTag`s. `tests/unit/specs/mdxPages.spec.ts`
-  checks this, unused imports, tables of contents (from two `##` sections) and notification heading levels.
-- Framework-aware content (`FrameworkCodeBlock`, `FrameworkLink`, `FrameworkName`, `Notification` with
-  `frameworks`) is resolved for every framework on the server; `framework/FrameworkContent` renders the selected one.
+  component or raw HTML, e.g. `DependencyList` instead of a row of `PTag`s. `tests/unit/specs/mdxPages.spec.ts` checks
+  this, unused imports, tables of contents (from two `##` sections) and notification heading levels.
+- Framework-aware content (`FrameworkCodeBlock`, `FrameworkLink`, `FrameworkName`, `Notification` with `frameworks`) is
+  resolved for every framework on the server; `framework/FrameworkContent` renders the selected one.
 
 ## File Structure
 
@@ -178,8 +196,8 @@ fails when the meta and the configurator or examples page differ.
 
 - The configurator's story is `packages/examples/projects/stories/src/components/{component}/default/story.ts`; an
   example's story, title and description are `story.ts`, `meta.ts` (`{ title }`) and `example.mdx` in
-  `packages/examples/projects/stories/src/components/{component}/{slug}/`. Its id, `components/{component}/{slug}`,
-  goes into the meta's `examples`, and `npm run build:examples:projects` makes it importable.
+  `packages/examples/projects/stories/src/components/{component}/{slug}/`. Its id, `components/{component}/{slug}`, goes
+  into the meta's `examples`, and `npm run build:examples:projects` makes it importable.
 - Add `'use client';` at the top because storefront stories power interactive playgrounds.
 - Export `Story<'p-component'>` objects for configurator-ready examples. `Story`, `SlotStories`, `ElementConfig` and the
   accessibility example types come from `@porsche-design-system/story-generator` (in
@@ -204,9 +222,9 @@ import componentDefault from '@porsche-design-system/examples/components/compone
 
 - Keep `export const metadata = { ... }` in the page.
 - Keep the page heading with `ComponentStatus`.
-- The configurator takes the default story with its slot stories (and a controlled variant of both, if exported); for
-  a component without a declarative default (e.g. `p-toast`), the default is a framework example, which it shows with
-  its code. The meta's `configurator` is the same id, for the skill.
+- The configurator takes the default story with its slot stories (and a controlled variant of both, if exported); for a
+  component without a declarative default (e.g. `p-toast`), the default is a framework example, which it shows with its
+  code. The meta's `configurator` is the same id, for the skill.
 
 ### Examples page recipe
 
@@ -234,8 +252,8 @@ import customLogic from '@porsche-design-system/examples/components/component/cu
   `TableOfContents` from the `##` headings.
 - Import every example the page shows on its own: a page loads the stories and previews it imports, and only those.
 - Prefer a story (`packages/examples/projects/stories`). Write a framework example only for custom logic, by adding its
-  `meta.ts` (and its `example.mdx`) to `packages/examples/projects/framework/src/<id>/` and generating the project
-  (see its [`AGENTS.md`](../examples/projects/framework/AGENTS.md)).
+  `meta.ts` (and its `example.mdx`) to `packages/examples/projects/framework/src/<id>/` and generating the project (see
+  its [`AGENTS.md`](../examples/projects/framework/AGENTS.md)).
 - Preserve `metadata` and `ComponentStatus` imports on the page.
 - Add `TableOfContents` when the page contains multiple example sections.
 - Keep example copy and generated markup accessible by default: meaningful headings, visible focus, keyboard support,
@@ -270,19 +288,19 @@ It documents expected testing stages:
 
 When adding or updating accessibility documentation in the storefront:
 
-| Topic                          | Guidance                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Central vs component**       | Cross-cutting integration mistakes live on the [Do's and Don'ts](/must-know/accessibility/dos-and-donts) page. Each component Accessibility tab includes its own do/don't list and examples, even when content overlaps.                                                                                                                                                                                                      |
-| **Usage vs Accessibility**     | The Usage tab is for design/UX guidance. The Accessibility tab is for keyboard, ARIA, and technical integration.                                                                                                                                                                                                                                                                                                              |
-| **Code examples**              | Use vanilla-js web component markup (`<p-button>`, kebab-case attributes). Pass ARIA via `aria="{ 'aria-label': '...' }"`.                                                                                                                                                                                                                                                                                                    |
-| **Page structure**             | Keep conceptual guidance in `overview.mdx` under `## Development considerations`, including `### Common do's and don'ts` bullet rules. Anti-pattern/recommended pairs live in `packages/examples/projects/stories`, next to the stories (`components/<component>/accessibility/<slug>`), not in MDX.                                                                                                                                                                                                          |
-| **Do/don't examples**          | Pair each actionable do/don't with an `antiPattern`/`recommended` example pair. Include host-vs-`aria` prop examples for interactive components.                                                                                                                                                                                                                                                                              |
-| **Story-driven examples**      | Put each pair in `packages/examples/projects/stories/src/components/<component>/accessibility/<kebab-case-name>/example.ts`. Export one `<metadataKey>A11yExample` object that `satisfies AccessibilityExample`. Host-level `aria-*` attributes belong in `properties` (e.g. `'aria-haspopup': 'dialog'`). Imperative examples must use a complete cross-framework `ExampleMarkupSample`. |
-| **Snippet, not runnable file** | Accessibility pairs render as bare markup — no HTML document, component shell or SFC blocks — so the anti-pattern and the recommendation stay diffable at a glance. Keep the two sides structurally identical apart from the accessibility difference being taught. |
-| **Naming**                     | Directory is kebab-case and makes the id, `components/<component>/accessibility/<directory>`; the export is its lower-camelCase form plus `A11yExample`. Preserve word boundaries: `icon-only-…` → `iconOnlyButtonWithoutAccessibleNameA11yExample`, not `icononly-…`. The `name` of the example is its title. |
-| **Page composition**           | `page.mdx` renders `<meta.accessibility.overview />`, then `<A11yIntegrationExamples examples={meta.accessibility.examples} />` (which owns the `## Integration examples` H2), then `<meta.accessibility.tests />`. Every H2 listed in `<TableOfContents>` must exist in `overview.mdx`/`tests.mdx` in the same order. Each pair renders one framework selector driving both of its snippets. |
+| Topic                          | Guidance                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Central vs component**       | Cross-cutting integration mistakes live on the [Do's and Don'ts](/must-know/accessibility/dos-and-donts) page. Each component Accessibility tab includes its own do/don't list and examples, even when content overlaps.                                                                                                                                                                                                  |
+| **Usage vs Accessibility**     | The Usage tab is for design/UX guidance. The Accessibility tab is for keyboard, ARIA, and technical integration.                                                                                                                                                                                                                                                                                                          |
+| **Code examples**              | Use vanilla-js web component markup (`<p-button>`, kebab-case attributes). Pass ARIA via `aria="{ 'aria-label': '...' }"`.                                                                                                                                                                                                                                                                                                |
+| **Page structure**             | Keep conceptual guidance in `overview.mdx` under `## Development considerations`, including `### Common do's and don'ts` bullet rules. Anti-pattern/recommended pairs live in `packages/examples/projects/stories`, next to the stories (`components/<component>/accessibility/<slug>`), not in MDX.                                                                                                                      |
+| **Do/don't examples**          | Pair each actionable do/don't with an `antiPattern`/`recommended` example pair. Include host-vs-`aria` prop examples for interactive components.                                                                                                                                                                                                                                                                          |
+| **Story-driven examples**      | Put each pair in `packages/examples/projects/stories/src/components/<component>/accessibility/<kebab-case-name>/example.ts`. Export one `<metadataKey>A11yExample` object that `satisfies AccessibilityExample`. Host-level `aria-*` attributes belong in `properties` (e.g. `'aria-haspopup': 'dialog'`). Imperative examples must use a complete cross-framework `ExampleMarkupSample`.                                 |
+| **Snippet, not runnable file** | Accessibility pairs render as bare markup — no HTML document, component shell or SFC blocks — so the anti-pattern and the recommendation stay diffable at a glance. Keep the two sides structurally identical apart from the accessibility difference being taught.                                                                                                                                                       |
+| **Naming**                     | Directory is kebab-case and makes the id, `components/<component>/accessibility/<directory>`; the export is its lower-camelCase form plus `A11yExample`. Preserve word boundaries: `icon-only-…` → `iconOnlyButtonWithoutAccessibleNameA11yExample`, not `icononly-…`. The `name` of the example is its title.                                                                                                            |
+| **Page composition**           | `page.mdx` renders `<meta.accessibility.overview />`, then `<A11yIntegrationExamples examples={meta.accessibility.examples} />` (which owns the `## Integration examples` H2), then `<meta.accessibility.tests />`. Every H2 listed in `<TableOfContents>` must exist in `overview.mdx`/`tests.mdx` in the same order. Each pair renders one framework selector driving both of its snippets.                             |
 | **Comments in snippets**       | Comments are a first-class node: return `{ comment: 'text' }` from the generator (top level or among `children`). It is emitted per framework — `<!-- text -->` for vanilla-js/Angular/Vue, `{/* text */}` for React — so each snippet is valid in the language its code fence claims. Never write a comment as a raw string; multiline strings are rejected outright, so imperative code needs an `ExampleMarkupSample`. |
-| **When to add do/don't**       | Prioritize high-integration-risk components: interactive controls, forms, overlays, and keyboard-heavy widgets (carousel, tabs).                                                                                                                                                                                                                                                                                              |
+| **When to add do/don't**       | Prioritize high-integration-risk components: interactive controls, forms, overlays, and keyboard-heavy widgets (carousel, tabs).                                                                                                                                                                                                                                                                                          |
 
 Example in MDX:
 
@@ -325,7 +343,8 @@ export const checkboxMeta = {
 } satisfies ComponentDocsMeta<'p-checkbox'>;
 ```
 
-Define the complete pair in `packages/examples/projects/stories/src/components/checkbox/accessibility/hidden-label-without-accessible-name/example.ts`:
+Define the complete pair in
+`packages/examples/projects/stories/src/components/checkbox/accessibility/hidden-label-without-accessible-name/example.ts`:
 
 ```ts
 import type { AccessibilityExample } from '@porsche-design-system/story-generator';
