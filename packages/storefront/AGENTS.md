@@ -182,6 +182,10 @@ redirect. `next dev` serves none of it. The design is in
   build fails for one without, naming it and its line.
 - The framework guides name their framework on their sitemap page (`framework: 'react'`) and get one file for it. Other
   pages get a file per framework where their Markdown differs.
+- A page outside the sitemap gets Markdown by its entry in `OPTIONAL_PAGES` (`src/utils/markdownPages.ts`); `llms.txt`
+  lists those pages in its last section, `Optional`. A sitemap page whose Markdown is published elsewhere is named in
+  `LINKED_PAGES` with its URL, and `llms.txt` links it in its place in the sitemap: the changelog, at about 270,000
+  characters, links its `CHANGELOG.md` on GitHub.
 - Every link in the Markdown is absolute, below the deployment's base path, and a broken one fails the build.
 - `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
   agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters, and
