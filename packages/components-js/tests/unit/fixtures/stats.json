@@ -186,8 +186,8 @@
   },
   {
     "chunkShortName": "multi-select",
-    "size": 47429,
-    "gzipSize": 16341
+    "size": 47577,
+    "gzipSize": 16450
   },
   {
     "chunkShortName": "optgroup",
@@ -226,8 +226,8 @@
   },
   {
     "chunkShortName": "select",
-    "size": 45848,
-    "gzipSize": 15855
+    "size": 45974,
+    "gzipSize": 15943
   },
   {
     "chunkShortName": "sheet",
