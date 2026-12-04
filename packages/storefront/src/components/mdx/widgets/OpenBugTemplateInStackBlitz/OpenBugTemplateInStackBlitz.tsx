@@ -10,7 +10,7 @@ import {
 import { type ColorScheme, FRAMEWORKS, type Framework, frameworkNameMap } from '@porsche-design-system/shared';
 import { getFrameworkProject, openInStackblitz } from '@porsche-design-system/stackblitz';
 import { wrapCode } from '@porsche-design-system/story-generator';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ThemeSelect } from '@/components/common/ThemeSelect';
 import { withBasePath } from '@/utils/getBasePath';
 

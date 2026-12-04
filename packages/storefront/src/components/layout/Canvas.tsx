@@ -13,7 +13,6 @@ import {
 import type { ColorScheme } from '@porsche-design-system/shared';
 import { breakpointMd, breakpointSm } from '@porsche-design-system/tokens';
 import { usePathname } from 'next/navigation';
-import type React from 'react';
 import { type PropsWithChildren, useEffect, useRef, useState } from 'react';
 import { DirectionSelect } from '@/components/common/DirectionSelect';
 import { DocsLink } from '@/components/common/DocsLink';

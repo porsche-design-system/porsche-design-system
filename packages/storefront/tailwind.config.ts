@@ -14,11 +14,8 @@ import {
   spacingStaticXLarge,
   spacingStaticXSmall,
   spacingStaticXXLarge,
-  themeDark,
-  themeLight,
 } from '@porsche-design-system/components-react/emotion';
 import type { Config } from 'tailwindcss';
-import plugin from 'tailwindcss/plugin';
 
 export default {
   content: [
