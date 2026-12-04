@@ -1,15 +1,13 @@
 {
+  "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "skipLibCheck": true,
-    "strict": true,
     "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
     "isolatedModules": true,
+    // scripts/build.ts copies the React examples from packages/components-react/src/examples into generated/previews,
+    // and this config checks those git-ignored copies. The examples ship as written in the skills folder of the
+    // published React wrapper. Turning it on would make the type check demand edits to them.
+    "verbatimModuleSyntax": false,
     "jsx": "react-jsx",
     "types": ["mdx"]
   },
