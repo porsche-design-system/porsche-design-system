@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { FRAMEWORKS, type Framework, isFramework } from '@porsche-design-system/shared/models';
+import { slug } from 'github-slugger';
 import type { Nodes, Root } from 'mdast';
+import { toString as toText } from 'mdast-util-to-string';
 import { importMdx, type PageMetadata, renderMdxModule } from './mdx';
 import { serializeMarkdown } from './render';
 
@@ -47,13 +49,30 @@ export type Page = PageSource & {
   trees: Partial<Record<Framework, Root>>;
 };
 
-/** Every route of the Storefront, and the pages among them that have Markdown. */
+/** Every route of the Storefront, the pages among them that have Markdown, and the files it serves. */
 export type Site = {
   hasRoute: (route: string) => boolean;
+  /** Whether the site serves a file at this path, e.g. `assets/compulsory-statement.txt`. */
+  hasFile: (path: string) => boolean;
   pages: ReadonlyMap<string, Page>;
+  /** The anchors of a page's headings, in every variant. */
+  anchorsOf: (page: Page) => ReadonlySet<string>;
 };
 
-export type LinkTarget = { route: string; hash: string; page?: Page };
+export type SiteOptions = {
+  /** The files the site serves, by their path without a leading slash, e.g. `assets/stackblitz-fork.png`. */
+  files?: Iterable<string>;
+  /** The anchor of a heading, as the HTML pages generate it; GitHub's slugs by default. */
+  headingAnchor?: (heading: string) => string;
+};
+
+/**
+ * What a root-relative link targets: a page by its route, e.g. `components/button/usage` with `#do`, or a file the site
+ * serves by its path, e.g. `assets/compulsory-statement.txt`.
+ */
+export type LinkTarget =
+  | { kind: 'page'; route: string; hash: string; page?: Page }
+  | { kind: 'file'; route: string; hash: string; page?: undefined };
 
 /** The page a link is in, and the framework of the file being written; none for the one file of an independent page. */
 export type LinkSource = { page: Page; framework?: Framework };
@@ -83,7 +102,12 @@ export const findPages = (appDir: string): RouteSource[] =>
     .sort((a, b) => a.route.localeCompare(b.route));
 
 /** A site from every route of the app and the pages collected for Markdown. Dynamic segments match any segment. */
-export const createSite = (routes: readonly string[], pages: readonly Page[]): Site => {
+export const createSite = (
+  routes: readonly string[],
+  pages: readonly Page[],
+  { files = [], headingAnchor = slug }: SiteOptions = {}
+): Site => {
+  const fileSet: ReadonlySet<string> = new Set(files);
   const staticRoutes = new Set(routes.filter((route) => !route.split('/').some((s) => DYNAMIC_SEGMENT.test(s))));
   const dynamicRoutes = routes
     .filter((route) => !staticRoutes.has(route))
@@ -96,7 +120,17 @@ export const createSite = (routes: readonly string[], pages: readonly Page[]): S
         const segments = route.split('/');
         return segments.length === pattern.length && pattern.every((s, i) => s === null || s === segments[i]);
       }),
+    hasFile: (path) => fileSet.has(path),
     pages: new Map(pages.map((page) => [page.route, page])),
+    anchorsOf: (page) => {
+      const anchors = new Set<string>();
+      for (const tree of Object.values(page.trees)) {
+        for (const node of tree?.children ?? []) {
+          forEachHeading(node, (heading) => anchors.add(headingAnchor(toText(heading))));
+        }
+      }
+      return anchors;
+    },
   };
 };
 
@@ -141,6 +175,16 @@ const parseLink = (url: string): { route: string; hash: string } => {
   };
 };
 
+const forEachHeading = (node: Nodes, visit: (node: Nodes) => void): void => {
+  if (node.type === 'heading') {
+    visit(node);
+  } else if ('children' in node) {
+    for (const child of node.children) {
+      forEachHeading(child, visit);
+    }
+  }
+};
+
 const forEachLink = (node: Nodes, visit: (node: { url: string }) => void): void => {
   if (node.type === 'link' || node.type === 'definition' || node.type === 'image') {
     visit(node);
@@ -156,9 +200,14 @@ const forEachLink = (node: Nodes, visit: (node: { url: string }) => void): void 
 export const pageTitle = ({ place }: Page): string =>
   place.tab ? `${place.sitemapPage.title}: ${place.tab}` : place.sitemapPage.title;
 
+/** A path below the root that names a file, e.g. `assets/stackblitz-fork.png`: routes have no file extension. */
+const FILE = /\.[a-z\d]+$/i;
+
 /**
- * A page's tree for one destination, with each Storefront route in its links resolved. Fails for a link to a route
- * that does not exist, so a renamed or removed page cannot leave broken links behind.
+ * A page's tree for one destination, with each Storefront route and file in its links resolved. Fails for a link to a
+ * route that does not exist, to a file the site doesn't serve, to an anchor that isn't a heading of its target (where the
+ * target's headings are known: it has Markdown) and for a relative path, so a renamed or removed page, heading or file
+ * cannot leave broken links behind.
  *
  * @param framework the variant to write; none for the one file of an independent page.
  */
@@ -168,22 +217,47 @@ export const resolveLinks = (page: Page, framework: Framework | undefined, site:
     throw new Error(`${page.file}: has no ${framework} variant.`);
   }
   const resolved = structuredClone(tree);
-  const unknown: string[] = [];
+  const broken: string[] = [];
+  const hasAnchor = (target: Page, hash: string): boolean =>
+    !hash || site.anchorsOf(target).has(decodeURIComponent(hash.slice(1)));
 
   forEachLink(resolved, (node) => {
+    if (node.url.startsWith('#')) {
+      if (!hasAnchor(page, node.url)) {
+        broken.push(`${node.url} (no such heading)`);
+      }
+      return;
+    }
+    if (/^[a-z][a-z\d+.-]*:/i.test(node.url) || node.url.startsWith('//')) {
+      return;
+    }
     if (!ROOT_RELATIVE.test(node.url)) {
+      broken.push(`${node.url} (relative; write routes and files from the root, e.g. /assets/…)`);
       return;
     }
     const { route, hash } = parseLink(node.url);
-    if (!site.hasRoute(route)) {
-      unknown.push(node.url);
+    if (FILE.test(route)) {
+      if (!site.hasFile(route)) {
+        broken.push(`${node.url} (no such file)`);
+        return;
+      }
+      node.url = resolve({ kind: 'file', route, hash }, { page, framework });
       return;
     }
-    node.url = resolve({ route, hash, page: site.pages.get(route) }, { page, framework });
+    if (!site.hasRoute(route)) {
+      broken.push(`${node.url} (no such route)`);
+      return;
+    }
+    const target = site.pages.get(route);
+    if (target && !hasAnchor(target, hash)) {
+      broken.push(`${node.url} (no such heading)`);
+      return;
+    }
+    node.url = resolve({ kind: 'page', route, hash, page: target }, { page, framework });
   });
 
-  if (unknown.length > 0) {
-    throw new Error(`${page.file}: links to routes that do not exist: ${unknown.join(', ')}`);
+  if (broken.length > 0) {
+    throw new Error(`${page.file}: broken links: ${broken.join(', ')}`);
   }
   return resolved;
 };

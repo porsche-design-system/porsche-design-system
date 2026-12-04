@@ -27,14 +27,14 @@ const map: OutputMap = {
 const resolve = mapLinks({
   map,
   href: (file) => `/v4/${file}`,
-  fallback: ({ route, hash }) => `${htmlLink('/v4', route)}${hash}`,
+  fallback: ({ kind, route, hash }) => (kind === 'file' ? `/v4/${route}` : `${htmlLink('/v4', route)}${hash}`),
 });
 
 describe('mapLinks', () => {
   it('links the file the map places the target in, in the framework of the linking file', () => {
     const source = { page: GETTING_STARTED, framework: 'react' as const };
 
-    expect(resolve({ route: SWITCHABLE.route, hash: '#do', page: SWITCHABLE }, source)).toBe(
+    expect(resolve({ kind: 'page', route: SWITCHABLE.route, hash: '#do', page: SWITCHABLE }, source)).toBe(
       '/v4/components/button/usage.react.md#do'
     );
   });
@@ -42,14 +42,20 @@ describe('mapLinks', () => {
   it('keeps only the anchor for a section of the same file', () => {
     const source = { page: GETTING_STARTED, framework: 'react' as const };
 
-    expect(resolve({ route: GETTING_STARTED.route, hash: '#integration', page: GETTING_STARTED }, source)).toBe(
-      '#integration'
-    );
+    expect(
+      resolve({ kind: 'page', route: GETTING_STARTED.route, hash: '#integration', page: GETTING_STARTED }, source)
+    ).toBe('#integration');
   });
 
   it('falls back for a route without Markdown', () => {
-    expect(resolve({ route: 'partials/introduction', hash: '' }, { page: GETTING_STARTED })).toBe(
+    expect(resolve({ kind: 'page', route: 'partials/introduction', hash: '' }, { page: GETTING_STARTED })).toBe(
       '/v4/partials/introduction/'
+    );
+  });
+
+  it('falls back for a file', () => {
+    expect(resolve({ kind: 'file', route: 'assets/stackblitz-fork.png', hash: '' }, { page: GETTING_STARTED })).toBe(
+      '/v4/assets/stackblitz-fork.png'
     );
   });
 });

@@ -32,10 +32,10 @@ describe('MDX to Markdown', () => {
 
     expect(kind).toBe('switchable');
     expect(files).toEqual({
-      'switchable.vanilla-js.md': '# Switchable\n',
-      'switchable.angular.md': '# Switchable\n',
-      'switchable.react.md': '# Switchable\n\n> Only for React.\n',
-      'switchable.vue.md': '# Switchable\n',
+      'switchable.vanilla-js.md': '# Switchable\n\n## Usage\n',
+      'switchable.angular.md': '# Switchable\n\n## Usage\n',
+      'switchable.react.md': '# Switchable\n\n> Only for React.\n\n## Usage\n',
+      'switchable.vue.md': '# Switchable\n\n## Usage\n',
     });
   });
 
@@ -66,20 +66,25 @@ describe('MDX to Markdown', () => {
 });
 
 describe('links', () => {
-  it('point to the Markdown of the same deployment, or to the HTML page without Markdown', async () => {
+  it('point to the Markdown of the same deployment, the HTML page without Markdown, or the file', async () => {
     const { files } = await renderFixture('links');
 
     expect(files['links.md']).toBe(
       [
         '# Links',
         '',
+        '## Usage',
+        '',
         '- [Specific](/v4/specific.md)',
         '- [Switchable](/v4/switchable.react.md#usage)',
-        '- [Independent](/v4/page.md)',
+        '- [Independent](/v4/page.md#setup)',
         '- [Without Markdown](/v4/partials/introduction/)',
         '- [Dynamic](/v4/components/button/)',
         '- [External](https://react.dev)',
-        '- [Anchor](#links)',
+        '- [Anchor](#usage)',
+        '- [File](/v4/assets/compulsory-statement.txt)',
+        '',
+        '![Architecture](/v4/assets/architecture.png)',
         '',
       ].join('\n')
     );
@@ -87,7 +92,25 @@ describe('links', () => {
 
   it('fail the build for a route that does not exist', async () => {
     await expect(renderFixture('broken-link')).rejects.toThrow(
-      /broken-link\.mdx: links to routes that do not exist: \/does\/not\/exist\//
+      /broken-link\.mdx: broken links: \/does\/not\/exist\/ \(no such route\)/
+    );
+  });
+
+  it('fail the build for an anchor that is no heading of its target', async () => {
+    await expect(renderFixture('broken-anchor')).rejects.toThrow(
+      /broken-anchor\.mdx: broken links: \/page\/#installation \(no such heading\), #usage \(no such heading\)/
+    );
+  });
+
+  it('fail the build for a file the site does not serve', async () => {
+    await expect(renderFixture('broken-file')).rejects.toThrow(
+      /broken-file\.mdx: broken links: \/assets\/removed\.png \(no such file\)/
+    );
+  });
+
+  it('fail the build for a relative path', async () => {
+    await expect(renderFixture('relative-file')).rejects.toThrow(
+      /relative-file\.mdx: broken links: assets\/architecture\.png \(relative/
     );
   });
 });

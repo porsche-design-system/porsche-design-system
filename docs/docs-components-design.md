@@ -188,7 +188,8 @@ Authors write one form per kind of target. Each output resolves it once every pa
 - **One link check, on the output:** the Markdown build fails for a link to a route that doesn't exist, an anchor that
   isn't a heading of its target (both outputs slug headings the GitHub way) or a file that isn't in `public/`. It covers
   links that components emit too. `tests/unit/specs/links.spec.ts` keeps the authoring rules: route form, trailing
-  slashes, root-relative files, unique headings and tables of contents.
+  slashes, root-relative files, unique headings and tables of contents. Until every page has Markdown, it checks routes,
+  anchors and files as well, and gives them up with the `markdown` flag of the sitemap.
 - **Components emit link nodes with routes,** never finished URLs, so their links are resolved and checked like any
   other.
 
