@@ -1,6 +1,8 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
+    // The build script compiles these sources a second time with module CommonJS.
+    // With the option on, TypeScript rejects their ES import and export syntax in that CommonJS output.
     "verbatimModuleSyntax": false,
     "declaration": true,
     "sourceMap": true,
