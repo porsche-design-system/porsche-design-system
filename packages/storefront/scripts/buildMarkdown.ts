@@ -10,6 +10,7 @@ import {
 } from '@porsche-design-system/docs-components/markdown';
 import { FRAMEWORKS, type Framework, frameworkNameMap } from '@porsche-design-system/shared/models';
 import { getHeadingAnchorId } from '../src/links';
+import { getExampleCodeFiles } from '../src/utils/markdownExamples';
 import { htmlLink, llmsTxtEntry, markdownFile, markdownLinks } from '../src/utils/markdownMap';
 import { BUILT_FILES, getPublicFiles, getStorefrontPages } from '../src/utils/markdownPages';
 import { localPorscheDesignSystemVersion } from '../src/utils/porscheDesignSystemVersion';
@@ -20,6 +21,7 @@ import { getStorefrontUrl } from '../src/utils/storefrontUrl';
  * (`docs/docs-components-design.md`):
  *
  * - a file per tab, at its route, with a file per framework where the tab differs per framework;
+ * - a file per pattern and template with its code, next to its built page, which the page that shows it links;
  * - YAML frontmatter at the top of each of them: title, description, URL of the HTML page, version and framework;
  * - `llms.txt`, the index of the pages, by category, with their tabs, which describes the paths and the frontmatter;
  * - a `<link rel="alternate" type="text/markdown">` and a `<link rel="describedby">` to `llms.txt` in the HTML of every
@@ -45,18 +47,17 @@ const url = (file: string): string => `${baseUrl}/${file}`;
 const link = (title: string, file: string): string => `[${title}](${url(file)})`;
 
 /** The frontmatter of a file: what it is, the HTML page it mirrors and the version it describes. */
-const meta = (fields: { title: string; description?: string; route: string; framework?: Framework }): string =>
-  frontmatter({
-    title: fields.title,
-    description: fields.description,
-    url: htmlLink(baseUrl, fields.route),
-    version: localPorscheDesignSystemVersion,
-    framework: fields.framework,
-  });
+const meta = (fields: { title: string; description?: string; url: string; framework?: Framework }): string =>
+  frontmatter({ ...fields, version: localPorscheDesignSystemVersion });
 
 /** The frontmatter of a page's file, or of its variant for a framework. */
 const pageMeta = (page: Page, framework?: Framework): string =>
-  meta({ title: pageTitle(page), description: page.metadata.description, route: page.route, framework });
+  meta({
+    title: pageTitle(page),
+    description: page.metadata.description,
+    url: htmlLink(baseUrl, page.route),
+    framework,
+  });
 
 const variantLinks = (page: Page): string[] =>
   FRAMEWORKS.map((framework) => link(frameworkNameMap[framework], markdownFile(page, framework)));
@@ -74,7 +75,7 @@ const variantIndex = (page: Page): string =>
   ].join('\n');
 
 /** How the Markdown follows the routes of the HTML pages, described once in `llms.txt`, with an example. */
-const paths = (example: Page): string[] => [
+const paths = (example: Page, exampleCode?: Page): string[] => [
   'Each entry below links a page, or its first tab and names its tabs. The Markdown follows the routes of the HTML ' +
     'pages:',
   '',
@@ -82,6 +83,12 @@ const paths = (example: Page): string[] => [
     `${htmlLink(baseUrl, example.route)}.`,
   `- \`<route>.<framework>.md\`: a page or tab marked *per framework* below, which differs per framework, for ` +
     `${FRAMEWORKS.map((framework) => `\`${framework}\``).join(', ')}; its \`<route>.md\` lists them.`,
+  ...(exampleCode
+    ? [
+        '- `examples/<id>.md`: the code of a pattern or template, which the page that shows it links, e.g. ' +
+          `${url(markdownFile(exampleCode))}.`,
+      ]
+    : []),
   '',
   'Every file starts with YAML frontmatter: its `title` and `description`, the `url` of its HTML page, the `version` of ' +
     'the Porsche Design System it describes and, for a page written for one framework, its `framework`. Pages with ' +
@@ -116,8 +123,9 @@ const buildMarkdown = async (): Promise<void> => {
 
   const { routes, markdownPages, linkedPages, sitemapPages, landingRoutes } = getStorefrontPages();
   const pages = await collectPages(markdownPages, { version: localPorscheDesignSystemVersion });
+  const exampleCodeFiles = getExampleCodeFiles(pages);
   const site = createSite(routes, pages, {
-    files: [...getPublicFiles(), ...BUILT_FILES],
+    files: [...getPublicFiles(), ...BUILT_FILES, ...exampleCodeFiles.map(({ page }) => markdownFile(page))],
     headingAnchor: getHeadingAnchorId,
   });
 
@@ -146,6 +154,15 @@ const buildMarkdown = async (): Promise<void> => {
       write(markdownFile(page), pageMeta(page, framework) + pageToMarkdown(page, framework, site, resolve));
       addAlternateLinks(page.route, [markdown]);
     }
+  }
+
+  /** The frontmatter of an example's code names its built page, the HTML it is the source of. */
+  for (const { page, example } of exampleCodeFiles) {
+    write(
+      markdownFile(page),
+      meta({ title: example.title, description: example.description, url: `${baseUrl}${example.url}` }) +
+        pageToMarkdown(page, undefined, site, resolve)
+    );
   }
 
   /** The tabs of each sitemap page with Markdown, in sitemap order; a page without tabs is its own only entry. */
@@ -192,7 +209,7 @@ const buildMarkdown = async (): Promise<void> => {
       '',
       INTRODUCTION,
       '',
-      ...paths(pages[0]),
+      ...paths(pages[0], exampleCodeFiles[0]?.page),
       ...[...sections].flatMap(([title, { description, entries }]) => [
         '',
         `## ${title}`,
@@ -205,7 +222,8 @@ const buildMarkdown = async (): Promise<void> => {
   );
 
   console.warn(
-    `[storefront] wrote ${pages.length} Markdown page(s) of ${tabsBySitemapPage.size} sitemap page(s) and llms.txt to "dist"`
+    `[storefront] wrote ${pages.length} Markdown page(s) of ${tabsBySitemapPage.size} sitemap page(s), the code of ` +
+      `${exampleCodeFiles.length} example(s) and llms.txt to "dist"`
   );
 };
 

@@ -1,0 +1,296 @@
+---
+title: Contact form
+description: A contact inquiry form combining optional call preferences, a free-text message, service checkboxes, personal details and legal consent.
+url: https://designsystem.porsche.com/examples/patterns/forms/contact/index.html
+version: <version>
+---
+
+# Contact form
+
+- Live: [Contact form](https://designsystem.porsche.com/examples/patterns/forms/contact/index.html)
+- Shown on: [Forms](https://designsystem.porsche.com/patterns/forms.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/), [`p-fieldset`](https://designsystem.porsche.com/components/fieldset/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-email`](https://designsystem.porsche.com/components/input-email/), [`p-input-text`](https://designsystem.porsche.com/components/input-text/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-radio-group`](https://designsystem.porsche.com/components/radio-group/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-textarea`](https://designsystem.porsche.com/components/textarea/)
+- Color schemes: light and dark
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+```html
+<!doctype html>
+<!--
+  Example of the Porsche Design System, written with web platform technologies – HTML, CSS and JavaScript – but
+  relying on Tailwind CSS, which requires a bundler such as Vite. It is built on the web components and the Tailwind
+  CSS theme of @porsche-design-system/components-js <version>. With another version, check the changelog for
+  changes to the components and the theme.
+
+  To use it in a JavaScript framework, e.g. Next.js, Vue or Angular, adapt it to that framework:
+  - Import the components and the Tailwind CSS theme from the package of your framework instead:
+    @porsche-design-system/components-angular, @porsche-design-system/components-react or
+    @porsche-design-system/components-vue, each with its /tailwindcss entry.
+  - Load the components through the provider or the module of that package instead of the loader script. The other
+    partials vite.config.ts injects are available from its /partials entry.
+  - Pass the attributes as properties: hide-label="true" becomes hideLabel, and a JSON string becomes an object.
+  - Move the behaviour of the page script into the state and the event handlers of your components.
+  - Adapt the :not(:defined) rule of the stylesheet as described there.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Contact form | Dummy Patterns</title>
+    <meta
+      name="description"
+      content="A contact inquiry form combining optional call preferences, a free-text message, service checkboxes, personal details and legal consent."
+    />
+  </head>
+  <body class="bg-canvas">
+    <main id="main" class="grid-template gap-y-fluid-md py-fluid-lg">
+      <div class="col-narrow lg:col-start-7 lg:col-end-13 grid gap-fluid-md">
+        <div class="grid gap-static-xs">
+          <p-heading tag="h1" size="lg">Contact</p-heading>
+          <p-text size="sm" color="contrast-medium">* Required fields</p-text>
+        </div>
+        <form id="contact-form" class="grid gap-[40px]" novalidate>
+          <div class="grid gap-static-md">
+            <p-segmented-control
+              name="preferred-day"
+              label="Preferred day for your call"
+              value="2026-10-21"
+              columns="3"
+            >
+              <p-segmented-control-item value="2026-10-21">21.10.2026</p-segmented-control-item>
+              <p-segmented-control-item value="2026-10-22">22.10.2026</p-segmented-control-item>
+              <p-segmented-control-item value="2026-10-23">23.10.2026</p-segmented-control-item>
+            </p-segmented-control>
+            <p-textarea name="message" label="Your message" placeholder="Some placeholder"></p-textarea>
+            <p-fieldset class="[--p-fieldset-label-mb:var(--spacing-static-xs)]" label-size="small">
+              <p-text tag="span" slot="label">Additional Services</p-text>
+              <div class="grid xs:grid-cols-3 gap-static-sm">
+                <p-checkbox name="services" value="finance-s" label="Finance S"></p-checkbox>
+                <p-checkbox name="services" value="finance" label="Finance"></p-checkbox>
+                <p-checkbox name="services" value="gap" label="GAP"></p-checkbox>
+              </div>
+            </p-fieldset>
+          </div>
+          <div class="grid gap-static-md">
+            <p-radio-group name="salutation" label="Salutation" direction="row">
+              <p-radio-group-option value="mrs">
+                <span slot="label">
+                  <span aria-hidden="true">Mrs</span>
+                  <span class="sr-only">Missus</span>
+                </span>
+              </p-radio-group-option>
+              <p-radio-group-option value="mr">
+                <span slot="label">
+                  <span aria-hidden="true">Mr</span>
+                  <span class="sr-only">Mister</span>
+                </span>
+              </p-radio-group-option>
+              <p-radio-group-option value="other" label="Other"></p-radio-group-option>
+            </p-radio-group>
+            <div class="grid xs:grid-cols-2 gap-static-md xs:gap-static-sm">
+              <p-input-text
+                name="first-name"
+                label="First name"
+                auto-complete="given-name"
+                required
+                data-error="Please enter your first name."
+              ></p-input-text>
+              <p-input-text
+                name="last-name"
+                label="Last name"
+                auto-complete="family-name"
+                required
+                data-error="Please enter your last name."
+              ></p-input-text>
+            </div>
+            <p-input-email
+              name="email"
+              label="Email"
+              auto-complete="email"
+              required
+              data-error="Please enter your email address."
+              data-error-format="Please enter a valid email address."
+            ></p-input-email>
+            <p-checkbox name="terms" required data-error="Please agree to the General Terms and Conditions.">
+              <span slot="label">
+                I have read the
+                <p-link-pure icon="none" underline><a href="#">General Terms and Conditions</a></p-link-pure>
+                and agree to them.
+              </span>
+            </p-checkbox>
+          </div>
+          <div class="grid gap-static-sm">
+            <p-button class="w-full" type="submit">Send non-binding request</p-button>
+            <p-text size="xs" color="contrast-medium">
+              Our
+              <p-link-pure icon="none" size="inherit" color="inherit" underline>
+                <a href="#">privacy policy</a>
+              </p-link-pure>
+              explains how we process your personal data.
+            </p-text>
+          </div>
+        </form>
+      </div>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+## style.css
+
+```css
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+/* Hide custom elements (e.g. `p-button`) until they are defined to prevent a flash of unstyled content. The bare
+ * selector works here because these pages are vanilla JS; other setups need a variant. The React SSR wrappers of
+ * Next.js and React Router mark their server rendered elements with a `data-ssr` attribute, which has to be excluded
+ * (`:not(:defined,[data-ssr])`), and Angular has to list the PDS tags explicitly (`:is(p-button, …):not(:defined)`)
+ * because its own elements like `app-root` never get defined and would stay invisible. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Motion of the personalized mailing template. Kept here as an exception until the examples get a home for page level
+ * keyframes – the page uses them through the generated animate utilities. */
+@theme {
+  --animate-fade-in-up: fade-in-up var(--transition-duration-lg) var(--ease-out) both;
+  --animate-sound-wave: sound-wave 0.85s var(--ease-in-out) infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      scale: 1 0.5;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+}
+```
+
+## main.js
+
+```js
+import './style.css';
+
+// DO NOT USE IN PRODUCTION!
+// EXAMPLE CODE FOR DEMONSTRATION PURPOSE ONLY.
+
+// Validates required and format constraints on PDS form controls.
+
+// A checkbox is empty while it is unchecked: its value is set whether it is checked or not.
+const isEmpty = (field) => {
+  const value = field.value;
+  return field.tagName === 'P-CHECKBOX'
+    ? !field.checked
+    : field.tagName === 'P-FIELDSET'
+      ? !Array.from(field.querySelectorAll('p-checkbox')).some((checkbox) => checkbox.checked)
+      : Array.isArray(value)
+        ? value.length === 0
+        : value === undefined || value === null || String(value).trim() === '';
+};
+
+const validateField = (field) => {
+  const innerControls = Array.from(field.shadowRoot?.querySelectorAll('input, textarea') ?? []);
+  const nativeInvalid = innerControls.some((control) => !control.checkValidity());
+  const empty = isEmpty(field);
+
+  const isInvalid = nativeInvalid || (field.required && empty);
+  field.state = isInvalid ? 'error' : 'none';
+  field.message = isInvalid
+    ? (!empty && field.dataset.errorFormat) || field.dataset.error || `Please fill in ${field.label || 'this field'}.`
+    : '';
+  return !isInvalid;
+};
+
+for (const form of document.querySelectorAll('form[novalidate]')) {
+  // Skip fields in a [hidden] ancestor so multi-step forms only validate the visible step.
+  const getFields = () =>
+    Array.from(form.querySelectorAll('[required], [data-error], [data-error-format]')).filter(
+      (field) => !field.closest('[hidden]')
+    );
+
+  const onFieldBlur = (event) => {
+    if (!(event instanceof CustomEvent)) return;
+    const nextFocus = event.detail?.relatedTarget ?? event.relatedTarget;
+    if (nextFocus?.closest?.('[type="reset"], [data-novalidate]')) return;
+
+    const field = event.target;
+    if (field.closest?.('[hidden]')) return;
+    const canValidateOnBlur = field.dataset.dirty === 'true' || form.dataset.submitted === 'true' || !isEmpty(field);
+
+    if (canValidateOnBlur && field.matches?.('[required], [data-error], [data-error-format]')) {
+      validateField(field);
+    }
+    const fieldset = field.closest?.('p-fieldset[required]');
+    if (fieldset && canValidateOnBlur && !fieldset.contains(nextFocus)) {
+      validateField(fieldset);
+    }
+  };
+
+  const onFieldUpdate = (event) => {
+    const field = event.target;
+    field.dataset.dirty = 'true';
+    if (field.state === 'error') {
+      validateField(field);
+    }
+    const fieldset = field.closest?.('p-fieldset[required]');
+    if (fieldset) {
+      fieldset.dataset.dirty = 'true';
+      if (fieldset.state === 'error') {
+        validateField(fieldset);
+      }
+    }
+  };
+
+  form.addEventListener('blur', onFieldBlur, true);
+  form.addEventListener('change', onFieldUpdate);
+  form.addEventListener('input', onFieldUpdate);
+
+  form.addEventListener('reset', () => {
+    delete form.dataset.submitted;
+    for (const field of form.querySelectorAll('[required], [data-error], [data-error-format], [data-dirty]')) {
+      delete field.dataset.dirty;
+      field.state = 'none';
+      field.message = '';
+    }
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    form.dataset.submitted = 'true';
+    const invalidFields = getFields().filter((field) => !validateField(field));
+    const firstInvalid = invalidFields[0];
+    if (firstInvalid) {
+      (
+        firstInvalid.querySelector('p-segmented-control-item:not([disabled]), p-checkbox:not([disabled])') ??
+        firstInvalid
+      ).focus();
+      return;
+    }
+    delete form.dataset.submitted;
+    form.dispatchEvent(new CustomEvent('formvalid', { bubbles: true }));
+  });
+}
+```

@@ -1,0 +1,139 @@
+---
+title: 'Tile: Equipment Stacked'
+description: 'The equipment tile with its two panels stacked rather than beside one another, e.g. within a column too narrow for the two halves. The photograph takes the upper panel and the text the lower one, and this version carries no action: it describes an equipment option a reader cannot act on here. Like the tile it varies, it frames both panels rather than letting the photograph reach the edges.'
+url: https://designsystem.porsche.com/examples/patterns/tile/equipment-stacked/index.html
+version: <version>
+---
+
+# Tile: Equipment Stacked
+
+- Live: [Tile: Equipment Stacked](https://designsystem.porsche.com/examples/patterns/tile/equipment-stacked/index.html)
+- Shown on: [Tile](https://designsystem.porsche.com/patterns/tile.md)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Color schemes: light and dark
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+```html
+<!doctype html>
+<!--
+  Example of the Porsche Design System, written with web platform technologies – HTML, CSS and JavaScript – but
+  relying on Tailwind CSS, which requires a bundler such as Vite. It is built on the web components and the Tailwind
+  CSS theme of @porsche-design-system/components-js <version>. With another version, check the changelog for
+  changes to the components and the theme.
+
+  To use it in a JavaScript framework, e.g. Next.js, Vue or Angular, adapt it to that framework:
+  - Import the components and the Tailwind CSS theme from the package of your framework instead:
+    @porsche-design-system/components-angular, @porsche-design-system/components-react or
+    @porsche-design-system/components-vue, each with its /tailwindcss entry.
+  - Load the components through the provider or the module of that package instead of the loader script. The other
+    partials vite.config.ts injects are available from its /partials entry.
+  - Pass the attributes as properties: hide-label="true" becomes hideLabel, and a JSON string becomes an object.
+  - Move the behaviour of the page script into the state and the event handlers of your components.
+  - Adapt the :not(:defined) rule of the stylesheet as described there.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tile: Equipment Stacked | Dummy Patterns</title>
+    <meta
+      name="description"
+      content="The equipment tile with its two panels stacked rather than beside one another, e.g. within a column too narrow for the two halves. The photograph takes the upper panel and the text the lower one, and this version carries no action: it describes an equipment option a reader cannot act on here. Like the tile it varies, it frames both panels rather than letting the photograph reach the edges."
+    />
+  </head>
+  <body class="bg-canvas grid content-center min-h-dvh">
+    <main id="main" class="grid-template py-fluid-lg">
+      <!--
+        Panel radius plus padding equals the radius of the tile, so the two curves stay parallel. Nothing in the tile is
+        interactive, so no focus indicator has to stay outside the frame.
+      -->
+      <div
+        class="col-basic justify-self-center w-full max-w-[560px] flex flex-col gap-static-sm rounded-3xl bg-surface p-static-sm"
+      >
+        <!-- The photograph is cropped to the panel, so it follows its corners. -->
+        <div class="shrink-0 overflow-clip rounded-2xl">
+          <img
+            class="aspect-9/4 size-full object-cover"
+            src="https://designsystem.porsche.com/examples/media/burmester-speaker.webp"
+            alt="Perforated metal cover of a Burmester loudspeaker in a door panel trimmed in brown leather"
+            width="1696"
+            height="754"
+          />
+        </div>
+        <div class="flex grow flex-col gap-fluid-md p-fluid-md">
+          <div class="grid gap-static-md">
+            <p-heading tag="h2" size="lg">Burmester® High-End Surround Sound.¹</p-heading>
+            <p-text color="contrast-medium">
+              Twenty-one loudspeakers, each driven by its own amplifier channel, are placed and tuned to the acoustics
+              of this interior. The result is a sound image that stays precise at every speed, from the first row to the
+              last.
+            </p-text>
+          </div>
+          <!-- The marker ties the note to the claim it qualifies. -->
+          <p-text size="2xs" color="contrast-medium">¹Optionally available at extra cost.</p-text>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+## style.css
+
+```css
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+/* Hide custom elements (e.g. `p-button`) until they are defined to prevent a flash of unstyled content. The bare
+ * selector works here because these pages are vanilla JS; other setups need a variant. The React SSR wrappers of
+ * Next.js and React Router mark their server rendered elements with a `data-ssr` attribute, which has to be excluded
+ * (`:not(:defined,[data-ssr])`), and Angular has to list the PDS tags explicitly (`:is(p-button, …):not(:defined)`)
+ * because its own elements like `app-root` never get defined and would stay invisible. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Motion of the personalized mailing template. Kept here as an exception until the examples get a home for page level
+ * keyframes – the page uses them through the generated animate utilities. */
+@theme {
+  --animate-fade-in-up: fade-in-up var(--transition-duration-lg) var(--ease-out) both;
+  --animate-sound-wave: sound-wave 0.85s var(--ease-in-out) infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      scale: 1 0.5;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+}
+```
+
+## main.js
+
+```js
+import './style.css';
+```

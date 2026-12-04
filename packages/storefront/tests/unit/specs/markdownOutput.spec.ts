@@ -6,8 +6,8 @@ import { localPorscheDesignSystemVersion } from '@/utils/porscheDesignSystemVers
 
 /**
  * The Markdown `build:markdown` wrote into the export, which `test:unit` builds first: a file for every page flagged in
- * the sitemap, the indexes of their pages and `llms.txt`. Each file is snapshotted as is, so a change to a page or a
- * Markdown implementation shows in the diff as agents read it.
+ * the sitemap, the indexes of their pages, the code of the patterns and templates they show and `llms.txt`. Each file
+ * is snapshotted as is, so a change to a page or a Markdown implementation shows in the diff as agents read it.
  */
 
 const distDir = path.resolve(import.meta.dirname, '../../../dist');
@@ -37,6 +37,14 @@ const LARGE_FILES: Record<string, string> = {
 /** The version changes with every release, so the snapshots hold a placeholder; a test checks the version itself. */
 const VERSION_IN_FRONTMATTER = /^(---\n(?:.*\n)*?)version: .*\n/;
 
+/** The code of an example names the package it is built on, with its version, in the comment at its top. */
+const EXAMPLE_PACKAGE = `@porsche-design-system/components-js ${localPorscheDesignSystemVersion}`;
+
+const withVersionPlaceholder = (content: string): string =>
+  content
+    .replace(VERSION_IN_FRONTMATTER, '$1version: <version>\n')
+    .replaceAll(EXAMPLE_PACKAGE, '@porsche-design-system/components-js <version>');
+
 describe('Storefront Markdown', () => {
   it('has a file for every page flagged in the sitemap', () => {
     expect(markdownPages.length).toBeGreaterThan(0);
@@ -64,6 +72,20 @@ describe('Storefront Markdown', () => {
     expect(without).toEqual([]);
   });
 
+  it('writes the code of every pattern and template a page links, and no other', () => {
+    const codeFiles = markdownFiles.filter((file) => file.startsWith('examples/'));
+    const linked = new Set(
+      markdownFiles
+        .filter((file) => !file.startsWith('examples/'))
+        .flatMap((file) =>
+          Array.from(read(file).matchAll(/\]\([^)\s]*\/(examples\/[^)\s]+\.md)\)/g), ([, code]) => code)
+        )
+    );
+
+    expect(codeFiles.length).toBeGreaterThan(0);
+    expect(codeFiles).toEqual([...linked].sort());
+  });
+
   it('keeps every file within the size budget', () => {
     const sizes = Object.fromEntries(markdownFiles.map((file) => [file, read(file).length]));
     const over = markdownFiles.filter(
@@ -77,8 +99,6 @@ describe('Storefront Markdown', () => {
 
   // `.snap`, so no formatter rewrites the Markdown as written.
   it.each(markdownFiles)('writes %s', async (file) => {
-    await expect(read(file).replace(VERSION_IN_FRONTMATTER, '$1version: <version>\n')).toMatchFileSnapshot(
-      `__snapshots__/markdown/${file}.snap`
-    );
+    await expect(withVersionPlaceholder(read(file))).toMatchFileSnapshot(`__snapshots__/markdown/${file}.snap`);
   });
 });
