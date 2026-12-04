@@ -2,8 +2,7 @@
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
     "types": ["node"],
-    "verbatimModuleSyntax": false,
-    "ignoreDeprecations": "6.0"
+    "verbatimModuleSyntax": false
   },
   "include": ["./projects/components-wrapper/environment.ts"]
 }

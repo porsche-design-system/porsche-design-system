@@ -2,14 +2,12 @@
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
     "module": "CommonJS",
-    "moduleResolution": "node",
     "verbatimModuleSyntax": false,
     "declaration": true,
     "sourceMap": true,
     "inlineSources": true,
     "outDir": "./dist",
-    "types": ["node"],
-    "ignoreDeprecations": "6.0"
+    "types": ["node"]
   },
   "include": ["bin/cm.ts"]
 }

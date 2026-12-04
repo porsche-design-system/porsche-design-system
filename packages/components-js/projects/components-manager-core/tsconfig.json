@@ -1,7 +1,6 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "moduleResolution": "node",
     "verbatimModuleSyntax": false,
     "declaration": true,
     "sourceMap": true,
@@ -9,8 +8,7 @@
     "rootDir": "./src",
     "declarationDir": "./dist/types",
     "outDir": "./dist/esm",
-    "types": ["node"],
-    "ignoreDeprecations": "6.0"
+    "types": ["node"]
   },
   "include": ["src/index.ts"]
 }
