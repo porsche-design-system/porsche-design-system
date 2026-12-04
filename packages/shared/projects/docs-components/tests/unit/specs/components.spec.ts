@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getComponentPaths, getReactAliases } from '../../../src/aliases.mjs';
 import { DependencyList } from '../../../src/components/content/DependencyList';
+import { Flag } from '../../../src/components/content/Flag';
 import { Notification } from '../../../src/components/content/Notification';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
@@ -34,6 +35,12 @@ describe('DependencyList', () => {
     expect(renderToMarkdown(jsx(DependencyList, { items: ['vite@8', 'react@19'] }), react)).toBe(
       '- `vite@8`\n- `react@19`\n'
     );
+  });
+});
+
+describe('Flag', () => {
+  it('renders nothing, so a heading keeps only its text', () => {
+    expect(renderToMarkdown(jsx('h3', { children: [jsx(Flag, { name: 'gb' }), ' Latin'] }), react)).toBe('### Latin\n');
   });
 });
 
