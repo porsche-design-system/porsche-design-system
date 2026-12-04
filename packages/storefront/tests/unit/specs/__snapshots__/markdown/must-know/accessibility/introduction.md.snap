@@ -73,7 +73,7 @@ After the component is developed, it runs through a consecutive **testing** and 
 - **Keyboard Navigation** tests ensure that the component is **usable** with keyboard navigation.
 - **Screen Reader** tests ensure that the component is **usable** with screen readers.
 
-If you find any **accessibility issue**, please feel free to [**report it**](https://designsystem.porsche.com/help/bug-report/).
+If you find any **accessibility issue**, please feel free to [**report it**](https://designsystem.porsche.com/help/bug-report.md).
 
 ## Web Components & accessibility
 

@@ -19,12 +19,12 @@ For generation-time guardrails, see [**AI Agent Context**](https://designsystem.
 
 > **Prerequisite**
 >
-> | Requirement | Details                                                                                                                                                                                                                                                            |
-> | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-> | **Editors** | [GitHub Copilot](https://docs.github.com/en/copilot) in VS Code, [Claude Code](https://docs.anthropic.com/en/docs/claude-code), or Cursor                                                                                                                          |
-> | **Runtime** | [APM CLI](https://microsoft.github.io/apm/) (tested with [0.30.0](https://github.com/microsoft/apm/releases/tag/v0.30.0)), Node.js, Python 3, Playwright, and the project's installed `@axe-core/playwright` / `axe-core` (latest at install time)                 |
-> | **Access**  | Read access to the internal [porsche-design-system/skills](https://github.com/porsche-design-system/skills) repository (available to Porsche GitHub Enterprise members; reach out via [Support](https://designsystem.porsche.com/help/support/) to request access) |
-> | **Product** | A local checkout of the application, running locally during the audit                                                                                                                                                                                              |
+> | Requirement | Details                                                                                                                                                                                                                                                              |
+> | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+> | **Editors** | [GitHub Copilot](https://docs.github.com/en/copilot) in VS Code, [Claude Code](https://docs.anthropic.com/en/docs/claude-code), or Cursor                                                                                                                            |
+> | **Runtime** | [APM CLI](https://microsoft.github.io/apm/) (tested with [0.30.0](https://github.com/microsoft/apm/releases/tag/v0.30.0)), Node.js, Python 3, Playwright, and the project's installed `@axe-core/playwright` / `axe-core` (latest at install time)                   |
+> | **Access**  | Read access to the internal [porsche-design-system/skills](https://github.com/porsche-design-system/skills) repository (available to Porsche GitHub Enterprise members; reach out via [Support](https://designsystem.porsche.com/help/support.md) to request access) |
+> | **Product** | A local checkout of the application, running locally during the audit                                                                                                                                                                                                |
 
 ## Install
 
