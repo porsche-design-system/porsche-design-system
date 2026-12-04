@@ -36,7 +36,7 @@ export class AngularWrapperGenerator extends AbstractWrapperGenerator {
     const importsFromTypes = typesImports.length ? `import type { ${typesImports.join(', ')} } from '../types';` : '';
 
     const importsFromAngularForms = hasControlValueAccessor
-      ? `import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';`
+      ? `import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';`
       : '';
 
     return [
@@ -127,7 +127,7 @@ export class AngularWrapperGenerator extends AbstractWrapperGenerator {
       ? `constructor(
     private _renderer: Renderer2,
     private _elementRef: ElementRef,
-    private _cdr: ChangeDetectorRef
+    _cdr: ChangeDetectorRef
   ) {
     super(_cdr, _elementRef);
   }
