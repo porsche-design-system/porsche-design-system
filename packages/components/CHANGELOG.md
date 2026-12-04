@@ -22,6 +22,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Drilldown`, `Flyout`, `Modal`, `Sheet`: `dismiss` was emitted with reason `escape` when the file picker of a slotted
   `<input type="file">` was cancelled
   ([#4923](https://github.com/porsche-design-system/porsche-design-system/pull/4923))
+- `Select`: a `TypeError` was logged when `filter` was set to `true` while the component was still loading
+  ([#4926](https://github.com/porsche-design-system/porsche-design-system/pull/4926))
+- `Select`: the filter input did not reference the list of options it controls for assistive technologies when `filter`
+  was set to `true` after the component was first rendered
+  ([#4926](https://github.com/porsche-design-system/porsche-design-system/pull/4926))
+- `Select`, `Multi Select`: a `TypeError` was logged when the element in the `filter` slot was removed while the
+  component was still loading ([#4926](https://github.com/porsche-design-system/porsche-design-system/pull/4926))
 
 ## [4.12.0-rc.0] - 2026-11-30
 

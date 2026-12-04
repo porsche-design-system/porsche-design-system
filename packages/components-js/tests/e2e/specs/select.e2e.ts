@@ -18,6 +18,7 @@ import {
   setProperty,
   skipInBrowsers,
   sleep,
+  waitForComponentsReady,
   waitForStencilLifecycle,
 } from '../helpers';
 
@@ -2151,6 +2152,83 @@ test.describe('filter', () => {
       await expect(options.nth(1)).toBeHidden();
       await expect(options.nth(2)).toBeHidden();
     });
+  });
+});
+
+test.describe('filter input controls listbox', () => {
+  // aria-controls cannot name the listbox by id across the shadow root of p-input-search, so the select sets the element
+  const isListboxControlledByFilterInput = (page: Page): Promise<boolean> =>
+    getHost(page).evaluate((host) => {
+      const input = host.shadowRoot?.querySelector('p-input-search')?.shadowRoot?.querySelector('input') as
+        | (HTMLInputElement & { ariaControlsElements?: Element[] | null })
+        | null
+        | undefined;
+      const listbox = host.shadowRoot?.querySelector('[role="listbox"]');
+      return !!listbox && input?.ariaControlsElements?.length === 1 && input.ariaControlsElements[0] === listbox;
+    });
+
+  // p-select waits for its p-icon before componentDidLoad, so a held icon chunk keeps it between first render and load
+  const initSelectWithHeldIconChunk = async (page: Page, slottedFilter = ''): Promise<() => void> => {
+    let releaseIconChunk = (): void => {};
+    const released = new Promise<void>((resolve) => {
+      releaseIconChunk = resolve;
+    });
+    await page.route('**/porsche-design-system.icon.*.js', async (route) => {
+      await released;
+      await route.fallback();
+    });
+    await setContentWithDesignSystem(
+      page,
+      `<p-select name="options">
+        ${slottedFilter}
+        <p-select-option value="a">a</p-select-option>
+        <p-select-option value="b">b</p-select-option>
+      </p-select>`,
+      { waitUntil: 'domcontentloaded', withoutWaitForComponentsReady: true }
+    );
+    await expect(getButton(page)).toBeAttached();
+    expect((await getLifecycleStatus(page)).componentDidLoad['p-select'], 'componentDidLoad: p-select').toBe(0);
+
+    return releaseIconChunk;
+  };
+
+  test('should work when filter is set initially', async ({ page }) => {
+    await initSelect(page, { props: { name: 'options', filter: true } });
+
+    expect(await isListboxControlledByFilterInput(page)).toBe(true);
+  });
+
+  test('should work when filter is set to true before componentDidLoad', async ({ page }) => {
+    const releaseIconChunk = await initSelectWithHeldIconChunk(page);
+
+    await setProperty(getHost(page), 'filter', true);
+    releaseIconChunk();
+    await waitForComponentsReady(page);
+
+    await expect.poll(() => isListboxControlledByFilterInput(page)).toBe(true);
+    expect((await getLifecycleStatus(page)).componentDidLoad['p-select'], 'componentDidLoad: p-select').toBe(1);
+  });
+
+  test('should work when filter is set to true after componentDidLoad', async ({ page }) => {
+    await initSelect(page);
+
+    await setProperty(getHost(page), 'filter', true);
+    await waitForStencilLifecycle(page);
+
+    await expect.poll(() => isListboxControlledByFilterInput(page)).toBe(true);
+  });
+
+  test('should not log an error when the slotted filter is removed before componentDidLoad', async ({ page }) => {
+    const releaseIconChunk = await initSelectWithHeldIconChunk(
+      page,
+      '<p-input-search slot="filter" name="search" clear indicator compact autoComplete="off"></p-input-search>'
+    );
+
+    await page.locator('p-input-search[slot="filter"]').evaluate((el) => el.remove());
+    releaseIconChunk();
+    await waitForComponentsReady(page);
+
+    expect((await getLifecycleStatus(page)).componentDidLoad['p-select'], 'componentDidLoad: p-select').toBe(1);
   });
 });
 
