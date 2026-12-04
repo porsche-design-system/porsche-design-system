@@ -1,7 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "strict": false, // 🙈 too many issues
     "types": ["node"]
   },
   "include": ["./src", "./scripts"],
