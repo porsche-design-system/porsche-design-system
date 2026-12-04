@@ -1,4 +1,4 @@
-import { Locator, type Page } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import type { ModalAriaAttribute, SelectedAriaAttributes } from '@porsche-design-system/components';
 import { assertDefined } from '@porsche-design-system/testing/assert-defined';
 import { expect, harnessPageConsole, test } from '@porsche-design-system/testing/playwright';

@@ -1,7 +1,7 @@
 import { kebabCase } from 'change-case';
 import * as fs from 'fs';
 import * as path from 'path';
-import { convertToReactVRTPage, ReactCharacteristics } from './convertToReactVRTPage';
+import { convertToReactVRTPage, type ReactCharacteristics } from './convertToReactVRTPage';
 
 const sourceBasePath = path.resolve(__dirname, '../../components-react/src');
 const pollComponentsReadyFilePath = path.resolve(sourceBasePath, 'pollComponentsReady.ts');
