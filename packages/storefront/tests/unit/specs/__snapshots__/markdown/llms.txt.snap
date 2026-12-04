@@ -9,6 +9,10 @@ Each entry below links a page, or its first tab and names its tabs. The Markdown
 
 Every file starts with YAML frontmatter: its `title` and `description`, the `url` of its HTML page, the `version` of the Porsche Design System it describes and, for a page written for one framework, its `framework`. Pages with two or more sections start with a table of contents.
 
+## News
+
+- [Changelog](https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/CHANGELOG.md): What every release added, changed, fixed, deprecated and removed, newest first: the `CHANGELOG.md` on GitHub.
+
 ## Developing
 
 Set up the Porsche Design System in a new or existing project, or check an existing setup, with the guide for its framework and build tool.

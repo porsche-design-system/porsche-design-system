@@ -114,7 +114,7 @@ const buildMarkdown = async (): Promise<void> => {
     throw new Error('[storefront] "dist" is missing – run `next build` first, the Markdown is written into its export');
   }
 
-  const { routes, markdownPages, landingRoutes } = getStorefrontPages();
+  const { routes, markdownPages, linkedPages, sitemapPages, landingRoutes } = getStorefrontPages();
   const pages = await collectPages(markdownPages, { version: localPorscheDesignSystemVersion });
   const site = createSite(routes, pages, {
     files: [...getPublicFiles(), ...BUILT_FILES],
@@ -163,13 +163,26 @@ const buildMarkdown = async (): Promise<void> => {
     }
   }
 
-  /** One entry per sitemap page, in sitemap order. */
+  /** One entry per sitemap page, in sitemap order, a page linked elsewhere in its place; the optional pages last. */
+  const entries = [
+    ...[...tabsBySitemapPage].map(([route, tabs]) => ({
+      place: tabs[0].place,
+      line: llmsTxtEntry(baseUrl, tabs[0].place.sitemapPage.title, route, tabs),
+    })),
+    ...linkedPages.map(({ place, url, description }) => ({
+      place,
+      line: `- [${place.sitemapPage.title}](${url}): ${description}`,
+    })),
+  ];
+  const order = ({ place }: (typeof entries)[number]): number =>
+    sitemapPages.includes(place.sitemapPage.route)
+      ? sitemapPages.indexOf(place.sitemapPage.route)
+      : sitemapPages.length;
   const sections = new Map<string, { description?: string; entries: string[] }>();
-  for (const [route, tabs] of tabsBySitemapPage) {
-    const { category, sitemapPage } = tabs[0].place;
-    const section = sections.get(category.title) ?? { description: category.description, entries: [] };
-    section.entries.push(llmsTxtEntry(baseUrl, sitemapPage.title, route, tabs));
-    sections.set(category.title, section);
+  for (const { place, line } of entries.sort((a, b) => order(a) - order(b))) {
+    const section = sections.get(place.category.title) ?? { description: place.category.description, entries: [] };
+    section.entries.push(line);
+    sections.set(place.category.title, section);
   }
 
   write(
