@@ -762,11 +762,11 @@ export const sitemap = {
   help: {
     name: 'Help',
     pages: {
-      support: { name: 'Support' },
-      faq: { name: 'FAQ' },
-      'feature-request': { name: 'Feature Request' },
-      'bug-report': { name: 'Bug Report' },
-      contribution: { name: 'Contribution' },
+      support: { name: 'Support', markdown: true },
+      faq: { name: 'FAQ', markdown: true },
+      'feature-request': { name: 'Feature Request', markdown: true },
+      'bug-report': { name: 'Bug Report', markdown: true },
+      contribution: { name: 'Contribution', markdown: true },
     },
   },
 } satisfies Record<string, Category>;

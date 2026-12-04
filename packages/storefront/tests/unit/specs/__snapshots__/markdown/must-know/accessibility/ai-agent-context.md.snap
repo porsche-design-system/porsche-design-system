@@ -21,12 +21,12 @@ To audit generated UI, see [**AI Accessibility Audit**](https://designsystem.por
 
 > **Prerequisite**
 >
-> | Requirement | Details                                                                                                                                                                                                                                                            |
-> | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-> | **Agents**  | [GitHub Copilot](https://docs.github.com/en/copilot), [Claude Code](https://docs.anthropic.com/en/docs/claude-code), Cursor, Windsurf, Gemini, Codex, or a shared `agent-skills` consumer                                                                          |
-> | **Runtime** | [APM CLI](https://microsoft.github.io/apm/) (tested with [0.30.0](https://github.com/microsoft/apm/releases/tag/v0.30.0))                                                                                                                                          |
-> | **Access**  | Read access to the internal [porsche-design-system/skills](https://github.com/porsche-design-system/skills) repository (available to Porsche GitHub Enterprise members; reach out via [Support](https://designsystem.porsche.com/help/support/) to request access) |
-> | **Product** | A local checkout of the web application                                                                                                                                                                                                                            |
+> | Requirement | Details                                                                                                                                                                                                                                                              |
+> | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+> | **Agents**  | [GitHub Copilot](https://docs.github.com/en/copilot), [Claude Code](https://docs.anthropic.com/en/docs/claude-code), Cursor, Windsurf, Gemini, Codex, or a shared `agent-skills` consumer                                                                            |
+> | **Runtime** | [APM CLI](https://microsoft.github.io/apm/) (tested with [0.30.0](https://github.com/microsoft/apm/releases/tag/v0.30.0))                                                                                                                                            |
+> | **Access**  | Read access to the internal [porsche-design-system/skills](https://github.com/porsche-design-system/skills) repository (available to Porsche GitHub Enterprise members; reach out via [Support](https://designsystem.porsche.com/help/support.md) to request access) |
+> | **Product** | A local checkout of the web application                                                                                                                                                                                                                              |
 
 ## Install
 
