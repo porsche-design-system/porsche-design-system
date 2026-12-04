@@ -1,0 +1,14 @@
+---
+title: 'React: Demo'
+description: Start developing in React with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/react/demo/
+version: <version>
+framework: react
+---
+
+# React
+
+We've created a public GitHub repository with a basic sample project to demonstrate how React is managed in real-world code. Explore the React example project here:
+
+- Live: [React: Demo application](https://porsche-design-system.github.io/examples/v4/react)
+- Source code: [frameworks/react](https://github.com/porsche-design-system/examples/tree/v4/frameworks/react)

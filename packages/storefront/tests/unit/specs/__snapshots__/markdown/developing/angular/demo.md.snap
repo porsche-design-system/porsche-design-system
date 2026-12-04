@@ -1,0 +1,14 @@
+---
+title: 'Angular: Demo'
+description: Start developing in Angular with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/angular/demo/
+version: <version>
+framework: angular
+---
+
+# Angular
+
+We've created a public GitHub repository with a basic sample project to demonstrate how Angular is managed in real-world code. Explore the Angular example project here:
+
+- Live: [Angular: Demo application](https://porsche-design-system.github.io/examples/v4/angular)
+- Source code: [frameworks/angular](https://github.com/porsche-design-system/examples/tree/v4/frameworks/angular)

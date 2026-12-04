@@ -1,5 +1,5 @@
 import { componentMeta } from '@porsche-design-system/component-meta';
-import type { TagName, TagNameWithChunk } from '@porsche-design-system/shared';
+import type { Framework, TagName, TagNameWithChunk } from '@porsche-design-system/shared';
 import { capitalCase } from 'change-case';
 
 /**
@@ -10,17 +10,30 @@ import { capitalCase } from 'change-case';
  * The keys are the segments of the paths: `sitemap.news.pages.changelog` is `/news/changelog` (see `getPath`).
  */
 
-export type Tab = { name: string };
+/**
+ * `markdown`: written as Markdown next to its HTML and listed in `llms.txt` (`scripts/buildMarkdown.ts`). Set once every
+ * component the page uses has a Markdown implementation; it goes once every page has one.
+ */
+export type Tab = { name: string; markdown?: boolean };
 
 export type Page = {
   name: string;
   /** The component the page documents */
   tagName?: TagName;
+  /**
+   * The framework the page and its tabs are written for, e.g. `react` for the React Router guide. Its Markdown is written
+   * for that framework only; every other page gets a variant per framework where its Markdown differs.
+   */
+  framework?: Framework;
+  /** For a page without tabs, see `Tab`. */
+  markdown?: boolean;
   tabs?: Record<string, Tab>;
 };
 
 export type Category = {
   name: string;
+  /** What the category is for, heading its section in `llms.txt`. */
+  description?: string;
   pages: Record<string, Page>;
 };
 
@@ -105,82 +118,91 @@ export const sitemap = {
   },
   developing: {
     name: 'Developing',
+    description:
+      'Set up the Porsche Design System in a new or existing project, or check an existing setup, with the guide for its framework and build tool.',
     pages: {
-      introduction: { name: 'Introduction' },
+      introduction: { name: 'Introduction', markdown: true },
       angular: {
         name: 'Angular',
+        framework: 'angular',
         tabs: {
-          'getting-started': { name: 'Getting Started' },
-          demo: { name: 'Demo' },
-          form: { name: 'Form' },
-          testing: { name: 'Testing' },
-          advanced: { name: 'Advanced' },
-          faq: { name: 'FAQ' },
+          'getting-started': { name: 'Getting Started', markdown: true },
+          demo: { name: 'Demo', markdown: true },
+          form: { name: 'Form', markdown: true },
+          testing: { name: 'Testing', markdown: true },
+          advanced: { name: 'Advanced', markdown: true },
+          faq: { name: 'FAQ', markdown: true },
         },
       },
       astro: {
         name: 'Astro',
+        framework: 'vanilla-js',
         tabs: {
-          'getting-started': { name: 'Getting Started' },
-          demo: { name: 'Demo' },
-          faq: { name: 'FAQ' },
+          'getting-started': { name: 'Getting Started', markdown: true },
+          demo: { name: 'Demo', markdown: true },
+          faq: { name: 'FAQ', markdown: true },
         },
       },
       'next-js': {
         name: 'Next.js',
+        framework: 'react',
         tabs: {
-          'getting-started': { name: 'Getting Started' },
-          form: { name: 'Form' },
-          demo: { name: 'Demo' },
-          testing: { name: 'Testing' },
-          advanced: { name: 'Advanced' },
-          faq: { name: 'FAQ' },
+          'getting-started': { name: 'Getting Started', markdown: true },
+          form: { name: 'Form', markdown: true },
+          demo: { name: 'Demo', markdown: true },
+          testing: { name: 'Testing', markdown: true },
+          advanced: { name: 'Advanced', markdown: true },
+          faq: { name: 'FAQ', markdown: true },
         },
       },
       react: {
         name: 'React',
+        framework: 'react',
         tabs: {
-          'getting-started': { name: 'Getting Started' },
-          demo: { name: 'Demo' },
-          form: { name: 'Form' },
-          testing: { name: 'Testing' },
-          advanced: { name: 'Advanced' },
-          faq: { name: 'FAQ' },
+          'getting-started': { name: 'Getting Started', markdown: true },
+          demo: { name: 'Demo', markdown: true },
+          form: { name: 'Form', markdown: true },
+          testing: { name: 'Testing', markdown: true },
+          advanced: { name: 'Advanced', markdown: true },
+          faq: { name: 'FAQ', markdown: true },
         },
       },
       'react-router': {
         name: 'React Router',
+        framework: 'react',
         tabs: {
-          'getting-started': { name: 'Getting Started' },
-          demo: { name: 'Demo' },
-          form: { name: 'Form' },
-          advanced: { name: 'Advanced' },
-          faq: { name: 'FAQ' },
+          'getting-started': { name: 'Getting Started', markdown: true },
+          demo: { name: 'Demo', markdown: true },
+          form: { name: 'Form', markdown: true },
+          advanced: { name: 'Advanced', markdown: true },
+          faq: { name: 'FAQ', markdown: true },
         },
       },
-      remix: { name: 'Remix' },
+      remix: { name: 'Remix', markdown: true },
       'vanilla-js': {
         name: 'Vanilla JS',
+        framework: 'vanilla-js',
         tabs: {
-          'getting-started': { name: 'Getting Started' },
-          demo: { name: 'Demo' },
-          form: { name: 'Form' },
-          advanced: { name: 'Advanced' },
-          faq: { name: 'FAQ' },
+          'getting-started': { name: 'Getting Started', markdown: true },
+          demo: { name: 'Demo', markdown: true },
+          form: { name: 'Form', markdown: true },
+          advanced: { name: 'Advanced', markdown: true },
+          faq: { name: 'FAQ', markdown: true },
         },
       },
       vue: {
         name: 'Vue',
+        framework: 'vue',
         tabs: {
-          'getting-started': { name: 'Getting Started' },
-          demo: { name: 'Demo' },
-          form: { name: 'Form' },
-          testing: { name: 'Testing' },
-          advanced: { name: 'Advanced' },
-          faq: { name: 'FAQ' },
+          'getting-started': { name: 'Getting Started', markdown: true },
+          demo: { name: 'Demo', markdown: true },
+          form: { name: 'Form', markdown: true },
+          testing: { name: 'Testing', markdown: true },
+          advanced: { name: 'Advanced', markdown: true },
+          faq: { name: 'FAQ', markdown: true },
         },
       },
-      'components-ready': { name: 'Components Ready' },
+      'components-ready': { name: 'Components Ready', markdown: true },
     },
   },
   skills: {

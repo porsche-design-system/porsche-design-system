@@ -1,14 +1,17 @@
 # MDX components
 
-Every component MDX imports, grouped by how pages use them, one folder each. This is the migration list for the
-dual-target registry of #4142 (`docs-components`): a folder moves there as a whole and gets a Markdown implementation
-next to its React one, see
-[`docs-components-design.md`](https://github.com/porsche-design-system/porsche-design-system/blob/issue/4142/docs/docs-components-design.md).
+Every component MDX imports, grouped by how pages use them, one folder each, with its React implementation. Each gets a
+contract and a Markdown implementation in `@porsche-design-system/docs-components`, at the same path, so every page
+renders to Markdown too, see [`docs-components-design.md`](../../../../../docs/docs-components-design.md).
 
 ## Rules
 
-- MDX imports a component from its folder: `import { Notification } from '@/components/mdx/content/Notification';`. Each
-  folder has an `index.ts` that exports the component and nothing else.
+- MDX imports a component from `@porsche-design-system/docs-components`, at the path of its folder here:
+  `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`. The package holds its
+  contract and Markdown implementation; Next aliases the path to the folder here (`getReactAliases` in
+  `next.config.ts`), whose `index.ts` exports the React implementation and nothing else. It is typed against the
+  contract, `export const Notification: ReactComponentOf<typeof NotificationContract> = …`, and imports only types from
+  the aliased path; values the two implementations share come from `<path>/data`.
 - A folder holds the component and the modules only it uses, such as its client part. A module several components of a
   topic use sits next to their folders, e.g. `framework/FrameworkContent.tsx`. `elements/` holds what Markdown syntax
   renders to, which `mdx-components.tsx` takes from `elements/mdxComponents.tsx`. MDX imports neither.
@@ -29,13 +32,13 @@ The Markdown column is the output planned in the design. _Proposed_ marks compon
 | `mdxComponents.tsx` | The mapping of Markdown syntax to React: headings, lists, tables, links, …   | `DocsHref`, `DocsImage`          |
 | `Typography.tsx`    | Headings `H1`–`H6` and paragraphs `P`, also for components that match prose. | `DocsLink`, `getHeadingAnchorId` |
 | `CodeBlock.tsx`     | Highlighted, scrollable code, for code blocks and components.                | –                                |
-| `InlineLink.tsx`    | A link within prose, for Markdown links and components.                      | `DocsLink`                       |
+| `InlineLink.tsx`    | A link within prose, for Markdown links and components; a file plainly.      | `DocsLink`                       |
 
 ### `structure/` Page structure
 
 | Component           | Purpose                                                                           | Markdown                                                | Storefront dependencies          |
 | ------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------- |
-| `TableOfContents`   | Links to the `##` sections of a page, and to the `SubsectionHeading`s below them. | Nothing; the headings provide the structure.            | `DocsLink`, `getHeadingAnchorId` |
+| `TableOfContents`   | Links to the `##` sections of a page, and to the `SubsectionHeading`s below them. | A list of links to the anchors, under a bold label.     | `DocsLink`, `getHeadingAnchorId` |
 | `SubsectionHeading` | A `###` heading with an anchor, for a table of contents to link to.               | `###`.                                                  | –                                |
 | `ComponentStatus`   | Marks a deprecated or experimental component next to its heading.                 | `**Status:** …`, only when the component is not stable. | –                                |
 
@@ -80,7 +83,7 @@ Each component resolves its content for every framework on the server and render
 | Component                 | Purpose                                                                                                                                                                                                   | Markdown                                                                              | Storefront dependencies                                                                                                                                                 |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Example`                 | An example of `@porsche-design-system/examples`, imported by its id (`example={…}`): its description and preview, for a story, a framework example, a pattern or a template; the page writes its heading. | Its description and code, from the catalogue.                                         | `toDeployedExample`, `getBasePath`                                                                                                                                      |
-| `WebsiteViewer`           | Frames a page, resizable, with its code and links to its source. An example built for the dark scheme as well is shown, and opened in StackBlitz, in the scheme of the storefront.                        | Links to the GitHub source and the live demo.                                         | `DocsLink`, `useResizeHandle`, `useStorefrontColorScheme`, `withMediaOrigin`, `followsStorefrontColorScheme`, `withColorScheme`, `localPorscheDesignSystemMajorVersion` |
+| `WebsiteViewer`           | Frames a page, resizable, with its code and links to its source. An example built for the dark scheme as well is shown, and opened in StackBlitz, in the scheme of the storefront.                        | A demo app: links to it and its source. Patterns and templates: still to come.        | `DocsLink`, `useResizeHandle`, `useStorefrontColorScheme`, `withMediaOrigin`, `followsStorefrontColorScheme`, `withColorScheme`, `localPorscheDesignSystemMajorVersion` |
 | `A11yIntegrationExamples` | Pairs of an accessibility anti-pattern and its fix, per framework, by id from the catalogue.                                                                                                              | _Proposed:_ the skill's existing generator (`knowledge/components/accessibility.ts`). | `useStorefrontFramework`                                                                                                                                                |
 
 ### `reference/` Generated from meta packages and published files
@@ -91,7 +94,7 @@ The tables render their entries through `MetaTable.tsx` and their descriptions t
 | ---------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `ComponentApi`               | Props, events, slots and CSS variables of a component.             | The skill's existing generator (`knowledge/components/api.ts`). | `getFlags`                                                              |
 | `ComponentOverview`          | The props, events and slots of every component, side by side.      | A table generated from the same data.                           | `getFlags`                                                              |
-| `ElementInternalsComponents` | The components that take part in forms through `ElementInternals`. | A list generated from the same data.                            | –                                                                       |
+| `ElementInternalsComponents` | The components that take part in forms through `ElementInternals`. | Inline code per tag name, from the same data (`data.ts`).       | –                                                                       |
 | `TokensTable`                | Design tokens.                                                     | The skill's existing generator (the package skill serializers). | –                                                                       |
 | `StylesTable`                | The Emotion and vanilla-extract styles.                            | The skill's existing generator (the package skill serializers). | –                                                                       |
 | `ScssVariablesTable`         | SCSS variables.                                                    | The skill's existing generator (the package skill serializers). | –                                                                       |

@@ -1,0 +1,92 @@
+# AGENTS.md — Docs Components
+
+> This file provides context for AI coding assistants working in `packages/shared/projects/docs-components/`. See the
+> root [`AGENTS.md`](../../../../AGENTS.md) for project-wide guidance and
+> [`docs/docs-components-design.md`](../../../../docs/docs-components-design.md) for the design.
+
+## Overview
+
+`@porsche-design-system/docs-components` (private) renders MDX to Markdown, so every Storefront page gets a `.md` next
+to its HTML. It runs the MDX in Node against a Markdown JSX runtime of its own, so expressions, imports and composed MDX
+resolve exactly as they do in the Storefront. It holds no React, no wrapper and no Storefront logic.
+
+```text
+src/
+├── aliases.mjs            # every component by its path, and the aliases to its React implementation
+├── components/            # per component: its contract and Markdown implementation
+├── mdx-options.mjs        # the remark plugins every MDX file is compiled with, by Next and by the Markdown build
+├── remark-components.mjs  # the rule that MDX imports its components from this package
+└── renderer/
+    ├── jsx-runtime.ts     # describes the element tree, calls nothing
+    ├── define.ts          # defineMarkdownComponent, the render context
+    ├── render.ts          # element tree → hast → mdast → Markdown
+    ├── mdx.ts             # imports and renders one MDX file
+    ├── pages.ts           # collects pages and their kinds, checks their links, rewrites them with the output's resolver
+    ├── hooks.mjs          # Node hook that compiles .mdx against the Markdown runtime
+    └── register.mjs       # registers the hook, after tsx
+```
+
+It exports its source; nothing is built. Node runs it with `tsx`.
+
+## Components
+
+Every component MDX uses has a folder in `src/components/<topic>/<Name>/`, with the same path as its React
+implementation in `packages/storefront/src/components/mdx/`. The folder holds its contract and its Markdown
+implementation: the props, typed and documented for authors, and `defineMarkdownComponent(name, render)`. MDX imports it
+as `@porsche-design-system/docs-components/<topic>/<Name>`:
+
+- **Node** resolves that to this package, the Markdown implementation.
+- **The Storefront** aliases it to its React implementation (`getReactAliases` from `./aliases`, in `next.config.ts` and
+  the Storefront's Vitest config), typed against the contract with `ReactComponentOf<typeof <Name>>`.
+
+A contract whose Markdown implementation is still to come is declared with `declareMarkdownComponent<Props>(name)`: MDX
+can use it and the Storefront renders it, but rendering it to Markdown fails with its name and line. Replace it with
+`defineMarkdownComponent` once the component renders to Markdown.
+
+Values both implementations need, such as the texts of `Pangram`, go into `data.ts` next to the contract, exported as
+`<topic>/<Name>/data`. The React implementation imports only types from `<topic>/<Name>`, because Next aliases that path
+to the React implementation itself.
+
+Keep everything the Storefront needs to render (state, links, StackBlitz, styling) out of this package; it belongs to
+the React implementation. Props that only one target uses are fine in the contract, e.g. `state` of `Notification`.
+
+## Commands
+
+```bash
+npm run test:unit:docs-components                                        # typecheck of src and tests, then the specs
+npm run typecheck --workspace=@porsche-design-system/docs-components     # also part of root typecheck:all
+```
+
+Running MDX through it needs the hook, registered after `tsx`:
+
+```bash
+node --import tsx --import @porsche-design-system/docs-components/register <script>
+```
+
+## Rules
+
+- **Components come from this package:** `remark-components.mjs`, one of the plugins of `mdx-options.mjs`, fails the
+  compilation of an MDX file, in Next and in the Markdown build, that renders a component not imported from
+  `@porsche-design-system/docs-components/<topic>/<Name>`. Composed MDX may come from anywhere: a default import of an
+  `.mdx` file or a fragment of a data module (`<buttonMeta.introduction />`).
+- **Strict by design:** an MDX file may only render the HTML elements MDX emits for Markdown syntax, plus `div` and
+  `span`, components created with `defineMarkdownComponent` and composed MDX. Anything else throws with the file and
+  line. Don't loosen this to make a page pass; give the component a Markdown implementation.
+- **Markdown implementations return mdast**, never Markdown strings, so nesting and escaping stay structural, and emit
+  links with Storefront routes (`/components/button/usage#do`), never finished URLs. Each output resolves routes through
+  its map once every page is known.
+- **Links are checked on the output:** `resolveLinks` fails for a route that doesn't exist, a file the site doesn't
+  serve (`SiteOptions.files`), an anchor that isn't a heading of its target where the target has Markdown, and a
+  relative path. Routes and files are written from the root; a path with a file extension is a file.
+- **Rendering depends only on the framework** (`MarkdownContext`): no global state, no knowledge of where the Markdown
+  will be read.
+- **Pages written for one framework** get it from their source (`PageSource.framework`, set from the sitemap), never
+  from an export of the MDX file.
+- **The hook only compiles `.mdx`** and relies on Node's `module.register`, which sees `import` only. Code that imports
+  MDX must therefore be an ES module (`"type": "module"`).
+
+## Tests
+
+`tests/unit/specs/mdx.spec.ts` renders the fixtures in a Node process of its own with the hook
+(`tests/unit/fixtures/render.ts`), the way the Storefront's Markdown build does. `render.spec.ts` and `outputs.spec.ts`
+test the renderer and the link resolution directly.

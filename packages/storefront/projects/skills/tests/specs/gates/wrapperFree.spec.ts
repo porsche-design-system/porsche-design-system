@@ -18,8 +18,8 @@ const getWrapperRequests = (code: string): string[] => {
     [
       '--import',
       'tsx',
-      '--require',
-      './scripts/skill-mdx-loader.cjs',
+      '--import',
+      './scripts/skill-mdx-loader.mjs',
       '--import',
       './tests/helpers/recordWrapperRequests.ts',
       '--eval',

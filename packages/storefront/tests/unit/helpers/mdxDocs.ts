@@ -15,11 +15,11 @@ import { getHeadingAnchorId } from '@/links';
  * of the meta files, e.g. `## {selectMeta.examples.setValue.name}` → `Set Value`.
  */
 
-const srcDir = path.resolve(__dirname, '../../../src');
+const srcDir = path.resolve(import.meta.dirname, '../../../src');
 export const appDir = path.join(srcDir, 'app');
-export const publicDir = path.resolve(__dirname, '../../../public');
+export const publicDir = path.resolve(import.meta.dirname, '../../../public');
 /** The projects of `packages/examples`, whose example descriptions the Storefront renders. */
-const examplesProjectsDir = path.resolve(__dirname, '../../../../examples/projects');
+const examplesProjectsDir = path.resolve(import.meta.dirname, '../../../../examples/projects');
 
 /** Components that render an `##` heading of their own. */
 const COMPONENT_HEADINGS: Record<string, string[]> = {

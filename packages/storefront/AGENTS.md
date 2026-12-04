@@ -114,12 +114,12 @@ is added in one place, never by a `<base>` element: `next/link` adds it and the 
 to files, and the skills generator turns the same routes into references or Storefront URLs. Each deployment is built
 for its own base path, so all of it resolves at build time.
 
-| Link to       | Write                                                    | Notes                                                                                             |
-| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| A page        | `[Button](/components/button/usage)`                     | A route of the sitemap, without a trailing slash. In TSX, use `DocsLink`, typed with `DocsHref`.  |
-| A section     | `[Do](/components/button/usage#do)` or `[Setup](#setup)` | The anchor of an `##` heading on that page, from `getHeadingAnchorId()` (GitHub-style slugs).     |
-| A file        | `![Architecture](/assets/pds-architecture.png)`          | From the root, in `public/`: an image, or a download with `DownloadList`. Not as a Markdown link. |
-| Anything else | `[MDN](https://developer.mozilla.org)`                   | With its scheme.                                                                                  |
+| Link to       | Write                                                    | Notes                                                                                                                                                         |
+| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A page        | `[Button](/components/button/usage)`                     | A route of the sitemap, without a trailing slash. In TSX, use `DocsLink`, typed with `DocsHref`.                                                              |
+| A section     | `[Do](/components/button/usage#do)` or `[Setup](#setup)` | The anchor of an `##` heading on that page, from `getHeadingAnchorId()` (GitHub-style slugs).                                                                 |
+| A file        | `![Architecture](/assets/pds-architecture.png)`          | From the root, in `public/`: an image, or a download with `DownloadList`. As a Markdown link, only a file the Markdown build writes: `[llms.txt](/llms.txt)`. |
+| Anything else | `[MDN](https://developer.mozilla.org)`                   | With its scheme.                                                                                                                                              |
 
 - Use Markdown links in MDX, and `DocsLink` in JSX and TSX, for internal and external links alike. `next/link` is off
   limits: Biome rejects importing it in TSX, and the link test in MDX. Elements that render their own `<a>` (`PLink`,
@@ -138,11 +138,12 @@ for its own base path, so all of it resolves at build time.
   base path to their previews: a story is rendered with `<StoryPreview baseUrl={withBasePath('/')}>`, which resolves its
   relative URLs as `<base>` would; the previews of the framework examples are generated code with their media from the
   root (`/assets/718.png`), into which the rule of `next.config.ts` inserts the base path when it compiles them
-  (`scripts/previewAssetsLoader.js`).
+  (`scripts/previewAssetsLoader.cjs`).
 - `DocsRoute` in `src/sitemap.ts` is the type of every route; a link to a page that doesn't exist fails the typecheck in
   TSX. A category or a page with tabs leads to its first entry (`getLandingPath()`), and its `page.tsx` redirects there.
 - MDX isn't typechecked, so `tests/unit/specs/links.spec.ts` checks every link and image in it: routes, trailing
-  slashes, anchors, files, no relative paths, tables of contents, unique heading anchors and redirects.
+  slashes, anchors, files, no relative paths, tables of contents, unique heading anchors and redirects. The Markdown
+  build checks the links of the pages it writes once more, on its output.
 - After every build, `build:checkHtmlReferences` resolves each reference in the exported HTML the way a browser does,
   image preloads in `<head>` included, and fails for one that leaves the base path or misses its file. CI builds the
   production Storefront with the slug it deploys, so a missing base path fails there; locally, run
@@ -150,19 +151,42 @@ for its own base path, so all of it resolves at build time.
 
 ### MDX components
 
-Every component MDX imports lives in `src/components/mdx/`, in a topic folder by how pages use it (`structure`,
+Every component MDX uses has a contract and a Markdown implementation in `@porsche-design-system/docs-components`, and
+its React implementation in `src/components/mdx/`, at the same path: a topic folder by how pages use it (`structure`,
 `content`, `framework`, `playground`, `examples`, `reference`, `widgets`), one folder per component. MDX imports it from
-that folder: `import { Notification } from '@/components/mdx/content/Notification';`. The
-[`README.md`](src/components/mdx/README.md) is the inventory: what each component is for, its planned Markdown output
-and its dependencies on the Storefront. It is the migration list for the dual-target registry (#4142).
+the package: `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`, and Next
+aliases that to the React implementation. A component not imported from the package fails the compilation of the page.
+The [`README.md`](src/components/mdx/README.md) is the inventory: what each component is for, its Markdown output and
+its dependencies on the Storefront.
 
-- A new component gets a folder in its topic with a module of the same name, an `index.ts` and a row in the inventory.
-  `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront dependency is added on purpose.
+- A new component gets its contract in the package and a folder in its topic here with a module of the same name, an
+  `index.ts` and a row in the inventory. `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront
+  dependency is added on purpose.
 - Write Markdown wherever it can express something: links, inline code, bold. Use an MDX component instead of a PDS
   component or raw HTML, e.g. `DependencyList` instead of a row of `PTag`s. `tests/unit/specs/mdxPages.spec.ts` checks
   this, unused imports, tables of contents (from two `##` sections) and notification heading levels.
 - Framework-aware content (`FrameworkCodeBlock`, `FrameworkLink`, `FrameworkName`, `Notification` with `frameworks`) is
   resolved for every framework on the server; `framework/FrameworkContent` renders the selected one.
+
+### Markdown for agents
+
+A page or tab flagged with `markdown: true` in `src/sitemap.ts` is also written as Markdown, next to its HTML, by
+`npm run build:markdown`, the `postbuild` of the Storefront (`scripts/buildMarkdown.ts`). It writes a file per tab, one
+per framework where a tab differs per framework, each with YAML frontmatter, `llms.txt`, which lists the sitemap pages
+with their tabs, and a `<link rel="alternate" type="text/markdown">` and a `<link rel="describedby">` to `llms.txt` into
+the HTML of each page. Routes that only redirect, such as a page with tabs, get no file; links to them lead where they
+redirect. `next dev` serves none of it. The design is in
+[`docs/docs-components-design.md`](../../docs/docs-components-design.md).
+
+- Every component a flagged page uses needs a Markdown implementation in `@porsche-design-system/docs-components`; the
+  build fails for one without, naming it and its line.
+- The framework guides name their framework on their sitemap page (`framework: 'react'`) and get one file for it. Other
+  pages get a file per framework where their Markdown differs.
+- Every link in the Markdown is absolute, below the deployment's base path, and a broken one fails the build.
+- `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
+  agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters, and
+  for one over 50,000 not listed in its `LARGE_FILES` with a reason, because fetch tools truncate or summarize larger
+  files.
 
 ## File Structure
 

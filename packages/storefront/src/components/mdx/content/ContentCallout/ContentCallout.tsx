@@ -1,16 +1,9 @@
-import { type IconName, PIcon, PText } from '@porsche-design-system/components-react/ssr';
-import type { ReactNode } from 'react';
+import { PIcon, PText } from '@porsche-design-system/components-react/ssr';
+import type { ContentCallout as ContentCalloutContract } from '@porsche-design-system/docs-components/content/ContentCallout';
+import type { ReactComponentOf } from '@/models/docsComponents';
 
-type ContentCalloutProps = {
-  /** Title of the callout; also names the landmark. Deliberately not a heading, so the page outline
-   * and its table of contents keep matching the markdown headings. */
-  title: string;
-  icon?: IconName;
-  children?: ReactNode;
-};
-
-/** Highlighted section for MDX content, e.g. to promote a shortcut above the regular instructions. */
-export const ContentCallout = ({ title, icon, children }: ContentCalloutProps) => (
+/** An `aside` named by its title. */
+export const ContentCallout: ReactComponentOf<typeof ContentCalloutContract> = ({ title, icon, children }) => (
   <aside
     className="my-fluid-md p-fluid-md rounded-3xl bg-info-frosted-soft forced-colors:outline [&>*:last-child]:mb-0"
     aria-label={title}

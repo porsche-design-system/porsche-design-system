@@ -1,0 +1,317 @@
+# Design: Markdown for every Storefront page
+
+> **Status:** agreed, implemented in a stack of pull requests starting with #4777, merged together. Tracked in #4142,
+> umbrella #4771. The knowledge skills keep their own pipeline until a pull request of their own moves them over (see
+> [Later](#later)).
+
+## Summary
+
+The Storefront's MDX is the one source for the HTML pages people read and the Markdown agents read. Every Storefront
+page gets a `.md` file next to its HTML, and `llms.txt` lists them.
+
+Both outputs run the same MDX. Next renders it to React. The Markdown build compiles it with `@mdx-js/mdx` against a
+Markdown JSX runtime and runs it in Node, so expressions, imported values and composed MDX resolve exactly as they do in
+the Storefront. Every component MDX uses has a React and a Markdown implementation, and anything without a Markdown
+implementation fails the build.
+
+The skill generator's current pipeline parses MDX without running it, so it silently drops every JSX component it does
+not know and every `{expression}`: the getting-started pages lose their whole dependency list. This design replaces that
+lossy path for the Storefront now and for the skills later.
+
+## Decisions
+
+| Topic           | Decision                                                                                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scope           | Every Storefront page gets Markdown, in a stack of pull requests merged together. The skills move over later.                                                                                                                   |
+| Package         | `packages/shared/projects/docs-components`: the engine, and per component its contract and Markdown implementation.                                                                                                             |
+| React side      | The Storefront owns every React implementation. Next aliases each component of the package to it.                                                                                                                               |
+| Imports         | All MDX, wherever it lives, imports components only from `@porsche-design-system/docs-components`. A remark plugin enforces it.                                                                                                 |
+| Module format   | The Storefront and the stories and framework examples are ES modules, so every `.mdx` import goes through the Markdown build's hook.                                                                                            |
+| Example modules | `@porsche-design-system/examples/<id>` has a `markdown` export condition: the example's data and description, without its React preview.                                                                                        |
+| Frameworks      | The four values of the Storefront's framework switch: `vanilla-js`, `angular`, `react`, `vue`. A sitemap page names the framework it is written for.                                                                            |
+| Links           | Storefront routes in MDX, resolved per output. Root-relative paths for files in `public/`. Absolute URLs in the output. One link check on the output.                                                                           |
+| Output          | A Markdown file next to every HTML page, mirroring it, frontmatter and a table of contents, an `llms.txt` listing the sitemap pages and their tabs, `<link rel="alternate">` in every HTML page. The skills use the same files. |
+| Serving         | `.md` as `text/markdown; charset=utf-8`, `.txt` as `text/plain; charset=utf-8`.                                                                                                                                                 |
+| Tests           | Every file the Markdown build writes is snapshotted and kept under a size budget.                                                                                                                                               |
+
+## Architecture
+
+```
+ Sources (written once)               Core (docs-components)                       Outputs
+ ──────────────────────               ──────────────────────                       ──────────────────────────────
+ MDX pages and fragments    ──┐       contracts + Markdown implementations          Storefront HTML (Next, React)
+ (Storefront, examples,       ├──▶    1. collect → page manifest            ──▶     React implementations of the
+ later other packages)        │       2. render  → mdast per page × framework        Storefront, by alias
+ structured meta (component   │       3. resolve → links per output          ──▶    Storefront Markdown (dist/)
+ meta, tokens, styles,      ──┘       4. check   → routes, anchors, files            <route>.md, <route>.<fw>.md,
+ examples catalogue)                                                                 llms.txt
+                                                                                     Skills (their own pull request)
+```
+
+| Package                                     | Holds                                                                                                                                                                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `shared/projects/docs-components` (private) | The Markdown JSX runtime, the renderer, the Node hook, collecting pages, the link check and the frontmatter; per component its contract and Markdown implementation. No React, no wrapper, no Next, no Storefront logic. |
+| `storefront`                                | The React implementations (`src/components/mdx/`), the alias that wires them in, the sitemap, the Markdown build (`build:markdown`).                                                                                     |
+| `examples`                                  | The example descriptions (`example.mdx`), which import their components from `docs-components`, and the data-only example modules.                                                                                       |
+
+**Why `shared/projects`:** examples, the Storefront and later the skills import the package. Under `storefront/` it
+would make examples depend on the last package of the build order, and the Storefront already depends on the skills.
+Under `shared/projects` it is a workspace of its own, like `story-generator`, so `shared` itself gets no MDX or mdast
+dependencies. It exports its source; Next compiles it (`transpilePackages`), and the Markdown build runs it with `tsx`.
+
+## Components
+
+Each component has three parts:
+
+| Part                    | Where                                            | What                                                                          |
+| ----------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------- |
+| Contract                | `docs-components/src/components/<topic>/<Name>/` | The name and the typed props, with the JSDoc authors see.                     |
+| Markdown implementation | the same folder, its module's export             | Renders the props to mdast, formatting its data itself (tables, code, lists). |
+| React implementation    | `storefront/src/components/mdx/<topic>/<Name>/`  | Renders the props in the Storefront, with whatever Storefront logic it needs. |
+
+- **MDX imports the package:**
+  `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`. Node resolves that to
+  the Markdown implementation, the package's own export, so the Markdown build needs no resolve hook and never loads
+  React.
+- **Next resolves it to the React implementation** through `turbopack.resolveAlias`, one entry per component, generated
+  from the package's component folders. The Storefront's unit tests get the same aliases.
+- **Parity is checked:** each React implementation is typed against its contract
+  (`ReactComponentOf<typeof Notification>`), so the typecheck fails when their props drift apart, and a test fails for a
+  contract without a React implementation or the other way round.
+- **No Storefront logic in the package.** Server Components can't read React context, so injecting Storefront state into
+  the package's React code would only work for client components. Keeping the React side in the Storefront keeps the
+  selected framework, the color scheme, `DocsLink`, StackBlitz and the playgrounds where they are.
+- **Data components format themselves:** the Markdown implementation of `ComponentApi`, `TokensTable`, `StylesTable` and
+  the like renders its data to mdast. The skills keep their own formatters until they move over.
+
+### Strictness
+
+- **Imports:** a remark plugin in the shared MDX options (`docs-components/mdx-options`) fails the compilation of an MDX
+  file that renders a component not imported from `@porsche-design-system/docs-components`. Composed MDX and data may
+  come from anywhere. The plugin runs in Next and in the Markdown build, for every MDX file in every package; Biome
+  can't parse MDX.
+- **Components:** the Markdown runtime throws `Unregistered component "<name>"`, with the file and line, for any
+  function component that is neither a Markdown implementation nor compiled MDX.
+- **HTML elements:** allowed are the elements MDX emits for Markdown syntax (headings, `p`, lists, `blockquote`,
+  `pre`/`code`, `a`, `img`, `strong`/`em`/`del`, `br`, `hr`, tables) plus `div` and `span` as plain containers. Anything
+  else, such as `input` or `button`, throws.
+- **Raw PDS components** (`PTag`, `PButton`, …) are not allowed in MDX. Each use gets a semantic component.
+
+## Module format and loading
+
+The Markdown build runs Node with `tsx`, a hook that compiles `.mdx`, and the `markdown` condition:
+
+```sh
+node --conditions=markdown --import tsx --import @porsche-design-system/docs-components/register scripts/buildMarkdown.ts
+```
+
+- **ES modules:** the hook is registered with `module.register`, which only sees `import`. Packages without a `"type"`
+  field are CommonJS, so `tsx` turned the `.mdx` imports of `*.meta.ts` files and of the generated example modules into
+  `require` calls that Node parsed as JavaScript. The Storefront, `examples/projects/stories` and
+  `examples/projects/framework` are ES modules for that reason.
+- **Example modules:** a page imports an example as a module (`@porsche-design-system/examples/components/button/form`)
+  and passes it to `<Example>`. For a framework example that module holds its React preview, which loads the wrapper.
+  The framework examples project exports a second module per example under the `markdown` condition: the catalogue entry
+  and the description, without the preview. Stories, accessibility examples, patterns and templates load no React
+  anyway. Next and the editor resolve the default as before.
+- **One set of MDX options** (`docs-components/mdx-options`) for Next and the hook, so both outputs parse a page the
+  same way.
+
+## Frameworks
+
+The Storefront's selected framework is reader state (saved in `localStorage`), and a global switch will set it for every
+page. Static Markdown can't know it, so it is written for every framework instead. Its variants are exactly the switch's
+values, `shared`'s `Framework`: `vanilla-js`, `angular`, `react` and `vue`, so "Copy as Markdown" and the alternate
+links map one to one. The switch stays client state; a framework in the URL would split every HTML page too.
+
+| Kind        | Detected by                                             | Files                                                          |
+| ----------- | ------------------------------------------------------- | -------------------------------------------------------------- |
+| Specific    | `framework` on its sitemap page, inherited by every tab | `<route>.md`                                                   |
+| Independent | renders the same for every framework                    | `<route>.md`                                                   |
+| Switchable  | renders differently                                     | `<route>.<framework>.md` each, and `<route>.md` as their index |
+
+- **Specific pages** are the tabs of the framework pages in Developing. Astro declares `vanilla-js`; Next.js and React
+  Router declare `react`.
+- **Detection by comparison:** every other page is rendered for each framework and the results are compared, so nothing
+  else declares anything. A page is compiled once; a further render costs about 1.6 ms.
+- **The index of a switchable page** lists its variants, so an agent that guesses `<route>.md` from the HTML URL never
+  gets code for the wrong framework.
+- Framework-aware components read the framework from the render context in Markdown, and from the Storefront's framework
+  state in React.
+
+## Output
+
+The Markdown mirrors the Storefront: one file per HTML page, from the same MDX, so the two cannot drift apart and no
+second structure has to be maintained. This follows the [`llms.txt` proposal](https://llmstxt.org/), a clean Markdown
+version of each page next to it and a small index linking them, which is what documentation platforms such as Mintlify
+generate too.
+
+```
+dist/
+├── llms.txt                                  categories → sitemap pages
+├── components/select/api.md                  a tab, the same for every framework
+├── components/select/examples.md             a tab that differs per framework: the index of its variants
+├── components/select/examples.react.md       the tab for one framework, its examples inline
+├── patterns/forms.md                         a page without tabs, its patterns inline
+└── developing/react/getting-started.md       a tab written for one framework
+```
+
+- **Tab files:** one per HTML page, at its route, with framework variants where the tab differs per framework. A page
+  without tabs is its own tab file. Examples, patterns and templates are part of the tab or page that shows them, as in
+  HTML: their description and their code. A component's examples tab is 1–3 KB per framework for most components and
+  about 25 KB for the largest.
+- **No page indexes:** a sitemap page with tabs only redirects to its first tab in HTML, so it gets no file of its own,
+  like any route that redirects. `llms.txt` names its tabs instead, and the table of contents at the top of each tab
+  shows its sections. Tabs aren't combined into one file: fetch tools truncate large files or summarize them through a
+  smaller model, so small targeted files serve agents reading the web best. Reading everything at once is left to a
+  later `llms-full.txt`.
+- **Table of contents:** `TableOfContents`, which every page with two or more `##` sections has, renders its links in
+  Markdown too, at the top of the page. An agent that reads only the first lines of a file, as agents commonly do, still
+  sees what it covers
+  ([Anthropic's skill authoring best practices](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices)
+  ask for this in every reference file over 100 lines).
+- **Frontmatter:** every file except `llms.txt`, whose format starts with its heading, begins with YAML frontmatter:
+
+  ```yaml
+  ---
+  title: 'React: Getting Started'
+  description: Start developing in React with the Porsche Design System.
+  url: https://designsystem.porsche.com/v4/developing/react/getting-started/
+  version: 4.12.0
+  framework: react # the framework guides and framework variants
+  ---
+  ```
+
+  An agent can filter files without reading them (`grep -r '^description:'`), check the version against the installed
+  package, and find the canonical HTML page of a file it got without its URL.
+
+- **Predictable paths:** `llms.txt` describes the paths once (`<route>.md`, `<page>/<tab>.md`, `<route>.<framework>.md`)
+  and the frontmatter, so an agent can go straight to `components/select/api.md`.
+- **Size budget:** fetch tools pass Markdown under 100,000 characters on as it is and truncate it above; between 50,000
+  and 100,000 some route it through a summarizing model
+  ([Agent-Friendly Documentation Spec](https://agentdocsspec.com/spec/web/page-size/)). `markdownOutput.spec.ts` fails
+  for a file over 100,000 characters, and for one over 50,000 that isn't listed there with its reason. The few pattern
+  and template pages near the limit are dealt with in their area, e.g. by serving their source files and linking them.
+- **`llms.txt`:** one section per sitemap category, headed by its description, and one line per sitemap page with its
+  description, linking its first tab and naming its tabs by their keys, which are their paths, with those that differ
+  per framework marked, so an agent knows where `<route>.<framework>.md` exists:
+  ``- [Select](…/components/select/configurator.md): … Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility`, `api`.``
+  The tabs are listed per page, from the sitemap, so the list holds however tabs differ between pages. The header
+  explains the paths once instead of listing every tab and variant. With 174 sitemap pages and 492 tabs it stays around
+  30 KB, and an agent reaches any tab in two fetches. `SKILL.md` needs the same shape, since a skill links its reference
+  files directly.
+- **Alternate links:** every HTML page links its Markdown with `<link rel="alternate" type="text/markdown">`; a
+  switchable page links its index and each variant, titled by framework. A page with tabs, which only redirects, links
+  the Markdown of its first tab. Every page links `llms.txt` with `<link rel="describedby">`, as the `llms.txt` proposal
+  recommends.
+- **Absolute URLs:** every link in the output, and every entry of `llms.txt`, is absolute: the origin and the slug the
+  build is deployed under (`https://designsystem.porsche.com/v4/…`). An agent that gets the text without its URL,
+  through a fetch tool or pasted, can still follow it. Each build is deployed under exactly one slug, which is baked in.
+- **The same files in the skills:** a knowledge skill holds the same files, limited to its framework. One render serves
+  both; only the links differ, rewritten by each output's resolver: absolute URLs on the web, relative paths in a skill,
+  which works offline and at the installed version. Its layout is decided in the skills' pull request, with agent evals
+  comparing it with today's skill, which keeps each example in a file of its own. Should they show that separate example
+  files matter, the build can place examples in files of their own without changing a page.
+- **Not written:** the home page and the pages that only redirect. `llms.txt` is the entry point for agents.
+- **Served** as `text/markdown; charset=utf-8` and `text/plain; charset=utf-8` (`.github/actions/s3-deploy`), because
+  the pages contain non-ASCII characters.
+
+## Links
+
+Authors write one form per kind of target. Each output resolves it once every page is known.
+
+| Target                   | Written as                                                    | Storefront HTML                                  | Markdown                                                                                            |
+| ------------------------ | ------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| A page or a section      | `[Select API](/components/select/api#do)`                     | `DocsLink` adds the base path and trailing slash | the tab file, or the variant of the framework being written; a route that redirects, where it leads |
+| A file in `public/`      | `/assets/stackblitz-fork.png`                                 | the base path is added                           | the absolute URL of the file in the same deployment                                                 |
+| A generated example page | never by hand: components take it from the examples catalogue | as a file                                        | as a file                                                                                           |
+| Anything else            | `https://…`                                                   | unchanged                                        | unchanged                                                                                           |
+
+- **Routes are the identity.** They come from the sitemap; TSX types them with `DocsHref`. A typed link object
+  (`components.select.api`) would resolve the same way, but turn the Markdown links of MDX into JSX.
+- **The Markdown's `DocsLink`** is one function in the Storefront, `markdownLinks`, over the sitemap and the rendered
+  pages: a page with Markdown is linked at its `.md`, or at its variant for the framework being written where it differs
+  per framework; a route that only redirects where it leads (`getLandingPath`); anything else at its HTML page. The
+  valid routes are the sitemap's.
+- **Files** used to be written relative (`assets/x.png`) and resolved through the `<base>` of the root layout, which
+  React 19's image preloads, emitted before `<base>`, don't respect. Root-relative paths work without it.
+- **One link check, on the output:** the Markdown build fails for a link to a route that doesn't exist, an anchor that
+  isn't a heading of its target (both outputs slug headings the GitHub way) or a file that isn't in `public/`. It covers
+  links that components emit too. `tests/unit/specs/links.spec.ts` keeps the authoring rules: route form, trailing
+  slashes, root-relative files, unique headings and tables of contents. Until every page has Markdown, it checks routes,
+  anchors and files as well, and gives them up with the `markdown` flag of the sitemap.
+- **Components emit link nodes with routes,** never finished URLs, so their links are resolved and checked like any
+  other.
+
+## Testing
+
+- **Engine:** the runtime and the renderer (HTML elements, fragments, composed MDX, unregistered components and elements
+  throw), the hook, page collection and kinds, link resolution and the link check, against fixtures.
+- **Components:** each Markdown implementation's output; the pairing of contracts and React implementations; the import
+  rule.
+- **Output:** every file the Markdown build writes is snapshotted (`markdownOutput.spec.ts`), about 1,000 files, so a
+  change to a page or a component shows in the diff as agents read it. A test checks that every sitemap leaf has its
+  files, and the size budget.
+- **Storefront:** the e2e, VRT and accessibility tests must not change, which shows the React output is the same.
+
+## Pull requests
+
+A stack of pull requests, each based on the one before and reviewed on its own, merged together once the last is
+approved, so the Storefront publishes its Markdown and `llms.txt` complete. Each commit builds and passes its tests on
+its own.
+
+1. **#4777, engine, output and Developing:** this design; the Storefront, the stories and the framework examples as ES
+   modules; the engine in `shared/projects/docs-components`; component contracts, the alias to the Storefront's React
+   implementations, the pairing test, MDX imports rewritten; the import rule; the `markdown` condition of the examples
+   package; frameworks on sitemap pages; links; the output (tab files, variant indexes, frontmatter, tables of contents,
+   `llms.txt`, alternate links, size budget); the UTF-8 charset in the deploy action; the getting-started guides and the
+   rest of Developing.
+2. **One pull request per area,** with its Markdown implementations and snapshots: Must Know, News, Help and the legal
+   pages; partials, patterns and templates; tokens and stylesheets; the styling solutions; Skills and AG Grid;
+   components.
+3. **Every page migrated:** the sitemap's `markdown` flag goes, a test checks every sitemap leaf, `links.spec.ts` keeps
+   the authoring rules only, and the `AGENTS.md` files and the component inventory are completed.
+
+## Later
+
+- **Skills** (their own pull request): a knowledge skill ships the Storefront's Markdown files of its framework as its
+  references, rendered through a map of its own, and the skill generator drops `renderMdxToMarkdown`, `rewriteDocLinks`
+  and `skill-mdx-loader.cjs`. Its index, `SKILL.md`, has the shape of `llms.txt`, limited to the skill's framework, and
+  describes the paths. Links within the skill are relative, everything else goes to the exact-version Storefront. The
+  skill's formatters give way to the Markdown implementations, and `SKILL.md` may become MDX (`SKILL.mdx`) to compose
+  Storefront fragments. `SKILL.md` links the tab files directly, since agents read files linked from other references
+  only partially (Anthropic's best practices: references one level deep). Agent evals compare the new skill with today's
+  before it replaces it.
+- **Discovery:** "Copy as Markdown" for the selected framework, a CloudFront Function for `Accept: text/markdown`, a
+  root `llms.txt` for the current major and `llms-full.txt`.
+- **Authoring feedback:** a way to see a page's Markdown while writing it.
+- **Agent evals:** tasks an agent has to solve with the Markdown alone, such as setting up PDS from a getting-started
+  URL.
+- **Search** for agents over the same Markdown, as an MCP or search endpoint (#4108).
+
+## Trade-offs and alternatives
+
+| Decision             | Chosen                                                                 | Alternatives                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Markdown output      | Run the MDX with a Markdown JSX runtime                                | **Parse without running,** as the skills do today: can't resolve expressions, imports or composed MDX. **React → HTML → Markdown:** one implementation per component, but lossy, with no Markdown-only content or framework variants.                                                                                                                                                                                                                      |
+| Providing components | Contract and Markdown in the package, React in the Storefront by alias | **Both implementations in the package:** the Storefront's state (framework, color scheme, links) would have to be injected, which Server Components can't read from context. **Components in the Storefront, resolved per target by a hook** (the first slice): MDX outside the Storefront would depend on it. **Components provided globally,** without imports: implicit, and no typing for authors.                                                     |
+| Example modules      | A `markdown` export condition in the examples package                  | **The data-only module as the default, React by alias:** about 390 aliases. **A lazily loaded preview:** changes how the Storefront renders previews.                                                                                                                                                                                                                                                                                                      |
+| Location             | `shared/projects/docs-components`                                      | **`storefront/projects`:** examples would depend on the Storefront. **Top level:** a package of its own for what is still an internal tool.                                                                                                                                                                                                                                                                                                                |
+| Renderer output      | mdast nodes                                                            | **Markdown strings:** simplest to write, but nesting and escaping need care in every component.                                                                                                                                                                                                                                                                                                                                                            |
+| Page files           | None: `llms.txt` names the tabs, each tab has a table of contents      | **A page index** at the route of a page with tabs, listing its tabs with descriptions and sections: a third fetch on the way to a tab, 122 more files, and a file for a route that only redirects. **The page with all its tabs:** one read, but 20–50 KB for many component pages, which fetch tools truncate or summarize.                                                                                                                               |
+| Examples             | Inline in the tab or page that shows them, as in HTML                  | **One file per example, pattern and template, indexed by its tab,** like today's skill: smaller files, but a second structure next to the sitemap, files without an HTML page, slugs, anchors and a shared setup to generate, about 1,600 files instead of 1,000. Measured, only three pattern and template pages exceed 50,000 characters. **Rendered separately from the examples catalogue:** the drift between pages and Markdown this design removes. |
+| Frontmatter          | `title`, `description`, `url`, `version`, `framework`                  | **Also `kind` and `components`:** only useful to filter example files, which there are none of. **None:** an agent couldn't tell the version or the canonical page of a file it got without its URL.                                                                                                                                                                                                                                                       |
+| Framework variants   | Only where a page differs, marked in `llms.txt`                        | **Every page per framework,** except the framework guides: one rule for every URL, but about 2,600 files, most of them identical copies, and readers of framework-independent pages such as the changelog have to pick a framework. To revisit if the Storefront itself becomes framework-dependent throughout.                                                                                                                                            |
+| Links per output     | One render, links rewritten by each output's resolver                  | **Relative links everywhere:** byte-identical files on the web and in the skills, but agents resolve `../` less reliably, and pasted text loses its base.                                                                                                                                                                                                                                                                                                  |
+| `llms.txt`           | Sitemap pages, each linking its first tab and naming its tabs          | **Every tab linked:** about 80 KB, above the size budget; with every variant about 200 KB. **The tabs named once per category:** shorter, but wrong wherever a page's tabs differ, as in Developing and Must Know. **One `llms.txt` per category:** not part of the convention.                                                                                                                                                                            |
+| Links in MDX         | Storefront routes as Markdown links                                    | **A typed link object:** resolves the same way, but every internal link becomes JSX.                                                                                                                                                                                                                                                                                                                                                                       |
+
+## Risks and mitigations
+
+| Risk                                                                                       | Mitigation                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An alias that doesn't match makes Next load the Markdown implementation in the Storefront. | The aliases are generated from the package's component folders, and the pairing test fails for a component without a React implementation.                 |
+| Every import of a page has to load in Node.                                                | Components and example modules resolve to code without React; data comes from meta packages. Anything else fails the build at the import, naming the file. |
+| About 1,000 snapshot files.                                                                | They change only when the output does, and review tools collapse unchanged files.                                                                          |
+| Node's module hooks (`module.register`) are not stable yet.                                | The hook only compiles `.mdx`. `module.registerHooks` is the synchronous replacement once it is stable.                                                    |
+| Rendering every page for every framework makes the build slower.                           | Measured: about 45 ms to compile and render a page the first time, about 1.6 ms per further render; well under a minute for the whole Storefront.          |

@@ -7,14 +7,16 @@ import {
   type SegmentedControlChangeEventDetail,
   type SelectChangeEventDetail,
 } from '@porsche-design-system/components-react/ssr';
+import type { OpenBugTemplateInStackBlitz as OpenBugTemplateInStackBlitzContract } from '@porsche-design-system/docs-components/widgets/OpenBugTemplateInStackBlitz';
 import { type ColorScheme, FRAMEWORKS, type Framework, frameworkNameMap } from '@porsche-design-system/shared';
 import { getFrameworkProject, openInStackblitz } from '@porsche-design-system/stackblitz';
 import { wrapCode } from '@porsche-design-system/story-generator';
 import React, { useState } from 'react';
 import { ThemeSelect } from '@/components/common/ThemeSelect';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { withBasePath } from '@/utils/getBasePath';
 
-export const OpenBugTemplateInStackBlitz = () => {
+export const OpenBugTemplateInStackBlitz: ReactComponentOf<typeof OpenBugTemplateInStackBlitzContract> = () => {
   const [selectedFramework, setSelectedFramework] = useState<Framework>('vanilla-js');
   const [selectedTheme, setSelectedTheme] = useState<ColorScheme>('scheme-light');
 

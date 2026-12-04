@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import { getComponentPaths, getReactAliases } from '../../../src/aliases.mjs';
+import { DependencyList } from '../../../src/components/content/DependencyList';
+import { Notification } from '../../../src/components/content/Notification';
+import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
+import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
+import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
+import { TableOfContents } from '../../../src/components/structure/TableOfContents';
+import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
+import { renderToMarkdown } from '../../../src/renderer/render';
+
+const react = { framework: 'react' } as const;
+
+describe('Notification', () => {
+  it('renders a blockquote under its heading in bold', () => {
+    const tree = jsx(Notification, {
+      heading: 'Note',
+      children: jsx('p', { children: ['See ', jsx('a', { href: '/partials', children: 'Partials' }), '.'] }),
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe('> **Note**\n>\n> See [Partials](/partials).\n');
+  });
+
+  it('renders only for its frameworks', () => {
+    const tree = jsx(Notification, { frameworks: ['vue'], children: jsx('p', { children: 'Vue only' }) });
+
+    expect(renderToMarkdown(tree, react)).toBe('\n');
+    expect(renderToMarkdown(tree, { framework: 'vue' })).toBe('> Vue only\n');
+  });
+});
+
+describe('DependencyList', () => {
+  it('renders a list of specifiers', () => {
+    expect(renderToMarkdown(jsx(DependencyList, { items: ['vite@8', 'react@19'] }), react)).toBe(
+      '- `vite@8`\n- `react@19`\n'
+    );
+  });
+});
+
+describe('TableOfContents', () => {
+  it('renders links to the anchors of the headings under a bold label', () => {
+    const tree = jsx(Fragment, {
+      children: [
+        jsx(TableOfContents, { headings: ['Quick start', 'Step 1: Install'] }),
+        jsx('h2', { children: 'Quick start' }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe(
+      '**Table of Contents**\n\n- [Quick start](#quick-start)\n- [Step 1: Install](#step-1-install)\n\n## Quick start\n'
+    );
+  });
+
+  it('renders nothing without headings', () => {
+    expect(renderToMarkdown(jsx(TableOfContents, { headings: [] }), react)).toBe('\n');
+  });
+});
+
+describe('ElementInternalsComponents', () => {
+  it('renders the tag names as inline code within the sentence', () => {
+    const tagNames = getElementInternalsTagNames();
+    const tree = jsx('p', { children: ['Affected Components: ', jsx(ElementInternalsComponents, {})] });
+
+    expect(tagNames).toContain('p-checkbox');
+    expect(renderToMarkdown(tree, react)).toBe(
+      `Affected Components: ${tagNames.map((tagName) => `\`${tagName}\``).join(', ')}\n`
+    );
+  });
+});
+
+describe('WebsiteViewer', () => {
+  const demo = jsx(WebsiteViewer, {
+    sourceCodePath: 'frameworks/react',
+    viewPath: 'react',
+    title: 'React: Demo application',
+  });
+
+  it('links a demo app and its source of the major version described', () => {
+    expect(renderToMarkdown(demo, { ...react, version: '4.12.0' })).toBe(
+      '- Live: [React: Demo application](https://porsche-design-system.github.io/examples/v4/react)\n' +
+        '- Source code: [frameworks/react](https://github.com/porsche-design-system/examples/tree/v4/frameworks/react)\n'
+    );
+  });
+
+  it('fails without the version', () => {
+    expect(() => renderToMarkdown(demo, react)).toThrow('render with the `version` option');
+  });
+});
+
+describe('getReactAliases', () => {
+  it('maps every component to the folder of the same path', () => {
+    const components = getComponentPaths();
+
+    expect(components).toContain('content/Notification');
+    expect(getReactAliases('./src/components/mdx')).toEqual(
+      Object.fromEntries(
+        components.map((component) => [
+          `@porsche-design-system/docs-components/${component}`,
+          `./src/components/mdx/${component}/index.ts`,
+        ])
+      )
+    );
+  });
+});

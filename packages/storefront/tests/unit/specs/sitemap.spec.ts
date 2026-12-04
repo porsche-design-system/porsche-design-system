@@ -10,7 +10,7 @@ import { getPageTitle } from '../helpers/pageTitle';
  * other in both directions.
  */
 
-const appDir = path.resolve(__dirname, '../../../src/app');
+const appDir = path.resolve(import.meta.dirname, '../../../src/app');
 
 /** `src/app/(main)/developing/react/getting-started/page.mdx` → `/developing/react/getting-started`; route groups are no part of the URL. */
 const pages = fs

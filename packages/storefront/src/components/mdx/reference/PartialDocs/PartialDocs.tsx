@@ -1,4 +1,6 @@
 import * as partials from '@porsche-design-system/components-react/partials';
+import type { PartialDocs as PartialDocsContract } from '@porsche-design-system/docs-components/reference/PartialDocs';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import type { FrameworkWithNext } from '@/models/framework';
 import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
 import { getAngularPartialExample } from '@/utils/partials/getAngularPartialExample';
@@ -10,18 +12,12 @@ import { CodeBlock } from '../../elements/CodeBlock';
 import { H3, P } from '../../elements/Typography';
 import { FrameworkCodePreview } from '../../framework/FrameworkCodePreview';
 
-type PartialDocsProps = {
-  name: Partials;
-  location: PartialLocation;
-  partialCalls: PartialCall[];
-};
-
 // Apply some basic formatting to make the output easier readable
 const formatPartial = (partial: unknown): string =>
   typeof partial === 'string' ? partial.replace(/(>)/g, '>\n').replace(/(<\/)/g, '\n</') : String(partial);
 
 /** Server component on purpose: partials may only be called at build time. */
-export const PartialDocs = ({ name, location, partialCalls }: PartialDocsProps) => {
+export const PartialDocs: ReactComponentOf<typeof PartialDocsContract> = ({ name, location, partialCalls }) => {
   const frameworkMarkup: Record<FrameworkWithNext, string> = {
     'vanilla-js': getVanillaJsPartialExample(name, location, partialCalls),
     angular: getAngularPartialExample(name, location, partialCalls),
