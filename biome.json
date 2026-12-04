@@ -231,7 +231,11 @@
       "plugins": ["./packages/shared/projects/testing/biome-plugins/use-motion-option.grit"]
     },
     {
-      "includes": ["packages/storefront/**/*.{ts,tsx}", "!packages/storefront/src/components/common/DocsLink.tsx"],
+      "includes": [
+        "packages/storefront/**/*.{ts,tsx}",
+        "!packages/storefront/src/components/common/DocsLink.tsx",
+        "!packages/storefront/src/components/common/DocsImage.tsx"
+      ],
       "plugins": ["./packages/shared/projects/testing/biome-plugins/use-shared-playwright-test.grit"],
       "linter": {
         "rules": {
@@ -240,7 +244,8 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "next/link": "Use DocsLink from '@/components/common/DocsLink', which types routes and keeps anchors on the page."
+                  "next/link": "Use DocsLink from '@/components/common/DocsLink', which types routes.",
+                  "next/image": "Use DocsImage from '@/components/common/DocsImage', which adds the base path."
                 }
               }
             }

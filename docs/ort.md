@@ -16,6 +16,11 @@ Start the `OSS Review Toolkit` workflow with **Run workflow** or `gh workflow ru
 analyzes and uploads the result as the artifact `ort-analysis`, but does not send it to OSO. To send it as well, e.g.
 after a scheduled run failed, tick **Send the result to OSO Jenkins** or add `-f send=true`.
 
+### Where does the OSS notice of OSO go?
+
+Into `OSS_NOTICE` in the repository root, which is the only copy. Every npm package ships that file, and the `prebuild`
+of the storefront copies it to `public/assets/compulsory-statement.txt`, the download on its License page.
+
 ### Where can I check FOSS status report?
 
 [OSO service desk](https://skyway.porsche.com/jira/plugins/servlet/desk/portal/261)

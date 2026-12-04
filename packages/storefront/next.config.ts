@@ -7,6 +7,15 @@ const basePath = getBasePath();
 const nextConfig: NextConfig = {
   basePath: basePath ? `/${basePath}` : '',
   output: 'export',
+  turbopack: {
+    rules: {
+      // The live previews of the framework examples write their media from the root; this inserts the base path.
+      '*.tsx': {
+        condition: { path: /framework\/generated\/previews\// },
+        loaders: [{ loader: require.resolve('./scripts/previewAssetsLoader.js'), options: { basePath } }],
+      },
+    },
+  },
   trailingSlash: true, // Change links `/me` -> `/me/` and emit `/me.html` -> `/me/index.html`
   // Optional: Prevent automatic `/me` -> `/me/`, instead preserve `href`
   //skipTrailingSlashRedirect: true,

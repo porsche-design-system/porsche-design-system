@@ -17,6 +17,7 @@ import { useResizeHandle } from '@/hooks/useResizeHandle';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
 import { followsStorefrontColorScheme, withColorScheme } from '@/utils/exampleColorScheme';
 import { withMediaOrigin } from '@/utils/exampleMediaOrigin';
+import { withBasePath } from '@/utils/getBasePath';
 import { localPorscheDesignSystemMajorVersion } from '@/utils/porscheDesignSystemVersion';
 import { CodeBlock, type CodeLanguage } from '../../elements/CodeBlock';
 
@@ -62,7 +63,7 @@ const OpenExampleInStackblitz = ({ example, mediaPath }: Pick<ExampleProps, 'exa
   return (
     <PButtonPure
       type="button"
-      iconSource="assets/icon-stackblitz.svg"
+      iconSource={withBasePath('/assets/icon-stackblitz.svg')}
       onClick={() => {
         const { title, description, files } = withColorScheme(
           withMediaOrigin(example, window.location.origin, mediaPath),

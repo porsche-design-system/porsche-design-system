@@ -12,6 +12,7 @@ import { getFrameworkProject, openInStackblitz } from '@porsche-design-system/st
 import { wrapCode } from '@porsche-design-system/story-generator';
 import React, { useState } from 'react';
 import { ThemeSelect } from '@/components/common/ThemeSelect';
+import { withBasePath } from '@/utils/getBasePath';
 
 export const OpenBugTemplateInStackBlitz = () => {
   const [selectedFramework, setSelectedFramework] = useState<Framework>('vanilla-js');
@@ -49,7 +50,7 @@ export const OpenBugTemplateInStackBlitz = () => {
       <PButton
         className="w-fit mt-fluid-sm"
         type="button"
-        iconSource="assets/icon-stackblitz.svg"
+        iconSource={withBasePath('/assets/icon-stackblitz.svg')}
         onClick={() => onOpenInStackblitz()}
         aria={{ 'aria-description': 'Opens in a new tab' }}
       >

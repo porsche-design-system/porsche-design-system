@@ -22,4 +22,4 @@ export {
   viewportWidthXXS,
 } from './playwright.vrt';
 export type { W3CValidationMessage, W3CValidationOptions, W3CValidationResult } from './validateCssWithW3C';
-export { formatW3CMessages, validateCssWithW3C } from './validateCssWithW3C';
+export { formatW3CMessages, validateCssWithW3C, W3CRateLimitError } from './validateCssWithW3C';

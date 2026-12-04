@@ -12,6 +12,7 @@ const ELEMENTS = 'elements';
  * it, so a new dependency is a deliberate choice; an entry ending in `/` allows a folder.
  */
 const STOREFRONT_DEPENDENCIES = [
+  '@/components/common/DocsImage',
   '@/components/common/DocsLink',
   '@/components/common/ThemeSelect',
   '@/hooks/useResizeHandle',

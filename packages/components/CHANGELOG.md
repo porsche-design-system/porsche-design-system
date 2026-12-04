@@ -19,6 +19,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Scroller`, `Segmented Control`, `Stepper Horizontal`, `Table`, `Tabs`, `Tabs Bar`: both scroll indicators were
   visible for a moment and slid out each time a `display: none` ancestor, e.g. a tab panel, was shown again, although
   the content did not overflow ([#4906](https://github.com/porsche-design-system/porsche-design-system/pull/4906))
+- `Drilldown`, `Flyout`, `Modal`, `Sheet`: `dismiss` was emitted with reason `escape` when the file picker of a slotted
+  `<input type="file">` was cancelled
+  ([#4923](https://github.com/porsche-design-system/porsche-design-system/pull/4923))
 
 ## [4.12.0-rc.0] - 2026-11-30
 

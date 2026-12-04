@@ -163,7 +163,7 @@ looks from the perspective of network requests and how to improve them if necess
 
 By default, the network traffic looks something like this.
 
-![Loading Behavior Vanilla JS 01](assets/loading-behavior-vanilla-js-01.jpg)
+![Loading Behavior Vanilla JS 01](/assets/loading-behavior-vanilla-js-01.jpg)
 
 A classic waterfall like loading behavior that
 
@@ -178,7 +178,7 @@ A classic waterfall like loading behavior that
 By applying the [getFontLinks()](/partials/font-links) partial we can preload the font assets. As a default, both
 `regular` and `semi-bold` weights are preloaded since they are most commonly used but this can be customized.
 
-![Loading Behavior Vanilla JS 03](assets/loading-behavior-vanilla-js-03.jpg)
+![Loading Behavior Vanilla JS 03](/assets/loading-behavior-vanilla-js-03.jpg)
 
 As a result, both font files are additionally loaded in parallel, while earlier this happened not only in sequence but
 even last and only when a style is present on the page that uses the `font-family` and that particular `font-weight`
@@ -189,7 +189,7 @@ which can lead to a phenomena called **Flash of Unstyled Text (FOUT)**.
 The loading experience can be improved further by using the [getComponentChunkLinks()](/partials/component-chunk-links)
 partial. Without any configuration it simply preloads the **core chunk**.
 
-![Loading Behavior Vanilla JS 04](assets/loading-behavior-vanilla-js-04.jpg)
+![Loading Behavior Vanilla JS 04](/assets/loading-behavior-vanilla-js-04.jpg)
 
 Again, with this improvement, the asset is now being loaded in parallel, too.
 
@@ -199,7 +199,7 @@ For the next step, we also want to preload the **component chunk** by using the 
 getComponentChunkLinks({ components: ['button'] });
 ```
 
-![Loading Behavior Vanilla JS 05](assets/loading-behavior-vanilla-js-05.jpg)
+![Loading Behavior Vanilla JS 05](/assets/loading-behavior-vanilla-js-05.jpg)
 
 Now, everything is preloaded in parallel.
 
@@ -218,7 +218,7 @@ There is one more improvement we can do, and that is to skip loading the `index.
 partial which essentially produces a `script` with the code necessary to load the **core chunk** and it also takes care
 of calling `porscheDesignSystem.load()` so that the manual part from the initial setup is superfluous.
 
-![Loading Behavior Vanilla JS 06](assets/loading-behavior-vanilla-js-06.jpg)
+![Loading Behavior Vanilla JS 06](/assets/loading-behavior-vanilla-js-06.jpg)
 
 Therefore, the total amount of data transferred is basically the same but without the additional request and the
 necessary http communication, like request and response headers. Also [componentsReady()](/developing/components-ready)

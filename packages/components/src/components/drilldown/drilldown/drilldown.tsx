@@ -240,6 +240,11 @@ export class Drilldown {
   };
 
   private onCancelDialog = (e: Event): void => {
+    // The dialog's own `cancel` does not bubble, but slotted content can send one that does, e.g. an
+    // `<input type="file">` whose file picker gets dismissed. That one is not meant for the dialog.
+    if (e.target !== e.currentTarget) {
+      return;
+    }
     // prevent closing the dialog uncontrolled by ESC (only relevant for browsers supporting <dialog/>)
     e.preventDefault();
     this.dismissDialog('escape');
