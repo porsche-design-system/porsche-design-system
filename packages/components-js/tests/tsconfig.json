@@ -1,12 +1,7 @@
 {
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    "types": ["node", "@playwright/test", "vitest/jsdom"],
-    "noImplicitAny": false,
-    "noImplicitThis": false,
-    "noImplicitReturns": false,
-    "strictNullChecks": false,
-    "strictPropertyInitialization": false
+    "types": ["node", "@playwright/test", "vitest/jsdom"]
   },
   "include": ["**/*.ts"]
 }
-
