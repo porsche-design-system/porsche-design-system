@@ -20,6 +20,7 @@ import {
   getHTMLElementOfKind,
   getPrefixedTagNames,
   hasAnyPropValueChanged,
+  onCancelDialog,
   parseAndGetAriaAttributes,
   setScrollLock,
   validateProps,
@@ -152,7 +153,7 @@ export class Drilldown {
         inert={!this.open} // prevents focusable elements during fade-out transition + prevents focusable elements within nested open accordion
         ref={(ref) => (this.dialog = ref)}
         {...parseAndGetAriaAttributes(this.aria)}
-        onCancel={this.onCancelDialog}
+        onCancel={this.onDialogCancel}
         onMouseDown={this.onMouseDownDialog}
         onClick={this.onClickDialog}
       >
@@ -239,11 +240,7 @@ export class Drilldown {
     this.isPointerDownInside = e.target.tagName !== 'DIALOG';
   };
 
-  private onCancelDialog = (e: Event): void => {
-    // prevent closing the dialog uncontrolled by ESC (only relevant for browsers supporting <dialog/>)
-    e.preventDefault();
-    this.dismissDialog('escape');
-  };
+  private onDialogCancel = (e: Event): void => onCancelDialog(e, () => this.dismissDialog('escape'));
 
   private onDismissButtonClick = (): void => this.dismissDialog('dismiss-button');
 

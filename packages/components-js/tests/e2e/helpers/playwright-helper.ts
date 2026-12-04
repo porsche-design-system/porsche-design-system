@@ -273,6 +273,17 @@ export const getElementPositions = async (page: Page, element: Locator): Promise
   }, elementHandle);
 };
 
+// The browser fires a bubbling `cancel` on an `<input type="file">` whose file picker gets dismissed. Playwright cannot
+// dismiss a real file picker, so the event is dispatched the way the browser does it.
+export const cancelFilePickerOfSlottedInput = (parent: Locator): Promise<void> => {
+  return parent.evaluate((el) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    el.append(input);
+    input.dispatchEvent(new Event('cancel', { bubbles: true }));
+  });
+};
+
 export const reattachElement = (locator: Locator): Promise<void> => {
   return locator.evaluate((el) => {
     el.remove();

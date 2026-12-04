@@ -110,7 +110,7 @@ describe('dismiss', () => {
     component.dismiss = { emit: emitSpy } as any;
     const event = new Event('cancel', { cancelable: true });
 
-    component['onCancelDialog'](event);
+    component['onDialogCancel'](event);
 
     expect(event.defaultPrevented).toBe(true);
     expect(emitSpy).toHaveBeenCalledWith({ reason: 'escape' });
