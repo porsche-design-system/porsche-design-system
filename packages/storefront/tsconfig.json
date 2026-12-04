@@ -1,16 +1,15 @@
 {
+  "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2017",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
     "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
     "isolatedModules": true,
+    // packages/examples/projects/framework/scripts/build.ts copies the React examples from
+    // packages/components-react/src/examples into generated/previews, and the storefront pages import those copies.
+    // Two of them import the type Property from csstype without import type. Next.js keeps such an import when this
+    // option is true, and next build then fails because csstype ships no runtime module.
+    "verbatimModuleSyntax": false,
     "jsx": "react-jsx",
     "types": ["mdx"],
     "incremental": true,
