@@ -4,10 +4,10 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "noEmit": true,
     "isolatedModules": true,
-    // packages/examples/projects/framework/scripts/build.ts copies the React examples from
-    // packages/components-react/src/examples into projects/framework/generated/previews, and this config checks those
-    // git-ignored copies. The examples ship as written in the skills folder of the published React wrapper.
-    // Turning it on would make the type check demand edits to them.
+    // packages/examples/projects/framework/scripts/build.ts writes a preview of every catalogued React example from
+    // packages/components-react/src/examples into packages/examples/projects/framework/generated/previews, and this
+    // config checks those git-ignored previews. The example files stay as written, because the skills of the published
+    // React wrapper are built from them. Turning it on would make the type check demand edits to them.
     "verbatimModuleSyntax": false,
     "jsx": "react-jsx",
     "types": ["mdx"]

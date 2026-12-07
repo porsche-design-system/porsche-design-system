@@ -5,10 +5,11 @@
     "allowJs": true,
     "noEmit": true,
     "isolatedModules": true,
-    // packages/examples/projects/framework/scripts/build.ts copies the React examples from
-    // packages/components-react/src/examples into generated/previews, and the storefront pages import those copies.
-    // Two of them import the type Property from csstype without import type. Next.js keeps such an import when this
-    // option is true, and next build then fails because csstype ships no runtime module.
+    // packages/examples/projects/framework/scripts/build.ts writes a preview of every catalogued React example from
+    // packages/components-react/src/examples into packages/examples/projects/framework/generated/previews, and the
+    // storefront pages import those previews. Two of them import the type Property from csstype without import type.
+    // Next.js keeps such an import when this option is true, and next build then fails because csstype ships no
+    // runtime module.
     "verbatimModuleSyntax": false,
     "jsx": "react-jsx",
     "types": ["mdx"],

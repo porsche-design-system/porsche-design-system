@@ -8,8 +8,10 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-    // The examples under src/examples ship as written in the skills folder of the published React wrapper.
-    // Turning it on would make the type check demand edits to them.
+    // The skills of the published React wrapper are built from the examples under src/examples that a meta.ts in
+    // packages/examples names, so editing those changes published files. Turning it on would make the type check demand
+    // edits to them. It also flags the examples no meta.ts names, src/pages/Events.tsx and src/Providers.tsx, which
+    // ship nowhere and stay as written to keep the tsconfig change of #4824 out of app code.
     "verbatimModuleSyntax": false,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true

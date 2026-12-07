@@ -2,8 +2,11 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./dist/app",
-    // The examples under src/app/examples ship as written in the skills folder of the published Angular wrapper.
-    // Either option on would make the type check demand edits to them.
+    // The skills of the published Angular wrapper are built from the examples under src/app/examples that a meta.ts in
+    // packages/examples names, so editing those changes published files. Turning either option on would make the type
+    // check demand edits to them. verbatimModuleSyntax also flags the examples no meta.ts names and
+    // src/app/app.component.ts, which ship nowhere and stay as written to keep the tsconfig change of #4824 out of app
+    // code. It flags the pages under src/app/pages/generated as well, which generateVRTPages.ts recreates on every run.
     "verbatimModuleSyntax": false,
     "noUnusedLocals": false
   },
