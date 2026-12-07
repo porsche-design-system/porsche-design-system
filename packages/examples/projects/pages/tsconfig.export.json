@@ -5,8 +5,7 @@
     "noEmit": false,
     // @rollup/plugin-typescript compiles this file with JavaScript emit, where TypeScript rejects the option
     // unless rewriteRelativeImportExtensions is set. The generated export imports only types, which may keep .ts.
-    "allowImportingTsExtensions": false,
-    "types": []
+    "allowImportingTsExtensions": false
   },
   "include": ["generated/examples.ts"]
 }
