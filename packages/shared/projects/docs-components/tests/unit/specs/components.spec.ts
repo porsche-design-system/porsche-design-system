@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getComponentPaths, getReactAliases } from '../../../src/aliases.mjs';
+import { Code } from '../../../src/components/content/Code';
 import { DependencyList } from '../../../src/components/content/DependencyList';
 import { DownloadList } from '../../../src/components/content/DownloadList';
 import { Flag } from '../../../src/components/content/Flag';
@@ -113,6 +114,16 @@ describe('ComponentStory', () => {
 
   it('renders nothing without its code block', () => {
     expect(renderToMarkdown(jsx(ComponentStory, { story, showCodeBlock: false }), react)).toBe('\n');
+  });
+});
+
+describe('Code', () => {
+  it('renders inline code, within the sentence or table cell that uses it', () => {
+    const tree = jsx('p', {
+      children: ['Use ', jsx(Code, { variant: 'nowrap', children: '@mixin cjk-font-family()' }), '.'],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe('Use `@mixin cjk-font-family()`.\n');
   });
 });
 
