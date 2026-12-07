@@ -1677,6 +1677,110 @@ test.describe('controls bar', () => {
     expect(await getBottom(controls)).toBe(await getBottom(getHost(page)));
   });
 
+  test.describe('color scheme', () => {
+    // slides higher than the viewport, so that the controls bar floats above them
+    const initFloatingControls = async (
+      page: Page,
+      colorSchemes: string[],
+      attrs = 'controls-background="frosted"'
+    ): Promise<void> => {
+      await page.setViewportSize({ width: 1000, height: 400 });
+      await setContentWithDesignSystem(
+        page,
+        `<p-carousel ${attrs} rewind="true">
+  ${colorSchemes
+    .map((colorScheme, i) => `<div style="height: 800px; color-scheme: ${colorScheme}">Slide ${i + 1}</div>`)
+    .join('\n  ')}
+</p-carousel>
+<div style="height: 1000px"></div>`
+      );
+    };
+    const getColorScheme = (locator: Locator): Promise<string> => getElementStyle(locator, 'colorScheme');
+
+    test('should take over the color scheme of the slide the controls bar floats above', async ({ page }) => {
+      await initFloatingControls(page, ['dark', 'light']);
+      const controls = getControls(page);
+      const [, slide2] = await getSlideElements(page);
+      const pageColorScheme = await getColorScheme(getHost(page));
+
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
+
+      await getControlNext(page).click();
+      await waitForSlideToBeActive(slide2);
+      await expect.poll(() => getColorScheme(controls)).toBe('light');
+
+      // below the slides once the end of the carousel is visible
+      await page.evaluate(() => window.scrollTo(0, 800));
+      await expect.poll(() => getColorScheme(controls)).toBe(pageColorScheme);
+
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect.poll(() => getColorScheme(controls)).toBe('light');
+    });
+
+    test('should take over the color scheme of a slide that follows the page', async ({ page }) => {
+      await initFloatingControls(page, ['inherit', 'dark']);
+      const controls = getControls(page);
+      const [, slide2] = await getSlideElements(page);
+      const pageColorScheme = await getColorScheme(getHost(page));
+
+      await getControlNext(page).click();
+      await waitForSlideToBeActive(slide2);
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
+
+      await getControlPrev(page).click();
+      await expect.poll(() => getColorScheme(controls)).toBe(pageColorScheme);
+    });
+
+    test('should only take over the color scheme if all slides below the controls bar have the same', async ({
+      page,
+    }) => {
+      await initFloatingControls(
+        page,
+        ['dark', 'light', 'dark', 'dark'],
+        'controls-background="frosted" slides-per-page="2"'
+      );
+      const controls = getControls(page);
+      const [, , slide3] = await getSlideElements(page);
+      const pageColorScheme = await getColorScheme(getHost(page));
+
+      await expect(controls).toBeVisible();
+      await page.waitForTimeout(100); // nothing to wait for, since the color scheme is the one of the page before as well
+      expect(await getColorScheme(controls)).toBe(pageColorScheme);
+
+      await getControlNext(page).click();
+      await getControlNext(page).click();
+      await waitForSlideToBeActive(slide3);
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
+    });
+
+    test('should prefer the color scheme set by --p-carousel-prev-next-color-scheme', async ({ page }) => {
+      await initFloatingControls(page, ['dark', 'dark']);
+      const controls = getControls(page);
+
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
+
+      await getHost(page).evaluate((host) => host.style.setProperty('--p-carousel-prev-next-color-scheme', 'light'));
+      expect(await getColorScheme(controls)).toBe('light');
+    });
+
+    test('should not take over the color scheme unless controlsBackground is frosted', async ({ page }) => {
+      await initFloatingControls(page, ['dark', 'dark']);
+      const host = getHost(page);
+      const controls = getControls(page);
+      const pageColorScheme = await getColorScheme(host);
+
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
+
+      await setProperty(host, 'controlsBackground', 'surface');
+      await waitForStencilLifecycle(page);
+      expect(await getColorScheme(controls)).toBe(pageColorScheme);
+
+      await setProperty(host, 'controlsBackground', 'frosted');
+      await waitForStencilLifecycle(page);
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
+    });
+  });
+
   test.describe('focus behavior', () => {
     skipInBrowsers(['firefox', 'webkit']);
 
