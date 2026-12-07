@@ -14,6 +14,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Added
+
+- `Carousel`: `controls-background` prop (`canvas`, `surface` or `frosted`) renders the previous and next buttons
+  together with the pagination as a bar centered below the slides, which sticks to the bottom of the viewport until the
+  end of the carousel is visible. The bullets of the bar are buttons that can be operated by keyboard and have a target
+  size of 24px. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `compact` prop reduces the height of the controls bar, `rail` prop groups it on a common background
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `slideX` and `pageX` in `intl` label the bullets of the controls bar, e.g. `Go to page %s`
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
 ### Fixed
 
 - `Scroller`, `Segmented Control`, `Stepper Horizontal`, `Table`, `Tabs`, `Tabs Bar`: both scroll indicators were
@@ -22,6 +33,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Drilldown`, `Flyout`, `Modal`, `Sheet`: `dismiss` was emitted with reason `escape` when the file picker of a slotted
   `<input type="file">` was cancelled
   ([#4923](https://github.com/porsche-design-system/porsche-design-system/pull/4923))
+- `Carousel`: the carousel moved back by one slide only when a slide further back received focus, so the focused slide
+  could stay out of view ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ## [4.12.0-rc.0] - 2026-11-30
 
