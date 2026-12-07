@@ -69,7 +69,7 @@ describe('components-js', () => {
       expect,
       items: components.flatMap(getPages),
       getMissing: (page) => {
-        const file = `tests/a11y/specs/a11ytree/__snapshots__/p-${page}-0.aria.yml`;
+        const file = `tests/a11y/specs/a11ytree/__snapshots__/${page}-0.aria.yml`;
         return fs.existsSync(path.resolve(root, file)) ? undefined : file;
       },
       allowlist: a11yTreeSnapshotAllowlist,
