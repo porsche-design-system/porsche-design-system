@@ -24,10 +24,11 @@ async function prepareSnapshotsWalk(source: string): Promise<void> {
 
         let newFilePath: string | null = null;
 
+        // The other half is vrtSnapshotPathTemplate in packages/shared/projects/testing/src/playwright.vrt.ts. Not imported, since testing depends on shared.
         if (/chrome(-retry\d+)?$/.test(parentDir)) {
-          newFilePath = filePath.replace(/actual\.png$/, 'chrome.png');
+          newFilePath = filePath.replace(/-actual\.png$/, '--chrome.png');
         } else if (/safari(-retry\d+)?$/.test(parentDir)) {
-          newFilePath = filePath.replace(/actual\.png$/, 'safari.png');
+          newFilePath = filePath.replace(/-actual\.png$/, '--safari.png');
         }
 
         if (newFilePath && newFilePath !== filePath) {
