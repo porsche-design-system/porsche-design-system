@@ -5,10 +5,7 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "types": ["vite/client"],
-    // The examples under src/examples ship as written in the skills folder of the published Vue wrapper.
-    // Turning it on would make the type check demand edits to that folder.
-    "noUnusedLocals": false
+    "types": ["vite/client"]
   },
 
   "references": [
