@@ -15,6 +15,7 @@ import { getElementInternalsTagNames } from '../../../src/components/reference/E
 import { PartialDocs } from '../../../src/components/reference/PartialDocs';
 import { ScssMixinsTable } from '../../../src/components/reference/ScssMixinsTable';
 import { ScssVariablesTable } from '../../../src/components/reference/ScssVariablesTable';
+import { StylesheetViewer } from '../../../src/components/reference/StylesheetViewer';
 import { StylesTable } from '../../../src/components/reference/StylesTable';
 import { TailwindUtilitiesTable } from '../../../src/components/reference/TailwindUtilitiesTable';
 import { TailwindVariablesTable } from '../../../src/components/reference/TailwindVariablesTable';
@@ -243,6 +244,12 @@ describe('the tables of the meta packages', () => {
         '| `getFocusVisibleStyle` | The focus style. |'
       )
     );
+  });
+});
+
+describe('StylesheetViewer', () => {
+  it('renders nothing, as the page names the import of the file', () => {
+    expect(renderToMarkdown(jsx(StylesheetViewer, { file: 'variables.css' }), react)).toBe('\n');
   });
 });
 
