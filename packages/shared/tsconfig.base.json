@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
-    // Output keeps ES module syntax. components-manager-cli/tsconfig.json switches to CommonJS,
-    // and so does the components-js environment build. Equals TypeScript 6's default for target ESNext.
+    // Output keeps ES module syntax. components-manager-cli/tsconfig.json switches to CommonJS. The components-js
+    // environment build and the second tsc pass of the components-manager-core build do so on the command line.
+    // Equals TypeScript 6's default for target ESNext.
     "module": "ESNext",
 
     // Reads the exports map of each workspace package, such as @porsche-design-system/testing/playwright.
@@ -30,8 +31,8 @@
     // Equals TypeScript 6's default for target ESNext.
     "useDefineForClassFields": true,
 
-    // Changes the output only where a config compiles to CommonJS.
-    // components-manager-cli and the components-js environment build do. Equals TypeScript 6's default.
+    // Changes the output only where a config compiles to CommonJS. components-manager-cli, the components-js
+    // environment build and the second tsc pass of the components-manager-core build do. Equals TypeScript 6's default.
     "esModuleInterop": true,
     // An import whose casing differs from the file name fails the type check.
     // It would fail to resolve on the Linux CI runners. Equals TypeScript 6's default.
