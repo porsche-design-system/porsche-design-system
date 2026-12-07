@@ -8,9 +8,17 @@ import { Example } from '../../../src/components/examples/Example';
 import type { DocsPageExample } from '../../../src/components/examples/types';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
+import { ColorSchemeClassesTable } from '../../../src/components/reference/ColorSchemeClassesTable';
+import { CssVariablesTable } from '../../../src/components/reference/CssVariablesTable';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
 import { PartialDocs } from '../../../src/components/reference/PartialDocs';
+import { ScssMixinsTable } from '../../../src/components/reference/ScssMixinsTable';
+import { ScssVariablesTable } from '../../../src/components/reference/ScssVariablesTable';
+import { StylesTable } from '../../../src/components/reference/StylesTable';
+import { TailwindUtilitiesTable } from '../../../src/components/reference/TailwindUtilitiesTable';
+import { TailwindVariablesTable } from '../../../src/components/reference/TailwindVariablesTable';
+import { TokensTable } from '../../../src/components/reference/TokensTable';
 import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
 import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
@@ -104,6 +112,137 @@ describe('ComponentStory', () => {
 
   it('renders nothing without its code block', () => {
     expect(renderToMarkdown(jsx(ComponentStory, { story, showCodeBlock: false }), react)).toBe('\n');
+  });
+});
+
+describe('the tables of the meta packages', () => {
+  const table = (...rows: string[]) => `${rows.join('\n')}\n`;
+
+  it('TokensTable lists the tokens with their descriptions and values', () => {
+    const meta = { blurFrosted: { name: 'blurFrosted', value: 'blur(32px)', description: 'A **frosted** blur.' } };
+
+    expect(renderToMarkdown(jsx(TokensTable, { meta, showColorSwatch: true }), react)).toBe(
+      table(
+        '| Token         | Description         | Value        |',
+        '| ------------- | ------------------- | ------------ |',
+        '| `blurFrosted` | A **frosted** blur. | `blur(32px)` |'
+      )
+    );
+    expect(renderToMarkdown(jsx(TokensTable, { meta: {} }), react)).toBe('\n');
+  });
+
+  it('CssVariablesTable lists a record or a list of variables', () => {
+    const variable = { property: '--p-blur-frosted', value: 'blur(32px)', description: 'A `frosted` blur.' };
+    const expected = table(
+      '| CSS variable       | Description       | Value        |',
+      '| ------------------ | ----------------- | ------------ |',
+      '| `--p-blur-frosted` | A `frosted` blur. | `blur(32px)` |'
+    );
+
+    expect(renderToMarkdown(jsx(CssVariablesTable, { variables: [variable] }), react)).toBe(expected);
+    expect(renderToMarkdown(jsx(CssVariablesTable, { variables: { frosted: variable } }), react)).toBe(expected);
+  });
+
+  it('ColorSchemeClassesTable lists the classes with their usage', () => {
+    const classes = [
+      { selector: '.scheme-dark', usage: 'class="scheme-dark"', description: 'Forces the dark scheme.' },
+    ];
+
+    expect(renderToMarkdown(jsx(ColorSchemeClassesTable, { classes }), react)).toBe(
+      table(
+        '| CSS class      | Usage                 | Description             |',
+        '| -------------- | --------------------- | ----------------------- |',
+        '| `.scheme-dark` | `class="scheme-dark"` | Forces the dark scheme. |'
+      )
+    );
+  });
+
+  it('ScssVariablesTable and ScssMixinsTable list the variables and the mixins as they are included', () => {
+    const variables = [{ name: '$radius-xs', value: '4px', description: 'The smallest radius.' }];
+    const mixins = [
+      { name: 'focus-visible', signature: '()', description: 'The focus style.' },
+      { name: 'pds-grid', description: 'The grid, see [Grid](/scss/grid/usage).' },
+    ];
+
+    expect(renderToMarkdown(jsx(ScssVariablesTable, { variables }), react)).toBe(
+      table(
+        '| SCSS variable | Description          | Value |',
+        '| ------------- | -------------------- | ----- |',
+        '| `$radius-xs`  | The smallest radius. | `4px` |'
+      )
+    );
+    expect(renderToMarkdown(jsx(ScssMixinsTable, { mixins }), react)).toBe(
+      table(
+        '| SCSS mixin                 | Description                             |',
+        '| -------------------------- | --------------------------------------- |',
+        '| `@include focus-visible()` | The focus style.                        |',
+        '| `@include pds-grid`        | The grid, see [Grid](/scss/grid/usage). |'
+      )
+    );
+  });
+
+  it('TailwindVariablesTable lists the variables with the classes they generate', () => {
+    const variables = [
+      {
+        property: '--radius-xs',
+        classes: ['rounded-xs', 'rounded-t-xs'],
+        value: '4px',
+        description: 'The smallest radius.',
+      },
+      { property: '--blur-frosted', value: 'blur(32px)', description: 'A blur.' },
+    ];
+
+    expect(renderToMarkdown(jsx(TailwindVariablesTable, { variables }), react)).toBe(
+      table(
+        '| Tailwind CSS variable | Tailwind CSS class          | Description          | Value        |',
+        '| --------------------- | --------------------------- | -------------------- | ------------ |',
+        '| `--radius-xs`         | `rounded-xs` `rounded-t-xs` | The smallest radius. | `4px`        |',
+        '| `--blur-frosted`      |                             | A blur.              | `blur(32px)` |'
+      )
+    );
+  });
+
+  it('TailwindUtilitiesTable lists the utilities of a nested branch in the order of its source', () => {
+    const utilities = {
+      template: { class: 'grid-template', description: 'The grid.' },
+      columns: [{ class: 'col-basic', description: 'The basic column.' }],
+    };
+
+    expect(renderToMarkdown(jsx(TailwindUtilitiesTable, { utilities }), react)).toBe(
+      table(
+        '| Tailwind @utility CSS class | Description       |',
+        '| --------------------------- | ----------------- |',
+        '| `grid-template`             | The grid.         |',
+        '| `col-basic`                 | The basic column. |'
+      )
+    );
+  });
+
+  it('StylesTable lists tokens and utilities, with a value column unless all of them are functions', () => {
+    const meta = {
+      radius: { xs: { name: 'radiusXs', value: '4px', description: 'The smallest radius.' } },
+      heading: { name: 'headingStyle', styles: { fontWeight: 400 }, description: 'A heading.' },
+      focus: { name: 'getFocusVisibleStyle', styles: () => ({}), description: 'The focus style.' },
+    };
+
+    expect(renderToMarkdown(jsx(StylesTable, { meta: meta as never }), react)).toBe(
+      table(
+        '| JS                     | Description          | Value                |',
+        '| ---------------------- | -------------------- | -------------------- |',
+        '| `radiusXs`             | The smallest radius. | `4px`                |',
+        '| `headingStyle`         | A heading.           | `{"fontWeight":400}` |',
+        '| `getFocusVisibleStyle` | The focus style.     |                      |'
+      )
+    );
+    expect(
+      renderToMarkdown(jsx(StylesTable, { meta: { focus: meta.focus } as never, columnLabel: 'JS Function' }), react)
+    ).toBe(
+      table(
+        '| JS Function            | Description      |',
+        '| ---------------------- | ---------------- |',
+        '| `getFocusVisibleStyle` | The focus style. |'
+      )
+    );
   });
 });
 

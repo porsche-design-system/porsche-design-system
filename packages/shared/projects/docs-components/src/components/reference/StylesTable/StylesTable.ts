@@ -1,6 +1,7 @@
 import type { EmotionBranch } from '@porsche-design-system/emotion/meta';
 import type { VanillaExtractBranch } from '@porsche-design-system/vanilla-extract/meta';
-import { declareMarkdownComponent } from '../../../renderer/define';
+import { defineMarkdownComponent } from '../../../renderer/define';
+import { code, inlineMarkdown, metaTable } from '../metaTable';
 
 export type StylesTableProps = {
   /**
@@ -15,5 +16,45 @@ export type StylesTableProps = {
   /** Renders the value of each style. */
   showValue?: boolean;
 };
-/** The Emotion and vanilla-extract styles. */
-export const StylesTable = declareMarkdownComponent<StylesTableProps>('StylesTable');
+type StylesBranch = EmotionBranch | VanillaExtractBranch;
+type StylesEntry = Extract<StylesBranch, { name: string }>;
+
+// A leaf carries a `name`; records and arrays only group.
+const isEntry = (node: StylesBranch): node is StylesEntry => 'name' in node;
+
+const flattenEntries = (node: StylesBranch): StylesEntry[] =>
+  isEntry(node) ? [node] : (Array.isArray(node) ? node : Object.values(node)).flatMap(flattenEntries);
+
+/** What a leaf has to show: its `value` (a token) or its `styles` (a utility). */
+const payloadOf = (entry: StylesEntry): unknown => ('value' in entry ? entry.value : entry.styles);
+
+/** A function has no value to show; strings and numbers are shown as they are, anything else as JSON. */
+const valueOf = (payload: unknown): string | undefined => {
+  if (typeof payload === 'function') {
+    return undefined;
+  }
+  return typeof payload === 'string' || typeof payload === 'number' ? String(payload) : JSON.stringify(payload);
+};
+
+/**
+ * The Emotion and vanilla-extract styles.
+ *
+ * In Markdown, a table of the styles with their descriptions and, unless all of them are functions, their values.
+ *
+ * @example
+ * | JS            | Description          | Value        |
+ * | ------------- | -------------------- | ------------ |
+ * | `blurFrosted` | A **frosted** blur.  | `blur(32px)` |
+ */
+export const StylesTable = defineMarkdownComponent<StylesTableProps>(
+  'StylesTable',
+  ({ meta, columnLabel = 'JS', showValue }) => {
+    const entries = flattenEntries(meta);
+    const hasValues = showValue ?? entries.some((entry) => typeof payloadOf(entry) !== 'function');
+    return metaTable(entries, [
+      { label: columnLabel, cell: (entry) => code(entry.name) },
+      { label: 'Description', cell: (entry) => inlineMarkdown(entry.description) },
+      ...(hasValues ? [{ label: 'Value', cell: (entry: StylesEntry) => code(valueOf(payloadOf(entry))) }] : []),
+    ]);
+  }
+);
