@@ -1,3 +1,4 @@
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { getDevice, getExampleUrl, setupExamplePage, waitForStablePosition } from '../../../helpers/index.ts';
 import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
@@ -23,5 +24,5 @@ test('overflow popover open', async ({ page }) => {
   await waitForStablePosition(page.locator('#overflow-list'));
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--overflow-open--${device}.png`);
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-overflow-open`, viewport: device }));
 });

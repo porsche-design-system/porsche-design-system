@@ -1,3 +1,4 @@
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { getDevice, getExampleUrl, setupExamplePage } from '../../../helpers/index.ts';
 import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
@@ -20,5 +21,7 @@ test('details revealed', async ({ page }) => {
   await expect(accordion.getByText('Distinctive light signatures')).toBeVisible();
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--expanded--${device}.png`, { fullPage: true });
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-expanded`, viewport: device }), {
+    fullPage: true,
+  });
 });

@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { getDevice, getExampleUrl, setupExamplePage } from '../../../helpers/index.ts';
 import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
@@ -35,7 +36,9 @@ test('personal data', async ({ page }) => {
   await goToPersonalData(page);
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--personal-data--${device}.png`, { fullPage: true });
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-personal-data`, viewport: device }), {
+    fullPage: true,
+  });
 });
 
 test('confirmation', async ({ page }) => {
@@ -49,7 +52,9 @@ test('confirmation', async ({ page }) => {
   await expect(page.locator('#booking-summary-name')).toHaveText('Mr. Klaus Kleber');
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--confirmation--${device}.png`, { fullPage: true });
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-confirmation`, viewport: device }), {
+    fullPage: true,
+  });
 });
 
 test('validation errors', async ({ page }) => {
@@ -61,5 +66,7 @@ test('validation errors', async ({ page }) => {
   await expect(page.locator('p-input-text[name="first-name"]')).toHaveJSProperty('state', 'error');
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--errors--${device}.png`, { fullPage: true });
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-errors`, viewport: device }), {
+    fullPage: true,
+  });
 });

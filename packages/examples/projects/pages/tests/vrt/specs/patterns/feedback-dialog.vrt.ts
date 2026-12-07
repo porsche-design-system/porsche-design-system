@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { getDevice, getExampleUrl, setupExamplePage, waitForStablePosition } from '../../../helpers/index.ts';
 import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
@@ -27,7 +28,7 @@ test('dialog open', async ({ page }) => {
   await waitForStablePosition(getModalPanel(page));
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--dialog-open--${device}.png`);
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-dialog-open`, viewport: device }));
 });
 
 test('dialog open with a rating chosen', async ({ page }) => {
@@ -42,7 +43,7 @@ test('dialog open with a rating chosen', async ({ page }) => {
   await waitForStablePosition(getModalPanel(page));
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--dialog-rated--${device}.png`);
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-dialog-rated`, viewport: device }));
 });
 
 test('dialog open with the confirmation', async ({ page }) => {
@@ -58,5 +59,5 @@ test('dialog open with the confirmation', async ({ page }) => {
   await waitForStablePosition(getModalPanel(page));
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--dialog-confirmation--${device}.png`);
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-dialog-confirmation`, viewport: device }));
 });
