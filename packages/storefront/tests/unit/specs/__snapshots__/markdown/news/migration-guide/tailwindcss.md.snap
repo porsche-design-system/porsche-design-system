@@ -80,7 +80,7 @@ Please transition to the new styles as soon as possible. All legacy styles are c
 
 ### Border
 
-See [Tailwind CSS Border Examples](https://designsystem.porsche.com/tailwindcss/border/examples/) for more details.
+See [Tailwind CSS Border Examples](https://designsystem.porsche.com/tailwindcss/border/examples.md) for more details.
 
 ```diff
 - .border-thin
@@ -93,7 +93,7 @@ The CSS variables `--border-width-thin` and `--border-width-regular` are depreca
 
 ### Shadow
 
-See [Tailwind CSS Shadow Examples](https://designsystem.porsche.com/tailwindcss/shadow/examples/) for more details.
+See [Tailwind CSS Shadow Examples](https://designsystem.porsche.com/tailwindcss/shadow/examples.md) for more details.
 
 ```diff
 - .shadow-low
@@ -106,7 +106,7 @@ See [Tailwind CSS Shadow Examples](https://designsystem.porsche.com/tailwindcss/
 
 ### Motion
 
-See [Tailwind CSS Motion Examples](https://designsystem.porsche.com/tailwindcss/motion/examples/) for more details.
+See [Tailwind CSS Motion Examples](https://designsystem.porsche.com/tailwindcss/motion/examples.md) for more details.
 
 ```diff
 - .duration-short
@@ -121,7 +121,7 @@ See [Tailwind CSS Motion Examples](https://designsystem.porsche.com/tailwindcss/
 
 ### Typography
 
-See [Tailwind CSS Typography Examples](https://designsystem.porsche.com/tailwindcss/typography/examples/) for more details.
+See [Tailwind CSS Typography Examples](https://designsystem.porsche.com/tailwindcss/typography/examples.md) for more details.
 
 ```diff
 - .prose-display-lg

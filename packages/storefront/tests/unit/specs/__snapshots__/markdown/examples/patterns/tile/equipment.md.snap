@@ -11,7 +11,7 @@ version: <version>
 - Shown on: [Tile](https://designsystem.porsche.com/patterns/tile.md)
 - Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-text`](https://designsystem.porsche.com/components/text/)
 - Color schemes: light and dark
-- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 
 **Table of Contents**
 

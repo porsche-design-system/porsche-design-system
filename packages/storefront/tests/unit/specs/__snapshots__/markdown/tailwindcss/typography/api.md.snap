@@ -1,0 +1,91 @@
+---
+title: 'Typography: API'
+description: Detailed API reference for the typography style.
+url: https://designsystem.porsche.com/tailwindcss/typography/api/
+version: <version>
+---
+
+# Typography
+
+**Table of Contents**
+
+- [Classes](#classes)
+- [Variables](#variables)
+
+## Classes
+
+### Heading
+
+| Tailwind @utility CSS class | Description                            |
+| --------------------------- | -------------------------------------- |
+| `.prose-heading-2xs`        | Applies the heading style in size 2xs. |
+| `.prose-heading-xs`         | Applies the heading style in size xs.  |
+| `.prose-heading-sm`         | Applies the heading style in size sm.  |
+| `.prose-heading-md`         | Applies the heading style in size md.  |
+| `.prose-heading-lg`         | Applies the heading style in size lg.  |
+| `.prose-heading-xl`         | Applies the heading style in size xl.  |
+| `.prose-heading-2xl`        | Applies the heading style in size 2xl. |
+| `.prose-heading-3xl`        | Applies the heading style in size 3xl. |
+| `.prose-heading-4xl`        | Applies the heading style in size 4xl. |
+| `.prose-heading-5xl`        | Applies the heading style in size 5xl. |
+
+### Text
+
+| Tailwind @utility CSS class | Description                         |
+| --------------------------- | ----------------------------------- |
+| `.prose-text-2xs`           | Applies the text style in size 2xs. |
+| `.prose-text-xs`            | Applies the text style in size xs.  |
+| `.prose-text-sm`            | Applies the text style in size sm.  |
+| `.prose-text-md`            | Applies the text style in size md.  |
+| `.prose-text-lg`            | Applies the text style in size lg.  |
+| `.prose-text-xl`            | Applies the text style in size xl.  |
+| `.prose-text-2xl`           | Applies the text style in size 2xl. |
+| `.prose-text-3xl`           | Applies the text style in size 3xl. |
+| `.prose-text-4xl`           | Applies the text style in size 4xl. |
+| `.prose-text-5xl`           | Applies the text style in size 5xl. |
+
+### Display
+
+| Tailwind @utility CSS class | Description                           |
+| --------------------------- | ------------------------------------- |
+| `.prose-display-sm`         | Applies the display style in size sm. |
+| `.prose-display-md`         | Applies the display style in size md. |
+| `.prose-display-lg`         | Applies the display style in size lg. |
+
+## Variables
+
+### Font Family
+
+| Tailwind CSS variable | Tailwind CSS class   | Description                                                                                                                                                                                                                               | Value                               |
+| --------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `--font-porsche-next` | `.font-porsche-next` | Applies the **Porsche Next** font family along with fallback fonts. Automatically swaps to the locale-specific CJK stack (Simplified Chinese, Traditional Chinese, Japanese, Korean) via `:lang()` based on the nearest `lang` attribute. | `var(--_font-porsche-next-dynamic)` |
+| `--font-sans`         | `.font-sans`         | Aliases the Tailwind `--font-sans` variable to `--font-porsche-next`, so the built-in `.font-sans` utility automatically applies the Porsche Next typeface.                                                                               | `--theme(--font-porsche-next)`      |
+
+### Font Weight
+
+| Tailwind CSS variable    | Tailwind CSS class | Description                                                                    | Value |
+| ------------------------ | ------------------ | ------------------------------------------------------------------------------ | ----- |
+| `--font-weight-normal`   | `.font-normal`     | Applies the **regular** font weight optimized for the Porsche Next typeface.   | `400` |
+| `--font-weight-semibold` | `.font-semibold`   | Applies the **semi-bold** font weight optimized for the Porsche Next typeface. | `600` |
+| `--font-weight-bold`     | `.font-bold`       | Applies the **bold** font weight optimized for the Porsche Next typeface.      | `700` |
+
+### Line Height
+
+| Tailwind CSS variable | Tailwind CSS class | Description                                                                                 | Value                 |
+| --------------------- | ------------------ | ------------------------------------------------------------------------------------------- | --------------------- |
+| `--leading-normal`    | `.leading-normal`  | Applies a dynamic default line height specifically optimized for the Porsche Next typeface. | `calc(6px + 2.125ex)` |
+
+### Typescale
+
+| Tailwind CSS variable | Tailwind CSS class | Description                                                                                 | Value                                       |
+| --------------------- | ------------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `--text-2xs`          | `.text-2xs`        | Applies the **2x-small** font size and line height optimized for the Porsche Next typeface. | `.75rem`                                    |
+| `--text-xs`           | `.text-xs`         | Applies the **x-small** font size and line height optimized for the Porsche Next typeface.  | `.875rem`                                   |
+| `--text-sm`           | `.text-sm`         | Applies the **small** font size and line height optimized for the Porsche Next typeface.    | `1rem`                                      |
+| `--text-md`           | `.text-md`         | Applies the **medium** font size and line height optimized for the Porsche Next typeface.   | `clamp(1.13rem, 0.21vw + 1.08rem, 1.33rem)` |
+| `--text-lg`           | `.text-lg`         | Applies the **large** font size and line height optimized for the Porsche Next typeface.    | `clamp(1.27rem, 0.51vw + 1.16rem, 1.78rem)` |
+| `--text-xl`           | `.text-xl`         | Applies the **x-large** font size and line height optimized for the Porsche Next typeface.  | `clamp(1.42rem, 0.94vw + 1.23rem, 2.37rem)` |
+| `--text-2xl`          | `.text-2xl`        | Applies the **2x-large** font size and line height optimized for the Porsche Next typeface. | `clamp(1.6rem, 1.56vw + 1.29rem, 3.16rem)`  |
+| `--text-3xl`          | `.text-3xl`        | Applies the **3x-large** font size and line height optimized for the Porsche Next typeface. | `clamp(1.8rem, 2.41vw + 1.32rem, 4.21rem)`  |
+| `--text-4xl`          | `.text-4xl`        | Applies the **4x-large** font size and line height optimized for the Porsche Next typeface. | `clamp(2.03rem, 3.58vw + 1.31rem, 5.61rem)` |
+| `--text-5xl`          | `.text-5xl`        | Applies the **5x-large** font size and line height optimized for the Porsche Next typeface. | `clamp(2.28rem, 5.2vw + 1.24rem, 7.48rem)`  |

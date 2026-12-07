@@ -1,0 +1,27 @@
+---
+title: 'Motion: API'
+description: Detailed API reference for the motion style.
+url: https://designsystem.porsche.com/tailwindcss/motion/api/
+version: <version>
+---
+
+# Motion
+
+## Variables
+
+### Duration
+
+| Tailwind CSS variable      | Tailwind CSS class | Description                                    | Value  |
+| -------------------------- | ------------------ | ---------------------------------------------- | ------ |
+| `--transition-duration-sm` | `.duration-sm`     | Applies a **short** `transition-duration`.     | `.25s` |
+| `--transition-duration-md` | `.duration-md`     | Applies a **moderate** `transition-duration`.  | `.4s`  |
+| `--transition-duration-lg` | `.duration-lg`     | Applies a **long** `transition-duration`.      | `.6s`  |
+| `--transition-duration-xl` | `.duration-xl`     | Applies a **very long** `transition-duration`. | `1.2s` |
+
+### Easing
+
+| Tailwind CSS variable | Tailwind CSS class | Description                                         | Value                        |
+| --------------------- | ------------------ | --------------------------------------------------- | ---------------------------- |
+| `--ease-in-out`       | `.ease-in-out`     | Applies an **in-out** `transition-timing-function`. | `cubic-bezier(.25,.1,.25,1)` |
+| `--ease-in`           | `.ease-in`         | Applies an **in** `transition-timing-function`.     | `cubic-bezier(0,0,.2,1)`     |
+| `--ease-out`          | `.ease-out`        | Applies an **out** `transition-timing-function`.    | `cubic-bezier(.4,0,.5,1)`    |

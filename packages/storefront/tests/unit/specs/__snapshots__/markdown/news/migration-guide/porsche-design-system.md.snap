@@ -45,7 +45,7 @@ The introduction of the new **Porsche Design Language** brings updated layout an
 
 - Aligned styling solutions with the new design language and color palette.
 
-  - [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/)
+  - [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md)
   - [SCSS](https://designsystem.porsche.com/scss/introduction.md)
   - [Emotion](https://designsystem.porsche.com/emotion/introduction/)
   - [Vanilla Extract](https://designsystem.porsche.com/vanilla-extract/introduction/)
@@ -774,7 +774,7 @@ Since both properties are inheritable, they will cascade down to all child eleme
 + <p-banner dismiss-button="false"></p-banner>
 ```
 
-- Removed deprecated prop `width`, instead the component is aligned with the **[Porsche Grid](https://designsystem.porsche.com/tailwindcss/grid/examples/)** "extended" by default.
+- Removed deprecated prop `width`, instead the component is aligned with the **[Porsche Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.md)** "extended" by default.
 
 ```diff
 - <p-banner width="fluid"></p-banner>
@@ -820,7 +820,7 @@ Since both properties are inheritable, they will cascade down to all child eleme
 
 ### Carousel:
 
-- Removed deprecated prop `wrap-content`. The component is always aligned with the **[Porsche Grid](https://designsystem.porsche.com/tailwindcss/grid/examples/)** now, adjustable by prop `width`.
+- Removed deprecated prop `wrap-content`. The component is always aligned with the **[Porsche Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.md)** now, adjustable by prop `width`.
 
 ```diff
 - <p-carousel wrap-content="true"></p-carousel>
@@ -1382,7 +1382,7 @@ Since both properties are inheritable, they will cascade down to all child eleme
 
 ### Content Wrapper:
 
-- Removed deprecated component `p-content-wrapper`, use [Porsche Grid Style](https://designsystem.porsche.com/tailwindcss/grid/examples/) instead, Tailwind CSS is recommended.
+- Removed deprecated component `p-content-wrapper`, use [Porsche Grid Style](https://designsystem.porsche.com/tailwindcss/grid/examples.md) instead, Tailwind CSS is recommended.
 
 ```diff
 - <p-content-wrapper>

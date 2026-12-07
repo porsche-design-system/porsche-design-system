@@ -11,7 +11,7 @@ version: <version>
 - Shown on: [Admin Panel](https://designsystem.porsche.com/templates/admin-panel.md)
 - Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/), [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-canvas`](https://designsystem.porsche.com/components/canvas/), [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/), [`p-divider`](https://designsystem.porsche.com/components/divider/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-search`](https://designsystem.porsche.com/components/input-search/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-modal`](https://designsystem.porsche.com/components/modal/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-table`](https://designsystem.porsche.com/components/table/), [`p-tabs-bar`](https://designsystem.porsche.com/components/tabs-bar/), [`p-text`](https://designsystem.porsche.com/components/text/)
 - Color schemes: light only
-- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 
 **Table of Contents**
 

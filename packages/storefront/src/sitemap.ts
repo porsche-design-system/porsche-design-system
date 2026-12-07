@@ -303,100 +303,100 @@ export const sitemap = {
   tailwindcss: {
     name: 'Tailwind CSS',
     pages: {
-      introduction: { name: 'Introduction' },
+      introduction: { name: 'Introduction', markdown: true },
       blur: {
         name: 'Blur',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       border: {
         name: 'Border',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       color: {
         name: 'Color',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
         },
       },
       gradient: {
         name: 'Gradient',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       grid: {
         name: 'Grid',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       'media-query': {
         name: 'Media Query',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       motion: {
         name: 'Motion',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       shadow: {
         name: 'Shadow',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       skeleton: {
         name: 'Skeleton',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       spacing: {
         name: 'Spacing',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       typography: {
         name: 'Typography',
         tabs: {
-          examples: { name: 'Examples' },
-          usage: { name: 'Usage' },
-          api: { name: 'API' },
+          examples: { name: 'Examples', markdown: true },
+          usage: { name: 'Usage', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
     },

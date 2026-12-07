@@ -1,0 +1,16 @@
+---
+title: 'Shadow: API'
+description: Detailed API reference for the Shadow style.
+url: https://designsystem.porsche.com/tailwindcss/shadow/api/
+version: <version>
+---
+
+# Shadow
+
+## Variables
+
+| Tailwind CSS variable | Tailwind CSS class | Description                        | Value                          |
+| --------------------- | ------------------ | ---------------------------------- | ------------------------------ |
+| `--shadow-sm`         | `.shadow-sm`       | Applies a **small** `box-shadow`.  | `0px 3px 8px rgba(0,0,0,.16)`  |
+| `--shadow-md`         | `.shadow-md`       | Applies a **medium** `box-shadow`. | `0px 4px 16px rgba(0,0,0,.16)` |
+| `--shadow-lg`         | `.shadow-lg`       | Applies a **large** `box-shadow`.  | `0px 8px 40px rgba(0,0,0,.16)` |

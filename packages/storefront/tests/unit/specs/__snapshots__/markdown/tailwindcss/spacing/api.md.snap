@@ -1,0 +1,36 @@
+---
+title: 'Spacing: API'
+description: Detailed API reference for the spacing style.
+url: https://designsystem.porsche.com/tailwindcss/spacing/api/
+version: <version>
+---
+
+# Spacing
+
+**Table of Contents**
+
+- [Fluid](#fluid)
+- [Static](#static)
+
+## Fluid
+
+| Tailwind CSS variable | Tailwind CSS class            | Description                             | Value                              |
+| --------------------- | ----------------------------- | --------------------------------------- | ---------------------------------- |
+| `--spacing-fluid-xs`  | `.p-fluid-xs` `.m-fluid-xs`   | Applies the **x-small fluid** spacing.  | `clamp(4px, 0.25vw + 3px, 8px)`    |
+| `--spacing-fluid-sm`  | `.p-fluid-sm` `.m-fluid-sm`   | Applies the **small fluid** spacing.    | `clamp(8px, 0.5vw + 6px, 16px)`    |
+| `--spacing-fluid-md`  | `.p-fluid-md` `.m-fluid-md`   | Applies the **medium fluid** spacing.   | `clamp(16px, 1.25vw + 12px, 36px)` |
+| `--spacing-fluid-lg`  | `.p-fluid-lg` `.m-fluid-lg`   | Applies the **large fluid** spacing.    | `clamp(32px, 2.75vw + 23px, 76px)` |
+| `--spacing-fluid-xl`  | `.p-fluid-xl` `.m-fluid-xl`   | Applies the **x-large fluid** spacing.  | `clamp(48px, 3vw + 38px, 96px)`    |
+| `--spacing-fluid-2xl` | `.p-fluid-2xl` `.m-fluid-2xl` | Applies the **2x-large fluid** spacing. | `clamp(80px, 7.5vw + 56px, 200px)` |
+
+## Static
+
+| Tailwind CSS variable  | Tailwind CSS class              | Description                              | Value  |
+| ---------------------- | ------------------------------- | ---------------------------------------- | ------ |
+| `--spacing-static-2xs` | `.p-static-2xs` `.m-static-2xs` | Applies the **2x-small static** spacing. | `1px`  |
+| `--spacing-static-xs`  | `.p-static-xs` `.m-static-xs`   | Applies the **x-small static** spacing.  | `4px`  |
+| `--spacing-static-sm`  | `.p-static-sm` `.m-static-sm`   | Applies the **small static** spacing.    | `8px`  |
+| `--spacing-static-md`  | `.p-static-md` `.m-static-md`   | Applies the **medium static** spacing.   | `16px` |
+| `--spacing-static-lg`  | `.p-static-lg` `.m-static-lg`   | Applies the **large static** spacing.    | `32px` |
+| `--spacing-static-xl`  | `.p-static-xl` `.m-static-xl`   | Applies the **x-large static** spacing.  | `48px` |
+| `--spacing-static-2xl` | `.p-static-2xl` `.m-static-2xl` | Applies the **2x-large static** spacing. | `80px` |

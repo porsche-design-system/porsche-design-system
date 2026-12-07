@@ -1,0 +1,34 @@
+---
+title: 'Skeleton: Examples'
+description: Learn about the Tailwind skeleton of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/skeleton/examples/
+version: <version>
+framework: vanilla-js
+---
+
+# Skeleton
+
+The Porsche Design System Tailwind theme includes the custom `@utility` CSS class `.skeleton` , which provides a skeleton loading style.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<div class="grid gap-fluid-sm prose-text-sm">
+  <span class="skeleton p-fluid-sm">
+    .skeleton
+  </span>
+  <span class="skeleton w-4/5 h-fluid-sm rounded-sm"></span>
+  <span class="skeleton w-4/5 h-fluid-sm rounded-sm"></span>
+  <span class="skeleton w-3/5 h-fluid-sm rounded-sm"></span>
+</div>
+<script>
+
+</script>
+</body>
+</html>
+```

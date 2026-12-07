@@ -81,6 +81,22 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Shadow](https://designsystem.porsche.com/tokens/shadow.md): Detailed API reference for the shadow tokens.
 - [Spacing](https://designsystem.porsche.com/tokens/spacing.md): Detailed API reference for the spacing tokens.
 
+## Tailwind CSS
+
+- [Introduction](https://designsystem.porsche.com/tailwindcss/introduction.md): Learn about the Tailwind theme of our design language and how to use it.
+- [Blur](https://designsystem.porsche.com/tailwindcss/blur/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Border](https://designsystem.porsche.com/tailwindcss/border/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Color](https://designsystem.porsche.com/tailwindcss/color/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/tailwindcss/focus/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples`, `usage`.
+- [Gradient](https://designsystem.porsche.com/tailwindcss/gradient/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Media Query](https://designsystem.porsche.com/tailwindcss/media-query/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/tailwindcss/motion/examples.md): Learn about the Tailwind motion of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/tailwindcss/shadow/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/tailwindcss/skeleton/examples.md): Learn about the Tailwind skeleton of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/tailwindcss/spacing/examples.md): Learn about the Tailwind spacing of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/tailwindcss/typography/examples.md): Learn about the Tailwind typography of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+
 ## SCSS
 
 - [Introduction](https://designsystem.porsche.com/scss/introduction.md): Learn about the foundational SCSS styles of our design language and how to use it.

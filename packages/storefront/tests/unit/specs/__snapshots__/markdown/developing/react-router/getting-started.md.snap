@@ -199,7 +199,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 ### Step 6 (recommended)
 
-Import [Tailwind CSS](https://tailwindcss.com) and the PDS [Tailwind CSS Theme](https://designsystem.porsche.com/tailwindcss/introduction/) — a utility-first setup that ensures **seamless styling consistency** with Porsche's design principles.
+Import [Tailwind CSS](https://tailwindcss.com) and the PDS [Tailwind CSS Theme](https://designsystem.porsche.com/tailwindcss/introduction.md) — a utility-first setup that ensures **seamless styling consistency** with Porsche's design principles.
 
 ```diff
 /* app/app.css */

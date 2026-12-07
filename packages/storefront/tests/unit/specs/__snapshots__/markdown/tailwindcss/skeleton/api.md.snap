@@ -1,0 +1,14 @@
+---
+title: 'Skeleton: API'
+description: Detailed API reference for the skeleton style.
+url: https://designsystem.porsche.com/tailwindcss/skeleton/api/
+version: <version>
+---
+
+# Skeleton
+
+## Classes
+
+| Tailwind @utility CSS class | Description                                                     |
+| --------------------------- | --------------------------------------------------------------- |
+| `.skeleton`                 | Applies a skeleton placeholder style to indicate loading state. |

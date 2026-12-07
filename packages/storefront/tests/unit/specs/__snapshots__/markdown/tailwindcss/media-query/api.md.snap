@@ -1,0 +1,19 @@
+---
+title: 'Media Query: API'
+description: Detailed API reference for the Media Query style.
+url: https://designsystem.porsche.com/tailwindcss/media-query/api/
+version: <version>
+---
+
+# Media Query
+
+## Variables
+
+| Tailwind CSS variable | Tailwind CSS class | Description                                     | Value    |
+| --------------------- | ------------------ | ----------------------------------------------- | -------- |
+| `--breakpoint-xs`     | `xs:*`             | Defines the **x-small** responsive breakpoint.  | `480px`  |
+| `--breakpoint-sm`     | `sm:*`             | Defines the **small** responsive breakpoint.    | `760px`  |
+| `--breakpoint-md`     | `md:*`             | Defines the **medium** responsive breakpoint.   | `1000px` |
+| `--breakpoint-lg`     | `lg:*`             | Defines the **large** responsive breakpoint.    | `1300px` |
+| `--breakpoint-xl`     | `xl:*`             | Defines the **x-large** responsive breakpoint.  | `1760px` |
+| `--breakpoint-2xl`    | `2xl:*`            | Defines the **2x-large** responsive breakpoint. | `1920px` |

@@ -1,0 +1,15 @@
+---
+title: 'Color: Examples'
+description: Learn about the Tailwind theme of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/color/examples/
+version: <version>
+---
+
+# Color: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/tailwindcss/color/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/tailwindcss/color/examples.angular.md)
+- [React](https://designsystem.porsche.com/tailwindcss/color/examples.react.md)
+- [Vue](https://designsystem.porsche.com/tailwindcss/color/examples.vue.md)

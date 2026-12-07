@@ -161,7 +161,7 @@ To improve your web application's loading performance, integrate [Partials](http
 
 ### Step 5 (recommended)
 
-Setting up [Tailwind CSS](https://tailwindcss.com) with the Porsche Design System [Tailwind CSS Theme](https://designsystem.porsche.com/tailwindcss/introduction/) allows you to use a utility-first CSS framework that guarantees **seamless styling consistency** with Porsche's design principles.
+Setting up [Tailwind CSS](https://tailwindcss.com) with the Porsche Design System [Tailwind CSS Theme](https://designsystem.porsche.com/tailwindcss/introduction.md) allows you to use a utility-first CSS framework that guarantees **seamless styling consistency** with Porsche's design principles.
 
 Install Tailwind CSS within your project directory.
 

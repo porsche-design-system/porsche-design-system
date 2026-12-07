@@ -11,7 +11,7 @@ version: <version>
 - Shown on: [Popover](https://designsystem.porsche.com/patterns/popover.md)
 - Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-tag`](https://designsystem.porsche.com/components/tag/), [`p-text`](https://designsystem.porsche.com/components/text/)
 - Color schemes: light and dark
-- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 
 **Table of Contents**
 
