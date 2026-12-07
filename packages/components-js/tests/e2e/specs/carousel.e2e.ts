@@ -1447,6 +1447,25 @@ test.describe('controls bar', () => {
     expect(controlsBox.y).toBeGreaterThanOrEqual(splideBox.y + splideBox.height);
   });
 
+  test('should name prev/next buttons by their content until their aria-label is set', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted' });
+    const buttons = page.locator('p-carousel p-button');
+
+    await expect(buttons.first()).toHaveText('Previous slide');
+    await expect(buttons.last()).toHaveText('Next slide');
+
+    await setContentWithDesignSystem(
+      page,
+      `<p-carousel controls-background="frosted" intl="{ prev: 'Vorherige Slide', next: 'Nächste Slide' }">
+  <div>Slide 1</div>
+  <div>Slide 2</div>
+</p-carousel>`
+    );
+    await expect(buttons.first()).toHaveText('Vorherige Slide');
+    await expect(buttons.last()).toHaveText('Nächste Slide');
+    await expect(getControlNext(page)).toHaveAccessibleName('Nächste Slide');
+  });
+
   test('should render header for its content only', async ({ page }) => {
     await initCarousel(page, { controlsBackground: 'frosted', heading: '' });
     const host = getHost(page);
