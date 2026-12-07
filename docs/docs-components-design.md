@@ -291,15 +291,18 @@ its own.
    `llms.txt`, alternate links, size budget); the UTF-8 charset in the deploy action; the getting-started guides and the
    rest of Developing.
 2. **One pull request per area,** with its Markdown implementations and snapshots: Designing, Must Know, News, Help and
-   the legal pages; partials, patterns and templates; tokens and stylesheets; the styling solutions; Skills and AG Grid;
+   the legal pages; partials, patterns and templates; tokens, stylesheets and the styling solutions; Skills and AG Grid;
    components.
 3. **Every page migrated:** the sitemap's `markdown` flag goes, a test checks every sitemap leaf but the changelog,
    `links.spec.ts` keeps the authoring rules only, and the `AGENTS.md` files and the component inventory are completed.
-   Before it, the [open decision](#open-decisions) on structural differences is settled.
+   Before it, the [open decisions](#open-decisions) are settled.
 
 ## Open decisions
 
-To settle before the stack is merged.
+To settle before the stack is merged:
+
+1. [Where the Markdown differs in structure from the HTML](#where-the-markdown-differs-in-structure-from-the-html)
+2. [What the Markdown writes for a preview without its code](#what-the-markdown-writes-for-a-preview-without-its-code)
 
 ### Where the Markdown differs in structure from the HTML
 
@@ -332,6 +335,23 @@ follow, and the skills after them, will bring more. Collect them here as they co
    together, and the skill would get its own.
 4. Are links by identity, resolved by each output, enough for every case, as they are for routes and documents?
 
+**Cases collected since,** where the HTML shows something the Markdown has no counterpart for. They differ in content
+rather than in structure, but ask the same question, what an output writes in that place:
+
+- **A preview without its code** (`ComponentStory` with `showCodeBlock={false}`): a decision of its own,
+  [below](#what-the-markdown-writes-for-a-preview-without-its-code).
+- **The source of a stylesheet** (`StylesheetViewer`): the HTML shows the file "for reference only". The Markdown leaves
+  it out: the page names the import of the file, which is where the installed package has it, in the installed version.
+  The sentence that introduces the file is part of the viewer, so it goes with it.
+- **The color swatch** of the tables of tokens and styles: left out, the value names the color.
+
+**An option raised with these cases:** wrappers that say in the MDX what one output leaves out, `StorefrontOnly` and
+`MarkdownOnly`. They are explicit where the page is written and need no change to a component. Against them: differences
+are then defined in the pages as well, not in one place per output; nothing keeps the two outputs from growing apart
+sentence by sentence; and a component inside `StorefrontOnly` still needs a Markdown implementation, as every contract
+does. Not introduced so far: a component without a counterpart in Markdown writes nothing (`Flag`, `Pangram`,
+`StylesheetViewer`) and holds the text that only makes sense with it. To weigh with the decision.
+
 **Options considered** for content in a file of its own:
 
 | Option                                                   | For                                                                           | Against                                                                                                 |
@@ -343,6 +363,34 @@ follow, and the skills after them, will bring more. Collect them here as they co
 
 The third is implemented. It leaves question 2 open on purpose: patterns and templates never fit inline, so nothing
 needed the choice yet.
+
+### What the Markdown writes for a preview without its code
+
+**What is there:** the Examples tabs of SCSS, Emotion and vanilla-extract show previews built with Tailwind CSS classes,
+so the HTML hides their code (`ComponentStory` with `showCodeBlock={false}`): 54 previews on 36 tabs, and one on a
+Tailwind CSS tab. Each element of most previews is labelled with the style it applies, `border-radius: $radius-xs;`, so
+the Markdown writes that text as a list, under the sentence "The preview applies these styles, element by element:". A
+preview without text writes nothing.
+
+**Why it is open:** the list is a stopgap, and it is the content of these 36 tabs.
+
+- It is no complete code: elements without a label are missing, such as the areas that make the halves and thirds of the
+  grid, so an example can't be rebuilt from it.
+- Where the text of a preview is a caption, the sentence is wrong: the Media Query tabs of the three solutions list
+  `Media Query Min:`, `Media Query Max:` and `Media Query Min Max:` as styles.
+- Without the picture, a list of declarations says little more than the API tab does.
+
+**Options:**
+
+| Option                                               | For                                                                    | Against                                                                                |
+| ---------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Keep the list                                        | Nothing to do; the tabs are not empty                                  | Incomplete, wrong on the Media Query tabs, text read off a preview rather than written |
+| Write nothing for a preview without its code         | Nothing wrong is written; the API and Usage tabs hold the declarations | 36 tabs of headings, which `llms.txt` lists unless these tabs get no Markdown at all   |
+| The examples get their code before the merge (#4931) | Complete code an agent can copy, in the HTML too; the list goes        | Work on about 54 examples in three solutions, which holds the stack back               |
+| The same after the merge, the list until then        | The stack is not held back                                             | The stopgap is published                                                               |
+
+#4931 describes the code of the examples. Whichever option is taken, `ComponentStory` should not keep writing the text
+of a preview once the examples show their code.
 
 ## Later
 
