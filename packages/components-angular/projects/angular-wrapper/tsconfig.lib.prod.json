@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.lib.json",
   "compilerOptions": {
+    // build:angular-wrapper builds with this file. ng-packagr then bundles the published types without a source map.
     "declarationMap": false
   },
   "angularCompilerOptions": {

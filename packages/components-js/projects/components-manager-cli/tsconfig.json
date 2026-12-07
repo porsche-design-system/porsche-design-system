@@ -1,6 +1,8 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
+    // src/commands/build.ts relies on __dirname, and the sources import relative files without an extension.
+    // Node supports both only in CommonJS.
     "module": "CommonJS",
     // With the option on, TypeScript rejects the ES import and export syntax of these sources in CommonJS output.
     // That is 47 errors in 9 files.

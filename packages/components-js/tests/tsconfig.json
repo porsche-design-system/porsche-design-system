@@ -1,6 +1,8 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
+    // This config covers every suite under tests.
+    // The Playwright suites run in Node, and the unit specs run in Vitest under jsdom.
     "types": ["node", "@playwright/test", "vitest/jsdom"]
   },
   "include": ["**/*.ts"]

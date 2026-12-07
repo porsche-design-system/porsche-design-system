@@ -1,8 +1,11 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    // webpack, not Node, reads this output, through an entry that src/services/webpack.config.ts writes in ES syntax.
+    // The bundles are the components-js package entry in dist/components-wrapper and the IIFE in dist/components-tmp.
     "module": "ESNext",
     "rootDir": "./library-entry",
+    // src/commands/build.ts bundles with-prefix.js and copies with-prefix.d.ts from dist/library-entry.
     "outDir": "./dist/library-entry"
   },
   "include": ["library-entry"],

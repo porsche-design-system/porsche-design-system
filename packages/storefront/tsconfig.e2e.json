@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    // The Playwright suite runs in Node and reads files with node:fs.
     "types": ["node"]
   },
   "include": ["tests/e2e"],

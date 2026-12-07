@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    // scripts/build.ts runs in Node through tsx and reads files with node:fs.
     "types": ["node"]
   },
   "include": ["lib", "scripts"]
