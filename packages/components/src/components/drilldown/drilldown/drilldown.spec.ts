@@ -116,6 +116,23 @@ describe('dismiss', () => {
     expect(emitSpy).toHaveBeenCalledWith({ reason: 'escape' });
   });
 
+  it('should not emit dismiss and not prevent default when cancel bubbles up from slotted content', () => {
+    const component = initComponent();
+    const emitSpy = vi.fn();
+    component.dismiss = { emit: emitSpy } as any;
+    const dialog = document.createElement('dialog');
+    const input = document.createElement('input');
+    input.type = 'file';
+    dialog.append(input);
+    dialog.addEventListener('cancel', component['onCancelDialog']);
+    const event = new Event('cancel', { bubbles: true, cancelable: true });
+
+    input.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(emitSpy).not.toHaveBeenCalled();
+  });
+
   it('should emit dismiss with reason backdrop on backdrop click', () => {
     const component = initComponent();
     const emitSpy = vi.fn();

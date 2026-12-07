@@ -115,6 +115,33 @@ describe('onCancelDialog()', () => {
     expect(event.preventDefault).toHaveBeenCalledTimes(1);
     expect(cb).not.toHaveBeenCalled();
   });
+
+  it('should preventDefault and call callback when the dialog itself is cancelled', () => {
+    const cb = vi.fn();
+    const dialog = document.createElement('dialog');
+    dialog.addEventListener('cancel', (e) => onCancelDialog(e, cb));
+    const event = new Event('cancel', { cancelable: true });
+
+    dialog.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(cb).toHaveBeenCalledTimes(1);
+  });
+
+  it('should neither preventDefault nor call callback when cancel bubbles up from a descendant', () => {
+    const cb = vi.fn();
+    const dialog = document.createElement('dialog');
+    const input = document.createElement('input');
+    input.type = 'file';
+    dialog.append(input);
+    dialog.addEventListener('cancel', (e) => onCancelDialog(e, cb));
+    const event = new Event('cancel', { bubbles: true, cancelable: true });
+
+    input.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(cb).not.toHaveBeenCalled();
+  });
 });
 
 describe('onClickDialog()', () => {

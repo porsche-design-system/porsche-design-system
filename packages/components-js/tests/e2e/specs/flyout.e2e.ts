@@ -4,6 +4,7 @@ import { assertDefined } from '@porsche-design-system/testing/assert-defined';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import {
   addEventListener,
+  cancelFilePickerOfSlottedInput,
   getActiveElementClassNameInShadowRoot,
   getActiveElementId,
   getActiveElementTagName,
@@ -288,6 +289,13 @@ test.describe('can be dismissed', () => {
 
       expect((await getEventSummary(host, 'close')).counter).toBe(0);
     });
+  });
+
+  test('should not be dismissed when the file picker of a slotted file input is cancelled', async ({ page }) => {
+    await cancelFilePickerOfSlottedInput(host);
+    await waitForStencilLifecycle(page);
+
+    expect((await getEventSummary(host, 'dismiss')).counter).toBe(0);
   });
 
   test('should not bubble dismiss event', async ({ page }) => {

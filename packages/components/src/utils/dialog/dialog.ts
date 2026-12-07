@@ -22,6 +22,11 @@ export const showDialog = (dialog: HTMLDialogElement, scrollArea: HTMLElement): 
 // `closedby="any"` the native `cancel` fires for outside clicks too, indistinguishably, so they would be reported as
 // `escape` and no test would catch it. Backdrop clicks are detected separately via `isDialogBackdropTarget`.
 export const onCancelDialog = (e: Event, cb: () => void, disable = false): void => {
+  // The dialog's own `cancel` does not bubble, but slotted content can send one that does, e.g. an
+  // `<input type="file">` whose file picker gets dismissed. That one is not meant for the dialog.
+  if (e.target !== e.currentTarget) {
+    return;
+  }
   e.preventDefault(); // prevent closing the dialog uncontrolled by ESC
   if (!disable) {
     cb();

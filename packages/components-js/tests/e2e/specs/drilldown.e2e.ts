@@ -3,6 +3,7 @@ import type { Components } from '@porsche-design-system/components';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import {
   addEventListener,
+  cancelFilePickerOfSlottedInput,
   getActiveElementClassNameInShadowRoot,
   getActiveElementId,
   getActiveElementProp,
@@ -255,6 +256,13 @@ test.describe('dismiss event', () => {
 
     await page.mouse.up();
     expect((await getEventSummary(host, 'dismiss')).counter, 'after mouse up').toBe(0);
+  });
+
+  test('should not be emitted when the file picker of a slotted file input is cancelled', async ({ page }) => {
+    await cancelFilePickerOfSlottedInput(page.locator('p-drilldown-item').first());
+    await waitForStencilLifecycle(page);
+
+    expect((await getEventSummary(host, 'dismiss')).counter).toBe(0);
   });
 
   test('should not bubble', async ({ page }) => {
