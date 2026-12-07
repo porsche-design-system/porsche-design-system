@@ -1,0 +1,31 @@
+---
+title: Personalized Mailing
+description: Learn how to design a personal follow-up page for a configured Porsche, linked from a mailing.
+url: https://designsystem.porsche.com/templates/personalized-mailing/
+version: <version>
+---
+
+# Personalized Mailing
+
+**Table of Contents**
+
+- [Video](#video)
+- [No Video](#no-video)
+
+This template was built on request: a team asked us for it, and we created it for their use case. If your team needs a template for a page of its own, get in touch with us via [Support](https://designsystem.porsche.com/help/support.md) – we are happy to build one for you as well.
+
+## Video
+
+A personal follow-up page for a configured vehicle, linked from a mailing. It recaps the configuration, recommends further options and hands over to a personal sales advisor. It opens on a full-bleed video of the vehicle, which insets into a rounded card while it scrolls away, and greets the customer by name.
+
+- Live: [Personalized mailing: Video](https://designsystem.porsche.com/examples/templates/personalized-mailing/video/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/templates/personalized-mailing/video.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-carousel`](https://designsystem.porsche.com/components/carousel/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-link-tile`](https://designsystem.porsche.com/components/link-tile/), [`p-modal`](https://designsystem.porsche.com/components/modal/), [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-tag`](https://designsystem.porsche.com/components/tag/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-textarea`](https://designsystem.porsche.com/components/textarea/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+
+## No Video
+
+A personal follow-up page for a configured vehicle, linked from a mailing. It recaps the configuration, recommends further options and hands over to a personal sales advisor. It opens on a giant title the configured vehicle is pulled up into – for a lighter page, or when no footage is available.
+
+- Live: [Personalized mailing: No video](https://designsystem.porsche.com/examples/templates/personalized-mailing/no-video/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/templates/personalized-mailing/no-video.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-carousel`](https://designsystem.porsche.com/components/carousel/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-link-tile`](https://designsystem.porsche.com/components/link-tile/), [`p-modal`](https://designsystem.porsche.com/components/modal/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-tag`](https://designsystem.porsche.com/components/tag/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-textarea`](https://designsystem.porsche.com/components/textarea/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)

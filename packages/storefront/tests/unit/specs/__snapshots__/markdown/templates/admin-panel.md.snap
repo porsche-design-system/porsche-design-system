@@ -1,0 +1,14 @@
+---
+title: Admin Panel
+description: Learn how to design a user-centric admin panel for Porsche web applications.
+url: https://designsystem.porsche.com/templates/admin-panel/
+version: <version>
+---
+
+# Admin Panel
+
+The template is designed for internal tools and management interfaces that require a clear, efficient, and data-driven layout. It's built to help administrators oversee and manage content, users, or system settings with ease — whether that's monitoring key metrics, managing user accounts, or configuring application settings.
+
+- Live: [Admin panel](https://designsystem.porsche.com/examples/templates/admin-panel/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/templates/admin-panel.md)
+- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/), [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-canvas`](https://designsystem.porsche.com/components/canvas/), [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/), [`p-divider`](https://designsystem.porsche.com/components/divider/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-search`](https://designsystem.porsche.com/components/input-search/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-modal`](https://designsystem.porsche.com/components/modal/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-table`](https://designsystem.porsche.com/components/table/), [`p-tabs-bar`](https://designsystem.porsche.com/components/tabs-bar/), [`p-text`](https://designsystem.porsche.com/components/text/)

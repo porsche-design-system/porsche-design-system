@@ -32,6 +32,10 @@ const SIZE_BUDGET = 50_000;
 const LARGE_FILES: Record<string, string> = {
   'news/migration-guide/porsche-design-system.md':
     'The migration from v3 to v4 is one task, which an agent reads end to end; split, it would read only a part of it.',
+  'examples/templates/personalized-mailing/no-video.md':
+    'The markup of a template is one document, which an agent rebuilds as a whole; its script and stylesheet are 10,000 characters of it.',
+  'examples/templates/personalized-mailing/video.md':
+    'The markup of a template is one document, which an agent rebuilds as a whole; its script and stylesheet are 11,000 characters of it.',
 };
 
 /** The version changes with every release, so the snapshots hold a placeholder; a test checks the version itself. */

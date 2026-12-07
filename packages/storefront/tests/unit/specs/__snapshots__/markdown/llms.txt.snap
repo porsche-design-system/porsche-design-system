@@ -54,6 +54,12 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Forms](https://designsystem.porsche.com/patterns/forms.md): Discover code examples available for designing user-centric forms for Porsche web applications. Code: [Contact form](https://designsystem.porsche.com/examples/patterns/forms/contact.md), [Personal details form](https://designsystem.porsche.com/examples/patterns/forms/personal-details.md), [Booking form](https://designsystem.porsche.com/examples/patterns/forms/booking.md), [Search: Combobox option list](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-option-list.md), [Search: Combobox link list](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-link-list.md).
 - [Notifications](https://designsystem.porsche.com/patterns/notifications/introduction.md): Learn more about the different notification components in the Porsche Design System. Tabs: `introduction`, `decision-tree`.
 
+## Templates
+
+- [Landing Page](https://designsystem.porsche.com/templates/landing-page.md): Learn how to design a user-centric landing page for Porsche web applications. Code: [Landing page](https://designsystem.porsche.com/examples/templates/landing-page.md).
+- [Admin Panel](https://designsystem.porsche.com/templates/admin-panel.md): Learn how to design a user-centric admin panel for Porsche web applications. Code: [Admin panel](https://designsystem.porsche.com/examples/templates/admin-panel.md).
+- [Personalized Mailing](https://designsystem.porsche.com/templates/personalized-mailing.md): Learn how to design a personal follow-up page for a configured Porsche, linked from a mailing. Code: [Personalized mailing: Video](https://designsystem.porsche.com/examples/templates/personalized-mailing/video.md), [Personalized mailing: No video](https://designsystem.porsche.com/examples/templates/personalized-mailing/no-video.md).
+
 ## Must Know
 
 - [Initialization](https://designsystem.porsche.com/must-know/initialization/introduction.md): Learn how to initialize and set up the Porsche Design System in your app. Tabs: `introduction`, `vanilla-js`, `angular`, `react`, `vue`, `next-js`, `remix`.

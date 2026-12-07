@@ -280,9 +280,9 @@ export const sitemap = {
   templates: {
     name: 'Templates',
     pages: {
-      'landing-page': { name: 'Landing Page' },
-      'admin-panel': { name: 'Admin Panel' },
-      'personalized-mailing': { name: 'Personalized Mailing' },
+      'landing-page': { name: 'Landing Page', markdown: true },
+      'admin-panel': { name: 'Admin Panel', markdown: true },
+      'personalized-mailing': { name: 'Personalized Mailing', markdown: true },
     },
   },
   tokens: {

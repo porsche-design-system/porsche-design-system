@@ -1,0 +1,484 @@
+---
+title: Admin panel
+description: The template is designed for internal tools and management interfaces that require a clear, efficient, and data-driven layout. It's built to help administrators oversee and manage content, users, or system settings with ease — whether that's monitoring key metrics, managing user accounts, or configuring application settings.
+url: https://designsystem.porsche.com/examples/templates/admin-panel/index.html
+version: <version>
+---
+
+# Admin panel
+
+- Live: [Admin panel](https://designsystem.porsche.com/examples/templates/admin-panel/index.html)
+- Shown on: [Admin Panel](https://designsystem.porsche.com/templates/admin-panel.md)
+- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/), [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-canvas`](https://designsystem.porsche.com/components/canvas/), [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/), [`p-divider`](https://designsystem.porsche.com/components/divider/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-search`](https://designsystem.porsche.com/components/input-search/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-modal`](https://designsystem.porsche.com/components/modal/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-table`](https://designsystem.porsche.com/components/table/), [`p-tabs-bar`](https://designsystem.porsche.com/components/tabs-bar/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Color schemes: light only
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+```html
+<!doctype html>
+<!--
+  Example of the Porsche Design System, written with web platform technologies – HTML, CSS and JavaScript – but
+  relying on Tailwind CSS, which requires a bundler such as Vite. It is built on the web components and the Tailwind
+  CSS theme of @porsche-design-system/components-js <version>. With another version, check the changelog for
+  changes to the components and the theme.
+
+  To use it in a JavaScript framework, e.g. Next.js, Vue or Angular, adapt it to that framework:
+  - Import the components and the Tailwind CSS theme from the package of your framework instead:
+    @porsche-design-system/components-angular, @porsche-design-system/components-react or
+    @porsche-design-system/components-vue, each with its /tailwindcss entry.
+  - Load the components through the provider or the module of that package instead of the loader script. The other
+    partials vite.config.ts injects are available from its /partials entry.
+  - Pass the attributes as properties: hide-label="true" becomes hideLabel, and a JSON string becomes an object.
+  - Move the behaviour of the page script into the state and the event handlers of your components.
+  - Adapt the :not(:defined) rule of the stylesheet as described there.
+-->
+<html lang="en" class="scheme-light-dark bg-surface">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin panel | Dummy Templates</title>
+    <meta
+      name="description"
+      content="The template is designed for internal tools and management interfaces that require a clear, efficient, and data-driven layout. It's built to help administrators oversee and manage content, users, or system settings with ease — whether that's monitoring key metrics, managing user accounts, or configuring application settings."
+    />
+  </head>
+  <body>
+    <p-canvas id="admin-canvas">
+      <a href="#" slot="title">Admin Panel</a>
+      <p-button
+        id="search-button"
+        slot="header-end"
+        icon="search"
+        variant="secondary"
+        compact="true"
+        hide-label="true"
+        aria="{ 'aria-haspopup': 'dialog' }"
+      >
+        Open search
+      </p-button>
+      <p-button
+        id="settings-button"
+        slot="header-end"
+        icon="user"
+        variant="secondary"
+        compact="true"
+        hide-label="true"
+        aria="{ 'aria-expanded': false }"
+      >
+        Open settings sidebar
+      </p-button>
+      <div class="@container grid grid-cols-12 gap-x-fluid-md">
+        <div class="col-span-full flex gap-static-md items-center">
+          <p-heading size="xl" tag="h1">Porsche Models</p-heading>
+          <p-button type="button" icon="plus" compact="true">Add model</p-button>
+        </div>
+        <p-tabs-bar id="model-tabs" class="col-span-full mt-fluid-lg" background="surface" active-tab-index="0">
+          <button type="button">Overview</button>
+          <button type="button">Drafts</button>
+        </p-tabs-bar>
+        <p-popover>
+          <p-button
+            class="col-span-full mt-fluid-md justify-self-start"
+            slot="button"
+            variant="secondary"
+            type="button"
+            compact="true"
+            icon="filter"
+          >
+            Filter
+          </p-button>
+          <form class="space-y-fluid-sm" aria-label="Filter models">
+            <p-checkbox label="New Car" name="new-car"></p-checkbox>
+            <p-checkbox label="Used Car" name="used-car"></p-checkbox>
+            <p-checkbox label="Reserved" name="reserved"></p-checkbox>
+            <p-checkbox label="Delivered" name="delivered"></p-checkbox>
+            <p-checkbox label="Archived" name="archived"></p-checkbox>
+          </form>
+        </p-popover>
+        <p-table
+          class="[--p-table-scroll-indicator-top:64px] [--p-table-scroll-indicator-bottom:var(--spacing-static-md)] col-span-full mt-fluid-sm"
+          caption="Porsche Models"
+          sticky
+        >
+          <p-table-head>
+            <p-table-head-row>
+              <p-table-head-cell>Model</p-table-head-cell>
+              <p-table-head-cell>Interest</p-table-head-cell>
+              <p-table-head-cell>VIN</p-table-head-cell>
+              <p-table-head-cell>Purchase Intention</p-table-head-cell>
+              <p-table-head-cell>Status</p-table-head-cell>
+              <p-table-head-cell>Comment</p-table-head-cell>
+              <p-table-head-cell>Lead ID</p-table-head-cell>
+              <p-table-head-cell>Action</p-table-head-cell>
+            </p-table-head-row>
+          </p-table-head>
+          <p-table-body>
+            <p-table-row>
+              <p-table-cell>
+                <img src="https://designsystem.porsche.com/examples/media/718.webp" width="80" height="45" alt="Porsche 718 Cayman" />
+              </p-table-cell>
+              <p-table-cell>New Car</p-table-cell>
+              <p-table-cell>
+                <p-link-pure underline icon="none"><a href="#">5GAKVCKD8EJ335750</a></p-link-pure>
+              </p-table-cell>
+              <p-table-cell>08/2021</p-table-cell>
+              <p-table-cell>Won</p-table-cell>
+              <p-table-cell class="min-w-[10rem]" multiline>-</p-table-cell>
+              <p-table-cell>
+                0000824402
+                <p-popover><p-text>Some additional content</p-text></p-popover>
+              </p-table-cell>
+              <p-table-cell class="flex gap-static-md">
+                <p-button-pure type="button" icon="edit" hide-label="true">Edit 718 Cayman</p-button-pure>
+                <p-button-pure type="button" icon="delete" hide-label="true">Delete 718 Cayman</p-button-pure>
+              </p-table-cell>
+            </p-table-row>
+            <p-table-row>
+              <p-table-cell>
+                <img src="https://designsystem.porsche.com/examples/media/911.webp" width="80" height="45" alt="Porsche 911 Carrera" />
+              </p-table-cell>
+              <p-table-cell>Used Car</p-table-cell>
+              <p-table-cell>
+                <p-link-pure underline icon="none"><a href="#">WP0ZZZ99ZTS392124</a></p-link-pure>
+              </p-table-cell>
+              <p-table-cell>09/2021</p-table-cell>
+              <p-table-cell>Won</p-table-cell>
+              <p-table-cell class="min-w-[10rem]" multiline>-</p-table-cell>
+              <p-table-cell>
+                0000824408
+                <p-popover><p-text>Some additional content</p-text></p-popover>
+              </p-table-cell>
+              <p-table-cell class="flex gap-static-md">
+                <p-button-pure type="button" icon="edit" hide-label="true">Edit 911 Carrera</p-button-pure>
+                <p-button-pure type="button" icon="delete" hide-label="true">Delete 911 Carrera</p-button-pure>
+              </p-table-cell>
+            </p-table-row>
+          </p-table-body>
+        </p-table>
+        <div class="col-span-full mt-fluid-lg grid grid-cols-subgrid gap-y-fluid-lg">
+          <div class="col-span-full @2xl:col-span-4 grid gap-fluid-sm">
+            <p-heading size="md" tag="h2">Your Favorites</p-heading>
+            <ul class="grid gap-fluid-xs">
+              <li>
+                <p-link-pure><a href="#">New Relic</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">Bise</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">AWS</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">GRBX Integration Manager</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">Cloud Documentation</a></p-link-pure>
+              </li>
+            </ul>
+          </div>
+          <div class="col-span-full @2xl:col-span-4 grid gap-fluid-sm">
+            <p-heading size="md" tag="h2">Most Suggested</p-heading>
+            <ul class="grid gap-fluid-xs">
+              <li>
+                <p-link-pure><a href="#">Grafana</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">New Relic</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">BISE Scanners</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">Integration Manager</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">Prisma Cloud</a></p-link-pure>
+              </li>
+            </ul>
+          </div>
+          <div class="col-span-full @2xl:col-span-4 grid gap-fluid-sm">
+            <p-heading size="md" tag="h2">Quick Links</p-heading>
+            <ul class="grid gap-fluid-xs">
+              <li>
+                <p-link-pure><a href="#">Tools &amp; Services</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">Quick Guide</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">Integration Manager</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">Confluence</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure><a href="#">News</a></p-link-pure>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div slot="sidebar-start">
+        <nav id="sidebar-nav" class="flex flex-col gap-static-sm" aria-label="Main">
+          <p-heading class="mt-static-md first:mt-0" tag="h2" size="2xs" color="contrast-medium">Fleet</p-heading>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Models</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">911</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Taycan</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Macan</a></p-link-pure>
+          </p-accordion>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Configurations</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Exterior</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Interior</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Wheels</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Packages</a></p-link-pure>
+          </p-accordion>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Inventory</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">In stock</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">In transit</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Reserved</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Delivered</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Returned</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Archived</a></p-link-pure>
+          </p-accordion>
+          <p-heading class="mt-static-md first:mt-0" tag="h2" size="2xs" color="contrast-medium">Sales</p-heading>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Leads</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">New</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Qualified</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Won</a></p-link-pure>
+          </p-accordion>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Contracts</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Drafts</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Signed</a></p-link-pure>
+          </p-accordion>
+          <p-heading class="mt-static-md first:mt-0" tag="h2" size="2xs" color="contrast-medium">
+            Administration
+          </p-heading>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Users</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">People</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Roles</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Invitations</a></p-link-pure>
+          </p-accordion>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Dealers</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Locations</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Opening hours</a></p-link-pure>
+          </p-accordion>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Integrations</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Webhooks</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">API keys</a></p-link-pure>
+          </p-accordion>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Billing</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Invoices</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Payment methods</a></p-link-pure>
+          </p-accordion>
+          <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
+            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Audit log</p-heading>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Sign-ins</a></p-link-pure>
+            <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Changes</a></p-link-pure>
+          </p-accordion>
+        </nav>
+        <p-divider class="my-fluid-lg"></p-divider>
+        <footer class="grid gap-static-xs justify-items-start">
+          <p-text size="2xs" color="contrast-medium">
+            © 2026 Dr. Ing. h.c. F. Porsche AG.
+            <ul class="flex flex-col gap-fluid-xs mt-fluid-xs">
+              <li>
+                <p-link-pure icon="none" size="inherit" color="inherit" underline>
+                  <a href="#">Privacy Policy</a>
+                </p-link-pure>
+              </li>
+              <li>
+                <p-link-pure icon="none" size="inherit" color="inherit" underline>
+                  <a href="#">Legal Notice</a>
+                </p-link-pure>
+              </li>
+              <li>
+                <p-link-pure icon="none" size="inherit" color="inherit" underline><a href="#">License</a></p-link-pure>
+              </li>
+              <li>
+                <p-link-pure icon="none" size="inherit" color="inherit" underline>
+                  <a href="#">Accessibility Statement</a>
+                </p-link-pure>
+              </li>
+            </ul>
+          </p-text>
+        </footer>
+      </div>
+      <div slot="sidebar-end">
+        <div class="flex gap-fluid-sm items-center">
+          <span
+            class="w-16 h-16 aspect-square rounded-full bg-surface text-contrast-medium text-lg grid place-content-center"
+            aria-hidden="true"
+          >
+            FP
+          </span>
+          <p-text>
+            Ferdinand Porsche
+            <br />
+            <span class="text-contrast-medium">Admin</span>
+          </p-text>
+        </div>
+        <p-divider class="my-fluid-md"></p-divider>
+        <p-link-pure class="my-static-xs w-full" icon="user"><a href="#">Account</a></p-link-pure>
+        <p-link-pure class="my-static-xs w-full" icon="configurate"><a href="#">Settings</a></p-link-pure>
+        <p-link-pure class="my-static-xs w-full" icon="chart"><a href="#">Analytics</a></p-link-pure>
+        <p-link-pure class="my-static-xs w-full" icon="information"><a href="#">Help</a></p-link-pure>
+        <p-divider class="my-fluid-md"></p-divider>
+        <p-select id="scheme-select" name="color-scheme" value="scheme-light-dark" label="Color Scheme" compact>
+          <p-select-option value="scheme-light">Light</p-select-option>
+          <p-select-option value="scheme-dark">Dark</p-select-option>
+          <p-select-option value="scheme-light-dark">Light Dark</p-select-option>
+        </p-select>
+        <p-divider class="my-fluid-md"></p-divider>
+        <p-button class="w-full" type="button" icon="none">Logout</p-button>
+      </div>
+    </p-canvas>
+    <p-modal id="search-dialog" class="[--p-modal-width:min(50rem,80vw)]" aria="{ 'aria-label': 'Search' }">
+      <p-heading size="md" tag="h2">What are you looking for?</p-heading>
+      <p-input-search
+        class="mt-fluid-md"
+        name="query"
+        label="Search"
+        indicator
+        clear
+        placeholder="Search"
+        hide-label="true"
+      ></p-input-search>
+    </p-modal>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+## style.css
+
+```css
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+/* Hide custom elements (e.g. `p-button`) until they are defined to prevent a flash of unstyled content. The bare
+ * selector works here because these pages are vanilla JS; other setups need a variant. The React SSR wrappers of
+ * Next.js and React Router mark their server rendered elements with a `data-ssr` attribute, which has to be excluded
+ * (`:not(:defined,[data-ssr])`), and Angular has to list the PDS tags explicitly (`:is(p-button, …):not(:defined)`)
+ * because its own elements like `app-root` never get defined and would stay invisible. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Motion of the personalized mailing template. Kept here as an exception until the examples get a home for page level
+ * keyframes – the page uses them through the generated animate utilities. */
+@theme {
+  --animate-fade-in-up: fade-in-up var(--transition-duration-lg) var(--ease-out) both;
+  --animate-sound-wave: sound-wave 0.85s var(--ease-in-out) infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      scale: 1 0.5;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+}
+```
+
+## main.js
+
+```js
+import './style.css';
+
+// DO NOT USE IN PRODUCTION!
+// EXAMPLE CODE FOR DEMONSTRATION PURPOSE ONLY.
+
+// Behaviour of the admin panel: the two sidebars of the canvas, the categories of its navigation, the tabs above
+// the list, the search dialog and the color scheme switch.
+//
+// Every one of them is used in *controlled* mode: the components report what the user asked for and this page
+// writes the new state back. That is what lets the sidebar affordance mirror its sidebar onto "aria-expanded" and
+// the search dialog be opened from a button that is not part of it. None of these events bubbles, so each element
+// is wired up itself rather than through a listener on a container.
+
+const canvas = document.getElementById('admin-canvas');
+const searchButton = document.getElementById('search-button');
+const searchDialog = document.getElementById('search-dialog');
+const settingsButton = document.getElementById('settings-button');
+const sidebarNav = document.getElementById('sidebar-nav');
+const modelTabs = document.getElementById('model-tabs');
+const schemeSelect = document.getElementById('scheme-select');
+
+// Keeps the affordance and the sidebar it opens in sync. "hide-label" only hides the label visually, so the
+// button keeps its accessible name and only the state has to be announced.
+const setSettingsOpen = (isOpen) => {
+  canvas.sidebarEndOpen = isOpen;
+  settingsButton.aria = { 'aria-expanded': isOpen };
+};
+
+canvas.addEventListener('sidebarStartUpdate', (e) => {
+  canvas.sidebarStartOpen = e.detail.open;
+});
+canvas.addEventListener('sidebarEndDismiss', () => setSettingsOpen(false));
+settingsButton.addEventListener('click', () => setSettingsOpen(!canvas.sidebarEndOpen));
+
+// The navigation starts out beside the content where there is room for it, and collapsed below that, where the
+// canvas turns it into a flyout on top of the page.
+canvas.sidebarStartOpen = window.matchMedia('(min-width: 760px)').matches;
+
+for (const accordion of sidebarNav.querySelectorAll('p-accordion')) {
+  accordion.addEventListener('update', (e) => {
+    accordion.open = e.detail.open;
+  });
+}
+
+modelTabs.addEventListener('update', (e) => {
+  modelTabs.activeTabIndex = e.detail.activeTabIndex;
+});
+
+searchButton.addEventListener('click', () => {
+  searchDialog.open = true;
+});
+
+// Escape, a click outside or the close button request a close in controlled mode – the component restores focus
+// to the element the dialog was opened from itself, so only the state has to be written back.
+searchDialog.addEventListener('dismiss', () => {
+  searchDialog.open = false;
+});
+
+// The color scheme is a class on the document element, so it reaches the sidebars as well – they are rendered on
+// top of the page and would not be covered by a scheme set further down. The three class names appear nowhere in
+// the markup, which is why they are listed here: Tailwind scans this page too and therefore emits all three.
+const schemes = ['scheme-light', 'scheme-dark', 'scheme-light-dark'];
+
+schemeSelect.addEventListener('change', (e) => {
+  document.documentElement.classList.remove(...schemes);
+  document.documentElement.classList.add(e.detail.value);
+});
+```
