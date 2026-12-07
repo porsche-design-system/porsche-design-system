@@ -77,7 +77,7 @@ The `color-scheme` utility classes do more than just update PDS components—the
 - **[Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md)**: Custom PDS color utilities (e.g., `text-primary`) automatically resolve to the correct light or dark values.
 - **[SCSS](https://designsystem.porsche.com/scss/introduction.md)**: The PDS mixins and variables hook into the theme context, ensuring your custom stylesheets remain brand-compliant.
 - **[Emotion](https://designsystem.porsche.com/emotion/introduction.md)**: Design tokens consumed via Emotion are reactive to the `color-scheme` defined on the parent container.
-- **[Vanilla Extract](https://designsystem.porsche.com/vanilla-extract/introduction/)**: Design tokens consumed via Vanilla Extract are reactive to the `color-scheme` defined on the parent container.
+- **[Vanilla Extract](https://designsystem.porsche.com/vanilla-extract/introduction.md)**: Design tokens consumed via Vanilla Extract are reactive to the `color-scheme` defined on the parent container.
 
 **Key Takeaway:** By using these utility classes, you ensure that your custom UI and PDS components always share the same color palette and contrast ratios, regardless of the styling technology used.
 

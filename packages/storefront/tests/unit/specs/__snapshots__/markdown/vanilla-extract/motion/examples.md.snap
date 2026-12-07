@@ -1,0 +1,34 @@
+---
+title: 'Motion: Examples'
+description: Learn about the Vanilla Extract motion styles of our design language and how to use them.
+url: https://designsystem.porsche.com/vanilla-extract/motion/examples/
+version: <version>
+---
+
+# Motion
+
+**Table of Contents**
+
+- [Duration](#duration)
+- [Ease](#ease)
+
+The Porsche Design System provides multiple JS variables for motion styles to be used in Vanilla Extract.
+
+Styles import: `import { durationSm, easeInOut, … } from '@porsche-design-system/components-{js|angular|react|vue}/vanilla-extract';`
+
+## Duration
+
+The preview applies these styles, element by element:
+
+- `transitionDuration: durationSm`
+- `transitionDuration: durationMd`
+- `transitionDuration: durationLg`
+- `transitionDuration: durationXl`
+
+## Ease
+
+The preview applies these styles, element by element:
+
+- `transitionTimingFunction: easeInOut`
+- `transitionTimingFunction: easeIn`
+- `transitionTimingFunction: easeOut`

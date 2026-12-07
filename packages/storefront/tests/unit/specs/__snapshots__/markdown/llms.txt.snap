@@ -129,6 +129,22 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Spacing](https://designsystem.porsche.com/emotion/spacing/examples.md): Learn about the Emotion spacing styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
 - [Typography](https://designsystem.porsche.com/emotion/typography/examples.md): Learn about the Emotion typography styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
 
+## Vanilla Extract
+
+- [Introduction](https://designsystem.porsche.com/vanilla-extract/introduction.md): Learn about the foundational Vanilla Extract styles of our design language and how to use it.
+- [Blur](https://designsystem.porsche.com/vanilla-extract/blur/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Border](https://designsystem.porsche.com/vanilla-extract/border/examples.md): Learn about the Vanilla Extract border styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Color](https://designsystem.porsche.com/vanilla-extract/color/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/vanilla-extract/focus/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Gradient](https://designsystem.porsche.com/vanilla-extract/gradient/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Grid](https://designsystem.porsche.com/vanilla-extract/grid/examples.md): Learn about the Vanilla Extract grid styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Media Query](https://designsystem.porsche.com/vanilla-extract/media-query/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/vanilla-extract/motion/examples.md): Learn about the Vanilla Extract motion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/vanilla-extract/shadow/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/vanilla-extract/skeleton/examples.md): Learn about the Vanilla Extract skeleton style of our design language and how to use it. Tabs: `examples`, `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/vanilla-extract/spacing/examples.md): Learn about the Vanilla Extract spacing styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/vanilla-extract/typography/examples.md): Learn about the Vanilla Extract typography styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+
 ## Must Know
 
 - [Initialization](https://designsystem.porsche.com/must-know/initialization/introduction.md): Learn how to initialize and set up the Porsche Design System in your app. Tabs: `introduction`, `vanilla-js`, `angular`, `react`, `vue`, `next-js`, `remix`.

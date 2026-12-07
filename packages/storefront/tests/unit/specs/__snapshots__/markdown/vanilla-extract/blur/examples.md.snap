@@ -1,0 +1,16 @@
+---
+title: 'Blur: Examples'
+description: Learn about the Vanilla Extract styles of our design language and how to use them.
+url: https://designsystem.porsche.com/vanilla-extract/blur/examples/
+version: <version>
+---
+
+# Blur
+
+The Porsche Design System provides a JS Variable for blur style to be used with Vanilla Extract.
+
+Styles import: `import { blurFrosted } from '@porsche-design-system/components-{js|angular|react|vue}/vanilla-extract';`
+
+The preview applies these styles, element by element:
+
+- `backdropFilter: blurFrosted, backgroundColor: colorFrosted`
