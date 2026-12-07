@@ -1,0 +1,16 @@
+---
+title: 'Shadow: API'
+description: Detailed API reference for the Shadow style.
+url: https://designsystem.porsche.com/emotion/shadow/api/
+version: <version>
+---
+
+# Shadow
+
+## JS
+
+| JS         | Description                  | Value                          |
+| ---------- | ---------------------------- | ------------------------------ |
+| `shadowSm` | Holds a **small** `shadow`.  | `0px 3px 8px rgba(0,0,0,.16)`  |
+| `shadowMd` | Holds a **medium** `shadow`. | `0px 4px 16px rgba(0,0,0,.16)` |
+| `shadowLg` | Holds a **large** `shadow`.  | `0px 8px 40px rgba(0,0,0,.16)` |

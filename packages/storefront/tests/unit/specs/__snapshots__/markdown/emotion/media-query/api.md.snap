@@ -1,0 +1,35 @@
+---
+title: 'Media Query: API'
+description: Detailed API reference for the Media Query style.
+url: https://designsystem.porsche.com/emotion/media-query/api/
+version: <version>
+---
+
+# Media Query
+
+**Table of Contents**
+
+- [JS Functions](#js-functions)
+- [JS](#js)
+
+## JS Functions
+
+| JS Function           | Description                                                       |
+| --------------------- | ----------------------------------------------------------------- |
+| `getMediaQueryMax`    | Applies a **max** media query with the specified breakpoint.      |
+| `getMediaQueryMin`    | Applies a **min** media query with the specified breakpoint.      |
+| `getMediaQueryMinMax` | Applies a **min-max** media query with the specified breakpoints. |
+
+## JS
+
+| JS               | Description                              | Value                                                                |
+| ---------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| `breakpointXS`   | Holds the `xs` breakpoint value.         | `480`                                                                |
+| `breakpointS`    | Holds the `sm` breakpoint value.         | `760`                                                                |
+| `breakpointM`    | Holds the `md` breakpoint value.         | `1000`                                                               |
+| `breakpointL`    | Holds the `lg` breakpoint value.         | `1300`                                                               |
+| `breakpointXL`   | Holds the `xl` breakpoint value.         | `1760`                                                               |
+| `breakpointXXL`  | Holds the `2xl` breakpoint value.        | `1920`                                                               |
+| `breakpoint`     | Object containing all breakpoint values. | `{"base":0,"xs":480,"s":760,"m":1000,"l":1300,"xl":1760,"xxl":1920}` |
+| `breakpoints`    | Array containing all breakpoint keys.    | `["base","xs","s","m","l","xl","xxl"]`                               |
+| `breakpointBase` | Holds the `base` breakpoint value.       | `0`                                                                  |

@@ -1,0 +1,30 @@
+---
+title: 'Border: Examples'
+description: Learn about the Emotion border styles of our design language and how to use them.
+url: https://designsystem.porsche.com/emotion/border/examples/
+version: <version>
+---
+
+# Border
+
+**Table of Contents**
+
+- [Border Radius](#border-radius)
+
+The Porsche Design System provides multiple JS Variables for border styles to be used in Emotion.
+
+Styles import: `import { radiusLg, radiusSm, … } from '@porsche-design-system/components-{js|angular|react|vue}/emotion';`
+
+## Border Radius
+
+The preview applies these styles, element by element:
+
+- `borderRadius: radiusXs`
+- `borderRadius: radiusSm`
+- `borderRadius: radiusMd`
+- `borderRadius: radiusLg`
+- `borderRadius: radiusXl`
+- `borderRadius: radius2Xl`
+- `borderRadius: radius3Xl`
+- `borderRadius: radius4Xl`
+- `borderRadius: radiusFull`
