@@ -1,7 +1,7 @@
 import { type Page } from '@playwright/test';
 import { getComponentMeta } from '@porsche-design-system/component-meta';
 import { TAG_NAMES, type TagName } from '@porsche-design-system/shared';
-import { schemes, viewportWidthM, viewportWidths } from '@porsche-design-system/testing';
+import { schemes, screenshotName, viewportWidthM, viewportWidths } from '@porsche-design-system/testing';
 import { expect, harnessPageConsole, test } from '@porsche-design-system/testing/playwright';
 import * as globby from 'fast-glob';
 import * as path from 'path';
@@ -93,7 +93,9 @@ for (const component of components) {
         await setupScenario(page, `/${component}?scheme=${scheme}`, viewportWidthM);
         await revertAutoFocus(page, component);
         await fillEmptyDateInputs(page, browserName);
-        await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-${scheme}.png`);
+        await expect(page.locator('#app')).toHaveScreenshot(
+          screenshotName({ subject: component, viewport: viewportWidthM, scheme })
+        );
       });
     }
   });
@@ -110,7 +112,9 @@ for (const component of components) {
       test(`viewport ${viewportWidth}`, async ({ page }) => {
         await setupScenario(page, `/${component}`, viewportWidth);
         await revertAutoFocus(page, component);
-        await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidth}.png`);
+        await expect(page.locator('#app')).toHaveScreenshot(
+          screenshotName({ subject: component, viewport: viewportWidth })
+        );
       });
     }
 
@@ -120,7 +124,9 @@ for (const component of components) {
           prefersColorScheme: scheme,
         });
         await revertAutoFocus(page, component);
-        await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-${scheme}.png`); // screenshot is aliased since result has to be equal
+        await expect(page.locator('#app')).toHaveScreenshot(
+          screenshotName({ subject: component, viewport: viewportWidthM, scheme })
+        ); // screenshot is aliased since result has to be equal
       });
 
       test(`hcm ${scheme}`, async ({ page }) => {
@@ -131,7 +137,9 @@ for (const component of components) {
           prefersColorScheme: scheme,
         });
         await revertAutoFocus(page, component);
-        await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-hcm-${scheme}.png`);
+        await expect(page.locator('#app')).toHaveScreenshot(
+          screenshotName({ subject: component, viewport: viewportWidthM, mode: 'hcm', scheme })
+        );
       });
 
       if (
@@ -170,7 +178,9 @@ for (const component of components) {
             prefersColorScheme: scheme,
           });
           await revertAutoFocus(page, component);
-          await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-hcm-hover-${scheme}.png`);
+          await expect(page.locator('#app')).toHaveScreenshot(
+            screenshotName({ subject: component, viewport: viewportWidthM, mode: 'hcm', state: 'hover', scheme })
+          );
         });
       }
     }
@@ -180,13 +190,17 @@ for (const component of components) {
         scalePageFontSize: true,
       });
       await revertAutoFocus(page, component);
-      await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-fs200.png`);
+      await expect(page.locator('#app')).toHaveScreenshot(
+        screenshotName({ subject: component, viewport: viewportWidthM, fontScale: 'fs200' })
+      );
     });
 
     test(`rtl (right-to-left)`, async ({ page }) => {
       await setupScenario(page, `/${component}?dir=rtl`, viewportWidthM);
       await revertAutoFocus(page, component);
-      await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-rtl.png`);
+      await expect(page.locator('#app')).toHaveScreenshot(
+        screenshotName({ subject: component, viewport: viewportWidthM, direction: 'rtl' })
+      );
     });
 
     // TODO: somehow the components run into a timeout here, needs investigation
@@ -199,7 +213,9 @@ for (const component of components) {
         forcePseudoState: 'focus',
       });
       await revertAutoFocus(page, component);
-      await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-focus.png`);
+      await expect(page.locator('#app')).toHaveScreenshot(
+        screenshotName({ subject: component, viewport: viewportWidthM, state: 'focus' })
+      );
     });
 
     (skipPseudoStateTest ? test.fixme : test)(`hover state`, async ({ page }) => {
@@ -207,7 +223,9 @@ for (const component of components) {
         forcePseudoState: 'hover',
       });
       await revertAutoFocus(page, component);
-      await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-hover.png`);
+      await expect(page.locator('#app')).toHaveScreenshot(
+        screenshotName({ subject: component, viewport: viewportWidthM, state: 'hover' })
+      );
     });
   });
 }
