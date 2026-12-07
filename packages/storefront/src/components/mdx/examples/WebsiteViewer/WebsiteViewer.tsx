@@ -8,7 +8,10 @@ import {
   type TabsBarUpdateEventDetail,
 } from '@porsche-design-system/components-react/ssr';
 import type { WebsiteViewer as WebsiteViewerContract } from '@porsche-design-system/docs-components/examples/WebsiteViewer';
-import { getDemoApplicationUrls } from '@porsche-design-system/docs-components/examples/WebsiteViewer/data';
+import {
+  EXAMPLE_CODE_FILES,
+  getDemoApplicationUrls,
+} from '@porsche-design-system/docs-components/examples/WebsiteViewer/data';
 // Types only: the package exports every example, and a client component is handed the one it shows.
 import type { PageExample } from '@porsche-design-system/examples';
 import { COLOR_SCHEMES } from '@porsche-design-system/shared';
@@ -49,12 +52,8 @@ type WebsiteViewerProps = ExampleProps | ExternalProps;
 
 const MIN_WIDTH = 320;
 
-/** The files of an example's project the code view shows, in the order of its tabs. */
-const codeFiles: { file: string; name: string; language: CodeLanguage }[] = [
-  { file: 'index.html', name: 'HTML', language: 'html' },
-  { file: 'style.css', name: 'CSS', language: 'css' },
-  { file: 'main.js', name: 'JS', language: 'js' },
-];
+/** The files of an example's project the code view shows, in the order of its tabs; its Markdown holds the same. */
+const codeFiles: readonly { file: string; name: string; language: CodeLanguage }[] = EXAMPLE_CODE_FILES;
 
 /** Opens an example in StackBlitz, with its media pointing at this deployment and in the scheme of the storefront. */
 const OpenExampleInStackblitz = ({ example, mediaPath }: Pick<ExampleProps, 'example' | 'mediaPath'>) => {

@@ -1,5 +1,6 @@
 import type { ListItem } from 'mdast';
 import { defineMarkdownComponent } from '../../../renderer/define';
+import { pageExampleLinks } from '../pageExample';
 import type { DocsPageExample } from '../types';
 import { getDemoApplicationUrls } from './data';
 
@@ -38,18 +39,18 @@ const item = (label: string, text: string, url: string): ListItem => ({
 /**
  * A website, live and with its source: a pattern or template, or a demo app of the examples repository.
  *
- * In Markdown, a demo app is a list of two links, to the running app and to its source, both of the major version the
- * pages describe. Patterns and templates have no Markdown implementation yet.
+ * In Markdown, a list of links. A demo app: the running app and its source, both of the major version the pages
+ * describe. A pattern or template: its built page, its code, a document the page brings along, and the components it
+ * is built from.
  *
  * @example
  * - Live: [React: Demo application](https://porsche-design-system.github.io/examples/v4/react)
  * - Source code: [frameworks/react](https://github.com/porsche-design-system/examples/tree/v4/frameworks/react)
  */
-export const WebsiteViewer = defineMarkdownComponent<WebsiteViewerProps>('WebsiteViewer', (props, { version }) => {
+export const WebsiteViewer = defineMarkdownComponent<WebsiteViewerProps>('WebsiteViewer', (props, context) => {
+  const { version } = context;
   if ('example' in props) {
-    throw new Error(
-      `WebsiteViewer has no Markdown implementation for patterns and templates yet ("${props.example.id}").`
-    );
+    return [pageExampleLinks(props.example, context)];
   }
   const majorVersion = Number.parseInt(version ?? '', 10);
   if (Number.isNaN(majorVersion)) {

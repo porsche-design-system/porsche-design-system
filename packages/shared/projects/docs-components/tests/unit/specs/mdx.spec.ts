@@ -46,6 +46,28 @@ describe('MDX to Markdown', () => {
     expect(files).toEqual({ 'specific.md': '# Specific\n\n> Only for React.\n' });
   });
 
+  it('writes the document a page brings along once, with the link to it resolved by the output', async () => {
+    const { kind, files, documents } = await renderFixture('documents');
+
+    expect(kind).toBe('independent');
+    expect(files['documents.md']).toBe(
+      [
+        '# Documents',
+        '',
+        '## Overlay',
+        '',
+        'A header that overlays the hero.',
+        '',
+        '- Live: [Header: Overlay](/v4/examples/patterns/header/overlay/index.html)',
+        '- Source code: [index.html, style.css, main.js](/v4/example-code/patterns/header/overlay.md)',
+        '- Components: [`p-button`](/v4/components/button/)',
+        '',
+      ].join('\n')
+    );
+    expect(Object.keys(documents)).toEqual(['example-code/patterns/header/overlay.md']);
+    expect(documents['example-code/patterns/header/overlay.md']).toMatchSnapshot();
+  });
+
   it('fails for a framework that does not exist', async () => {
     await expect(renderFixture('invalid-framework')).rejects.toThrow(
       '`framework` must be one of vanilla-js, angular, react, vue'

@@ -14,3 +14,38 @@ exports[`MDX to Markdown > runs imports, expressions, components and composed MD
 This paragraph comes from a second MDX file.
 "
 `;
+
+exports[`MDX to Markdown > writes the document a page brings along once, with the link to it resolved by the output 1`] = `
+"# Header: Overlay
+
+- Live: [Header: Overlay](/v4/examples/patterns/header/overlay/index.html)
+- Shown on: [documents](/v4/documents.md)
+- Components: [\`p-button\`](/v4/components/button/)
+- Color schemes: light only
+- Setup: [Vanilla JS](/v4/developing/vanilla-js/getting-started/) and [Tailwind CSS](/v4/tailwindcss/introduction/#setup), with a bundler such as Vite
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+\`\`\`html
+<img src="/examples/media/911.webp" alt="" />
+\`\`\`
+
+## style.css
+
+\`\`\`css
+@import "tailwindcss";
+\`\`\`
+
+## main.js
+
+\`\`\`js
+import './style.css';
+\`\`\`
+"
+`;

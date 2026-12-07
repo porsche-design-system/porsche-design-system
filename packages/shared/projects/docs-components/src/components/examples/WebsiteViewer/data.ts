@@ -10,3 +10,13 @@ export const getDemoApplicationUrls = (
   view: `${GITHUB_PAGES_BASE}/v${majorVersion}/${viewPath}`,
   source: `${GITHUB_TREE_BASE}/v${majorVersion}/${sourceCodePath}`,
 });
+
+/**
+ * The files of a pattern's or template's project that are shown as its code, in this order. `package.json` and
+ * `vite.config.ts`, the setup every project shares, are left to StackBlitz.
+ */
+export const EXAMPLE_CODE_FILES = [
+  { file: 'index.html', name: 'HTML', language: 'html' },
+  { file: 'style.css', name: 'CSS', language: 'css' },
+  { file: 'main.js', name: 'JS', language: 'js' },
+] as const;
