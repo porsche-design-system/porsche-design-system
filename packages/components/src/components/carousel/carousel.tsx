@@ -107,8 +107,8 @@ const propTypes: PropTypes<typeof Carousel> = {
 };
 
 /**
- * @slot {"name": "heading", "description": "Renders a heading above the carousel." }
- * @slot {"name": "description", "description": "Renders descriptive content below the heading." }
+ * @slot {"name": "heading", "description": "Renders a heading above the carousel.", "isDeprecated": true }
+ * @slot {"name": "description", "description": "Renders descriptive content below the heading.", "isDeprecated": true }
  * @slot {"name": "controls", "description": "Renders custom controls such as navigation buttons or indicators." }
  * @slot {"name": "", "description": "Default slot for the carousel slides." }
  *
@@ -121,13 +121,19 @@ const propTypes: PropTypes<typeof Carousel> = {
 export class Carousel {
   @Element() public host!: HTMLElement;
 
-  /** Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set. */
+  /**
+   * @deprecated Will be removed in the next major release. Render the heading above the carousel instead and label the carousel with the `aria` prop.
+   * Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set. */
   @Prop() public heading?: string;
 
-  /** Sets the font size of the carousel heading. */
+  /**
+   * @deprecated Will be removed in the next major release, along with the `heading` prop and the `heading` slot.
+   * Sets the font size of the carousel heading. */
   @Prop() public headingSize?: CarouselHeadingSize = 'x-large';
 
-  /** Sets the description text displayed below the heading for additional context. */
+  /**
+   * @deprecated Will be removed in the next major release. Render the description above the carousel instead.
+   * Sets the description text displayed below the heading for additional context. */
   @Prop() public description?: string;
 
   /** Controls the horizontal alignment of the heading and description. */

@@ -5,7 +5,7 @@ import type { Story } from '@porsche-design-system/story-generator';
 export const carouselStoryIntl: Story<'p-carousel'> = {
   state: {
     properties: {
-      heading: 'Some heading',
+      aria: { 'aria-label': 'Some carousel' },
       intl: {
         slideLabel: 'Slide %s von %s',
         prev: 'Vorheriger Slide',

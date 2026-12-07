@@ -2389,7 +2389,8 @@ exports[`should match snapshot 1`] = `
       "description": {
         "allowedValues": "string",
         "defaultValue": null,
-        "description": "Sets the description text displayed below the heading for additional context.",
+        "description": "@deprecated Will be removed in the next major release. Render the description above the carousel instead. Sets the description text displayed below the heading for additional context.",
+        "isDeprecated": true,
         "type": "string",
       },
       "focusOnCenterSlide": {
@@ -2407,7 +2408,8 @@ exports[`should match snapshot 1`] = `
       "heading": {
         "allowedValues": "string",
         "defaultValue": null,
-        "description": "Sets the heading text displayed above the carousel. Also used as the accessible label when no \`aria\` prop is set.",
+        "description": "@deprecated Will be removed in the next major release. Render the heading above the carousel instead and label the carousel with the \`aria\` prop. Sets the heading text displayed above the carousel. Also used as the accessible label when no \`aria\` prop is set.",
+        "isDeprecated": true,
         "type": "string",
       },
       "headingSize": {
@@ -2416,7 +2418,8 @@ exports[`should match snapshot 1`] = `
           "xx-large",
         ],
         "defaultValue": "x-large",
-        "description": "Sets the font size of the carousel heading.",
+        "description": "@deprecated Will be removed in the next major release, along with the \`heading\` prop and the \`heading\` slot. Sets the font size of the carousel heading.",
+        "isDeprecated": true,
         "type": "CarouselHeadingSize",
       },
       "intl": {
@@ -2505,9 +2508,11 @@ exports[`should match snapshot 1`] = `
       },
       "description": {
         "description": "Renders descriptive content below the heading.",
+        "isDeprecated": true,
       },
       "heading": {
         "description": "Renders a heading above the carousel.",
+        "isDeprecated": true,
       },
     },
     "styling": "jss",

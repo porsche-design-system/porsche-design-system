@@ -4,7 +4,13 @@ import type { Story } from '@porsche-design-system/story-generator';
 
 export const carouselStoryFlexibleWidths: Story<'p-carousel'> = {
   state: {
-    properties: { heading: 'Some heading', slidesPerPage: 'auto', trimSpace: true, pagination: true, rewind: true },
+    properties: {
+      aria: { 'aria-label': 'Some carousel' },
+      slidesPerPage: 'auto',
+      trimSpace: true,
+      pagination: true,
+      rewind: true,
+    },
   },
   generator: ({ properties } = {}) => [
     {

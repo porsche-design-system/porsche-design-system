@@ -484,7 +484,7 @@ export namespace Components {
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**
-          * Sets the description text displayed below the heading for additional context.
+          * @deprecated Will be removed in the next major release. Render the description above the carousel instead. Sets the description text displayed below the heading for additional context.
          */
         "description"?: string;
         /**
@@ -498,11 +498,11 @@ export namespace Components {
          */
         "gradient"?: boolean;
         /**
-          * Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.
+          * @deprecated Will be removed in the next major release. Render the heading above the carousel instead and label the carousel with the `aria` prop. Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.
          */
         "heading"?: string;
         /**
-          * Sets the font size of the carousel heading.
+          * @deprecated Will be removed in the next major release, along with the `heading` prop and the `heading` slot. Sets the font size of the carousel heading.
           * @default 'x-large'
          */
         "headingSize"?: CarouselHeadingSize;
@@ -4772,7 +4772,7 @@ declare namespace LocalJSX {
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**
-          * Sets the description text displayed below the heading for additional context.
+          * @deprecated Will be removed in the next major release. Render the description above the carousel instead. Sets the description text displayed below the heading for additional context.
          */
         "description"?: string;
         /**
@@ -4786,11 +4786,11 @@ declare namespace LocalJSX {
          */
         "gradient"?: boolean;
         /**
-          * Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.
+          * @deprecated Will be removed in the next major release. Render the heading above the carousel instead and label the carousel with the `aria` prop. Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.
          */
         "heading"?: string;
         /**
-          * Sets the font size of the carousel heading.
+          * @deprecated Will be removed in the next major release, along with the `heading` prop and the `heading` slot. Sets the font size of the carousel heading.
           * @default 'x-large'
          */
         "headingSize"?: CarouselHeadingSize;

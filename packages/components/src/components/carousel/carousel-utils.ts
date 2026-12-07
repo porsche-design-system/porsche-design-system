@@ -18,7 +18,9 @@ export type CarouselSlidesPerPage = (typeof CAROUSEL_SLIDES_PER_PAGE)[number];
 export const CAROUSEL_ALIGN_HEADERS = ['start', 'center'] as const;
 export type CarouselAlignHeader = (typeof CAROUSEL_ALIGN_HEADERS)[number];
 
+/** @deprecated */
 export const CAROUSEL_HEADING_SIZES = ['x-large', 'xx-large'] as const;
+/** @deprecated */
 export type CarouselHeadingSize = (typeof CAROUSEL_HEADING_SIZES)[number];
 
 export const CAROUSEL_ARIA_ATTRIBUTES = ['aria-label'] as const;
