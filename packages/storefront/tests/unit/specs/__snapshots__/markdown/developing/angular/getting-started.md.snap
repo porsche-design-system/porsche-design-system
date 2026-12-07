@@ -89,7 +89,7 @@ To prevent FOUC, hide elements until they are either registered ([`:defined`](ht
 
 ### Step 4 (recommended)
 
-To improve your web application's loading performance, integrate [Partials](https://designsystem.porsche.com/partials/introduction/) from the Porsche Design System into the `<head>` section of your HTML to preload fonts, icons, and component chunks.
+To improve your web application's loading performance, integrate [Partials](https://designsystem.porsche.com/partials/introduction.md) from the Porsche Design System into the `<head>` section of your HTML to preload fonts, icons, and component chunks.
 
 Create a `prebuild.mjs` file in your project root directory.
 

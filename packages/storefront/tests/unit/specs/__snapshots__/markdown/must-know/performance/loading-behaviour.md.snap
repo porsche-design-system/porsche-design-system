@@ -18,11 +18,11 @@ Read further on how to prevent **Flash of Unstyled Content** (FOUC) and **Flash 
 
 ## Prevent Flash of Unstyled Content (FOUC)
 
-- [Initialize Porsche Design System early](https://designsystem.porsche.com/partials/loader-script/)
-- [Preload component chunks](https://designsystem.porsche.com/partials/component-chunk-links/)
-- [Prefetch icon svg files](https://designsystem.porsche.com/partials/icon-links/)
+- [Initialize Porsche Design System early](https://designsystem.porsche.com/partials/loader-script.md)
+- [Preload component chunks](https://designsystem.porsche.com/partials/component-chunk-links.md)
+- [Prefetch icon svg files](https://designsystem.porsche.com/partials/icon-links.md)
 - [Add FOUC CSS rule](https://designsystem.porsche.com/must-know/initialization/vanilla-js.md#preparation)
 
 ## Prevent Flash of Unstyled Text (FOUT)
 
-- [Preload specific font files](https://designsystem.porsche.com/partials/font-links/)
+- [Preload specific font files](https://designsystem.porsche.com/partials/font-links.md)

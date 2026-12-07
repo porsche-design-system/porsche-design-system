@@ -251,12 +251,12 @@ export const sitemap = {
   partials: {
     name: 'Partials',
     pages: {
-      introduction: { name: 'Introduction' },
-      'component-chunk-links': { name: 'Component Chunk Links' },
-      'font-links': { name: 'Font Links' },
-      'icon-links': { name: 'Icon Links' },
-      'loader-script': { name: 'Loader Script' },
-      'meta-tags-and-icon-links': { name: 'Meta Tags And Icon Links' },
+      introduction: { name: 'Introduction', markdown: true },
+      'component-chunk-links': { name: 'Component Chunk Links', markdown: true },
+      'font-links': { name: 'Font Links', markdown: true },
+      'icon-links': { name: 'Icon Links', markdown: true },
+      'loader-script': { name: 'Loader Script', markdown: true },
+      'meta-tags-and-icon-links': { name: 'Meta Tags And Icon Links', markdown: true },
     },
   },
   patterns: {
