@@ -186,6 +186,10 @@ redirect. `next dev` serves none of it. The design is in
   lists those pages in its last section, `Optional`. A sitemap page whose Markdown is published elsewhere is named in
   `LINKED_PAGES` with its URL, and `llms.txt` links it in its place in the sitemap: the changelog, at about 270,000
   characters, links its `CHANGELOG.md` on GitHub.
+- An MDX file is written as it is. What the Markdown places differently from the HTML is named in one place,
+  `DOCUMENT_FILES` in `src/utils/markdownMap.ts`: the documents pages bring along, by kind, with where each is written.
+  So far that is the code of a pattern or template, next to its built page (`examples/patterns/header/overlay.md`).
+  `llms.txt` links them on the line of their page.
 - Every link in the Markdown is absolute, below the deployment's base path, and a broken one fails the build.
 - `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
   agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters, and
