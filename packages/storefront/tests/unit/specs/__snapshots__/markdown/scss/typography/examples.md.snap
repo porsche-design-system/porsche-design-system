@@ -1,0 +1,47 @@
+---
+title: 'Typography: Examples'
+description: Learn about the SCSS typography styles of our design language and how to use them.
+url: https://designsystem.porsche.com/scss/typography/examples/
+version: <version>
+---
+
+# Typography
+
+**Table of Contents**
+
+- [Heading](#heading)
+- [Text](#text)
+
+The Porsche Design System provides multiple SCSS Mixins for the typography style.
+
+Styles import: `@use '@porsche-design-system/components-{js|angular|react|vue}/scss' as *;`
+
+## Heading
+
+The preview applies these styles, element by element:
+
+- `@include prose-heading-5xl;`
+- `@include prose-heading-4xl;`
+- `@include prose-heading-3xl;`
+- `@include prose-heading-2xl;`
+- `@include prose-heading-xl;`
+- `@include prose-heading-lg;`
+- `@include prose-heading-md;`
+- `@include prose-heading-sm;`
+- `@include prose-heading-xs;`
+- `@include prose-heading-2xs;`
+
+## Text
+
+The preview applies these styles, element by element:
+
+- `@include prose-text-5xl;`
+- `@include prose-text-4xl;`
+- `@include prose-text-3xl;`
+- `@include prose-text-2xl;`
+- `@include prose-text-xl;`
+- `@include prose-text-lg;`
+- `@include prose-text-md;`
+- `@include prose-text-sm;`
+- `@include prose-text-xs;`
+- `@include prose-text-2xs;`

@@ -1,0 +1,30 @@
+---
+title: 'Border: Examples'
+description: Learn about the SCSS border styles of our design language and how to use them.
+url: https://designsystem.porsche.com/scss/border/examples/
+version: <version>
+---
+
+# Border
+
+**Table of Contents**
+
+- [Border Radius](#border-radius)
+
+The Porsche Design System provides multiple SCSS Variables for border styles.
+
+Styles import: `@use '@porsche-design-system/components-{js|angular|react|vue}/scss' as *;`
+
+## Border Radius
+
+The preview applies these styles, element by element:
+
+- `border-radius: $radius-xs;`
+- `border-radius: $radius-sm;`
+- `border-radius: $radius-md;`
+- `border-radius: $radius-lg;`
+- `border-radius: $radius-xl;`
+- `border-radius: $radius-2xl;`
+- `border-radius: $radius-3xl;`
+- `border-radius: $radius-4xl;`
+- `border-radius: $radius-full;`

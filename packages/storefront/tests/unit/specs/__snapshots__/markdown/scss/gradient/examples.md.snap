@@ -1,0 +1,19 @@
+---
+title: 'Gradient: Examples'
+description: Learn about the SCSS styles of our design language and how to use them.
+url: https://designsystem.porsche.com/scss/gradient/examples/
+version: <version>
+---
+
+# Gradient
+
+The Porsche Design System provides multiple SCSS Mixins for gradient styles.
+
+Styles import: `@use '@porsche-design-system/components-{js|angular|react|vue}/scss' as *;`
+
+The preview applies these styles, element by element:
+
+- `background: linear-gradient(to top, $gradient-stops-fade-dark);`
+- `background: linear-gradient(to right, $gradient-stops-fade-dark);`
+- `background: linear-gradient(to bottom, $gradient-stops-fade-dark);`
+- `background: linear-gradient(to left, $gradient-stops-fade-dark);`

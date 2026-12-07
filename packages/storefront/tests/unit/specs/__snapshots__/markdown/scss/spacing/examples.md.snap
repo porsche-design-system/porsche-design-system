@@ -1,0 +1,44 @@
+---
+title: 'Spacing: Examples'
+description: Learn about the SCSS spacing styles of our design language and how to use them.
+url: https://designsystem.porsche.com/scss/spacing/examples/
+version: <version>
+---
+
+# Spacing
+
+**Table of Contents**
+
+- [Fluid](#fluid)
+- [Static](#static)
+
+The Porsche Design System provides multiple SCSS variables for spacing styles.
+
+Styles import: `@use '@porsche-design-system/components-{js|angular|react|vue}/scss' as *;`
+
+## Fluid
+
+Spacing scales dynamically based on the viewport width, within defined minimum and maximum limits. Mainly intended for **vertical** spacing between elements.
+
+The preview applies these styles, element by element:
+
+- `width: $spacing-fluid-xs; height: $spacing-fluid-xs;`
+- `width: $spacing-fluid-sm; height: $spacing-fluid-sm;`
+- `width: $spacing-fluid-md; height: $spacing-fluid-md;`
+- `width: $spacing-fluid-lg; height: $spacing-fluid-lg;`
+- `width: $spacing-fluid-xl; height: $spacing-fluid-xl;`
+- `width: $spacing-fluid-2xl; height: $spacing-fluid-2xl;`
+
+## Static
+
+Spacing uses static, pixel-based values. Primarily used for **horizontal** spacing between elements.
+
+The preview applies these styles, element by element:
+
+- `width: $spacing-static-2xs; height: $spacing-static-2xs;`
+- `width: $spacing-static-xs; height: $spacing-static-xs;`
+- `width: $spacing-static-sm; height: $spacing-static-sm;`
+- `width: $spacing-static-md; height: $spacing-static-md;`
+- `width: $spacing-static-lg; height: $spacing-static-lg;`
+- `width: $spacing-static-xl; height: $spacing-static-xl;`
+- `width: $spacing-static-2xl; height: $spacing-static-2xl;`

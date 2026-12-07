@@ -97,7 +97,7 @@ Changed import path for SCSS styles. We recommend using a namespace e.g. `as pds
 
 ### Blur
 
-See [SCSS Blur Examples](https://designsystem.porsche.com/scss/blur/examples/) for more details.
+See [SCSS Blur Examples](https://designsystem.porsche.com/scss/blur/examples.md) for more details.
 
 ```diff
 - @include pds-frosted-glass();
@@ -106,7 +106,7 @@ See [SCSS Blur Examples](https://designsystem.porsche.com/scss/blur/examples/) f
 
 ### Border
 
-See [SCSS Border Examples](https://designsystem.porsche.com/scss/border/examples/) for more details.
+See [SCSS Border Examples](https://designsystem.porsche.com/scss/border/examples.md) for more details.
 
 ```diff
 - border-radius: $pds-border-radius-medium;
@@ -123,7 +123,7 @@ See [SCSS Border Examples](https://designsystem.porsche.com/scss/border/examples
 
 ### Color
 
-New color definitions now leverage the native CSS [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark) function. You can explore implementation samples in the [SCSS Color Examples](https://designsystem.porsche.com/scss/color/examples/) or dive deeper into our system architecture in the [Theme Guide](https://designsystem.porsche.com/must-know/theme.md).
+New color definitions now leverage the native CSS [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark) function. You can explore implementation samples in the [SCSS Color Examples](https://designsystem.porsche.com/scss/color/examples.md) or dive deeper into our system architecture in the [Theme Guide](https://designsystem.porsche.com/must-know/theme.md).
 
 ```diff
 - $pds-theme-light-primary;
@@ -190,7 +190,7 @@ New color definitions now leverage the native CSS [`light-dark()`](https://devel
 
 ### Focus
 
-See [SCSS Focus Examples](https://designsystem.porsche.com/scss/focus/examples/) for more details.
+See [SCSS Focus Examples](https://designsystem.porsche.com/scss/focus/examples.md) for more details.
 
 ```diff
 - @include pds-focus();
@@ -199,7 +199,7 @@ See [SCSS Focus Examples](https://designsystem.porsche.com/scss/focus/examples/)
 
 ### Gradient
 
-See [SCSS Gradient Examples](https://designsystem.porsche.com/scss/gradient/examples/) for more details.
+See [SCSS Gradient Examples](https://designsystem.porsche.com/scss/gradient/examples.md) for more details.
 
 ```diff
 - @include pds-gradient-to-bottom();
@@ -214,7 +214,7 @@ See [SCSS Gradient Examples](https://designsystem.porsche.com/scss/gradient/exam
 
 ### Media Query
 
-See [SCSS Media Query Examples](https://designsystem.porsche.com/scss/media-query/examples/) for more details.
+See [SCSS Media Query Examples](https://designsystem.porsche.com/scss/media-query/examples.md) for more details.
 
 ```diff
 - $pds-breakpoint-base
@@ -244,7 +244,7 @@ See [SCSS Media Query Examples](https://designsystem.porsche.com/scss/media-quer
 
 ### Motion
 
-See [SCSS Motion Examples](https://designsystem.porsche.com/scss/motion/examples/) for more details.
+See [SCSS Motion Examples](https://designsystem.porsche.com/scss/motion/examples.md) for more details.
 
 ```diff
 - transition-duration: $pds-motion-duration-short;
@@ -265,7 +265,7 @@ See [SCSS Motion Examples](https://designsystem.porsche.com/scss/motion/examples
 
 ### Shadow
 
-See [SCSS Shadow Examples](https://designsystem.porsche.com/scss/shadow/examples/) for more details.
+See [SCSS Shadow Examples](https://designsystem.porsche.com/scss/shadow/examples.md) for more details.
 
 ```diff
 - @include pds-drop-shadow-high();
@@ -278,7 +278,7 @@ See [SCSS Shadow Examples](https://designsystem.porsche.com/scss/shadow/examples
 
 ### Spacing
 
-See [SCSS Spacing Examples](https://designsystem.porsche.com/scss/spacing/examples/) for more details.
+See [SCSS Spacing Examples](https://designsystem.porsche.com/scss/spacing/examples.md) for more details.
 
 ```diff
 - $pds-spacing-fluid-x-small;
@@ -309,7 +309,7 @@ See [SCSS Spacing Examples](https://designsystem.porsche.com/scss/spacing/exampl
 
 ### Typography
 
-See [SCSS Typography Examples](https://designsystem.porsche.com/scss/typography/examples/) for more details.
+See [SCSS Typography Examples](https://designsystem.porsche.com/scss/typography/examples.md) for more details.
 
 > **Note:** All heading mixins now use `font-weight: normal` (regular) instead of `semi-bold`. This change is applied automatically through the new mixins.
 
@@ -389,7 +389,7 @@ Font variables:
 
 ### Skeleton
 
-See [SCSS Skeleton Examples](https://designsystem.porsche.com/scss/skeleton/examples/) for more details.
+See [SCSS Skeleton Examples](https://designsystem.porsche.com/scss/skeleton/examples.md) for more details.
 
 ```diff
 - @include pds-skeleton('light' | 'dark' | 'auto');

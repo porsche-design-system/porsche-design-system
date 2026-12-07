@@ -1,0 +1,22 @@
+---
+title: 'Gradient: Usage'
+description: Learn how to properly use the Gradient style with best practices and guidelines for effective design and user experience.
+url: https://designsystem.porsche.com/scss/gradient/usage/
+version: <version>
+---
+
+# Gradient
+
+## Usage
+
+### Do:
+
+- Use only when placing text on images (e.g. a Link Tile) to provide a subtle contrast, making it easier to read.
+
+### Don't:
+
+- Don't build the gradient yourself.
+
+### Hint
+
+- The gradient consists of various points to create a smooth gradient.

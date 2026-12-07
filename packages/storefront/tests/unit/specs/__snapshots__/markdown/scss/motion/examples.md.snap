@@ -1,0 +1,34 @@
+---
+title: 'Motion: Examples'
+description: Learn about the SCSS motion styles of our design language and how to use them.
+url: https://designsystem.porsche.com/scss/motion/examples/
+version: <version>
+---
+
+# Motion
+
+**Table of Contents**
+
+- [Duration](#duration)
+- [Ease](#ease)
+
+The Porsche Design System provides multiple SCSS variables for duration and easing styles.
+
+Styles import: `@use '@porsche-design-system/components-{js|angular|react|vue}/scss' as *;`
+
+## Duration
+
+The preview applies these styles, element by element:
+
+- `transition-duration: $duration-sm;`
+- `transition-duration: $duration-md;`
+- `transition-duration: $duration-lg;`
+- `transition-duration: $duration-xl;`
+
+## Ease
+
+The preview applies these styles, element by element:
+
+- `transition-timing-function: $ease-in-out;`
+- `transition-timing-function: $ease-in;`
+- `transition-timing-function: $ease-out;`

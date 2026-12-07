@@ -75,7 +75,7 @@ Theme context is hierarchical. You can nest these utility classes to create "isl
 The `color-scheme` utility classes do more than just update PDS components—they act as a global "source of truth" for your entire styling stack. When you apply a `.scheme-*` class, it automatically synchronizes the theme across all our supported styling tools:
 
 - **[Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/)**: Custom PDS color utilities (e.g., `text-primary`) automatically resolve to the correct light or dark values.
-- **[SCSS](https://designsystem.porsche.com/scss/introduction/)**: The PDS mixins and variables hook into the theme context, ensuring your custom stylesheets remain brand-compliant.
+- **[SCSS](https://designsystem.porsche.com/scss/introduction.md)**: The PDS mixins and variables hook into the theme context, ensuring your custom stylesheets remain brand-compliant.
 - **[Emotion](https://designsystem.porsche.com/emotion/introduction/)**: Design tokens consumed via Emotion are reactive to the `color-scheme` defined on the parent container.
 - **[Vanilla Extract](https://designsystem.porsche.com/vanilla-extract/introduction/)**: Design tokens consumed via Vanilla Extract are reactive to the `color-scheme` defined on the parent container.
 
