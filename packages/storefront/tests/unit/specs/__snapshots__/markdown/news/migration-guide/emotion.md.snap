@@ -15,7 +15,7 @@ version: <version>
 
 The library previously known as `JS` styles (`/styles`) has been officially rebranded as Emotion styles. While these styles may still function with Styled Components or other CSS-in-JS solutions, Emotion is the only officially supported framework moving forward.
 
-These styles are built directly upon the [Tokens](https://designsystem.porsche.com/tokens/introduction/) package; however, if you are utilizing a different styling solution, you can still consume the design tokens independently.
+These styles are built directly upon the [Tokens](https://designsystem.porsche.com/tokens/introduction.md) package; however, if you are utilizing a different styling solution, you can still consume the design tokens independently.
 
 ## ⭐ Introducing Color Scheme
 

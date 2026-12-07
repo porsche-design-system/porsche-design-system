@@ -60,6 +60,19 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Admin Panel](https://designsystem.porsche.com/templates/admin-panel.md): Learn how to design a user-centric admin panel for Porsche web applications. Code: [Admin panel](https://designsystem.porsche.com/examples/templates/admin-panel.md).
 - [Personalized Mailing](https://designsystem.porsche.com/templates/personalized-mailing.md): Learn how to design a personal follow-up page for a configured Porsche, linked from a mailing. Code: [Personalized mailing: Video](https://designsystem.porsche.com/examples/templates/personalized-mailing/video.md), [Personalized mailing: No video](https://designsystem.porsche.com/examples/templates/personalized-mailing/no-video.md).
 
+## Tokens
+
+- [Introduction](https://designsystem.porsche.com/tokens/introduction.md): Learn about the tokens and how to use them.
+- [Blur](https://designsystem.porsche.com/tokens/blur.md): Detailed API reference for the blur tokens.
+- [Border](https://designsystem.porsche.com/tokens/border.md): Detailed API reference for the border tokens.
+- [Breakpoint](https://designsystem.porsche.com/tokens/breakpoint.md): Detailed API reference for the breakpoint tokens.
+- [Color](https://designsystem.porsche.com/tokens/color.md): Detailed API reference for the Color tokens.
+- [Font](https://designsystem.porsche.com/tokens/font.md): Detailed API reference for the font tokens.
+- [Gradient](https://designsystem.porsche.com/tokens/gradient.md): Detailed API reference for the gradient tokens.
+- [Motion](https://designsystem.porsche.com/tokens/motion.md): Detailed API reference for the motion tokens.
+- [Shadow](https://designsystem.porsche.com/tokens/shadow.md): Detailed API reference for the shadow tokens.
+- [Spacing](https://designsystem.porsche.com/tokens/spacing.md): Detailed API reference for the spacing tokens.
+
 ## Must Know
 
 - [Initialization](https://designsystem.porsche.com/must-know/initialization/introduction.md): Learn how to initialize and set up the Porsche Design System in your app. Tabs: `introduction`, `vanilla-js`, `angular`, `react`, `vue`, `next-js`, `remix`.

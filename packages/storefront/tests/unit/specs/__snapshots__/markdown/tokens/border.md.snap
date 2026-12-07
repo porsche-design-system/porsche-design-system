@@ -1,0 +1,26 @@
+---
+title: Border
+description: Detailed API reference for the border tokens.
+url: https://designsystem.porsche.com/tokens/border/
+version: <version>
+---
+
+# Border
+
+Defines the rounding of interactive controls, containers, and pill shapes. The visual language is primarily shaped by **radiusXl** (`12px`) for controls and **radius3Xl** (`24px`) for tiles — establishing a consistent, modern appearance across all touchpoints.
+
+## Tokens
+
+### Radius
+
+| Token        | Description                                                                                                                                                                                                      | Value                  |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `radiusXs`   | Holds a **xs** `border-radius`.                                                                                                                                                                                  | `2px`                  |
+| `radiusSm`   | Holds a **sm** `border-radius`.                                                                                                                                                                                  | `4px`                  |
+| `radiusMd`   | Holds a **md** `border-radius`. Used for `p-checkbox` in **compact mode**.                                                                                                                                       | `6px`                  |
+| `radiusLg`   | Holds a **lg** `border-radius`. Used for interactive controls in **compact mode** (e.g. `p-tabs-bar`, `p-input-*`, `p-textarea`, `p-select`, `p-button`, `p-link`,…).                                            | `8px`                  |
+| `radiusXl`   | Holds a **xl** `border-radius`. Used for interactive controls (e.g. `p-tabs-bar`, `p-input-*`, `p-textarea`, `p-select`, `p-button`, `p-link`,…). Defines the primary visual appearance alongside **radius3Xl**. | `12px`                 |
+| `radius2Xl`  | Holds a **2xl** `border-radius`. Used for notification components (e.g. `p-banner`, `p-inline-notification`, `p-toast`,…).                                                                                       | `16px`                 |
+| `radius3Xl`  | Holds a **3xl** `border-radius`. Used for card-like containers or dialogs (e.g. `p-link-tile`, `p-modal`, `p-flyout`, `p-sheet`,…). Defines the primary visual appearance alongside **radiusXl**.                | `24px`                 |
+| `radius4Xl`  | Holds a **4xl** `border-radius`.                                                                                                                                                                                 | `32px`                 |
+| `radiusFull` | Holds a **full** `border-radius`. Used for pill shapes (e.g. `p-tag`, `p-switch`,…). Recommended only for standalone indicators.                                                                                 | `calc(infinity * 1px)` |
