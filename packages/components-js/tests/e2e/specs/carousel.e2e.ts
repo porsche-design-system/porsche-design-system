@@ -36,6 +36,8 @@ type InitOptions = {
   dir?: 'ltr' | 'rtl';
   trimSpace?: boolean;
   pagination?: boolean;
+  heading?: string;
+  controlsBackground?: 'canvas' | 'surface' | 'frosted';
 };
 
 const initCarousel = (page: Page, opts?: InitOptions) => {
@@ -51,6 +53,8 @@ const initCarousel = (page: Page, opts?: InitOptions) => {
     dir = 'ltr',
     trimSpace = true,
     pagination = true,
+    heading = 'Heading',
+    controlsBackground,
   } = opts || {};
 
   const slides = Array.from(Array(amountOfSlides))
@@ -72,9 +76,11 @@ const initCarousel = (page: Page, opts?: InitOptions) => {
     dir ? `dir="${dir}"` : '',
     trimSpace ? `trim-space="true"` : '',
     pagination ? `pagination="${pagination}"` : '',
+    heading ? `heading="${heading}"` : '',
+    controlsBackground ? `controls-background="${controlsBackground}"` : '',
   ].join(' ');
 
-  const content = `${focusableElementBefore}<p-carousel heading="Heading" ${attrs}>
+  const content = `${focusableElementBefore}<p-carousel ${attrs}>
   ${slides}
 </p-carousel>${focusableElementAfter}`;
 
@@ -91,6 +97,11 @@ const getButtonNext = (page: Page) => page.locator('p-carousel p-button-pure:las
 const getPagination = (page: Page) => page.locator('p-carousel .pagination');
 const getPaginationBullets = async (page: Page) => getPagination(page).locator('span').all();
 const getSkipLink = (page: Page) => page.locator('p-carousel .skip-link a');
+const getHeader = (page: Page) => page.locator('p-carousel .header');
+const getControls = (page: Page) => page.locator('p-carousel .controls');
+const getControlPrev = (page: Page) => getControls(page).locator('p-button:first-of-type button');
+const getControlNext = (page: Page) => getControls(page).locator('p-button:last-of-type button');
+const getBullets = (page: Page) => getControls(page).locator('.bullet');
 const getSlideStatus = (page: Page) => page.locator('p-carousel .slide-status');
 const isElementCompletelyInViewport = (slide: Locator) => expect(slide).toBeInViewport({ ratio: 1 });
 const isElementNotInViewport = (slide: Locator) => expect(slide).not.toBeInViewport({ ratio: 1 });
@@ -1416,5 +1427,322 @@ test.describe('focusOnCenterSlide', () => {
     await isElementCompletelyInViewport(slide2);
     await isElementCompletelyInViewport(slide3);
     await isElementNotInViewport(slide4);
+  });
+});
+
+test.describe('controls bar', () => {
+  test('should render prev/next buttons and pagination within the controls bar below the slides', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted' });
+
+    await expect(getControls(page)).toBeVisible();
+    await expect(getControlPrev(page)).toHaveAccessibleName('Go to last slide');
+    await expect(getControlNext(page)).toHaveAccessibleName('Next slide');
+    await expect(getBullets(page)).toHaveCount(3);
+    await expect(page.locator('p-carousel p-button-pure')).toHaveCount(0);
+
+    const splideBox = await getSplide(page).boundingBox();
+    const controlsBox = await getControls(page).boundingBox();
+    assertDefined(splideBox);
+    assertDefined(controlsBox);
+    expect(controlsBox.y).toBeGreaterThanOrEqual(splideBox.y + splideBox.height);
+  });
+
+  test('should render header for its content only', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted', heading: '' });
+    const host = getHost(page);
+
+    await expect(getHeader(page)).toHaveCount(0);
+
+    await setProperty(host, 'heading', 'Some heading');
+    await waitForStencilLifecycle(page);
+    await expect(getHeader(page)).toHaveText('Some heading');
+
+    await setProperty(host, 'heading', undefined);
+    await waitForStencilLifecycle(page);
+    await expect(getHeader(page)).toHaveCount(0);
+  });
+
+  test('should not render controls bar when there is only one page', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted', amountOfSlides: 1 });
+
+    await expect(getControls(page)).toHaveCount(0);
+  });
+
+  test('should render prev/next buttons without pagination within the controls bar', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted', pagination: false });
+
+    await expect(getControlPrev(page)).toBeVisible();
+    await expect(getControlNext(page)).toBeVisible();
+    await expect(getBullets(page)).toHaveCount(0);
+  });
+
+  test('should move slides on prev/next button clicks', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted' });
+    const [slide1, slide2, slide3] = await getSlideElements(page);
+
+    await getControlNext(page).click();
+    await waitForSlideToBeActive(slide2);
+    await isElementCompletelyInViewport(slide2);
+
+    await getControlPrev(page).click();
+    await waitForSlideToBeActive(slide1);
+
+    await getControlPrev(page).click();
+    await waitForSlideToBeActive(slide3);
+    await isElementCompletelyInViewport(slide3);
+  });
+
+  test('should disable prev/next buttons on first/last slide when rewind=false', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted', rewind: false });
+    const [, slide2, slide3] = await getSlideElements(page);
+
+    await expect(getControlPrev(page)).toHaveAttribute('aria-disabled', 'true');
+    await expect(getControlNext(page)).not.toHaveAttribute('aria-disabled');
+
+    await getControlNext(page).click();
+    await waitForSlideToBeActive(slide2);
+    await getControlNext(page).click();
+    await waitForSlideToBeActive(slide3);
+
+    await expect(getControlPrev(page)).not.toHaveAttribute('aria-disabled');
+    await expect(getControlNext(page)).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should render bullets as labelled buttons with a minimum target size of 24px', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted' });
+    const bullets = getBullets(page);
+
+    await expect(page.getByRole('button', { name: 'Go to page 1' })).toHaveAttribute('aria-current', 'true');
+    await expect(page.getByRole('button', { name: 'Go to page 2' })).not.toHaveAttribute('aria-current');
+    await expect(page.getByRole('button', { name: 'Go to page 3' })).not.toHaveAttribute('aria-current');
+
+    for (const bullet of await bullets.all()) {
+      const box = await bullet.boundingBox();
+      assertDefined(box);
+      expect(box.width).toBeGreaterThanOrEqual(24);
+      expect(box.height).toBeGreaterThanOrEqual(24);
+    }
+  });
+
+  test('should label bullets by slide when focusOnCenterSlide=true and by intl', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted', focusOnCenterSlide: true });
+    await expect(getBullets(page).first()).toHaveAccessibleName('Go to slide 1');
+
+    await setContentWithDesignSystem(
+      page,
+      `<p-carousel controls-background="frosted" pagination="true" intl="{ pageX: 'Gehe zu Seite %s' }">
+  <div>Slide 1</div>
+  <div>Slide 2</div>
+</p-carousel>`
+    );
+    await expect(getBullets(page).first()).toHaveAccessibleName('Gehe zu Seite 1');
+  });
+
+  test('should update bullets on prev/next button clicks', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted' });
+    const bullets = getBullets(page);
+
+    await expect(bullets.nth(0)).toHaveClass('bullet bullet--active');
+
+    await getControlNext(page).click();
+    await expect(bullets.nth(0)).toHaveClass('bullet');
+    await expect(bullets.nth(1)).toHaveClass('bullet bullet--active');
+    await expect(bullets.nth(1)).toHaveAttribute('aria-current', 'true');
+
+    await getControlPrev(page).click();
+    await expect(bullets.nth(0)).toHaveClass('bullet bullet--active');
+    await expect(bullets.nth(1)).not.toHaveAttribute('aria-current');
+  });
+
+  test('should navigate to slide when bullet is clicked or activated by keyboard', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted' });
+    const bullets = getBullets(page);
+    const [slide1, slide2, slide3] = await getSlideElements(page);
+
+    await bullets.nth(2).click();
+    await waitForSlideToBeActive(slide3);
+
+    await bullets.nth(0).click();
+    await waitForSlideToBeActive(slide1);
+
+    await bullets.nth(1).focus();
+    await page.keyboard.press('Enter');
+    await waitForSlideToBeActive(slide2);
+    await expect(bullets.nth(1)).toBeFocused();
+  });
+
+  test('should only show the bullets around the active one when there are more than 5 pages', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted', amountOfSlides: 8 });
+    const bullets = getBullets(page);
+    const slides = await getSlideElements(page);
+
+    await expect(bullets).toHaveCount(8);
+    await expect(page.getByRole('button', { name: /Go to page/ })).toHaveCount(5);
+    await expect(bullets.nth(4)).toHaveClass('bullet bullet--infinite');
+    await expect(bullets.nth(5)).toBeHidden();
+
+    await bullets.nth(4).click();
+    await waitForSlideToBeActive(slides[4]);
+
+    await expect(page.getByRole('button', { name: /Go to page/ })).toHaveCount(5);
+    await expect(bullets.nth(1)).toBeHidden();
+    await expect(bullets.nth(2)).toHaveClass('bullet bullet--infinite');
+    await expect(bullets.nth(4)).toHaveClass('bullet bullet--active');
+    await expect(bullets.nth(6)).toHaveClass('bullet bullet--infinite');
+    await expect(bullets.nth(7)).toBeHidden();
+  });
+
+  test('should update bullets when slides are added or removed', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted' });
+    const host = getHost(page);
+    const bullets = getBullets(page);
+
+    await addSlide(host);
+    await waitForStencilLifecycle(page);
+    await expect(bullets).toHaveCount(4);
+    await expect(bullets.nth(3)).toHaveAccessibleName('Go to page 4');
+
+    await removeSlide(host);
+    await removeSlide(host);
+    await waitForStencilLifecycle(page);
+    await expect(bullets).toHaveCount(2);
+  });
+
+  test('should switch between the controls bar and the buttons above the slides', async ({ page }) => {
+    await initCarousel(page);
+    const host = getHost(page);
+    const [, slide2, slide3] = await getSlideElements(page);
+
+    await expect(getControls(page)).toHaveCount(0);
+
+    await setProperty(host, 'controlsBackground', 'surface');
+    await waitForStencilLifecycle(page);
+    await expect(getBullets(page)).toHaveCount(3);
+    await expect(page.locator('p-carousel p-button-pure')).toHaveCount(0);
+    await getControlNext(page).click();
+    await waitForSlideToBeActive(slide2);
+    await expect(getBullets(page).nth(1)).toHaveClass('bullet bullet--active');
+
+    await setProperty(host, 'controlsBackground', undefined);
+    await waitForStencilLifecycle(page);
+    await expect(getControls(page)).toHaveCount(0);
+    await expect(getPagination(page).locator('span')).toHaveCount(3);
+    await getButtonNext(page).click();
+    await waitForSlideToBeActive(slide3);
+  });
+
+  test('should stick to the bottom of the viewport until the end of the carousel is visible', async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 400 });
+    await setContentWithDesignSystem(
+      page,
+      `<p-carousel controls-background="frosted" pagination="true">
+  <div style="height: 800px">Slide 1</div>
+  <div style="height: 800px">Slide 2</div>
+</p-carousel>
+<div style="height: 1000px"></div>`
+    );
+    const controls = getControls(page);
+    const getBottom = async (locator: Locator): Promise<number> => {
+      const box = await locator.boundingBox();
+      assertDefined(box);
+      return box.y + box.height;
+    };
+
+    // floats above the slides
+    expect(await getBottom(controls)).toBe(400 - 32);
+    expect(await getBottom(controls)).toBeLessThan(await getBottom(getSplide(page)));
+
+    // stays below the slides once the end of the carousel is visible
+    await page.evaluate(() => window.scrollTo(0, 800));
+    expect(await getBottom(controls)).toBeLessThan(400 - 32);
+    expect(await getBottom(controls)).toBe(await getBottom(getHost(page)));
+  });
+
+  test.describe('focus behavior', () => {
+    skipInBrowsers(['firefox', 'webkit']);
+
+    test('should have correct focus cycle', async ({ page }) => {
+      await initCarousel(page, {
+        controlsBackground: 'frosted',
+        amountOfSlides: 2,
+        withFocusableElements: true,
+        heading: '',
+      });
+      const host = getHost(page);
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementId(page)).toBe('link-before');
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide01');
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementId(page)).toBe('link-1');
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide02');
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementId(page)).toBe('link-2');
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementTagNameInShadowRoot(host)).toBe('P-BUTTON');
+
+      await page.keyboard.press('Tab');
+      await expect(getBullets(page).nth(0)).toBeFocused();
+
+      await page.keyboard.press('Tab');
+      await expect(getBullets(page).nth(1)).toBeFocused();
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementTagNameInShadowRoot(host)).toBe('P-BUTTON');
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementId(page)).toBe('link-after');
+    });
+
+    test('should skip hidden bullets in focus cycle', async ({ page }) => {
+      await initCarousel(page, { controlsBackground: 'frosted', amountOfSlides: 8 });
+      const bullets = getBullets(page);
+
+      await bullets.nth(4).focus();
+      await page.keyboard.press('Tab');
+
+      await expect(getControlNext(page)).toBeFocused();
+    });
+
+    test('should focus the active slide if prev button is clicked and then tabbed backwards', async ({ page }) => {
+      await initCarousel(page, { controlsBackground: 'frosted' });
+      const host = getHost(page);
+      const [, , slide3] = await getSlideElements(page);
+
+      await getControlPrev(page).focus();
+      await page.keyboard.press('Enter');
+      await waitForSlideToBeActive(slide3);
+      await page.keyboard.press('Shift+Tab');
+
+      expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide03');
+      await isElementCompletelyInViewport(slide3);
+    });
+
+    test('should move to the first slide when the focus enters the carousel there', async ({ page }) => {
+      await initCarousel(page, {
+        controlsBackground: 'frosted',
+        withFocusableElements: true,
+        activeSlideIndex: 2,
+        heading: '',
+      });
+      const host = getHost(page);
+      const [slide1, , slide3] = await getSlideElements(page);
+      await waitForSlideToBeActive(slide3);
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementId(page)).toBe('link-before');
+
+      await page.keyboard.press('Tab');
+      expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide01');
+      await waitForSlideToBeActive(slide1);
+      await isElementCompletelyInViewport(slide1);
+    });
   });
 });
