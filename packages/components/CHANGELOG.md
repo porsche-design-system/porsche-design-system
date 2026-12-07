@@ -28,6 +28,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   above, as long as all of them have the same one. Set `--p-carousel-prev-next-color-scheme` to override it.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
+### Deprecated
+
+- `Carousel`: `heading`, `heading-size` and `description` props and the `heading` and `description` slots. Render the
+  heading and the description above the carousel instead, e.g. with `p-heading` and `p-text`, and label the carousel
+  with the `aria` prop. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
 ### Fixed
 
 - `Scroller`, `Segmented Control`, `Stepper Horizontal`, `Table`, `Tabs`, `Tabs Bar`: both scroll indicators were
