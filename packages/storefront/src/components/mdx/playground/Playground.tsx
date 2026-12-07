@@ -3,6 +3,7 @@
 import { PButton } from '@porsche-design-system/components-react/ssr';
 import type { FrameworkMarkup } from '@porsche-design-system/shared';
 import type { PropsWithChildren } from 'react';
+import { withBasePath } from '@/utils/getBasePath';
 import { FrameworkCodePreview } from '../framework/FrameworkCodePreview';
 
 export type BackgroundColor = 'base' | 'surface';
@@ -43,7 +44,7 @@ export const Playground = ({
             <PButton
               className="w-fit"
               type="button"
-              iconSource="assets/icon-stackblitz.svg"
+              iconSource={withBasePath('/assets/icon-stackblitz.svg')}
               variant="secondary"
               compact={true}
               onClick={onOpenInStackblitz}

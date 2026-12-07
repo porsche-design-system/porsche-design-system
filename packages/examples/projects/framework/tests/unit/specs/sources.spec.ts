@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noTemplateCurlyInString: the generated code of the previews has template literals */
 import { describe, expect, it } from 'vitest';
 import { sourceFiles, toFrameworkMarkup, toPreview } from '../../../lib/sources';
 
@@ -52,10 +53,32 @@ describe('toPreview()', () => {
   it('is a client module whose default export is the example, rendered with the server-renderable components', () => {
     expect(
       toPreview(
-        `import { PSelect } from '@porsche-design-system/components-react';\n\nexport const SelectExample = () => <PSelect src="http://localhost:3002/a.png" />;\n`
+        `import { PSelect } from '@porsche-design-system/components-react';\n\nexport const SelectExample = () => <PSelect />;\n`
       )
     ).toBe(
-      `'use client';\nimport { PSelect } from '@porsche-design-system/components-react/ssr';\n\nconst Example = () => <PSelect src="assets/a.png" />;\n\nexport default Example;\n`
+      `'use client';\nimport { PSelect } from '@porsche-design-system/components-react/ssr';\n\nconst Example = () => <PSelect />;\n\nexport default Example;\n`
+    );
+  });
+
+  it('writes the media of the example from the root, where the app that renders the preview serves them', () => {
+    const preview = toPreview(
+      [
+        `const cars = [{ imageUrl: 'http://localhost:3002/718.png' }, { imageUrl: "http://localhost:3002/911.png" }];`,
+        'const src = (model: string) => `http://localhost:3002/${model}.png`;',
+        `export const ImageExample = () => <img src="http://localhost:3002/963.webp" srcSet="http://localhost:3002/963@2x.webp 2x" alt="" />;`,
+      ].join('\n')
+    );
+
+    expect(preview).toBe(
+      [
+        `'use client';`,
+        `const cars = [{ imageUrl: '/assets/718.png' }, { imageUrl: "/assets/911.png" }];`,
+        'const src = (model: string) => `/assets/${model}.png`;',
+        `const Example = () => <img src="/assets/963.webp" srcSet="/assets/963@2x.webp 2x" alt="" />;`,
+        '',
+        'export default Example;',
+        '',
+      ].join('\n')
     );
   });
 });

@@ -45,12 +45,14 @@ export const toFrameworkMarkup = (sources: Record<Framework, string>): Record<Fr
 
 /**
  * The live preview the Storefront renders, from the React source: a client module whose default export is the example,
- * importing the server-renderable components of `@porsche-design-system/components-react/ssr`.
+ * importing the server-renderable components of `@porsche-design-system/components-react/ssr`. Its media, which the
+ * source loads from the dev server of the wrapper apps, are written from the root, `/assets/718.png`; the app that
+ * renders the preview serves them there, and inserts the base path it is deployed under when it compiles the preview.
  */
 export const toPreview = (reactSource: string): string => {
   const code = reactSource
     .trim()
-    .replace(/http:\/\/localhost:3002/g, 'assets')
+    .replace(/http:\/\/localhost:3002/g, '/assets')
     .replace("@porsche-design-system/components-react'", "@porsche-design-system/components-react/ssr'")
     .replace(/export const (\w+)\s*=/, 'const Example =');
 

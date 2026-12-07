@@ -28,8 +28,11 @@ wrapper (`components-js/src/examples`, `components-angular/src/app/examples`, `c
 
   The previews themselves (`generated/previews/`, named by their React source) are internal to the example modules. They
   import `react`, the React wrapper and, for AG Grid, `ag-grid-react` and `ag-grid-community` – peer dependencies, as
-  the app that renders them has to provide exactly one of each. The example modules and the previews are typechecked
-  only by the package's `typecheck`, after the wrappers.
+  the app that renders them has to provide exactly one of each. Their media, which the sources load from the dev server
+  of the wrapper apps (`http://localhost:3002`), are written from the root, `/assets/718.png`: the app serves them there
+  and, deployed under a base path, inserts it when it compiles the previews, as the Storefront does
+  (`scripts/previewAssetsLoader.js`). The example modules and the previews are typechecked only by the package's
+  `typecheck`, after the wrappers.
 
 - A change to a source in a wrapper app or to a `meta.ts` needs that build again; `next dev` then reloads it.
 - The build fails on an id that breaks the rules of [`../../lib/ids.ts`](../../lib/ids.ts), an empty description or a

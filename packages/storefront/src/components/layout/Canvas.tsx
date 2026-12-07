@@ -28,6 +28,7 @@ import { useStorefrontVersion } from '@/hooks/useStorefrontVersion';
 import { useTextZoom } from '@/hooks/useTextZoom';
 import type { StorefrontDirection } from '@/models/dir';
 import type { StorefrontTextZoom } from '@/models/textZoom';
+import { withBasePath } from '@/utils/getBasePath';
 
 declare global {
   interface Window {
@@ -124,8 +125,8 @@ export const Canvas = ({ children }: PropsWithChildren) => {
         <div className="flex flex-col gap-fluid-xs">
           You are currently viewing an earlier release of the Porsche Design System.
           {/* A plain anchor, not `next/link`: the latest release is another deployment, and `next/link` would prefix the
-              basePath of this one. A root-absolute href is resolved against the current origin, unaffected by
-              `<base href>`, so the deployment is not bound to one domain and nothing depends on `window`. */}
+              basePath of this one. A root-absolute href is resolved against the current origin, so the deployment is not
+              bound to one domain and nothing depends on `window`. */}
           <PLinkPure className="self-start">
             <a href="/">Switch to the latest Porsche Design System documentation.</a>
           </PLinkPure>
@@ -147,7 +148,7 @@ export const Canvas = ({ children }: PropsWithChildren) => {
       </PButton>
       <PLink
         slot="header-end"
-        iconSource="assets/github.svg"
+        iconSource={withBasePath('/assets/github.svg')}
         variant="secondary"
         compact={true}
         hideLabel={true}
