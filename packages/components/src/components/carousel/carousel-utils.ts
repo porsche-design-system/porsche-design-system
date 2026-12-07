@@ -45,6 +45,10 @@ export type CarouselUpdateEventDetail = { activeIndex: number; previousIndex: nu
 /** Default Splide i18n slideLabel — "%s of %s" as "{slide number} of {slide length}". */
 export const DEFAULT_SLIDE_LABEL = '%s of %s';
 
+/** Default Splide i18n prev and next, the buttons of the controls bar are named by them until Splide is mounted. */
+export const DEFAULT_PREV_LABEL = 'Previous slide';
+export const DEFAULT_NEXT_LABEL = 'Next slide';
+
 export const getSlideStatusMessage = (slideLabel: string, activeIndex: number, total: number): string =>
   slideLabel.replace('%s', String(activeIndex + 1)).replace('%s', String(total));
 

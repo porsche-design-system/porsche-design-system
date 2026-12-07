@@ -53,6 +53,8 @@ import {
   type CarouselSlidesPerPage,
   type CarouselUpdateEventDetail,
   type CarouselWidth,
+  DEFAULT_NEXT_LABEL,
+  DEFAULT_PREV_LABEL,
   DEFAULT_SLIDE_LABEL,
   getAmountOfPages,
   getBulletLabel,
@@ -317,6 +319,7 @@ export class Carousel {
     };
 
     const headingId = 'heading';
+    const parsedIntl = parseJSONAttribute(this.intl || {}) as Partial<Record<'prev' | 'next', string>>;
 
     return (
       <Host>
@@ -411,7 +414,10 @@ export class Carousel {
                     ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
                     onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
                     onKeyDown={this.onPrevKeyDown}
-                  />
+                  >
+                    {/* names the button until its aria-label is set, which happens after its first render */}
+                    {parsedIntl.prev || DEFAULT_PREV_LABEL}
+                  </PrefixedTagNames.pButton>
                   {this.parsedPagination && (
                     // biome-ignore lint/a11y/noStaticElementInteractions: handles the clicks of its buttons
                     <div class="pagination" ref={(ref) => (this.paginationEl = ref)} onClick={this.onBulletClick} />
@@ -425,7 +431,9 @@ export class Carousel {
                     icon="arrow-head-right"
                     ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
                     onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-                  />
+                  >
+                    {parsedIntl.next || DEFAULT_NEXT_LABEL}
+                  </PrefixedTagNames.pButton>
                 </div>
               )
             : this.parsedPagination &&
