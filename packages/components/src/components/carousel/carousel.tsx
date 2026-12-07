@@ -35,7 +35,7 @@ import {
   validateProps,
 } from '../../utils';
 import type { BreakpointValues } from '../../utils/breakpoint-customizable';
-import { carouselTransitionDuration, getComponentCss } from './carousel-styles';
+import { carouselTransitionDuration, cssVariableControlsColorScheme, getComponentCss } from './carousel-styles';
 import {
   CAROUSEL_ALIGN_CONTROLS,
   CAROUSEL_ALIGN_HEADERS,
@@ -58,6 +58,7 @@ import {
   DEFAULT_SLIDE_LABEL,
   getAmountOfPages,
   getBulletLabel,
+  getColorSchemeBelowControls,
   getLangDirection,
   getSlideStatusMessage,
   getSlidesAndAddAttributes,
@@ -147,7 +148,7 @@ export class Carousel {
   /** Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values. */
   @Prop() public pagination?: BreakpointCustomizable<boolean> = false;
 
-  /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients. Without a value the buttons are rendered above the slides. */
+  /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients: it then takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides. */
   @Prop() public controlsBackground?: CarouselControlsBackground;
 
   /** Reduces the height and padding of the controls bar. Has no effect unless `controlsBackground` is set. */
@@ -191,6 +192,11 @@ export class Carousel {
   private btnPrev: HTMLPButtonPureElement | HTMLPButtonElement;
   private btnNext: HTMLPButtonPureElement | HTMLPButtonElement;
   private paginationEl: HTMLElement;
+  private controlsEl: HTMLElement;
+  private sentinelEl: HTMLElement;
+  private observedSentinelEl: HTMLElement;
+  private controlsObserver: IntersectionObserver;
+  private isControlsFloating = false;
   private slideStatusEl: HTMLElement;
   private slides: HTMLElement[] = [];
   /** Skips the next live-region update when navigation was caused by focusing a slide. */
@@ -248,6 +254,7 @@ export class Carousel {
 
     if (this.splide) {
       this.observeSlides(); // on reconnect, adjust aria attributes on slides
+      this.observeControls();
       // on reconnect we can reuse the splide instance
       this.updateSlidesAndPagination();
       this.registerSplideHandlers(this.splide);
@@ -267,6 +274,7 @@ export class Carousel {
   public componentDidLoad(): void {
     this.observeSlides(); // initial, adjust aria attributes on slides
     this.initSplide(this.activeSlideIndex);
+    this.observeControls();
   }
 
   public componentDidUpdate(): void {
@@ -276,12 +284,15 @@ export class Carousel {
       this.syncPagination(this.splide?.index || 0); // update pagination in case the carousel was not draggable before
       updatePrevNextButtons(this.btnPrev, this.btnNext, this.splide); // go to last/first slide aria might be wrong
     }
+    this.observeControls();
   }
 
   public disconnectedCallback(): void {
     unobserveChildren(this.host);
     unobserveChildren(this.container); // adjust aria attributes on slides
     unobserveBreakpointChange(this.host);
+    this.controlsObserver?.disconnect();
+    this.observedSentinelEl = undefined; // to observe anew on reconnect
     this.splide.destroy();
   }
 
@@ -400,10 +411,13 @@ export class Carousel {
             </div>
           </div>
 
+          {this.controlsBackground === 'frosted' && this.hasNavigation && (
+            <div class="sentinel" key="sentinel" ref={(ref) => (this.sentinelEl = ref)} />
+          )}
           {/* the keys prevent that one is patched into the other, since both render their bullets themselves */}
           {this.controlsBackground
             ? this.hasNavigation && (
-                <div class="controls" key="controls">
+                <div class="controls" key="controls" ref={(ref) => (this.controlsEl = ref)}>
                   <PrefixedTagNames.pButton
                     class="control"
                     type="button"
@@ -495,6 +509,7 @@ export class Carousel {
     });
 
     splide.on('moved', (activeIndex): void => {
+      this.syncControlsColorScheme();
       if (this.suppressNextStatusAnnounce) {
         this.suppressNextStatusAnnounce = false;
         return;
@@ -503,6 +518,8 @@ export class Carousel {
       const slideLabel = splide.options.i18n?.slideLabel ?? DEFAULT_SLIDE_LABEL;
       this.slideStatusEl.textContent = getSlideStatusMessage(slideLabel, activeIndex, this.getPageCount());
     });
+
+    splide.on('resized', this.syncControlsColorScheme);
 
     splide.mount();
   }
@@ -547,6 +564,41 @@ export class Carousel {
         activeIndex,
         getBulletLabel(this.splide, this.focusOnCenterSlide)
       );
+    }
+  };
+
+  private observeControls(): void {
+    if (this.sentinelEl !== this.observedSentinelEl) {
+      this.controlsObserver?.disconnect();
+      this.observedSentinelEl = this.sentinelEl;
+      this.isControlsFloating = false;
+
+      if (this.sentinelEl) {
+        // the controls bar floats above the slides as long as their end is below the position the bar sticks to
+        this.controlsObserver = new IntersectionObserver(
+          (entries) => {
+            const { isIntersecting, boundingClientRect } = entries.at(-1);
+            this.isControlsFloating = !isIntersecting && boundingClientRect.top > 0;
+            this.syncControlsColorScheme();
+          },
+          { rootMargin: `0px 0px -${Number.parseFloat(getComputedStyle(this.controlsEl).bottom) || 0}px 0px` }
+        );
+        this.controlsObserver.observe(this.sentinelEl);
+      }
+    }
+    this.syncControlsColorScheme();
+  }
+
+  private syncControlsColorScheme = (): void => {
+    if (this.controlsEl) {
+      const colorScheme =
+        this.isControlsFloating && getColorSchemeBelowControls(this.controlsEl, this.splideSlides, this.slides);
+
+      if (colorScheme) {
+        this.controlsEl.style.setProperty(cssVariableControlsColorScheme, colorScheme);
+      } else {
+        this.controlsEl.style.removeProperty(cssVariableControlsColorScheme);
+      }
     }
   };
 

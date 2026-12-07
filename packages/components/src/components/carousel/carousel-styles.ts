@@ -70,9 +70,11 @@ export const cssVarPaddingInlineStart = '--p-carousel-ps';
 export const cssVarPaddingInlineEnd = '--p-carousel-pe';
 
 /**
- * @css-variable {"name": "--p-carousel-prev-next-color-scheme", "description": "Color Scheme applied to the navigation (prev/next buttons), and to the whole controls bar when `controlsBackground` is set"}
+ * @css-variable {"name": "--p-carousel-prev-next-color-scheme", "description": "Color Scheme applied to the navigation (prev/next buttons), and to the whole controls bar when `controlsBackground` is set. It overrides the color scheme a `frosted` controls bar takes over from the slides it floats above."}
  */
 const cssVariablePrevNextColorScheme = '--p-carousel-prev-next-color-scheme';
+/** Color scheme of the slides the controls bar floats above. */
+export const cssVariableControlsColorScheme = '--_p-carousel-a';
 
 /**
  * @css-variable {"name": "--p-carousel-border-radius", "description": "Sets the border radius of each carousel slide.", "defaultValue": "var(--p-radius-large, var(--p-radius-4xl))"}
@@ -332,7 +334,7 @@ export const getComponentCss = (
         alignItems: 'center',
         gap: ref(spacingStaticXs),
         borderRadius: ref(radiusFull),
-        colorScheme: ref(cssVariablePrevNextColorScheme),
+        colorScheme: ref(cssVariablePrevNextColorScheme, ref(cssVariableControlsColorScheme)),
         ...(hasRail && {
           padding: ref(spacingStaticXs),
           background: controlsBackgroundMap[controlsBackground].rail,
@@ -342,6 +344,12 @@ export const getComponentCss = (
           }),
         }),
       },
+      // marks the end of the slides without taking up space, the gap before it is the one of the body
+      ...(isFrosted && {
+        sentinel: {
+          marginTop: `calc(-1 * ${ref(spacingFluidMd)})`,
+        },
+      }),
       // the frosted background is the one the button comes with
       ...(!isFrosted && {
         control: {

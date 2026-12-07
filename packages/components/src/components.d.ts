@@ -480,7 +480,7 @@ export namespace Components {
          */
         "compact"?: boolean;
         /**
-          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients. Without a value the buttons are rendered above the slides.
+          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients: it then takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides.
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**
@@ -4768,7 +4768,7 @@ declare namespace LocalJSX {
          */
         "compact"?: boolean;
         /**
-          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients. Without a value the buttons are rendered above the slides.
+          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients: it then takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides.
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**

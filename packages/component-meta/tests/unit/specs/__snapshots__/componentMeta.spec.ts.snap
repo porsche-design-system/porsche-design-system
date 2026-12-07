@@ -2302,7 +2302,7 @@ exports[`should match snapshot 1`] = `
         "description": "Defines the logical inline end padding of the carousel, the extra space is used to show parts of the next/previous slide. Needs to be used in combination with \`--p-carousel-px\` or \`--p-carousel-ps\`. When used then the prop \`width\` has no effect anymore.",
       },
       "--p-carousel-prev-next-color-scheme": {
-        "description": "Color Scheme applied to the navigation (prev/next buttons), and to the whole controls bar when \`controlsBackground\` is set",
+        "description": "Color Scheme applied to the navigation (prev/next buttons), and to the whole controls bar when \`controlsBackground\` is set. It overrides the color scheme a \`frosted\` controls bar takes over from the slides it floats above.",
       },
       "--p-carousel-ps": {
         "defaultValue": "",
@@ -2383,7 +2383,7 @@ exports[`should match snapshot 1`] = `
           "frosted",
         ],
         "defaultValue": null,
-        "description": "Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use \`frosted\` only when the bar is placed on top of images, videos, or gradients. Without a value the buttons are rendered above the slides.",
+        "description": "Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use \`frosted\` only when the bar is placed on top of images, videos, or gradients: it then takes over the \`color-scheme\` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides.",
         "type": "CarouselControlsBackground",
       },
       "description": {

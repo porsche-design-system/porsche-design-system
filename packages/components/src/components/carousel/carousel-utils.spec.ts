@@ -537,6 +537,44 @@ describe('updateBullets()', () => {
   });
 });
 
+describe('getColorSchemeBelowControls()', () => {
+  const getElement = (left: number, right: number, colorScheme?: string): HTMLElement => {
+    const el = document.createElement('div');
+    el.getBoundingClientRect = () => ({ left, right }) as DOMRect;
+    if (colorScheme) {
+      el.style.colorScheme = colorScheme;
+    }
+    return el;
+  };
+  // 3 slides of 100px with a gap of 20px, of which each slotted element has its own color scheme
+  const getSlides = (colorSchemes: string[]): [HTMLElement[], HTMLElement[]] => [
+    colorSchemes.map((_, i) => getElement(i * 120, i * 120 + 100)),
+    colorSchemes.map((colorScheme) => getElement(0, 0, colorScheme)),
+  ];
+
+  it.each<[[number, number], string[], string | undefined]>([
+    [[130, 210], ['light', 'dark', 'light'], 'dark'], // within the 2nd slide
+    [[90, 230], ['light', 'dark', 'light'], undefined], // covers all slides
+    [[90, 230], ['dark', 'dark', 'dark'], 'dark'],
+    [[90, 210], ['only dark', 'only dark', 'light'], 'only dark'], // covers 1st and 2nd slide
+    [[90, 210], ['dark', 'only dark', 'light'], undefined],
+    [[100, 120], ['dark', 'dark', 'dark'], undefined], // within the gap, touching both slides
+    [[400, 500], ['dark', 'dark', 'dark'], undefined], // next to the slides
+  ])('should for controls from/to: %j and color schemes: %j return %s', ([left, right], colorSchemes, expected) => {
+    const [splideSlides, slides] = getSlides(colorSchemes);
+
+    expect(carouselUtils.getColorSchemeBelowControls(getElement(left, right), splideSlides, slides)).toBe(expected);
+  });
+
+  it('should ignore a slide Splide has no element for yet', () => {
+    const [splideSlides, slides] = getSlides(['dark', 'light']);
+
+    expect(carouselUtils.getColorSchemeBelowControls(getElement(0, 400), splideSlides.slice(0, 1), slides)).toBe(
+      'dark'
+    );
+  });
+});
+
 describe('getLangDirection()', () => {
   it('should return correct fallback language direction of "ltr"', () => {
     const wrapper = document.createElement('div');

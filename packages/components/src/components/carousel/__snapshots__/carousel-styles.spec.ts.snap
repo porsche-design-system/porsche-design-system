@@ -98,7 +98,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   align-items: center;
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
-  color-scheme: var(--p-carousel-prev-next-color-scheme);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
   padding: var(--p-spacing-static-xs);
   background: var(--p-color-canvas);
 }
@@ -339,7 +339,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   align-items: center;
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
-  color-scheme: var(--p-carousel-prev-next-color-scheme);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
   padding: var(--p-spacing-static-xs);
   background: var(--p-color-surface);
 }
@@ -485,7 +485,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   align-items: center;
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
-  color-scheme: var(--p-carousel-prev-next-color-scheme);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
 }
 .control {
   --p-button-bg: var(--p-color-canvas);
@@ -697,11 +697,14 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   align-items: center;
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
-  color-scheme: var(--p-carousel-prev-next-color-scheme);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
   padding: var(--p-spacing-static-xs);
   background: var(--p-color-frosted);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
+}
+.sentinel {
+  margin-top: calc(-1 * var(--p-spacing-fluid-md));
 }
 .pagination {
   display: flex;
@@ -912,7 +915,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   align-items: center;
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
-  color-scheme: var(--p-carousel-prev-next-color-scheme);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
 }
 .control {
   --p-button-bg: var(--p-color-surface);
@@ -1893,11 +1896,14 @@ p,::slotted([slot="description"]) {
   align-items: center;
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
-  color-scheme: var(--p-carousel-prev-next-color-scheme);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
   padding: var(--p-spacing-static-xs);
   background: var(--p-color-frosted);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
+}
+.sentinel {
+  margin-top: calc(-1 * var(--p-spacing-fluid-md));
 }
 @media(min-width:760px) {
   .header {

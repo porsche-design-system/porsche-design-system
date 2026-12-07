@@ -279,6 +279,28 @@ export const updateBullets = (paginationEl: HTMLElement, amountOfPages: number, 
   }
 };
 
+/**
+ * Color scheme of the slides the controls bar covers horizontally, as long as all of them have the same one. It is
+ * the computed value, so a slide that follows the color scheme of the page results in the one of the page.
+ */
+export const getColorSchemeBelowControls = (
+  controlsEl: HTMLElement,
+  splideSlides: HTMLElement[],
+  slides: HTMLElement[]
+): string | undefined => {
+  const { left, right } = controlsEl.getBoundingClientRect();
+  const colorSchemes = new Set(
+    slides
+      .filter((_, i) => {
+        const slideRect = splideSlides[i]?.getBoundingClientRect();
+        return slideRect && slideRect.right > left && slideRect.left < right;
+      })
+      .map((slide) => getComputedStyle(slide).colorScheme)
+  );
+
+  return colorSchemes.size === 1 ? [...colorSchemes][0] : undefined;
+};
+
 export const getLangDirection = (el: HTMLElement): CarouselLanguageDirection => {
   return (el.closest('[dir]')?.getAttribute('dir') as CarouselLanguageDirection) || 'ltr';
 };
