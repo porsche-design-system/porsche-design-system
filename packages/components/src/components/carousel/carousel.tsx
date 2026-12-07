@@ -583,7 +583,8 @@ export class Carousel {
         slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide);
       } else if (slideIndexOfFocusedElement < splideIndex) {
         this.suppressNextStatusAnnounce = true;
-        slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide);
+        // not necessarily the previous slide: with the controls bar the focus enters the carousel at its first slide
+        this.splide.go(slideIndexOfFocusedElement);
       }
     }
   };
