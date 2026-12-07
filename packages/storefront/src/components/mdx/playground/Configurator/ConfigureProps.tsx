@@ -53,7 +53,6 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
   const getSanitizedArrayValue = (value: string | number | null) => {
     if (typeof value === 'string') return value;
     if (typeof value === 'number') return `${value}`;
-    if (value === null) return undefined;
     return undefined;
   };
 
