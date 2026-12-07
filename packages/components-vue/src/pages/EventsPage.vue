@@ -78,7 +78,6 @@ const accordionUpdateEventCounter = ref(0);
 const paginationUpdateEventCounter = ref(0);
 const tabsBarUpdateEventCounter = ref(0);
 const tabsUpdateEventCounter = ref(0);
-const textFieldSearchValue = ref('');
 const switchUpdateEventCounter = ref(0);
 const bannerDismissEventCounter = ref(0);
 const isBannerOpen = ref(false);
@@ -143,8 +142,6 @@ const onAccordionUpdate = (_: CustomEvent<AccordionUpdateEventDetail>) => accord
 const onPaginationUpdate = (_: CustomEvent<PaginationUpdateEventDetail>) => paginationUpdateEventCounter.value++;
 const onTabsBarUpdate = (_: CustomEvent<TabsBarUpdateEventDetail>) => tabsBarUpdateEventCounter.value++;
 const onTabsUpdate = (_: CustomEvent<TabsUpdateEventDetail>) => tabsUpdateEventCounter.value++;
-const onTextFieldSearchChange = (e: CustomEvent<InputTextInputEventDetail>) =>
-  (textFieldSearchValue.value = (e.target as HTMLInputElement).value);
 const onSwitchUpdate = (_: CustomEvent<SwitchUpdateEventDetail>) => switchUpdateEventCounter.value++;
 const onBannerDismiss = () => {
   bannerDismissEventCounter.value++;
