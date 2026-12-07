@@ -1,5 +1,6 @@
 import { COLOR_SCHEMES, type ColorScheme } from '@porsche-design-system/shared/models';
 import {
+  screenshotName,
   viewportWidthL,
   viewportWidthM,
   viewportWidthS,
@@ -37,7 +38,7 @@ const getColorSchemesForStyle = (style: string): readonly ColorScheme[] => {
   return COLOR_SCHEMES;
 };
 
-// The name a color scheme is captured under, e.g. `light-dark` for `scheme-light-dark`
+// The label of a color scheme in the describe title, e.g. `light-dark` for `scheme-light-dark`
 const getThemeName = (colorScheme: ColorScheme): string => colorScheme.replace('scheme-', '');
 
 // For light-dark theme, we need to test both color scheme preferences
@@ -59,11 +60,8 @@ for (const style of stylesToTest) {
                   ? `${styleSolution} should have no visual regression for viewport ${viewportWidth} with prefers-color-scheme: ${colorScheme}`
                   : `${styleSolution} should have no visual regression for viewport ${viewportWidth}`;
 
-              // Compare light-dark snapshots against the corresponding light/dark snapshots
-              const snapshotName =
-                theme === 'scheme-light-dark'
-                  ? `${style}-${viewportWidth}-theme-${colorScheme}.png`
-                  : `${style}-${viewportWidth}-theme-${getThemeName(theme)}.png`;
+              // Light-dark captures share the name of the light or dark capture they are compared against
+              const snapshotName = screenshotName({ subject: style, viewport: viewportWidth, scheme: colorScheme });
 
               test(testName, async ({ page }) => {
                 // Emulate color scheme before navigation for light-dark theme
