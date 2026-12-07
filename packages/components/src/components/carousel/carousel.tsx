@@ -35,7 +35,12 @@ import {
   validateProps,
 } from '../../utils';
 import type { BreakpointValues } from '../../utils/breakpoint-customizable';
-import { carouselTransitionDuration, cssVariableControlsColorScheme, getComponentCss } from './carousel-styles';
+import {
+  carouselTransitionDuration,
+  controlDisabledClass,
+  cssVariableControlsColorScheme,
+  getComponentCss,
+} from './carousel-styles';
 import {
   CAROUSEL_ALIGN_CONTROLS,
   CAROUSEL_ALIGN_HEADERS,
@@ -288,7 +293,7 @@ export class Carousel {
     this.splide.refresh(); // needs to happen after render to detect new and removed slides
     if (this.hasNavigation) {
       this.syncPagination(this.splide?.index || 0); // update pagination in case the carousel was not draggable before
-      updatePrevNextButtons(this.btnPrev, this.btnNext, this.splide); // go to last/first slide aria might be wrong
+      this.syncPrevNextButtons(); // go to last/first slide aria might be wrong
     }
     this.observeControls();
   }
@@ -499,13 +504,13 @@ export class Carousel {
   private registerSplideHandlers(splide: Splide): void {
     splide.on('mounted', () => {
       if (this.splide.options.drag) {
-        updatePrevNextButtons(this.btnPrev, this.btnNext, splide);
+        this.syncPrevNextButtons(splide);
         this.syncPagination(this.activeSlideIndex); // initial pagination
       }
     });
 
     splide.on('move', (activeIndex, previousIndex): void => {
-      updatePrevNextButtons(this.btnPrev, this.btnNext, splide);
+      this.syncPrevNextButtons(splide);
       if (this.controlsBackground) {
         updateBullets(this.paginationEl, this.getPageCount(), activeIndex);
       } else {
@@ -557,6 +562,16 @@ export class Carousel {
         ? (this.splide.options = { autoWidth: true })
         : false;
       this.splide.refresh();
+    }
+  };
+
+  private syncPrevNextButtons = (splide: Splide = this.splide): void => {
+    updatePrevNextButtons(this.btnPrev, this.btnNext, splide);
+    if (this.controlsBackground) {
+      // the button does not reflect its disabled state, which its hover style within the controls bar depends on
+      for (const btn of [this.btnPrev, this.btnNext]) {
+        btn?.classList.toggle(controlDisabledClass, btn.disabled);
+      }
     }
   };
 

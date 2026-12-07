@@ -103,6 +103,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .control {
   --p-button-bg: transparent;
+  --p-blur-frosted: none;
 }
 .pagination {
   display: none;
@@ -236,6 +237,12 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
     background: ButtonText;
   }
 }
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+}
 "
 `;
 
@@ -342,6 +349,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .control {
   --p-button-bg: transparent;
+  --p-blur-frosted: none;
 }
 @media(min-width:760px) {
   .header {
@@ -379,6 +387,12 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   }
   .controls {
     outline: 1px solid CanvasText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
   }
 }
 "
@@ -485,7 +499,14 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
 }
 .control {
+  --p-button-bg: transparent;
+  background: var(--p-color-canvas);
+  --p-blur-frosted: none;
+}
+.control--disabled {
   --p-button-bg: var(--p-color-canvas);
+  background: transparent;
+  --p-blur-frosted: inherit;
 }
 .pagination {
   display: flex;
@@ -591,6 +612,12 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   }
   .bullet--active::before {
     background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
   }
 }
 "
@@ -811,6 +838,12 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
     background: ButtonText;
   }
 }
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+}
 "
 `;
 
@@ -915,7 +948,14 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
 }
 .control {
+  --p-button-bg: transparent;
+  background: var(--p-color-surface);
+  --p-blur-frosted: none;
+}
+.control--disabled {
   --p-button-bg: var(--p-color-surface);
+  background: transparent;
+  --p-blur-frosted: inherit;
 }
 .pagination {
   display: flex;
@@ -1021,6 +1061,12 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   }
   .bullet--active::before {
     background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
   }
 }
 "
@@ -1942,6 +1988,12 @@ p,::slotted([slot="description"]) {
   }
   .controls {
     outline: 1px solid CanvasText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
   }
 }
 "

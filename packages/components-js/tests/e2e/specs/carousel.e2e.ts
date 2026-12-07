@@ -1466,6 +1466,30 @@ test.describe('controls bar', () => {
     await expect(getControlNext(page)).toHaveAccessibleName('Nächste Slide');
   });
 
+  for (const rail of [false, true]) {
+    test(`should highlight prev/next buttons on hover unless they are disabled for rail=${rail}`, async ({ page }) => {
+      await initCarousel(page, { controlsBackground: 'surface', rewind: false });
+      await setProperty(getHost(page), 'rail', rail);
+      await waitForStencilLifecycle(page);
+      const buttonPrev = getControlPrev(page);
+      const buttonNext = getControlNext(page);
+      const transparent = 'rgba(0, 0, 0, 0)';
+
+      expect(await getElementStyle(buttonNext, 'backgroundColor')).toBe(transparent);
+      // with a transparent background the blur of the button would draw the surroundings of the bar into it
+      expect(await getElementStyle(buttonNext, 'backdropFilter')).toBe('none');
+
+      await buttonNext.hover();
+      await expect.poll(() => getElementStyle(buttonNext, 'backgroundColor')).not.toBe(transparent);
+
+      // disabled on the first slide
+      const backgroundPrev = await getElementStyle(buttonPrev, 'backgroundColor');
+      await buttonPrev.hover();
+      await expect.poll(() => getElementStyle(buttonNext, 'backgroundColor')).toBe(transparent);
+      expect(await getElementStyle(buttonPrev, 'backgroundColor')).toBe(backgroundPrev);
+    });
+  }
+
   test('should have the same size with and without rail', async ({ page }) => {
     await initCarousel(page, { controlsBackground: 'frosted' });
     const host = getHost(page);

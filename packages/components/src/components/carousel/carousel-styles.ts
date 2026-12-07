@@ -21,6 +21,7 @@ import {
   blurFrosted,
   colorCanvas,
   colorContrastMedium,
+  colorFrosted,
   colorFrostedStrong,
   colorPrimary,
   colorSurface,
@@ -86,6 +87,7 @@ export const bulletClass = 'bullet';
 export const bulletActiveClass = 'bullet--active';
 export const bulletInfiniteClass = 'bullet--infinite';
 export const bulletHiddenClass = 'bullet--hidden';
+export const controlDisabledClass = 'control--disabled';
 
 const paginationVisibleBulletCount = 5;
 const paginationBulletSize = '8px';
@@ -350,14 +352,30 @@ export const getComponentCss = (
           marginTop: `calc(-1 * ${ref(spacingFluidMd)})`,
         },
       }),
-      // on a rail the buttons have no background of their own, and the frosted one is the one the button comes with
+      // The frosted button without a rail is the button as it comes, hover included. Any other gets its background
+      // from the rail or from its host, since the one of the button itself is the same in every state: it is
+      // transparent and becomes frosted on hover, as the tabs of the tabs bar do.
       ...((hasRail || !isFrosted) && {
         control: {
-          '--p-button-bg': hasRail ? 'transparent' : controlsBackgroundMap[controlsBackground],
-          // the button blurs its backdrop, which within a frosted rail is the background of the rail and would be
-          // painted a second time
-          ...(hasRail && isFrosted && { [blurFrosted]: 'none' }),
+          '--p-button-bg': 'transparent',
+          ...(!hasRail && { background: controlsBackgroundMap[controlsBackground] }),
+          // The button blurs its backdrop, which shows once its own background is transparent: the blur draws the
+          // surroundings of the bar into the button, and paints the background of a frosted rail a second time.
+          [blurFrosted]: 'none',
+          ...hoverMediaQuery({
+            [`&:hover:not(.${controlDisabledClass})`]: {
+              '--p-button-bg': ref(colorFrosted),
+            },
+          }),
         },
+        // a disabled button fades as a whole, background included, which only the button itself can do
+        ...(!hasRail && {
+          [controlDisabledClass]: {
+            '--p-button-bg': controlsBackgroundMap[controlsBackground],
+            background: 'transparent',
+            [blurFrosted]: 'inherit',
+          },
+        }),
       }),
       ...(hasPagination && {
         pagination: {

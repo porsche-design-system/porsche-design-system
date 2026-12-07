@@ -578,6 +578,47 @@ describe('controls bar', () => {
     expect(updatePaginationSpy).not.toHaveBeenCalled();
   });
 
+  describe('syncPrevNextButtons()', () => {
+    const initComponent = (controlsBackground?: Carousel['controlsBackground']): Carousel => {
+      vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+      const component = new Carousel();
+      component.controlsBackground = controlsBackground;
+      component['btnPrev'] = Object.assign(document.createElement('div'), { disabled: true }) as any;
+      component['btnNext'] = Object.assign(document.createElement('div'), { disabled: false }) as any;
+
+      return component;
+    };
+
+    it('should mark the disabled button, which its hover style depends on', () => {
+      const component = initComponent('surface');
+
+      component['syncPrevNextButtons']();
+      expect(component['btnPrev'].classList.contains('control--disabled')).toBe(true);
+      expect(component['btnNext'].classList.contains('control--disabled')).toBe(false);
+
+      component['btnPrev'].disabled = false;
+      component['btnNext'].disabled = true;
+      component['syncPrevNextButtons']();
+      expect(component['btnPrev'].classList.contains('control--disabled')).toBe(false);
+      expect(component['btnNext'].classList.contains('control--disabled')).toBe(true);
+    });
+
+    it('should not mark the buttons above the slides', () => {
+      const component = initComponent();
+
+      component['syncPrevNextButtons']();
+      expect(component['btnPrev'].classList.contains('control--disabled')).toBe(false);
+    });
+
+    it('should not throw as long as the buttons are not rendered', () => {
+      const component = initComponent('surface');
+      component['btnPrev'] = undefined;
+      component['btnNext'] = undefined;
+
+      expect(() => component['syncPrevNextButtons']()).not.toThrow();
+    });
+  });
+
   describe('color scheme', () => {
     let intersectionCallback: IntersectionObserverCallback;
     const observeSpy = vi.fn();
