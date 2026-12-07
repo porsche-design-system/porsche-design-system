@@ -25,6 +25,6 @@ export const screenshotName = ({
     throw new Error(`Invalid screenshot subject "${subject}"`);
   }
   const variant = [viewport, mode, state, scheme, direction, fontScale].filter((part) => part !== undefined).join('-');
-  // A list, because Playwright shortens a text name over 60 characters in the results folder, which prepare-vrt-snapshots cannot map back.
+  // A list, as Playwright shortens a long text name in the results folder, which prepare-vrt-snapshots cannot map back.
   return [`${subject}--${variant}.png`];
 };
