@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import type { Config } from '@playwright/test';
 
 export const themes = ['light', 'dark'] as const;
@@ -21,6 +22,23 @@ export const viewportWidths = [
   viewportWidthXL,
 ] as const;
 
+export type VrtBaselineFolder = 'components-js' | 'nextjs';
+
+// The wrapper suites reuse the baselines of another package. Resolving from this file writes each folder once.
+const baselineFolders: Record<VrtBaselineFolder, string> = {
+  'components-js': resolve(__dirname, '../../../../components-js/tests/vrt/specs/__screenshots__'),
+  nextjs: resolve(__dirname, '../../../../components-react/projects/nextjs/tests/vrt/specs/__screenshots__'),
+};
+
+export const vrtSnapshotPathTemplate = ({
+  baselinesFrom,
+  project,
+}: {
+  baselinesFrom?: VrtBaselineFolder;
+  project?: 'chrome' | 'safari';
+} = {}): string =>
+  `${baselinesFrom ? baselineFolders[baselinesFrom] : '{testDir}/__screenshots__'}/{arg}--${project ?? '{projectName}'}{ext}`;
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -36,7 +54,7 @@ export const playwrightConfigVRT: Config = {
      */
     timeout: 180000,
   },
-  snapshotPathTemplate: '{testDir}/__screenshots__/{arg}-{projectName}{ext}',
+  snapshotPathTemplate: vrtSnapshotPathTemplate(),
   use: {
     ...(process.env.CI
       ? {

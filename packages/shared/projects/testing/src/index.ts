@@ -6,6 +6,7 @@
 export { testCoverage } from './coverage';
 export { playwrightConfigA11y } from './playwright.a11y';
 export { playwrightConfigE2E } from './playwright.e2e';
+export type { VrtBaselineFolder } from './playwright.vrt';
 export {
   playwrightConfigVRT,
   schemes,
@@ -20,6 +21,7 @@ export {
   viewportWidthXS,
   viewportWidthXXL,
   viewportWidthXXS,
+  vrtSnapshotPathTemplate,
 } from './playwright.vrt';
 export type { ScreenshotNameParts } from './screenshotName';
 export { screenshotFileNamePattern, screenshotName, textSnapshotFileNamePattern } from './screenshotName';
