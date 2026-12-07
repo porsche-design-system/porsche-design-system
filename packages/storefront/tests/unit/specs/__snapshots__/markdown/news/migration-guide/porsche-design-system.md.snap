@@ -32,7 +32,7 @@ The introduction of the new **Porsche Design Language** brings updated layout an
 - All headings use regular as font-weight
 
 - Design Tokens are exposed as CSS variables, and all component styles are built directly upon them
-  - [CSS Variables](https://designsystem.porsche.com/stylesheets/css-variables/introduction/)
+  - [CSS Variables](https://designsystem.porsche.com/stylesheets/css-variables/introduction.md)
 
 - Theming now works by adding a `scheme-light`, `scheme-dark` or `scheme-light-dark` CSS class to any HTML element
 
@@ -62,7 +62,7 @@ These styles provide the architectural foundation for the system, specifically:
 - **Normalize Styles:** Ensures consistent cross-browser rendering and base resets.
 - **Font-Face Styles:** Defines the Porsche Next font family, including all weights and styles.
 
-Without these global styles, components will not have access to their required color variables and will fail to render correctly. See [Styles](https://designsystem.porsche.com/stylesheets/introduction/) for more information.
+Without these global styles, components will not have access to their required color variables and will fail to render correctly. See [Styles](https://designsystem.porsche.com/stylesheets/introduction.md) for more information.
 
 ```diff
 /* src/global-style.css */

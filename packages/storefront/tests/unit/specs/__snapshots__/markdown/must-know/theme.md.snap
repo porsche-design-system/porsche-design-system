@@ -21,7 +21,7 @@ The new color system leverages the native CSS [`light-dark()`](https://developer
 
 ### The Foundation: `color-scheme`
 
-All system colors are controlled via the CSS [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme) property and are included in our mandatory [Global Styles](https://designsystem.porsche.com/stylesheets/introduction/). These styles also provide utility classes for selecting the active theme and a polyfill to ensure compatibility with browsers that do not yet support `light-dark()` (see [browser support](https://caniuse.com/mdn-css_types_color_light-dark)).
+All system colors are controlled via the CSS [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme) property and are included in our mandatory [Global Styles](https://designsystem.porsche.com/stylesheets/introduction.md). These styles also provide utility classes for selecting the active theme and a polyfill to ensure compatibility with browsers that do not yet support `light-dark()` (see [browser support](https://caniuse.com/mdn-css_types_color_light-dark)).
 
 By default, the Global Styles set `color-scheme: only light` on `:root`. Your application uses the **Light** theme and is protected from being recolored by the browser (see [Browser Automatic Dark Mode](#browser-automatic-dark-mode)).
 

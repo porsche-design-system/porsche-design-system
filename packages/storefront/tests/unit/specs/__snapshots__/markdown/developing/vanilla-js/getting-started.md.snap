@@ -66,14 +66,14 @@ export default defineConfig({
 
 ### Step 3
 
-Add the PDS [Stylesheet](https://designsystem.porsche.com/stylesheets/introduction/) to your main CSS file — this single import covers all required and recommended global styles (for websites primarily targeting users in China, use the `/cn` import instead, see [China CDN](https://designsystem.porsche.com/must-know/performance/cdn.md#china-cdn)).
+Add the PDS [Stylesheet](https://designsystem.porsche.com/stylesheets/introduction.md) to your main CSS file — this single import covers all required and recommended global styles (for websites primarily targeting users in China, use the `/cn` import instead, see [China CDN](https://designsystem.porsche.com/must-know/performance/cdn.md#china-cdn)).
 
 ```diff
 /* src/style.css */
 + @import '@porsche-design-system/components-js';
 ```
 
-Disable the `lightningcss` polyfill for the `light-dark()` CSS function since it's broken. [Learn more](https://designsystem.porsche.com/stylesheets/color-scheme/introduction/#lightning-css-bug)
+Disable the `lightningcss` polyfill for the `light-dark()` CSS function since it's broken. [Learn more](https://designsystem.porsche.com/stylesheets/color-scheme/introduction.md#lightning-css-bug)
 
 ```diff
 // vite.config.ts

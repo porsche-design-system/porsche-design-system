@@ -35,6 +35,14 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Vue](https://designsystem.porsche.com/developing/vue/getting-started.md): Start developing in Vue with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
 - [Components Ready](https://designsystem.porsche.com/developing/components-ready.md): Find out when Porsche Design Systems components are fully initialized with `componentsReady()`.
 
+## Stylesheets
+
+- [Introduction](https://designsystem.porsche.com/stylesheets/introduction.md): Learn how to set up and use global styles in the Porsche Design System.
+- [CSS Variables](https://designsystem.porsche.com/stylesheets/css-variables/introduction.md): Learn about the global CSS variables and how to use them. Tabs: `introduction`, `api`.
+- [Color Scheme](https://designsystem.porsche.com/stylesheets/color-scheme/introduction.md): Learn about the global color-scheme / light-dark() polyfill and how to use it. Tabs: `introduction`, `api`.
+- [Font Face](https://designsystem.porsche.com/stylesheets/font-face.md): Learn how to include Porsche Next font-face definitions in your project.
+- [Normalize](https://designsystem.porsche.com/stylesheets/normalize.md): Learn how to include CSS reset and base typography styles in your project.
+
 ## Partials
 
 - [Introduction](https://designsystem.porsche.com/partials/introduction.md): Learn how to use partials to improve the loading and bootstrapping experience of the Porsche Design System.

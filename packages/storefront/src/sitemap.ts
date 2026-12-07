@@ -229,23 +229,23 @@ export const sitemap = {
   stylesheets: {
     name: 'Stylesheets',
     pages: {
-      introduction: { name: 'Introduction' },
+      introduction: { name: 'Introduction', markdown: true },
       'css-variables': {
         name: 'CSS Variables',
         tabs: {
-          introduction: { name: 'Introduction' },
-          api: { name: 'API' },
+          introduction: { name: 'Introduction', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
       'color-scheme': {
         name: 'Color Scheme',
         tabs: {
-          introduction: { name: 'Introduction' },
-          api: { name: 'API' },
+          introduction: { name: 'Introduction', markdown: true },
+          api: { name: 'API', markdown: true },
         },
       },
-      'font-face': { name: 'Font Face' },
-      normalize: { name: 'Normalize' },
+      'font-face': { name: 'Font Face', markdown: true },
+      normalize: { name: 'Normalize', markdown: true },
     },
   },
   partials: {
