@@ -3,7 +3,14 @@
  * defined within this package (`renderer/define.ts`), next to their contracts.
  */
 
-export type { MarkdownComponent, MarkdownContext, MarkdownOptions, MarkdownRenderer } from './define';
+export type {
+  MarkdownComponent,
+  MarkdownContext,
+  MarkdownOptions,
+  MarkdownRenderer,
+  PageDocument,
+  PageDocumentKind,
+} from './define';
 export type { Frontmatter } from './frontmatter';
 export { frontmatter } from './frontmatter';
 export type { PageMetadata } from './mdx';
@@ -18,4 +25,4 @@ export type {
   Site,
   SiteOptions,
 } from './pages';
-export { collectPages, createSite, pageTitle, pageToMarkdown } from './pages';
+export { collectPages, createSite, documentToMarkdown, pageTitle, pageToMarkdown } from './pages';

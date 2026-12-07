@@ -1,9 +1,9 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Root } from 'mdast';
-import type { MarkdownOptions } from './define';
+import type { MarkdownOptions, PageDocument } from './define';
 import { jsx } from './jsx-runtime';
-import { renderToMdast } from './render';
+import { render } from './render';
 
 const USAGE = 'Run Node with `--import tsx --import @porsche-design-system/docs-components/register`.';
 
@@ -29,10 +29,14 @@ export const importMdx = async (file: string): Promise<MdxModule> => {
   }
 };
 
-/** Renders an imported MDX file for one framework, naming the file in any error. */
-export const renderMdxModule = (file: string, mdxModule: MdxModule, options: MarkdownOptions): Root => {
+/** Renders an imported MDX file for one framework, with the documents it brings along, naming the file in any error. */
+export const renderMdxModule = (
+  file: string,
+  mdxModule: MdxModule,
+  options: MarkdownOptions
+): { tree: Root; documents: PageDocument[] } => {
   try {
-    return renderToMdast(jsx(mdxModule.default, {}), options);
+    return render(jsx(mdxModule.default, {}), options);
   } catch (error) {
     throw new Error(`${file}: ${(error as Error).message}`, { cause: error });
   }

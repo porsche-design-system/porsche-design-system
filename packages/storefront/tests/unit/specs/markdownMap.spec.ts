@@ -1,6 +1,6 @@
-import type { Page } from '@porsche-design-system/docs-components/markdown';
+import type { Page, PageDocument } from '@porsche-design-system/docs-components/markdown';
 import { describe, expect, it } from 'vitest';
-import { htmlLink, llmsTxtEntry, markdownFile, markdownLinks } from '@/utils/markdownMap';
+import { documentFile, htmlLink, llmsTxtEntry, markdownFile, markdownLinks } from '@/utils/markdownMap';
 
 const page = (route: string, kind: Page['kind']): Page => ({
   route,
@@ -9,6 +9,7 @@ const page = (route: string, kind: Page['kind']): Page => ({
   kind,
   frameworks: kind === 'specific' ? ['react'] : ['vanilla-js', 'angular', 'react', 'vue'],
   trees: {},
+  documents: [],
   place: {
     category: { route: 'components', title: 'Components' },
     sitemapPage: { route: 'components/button', title: 'Button' },
@@ -59,6 +60,48 @@ describe('markdownLinks', () => {
         { page: gettingStarted, framework: 'react' }
       )
     ).toBe('https://designsystem.porsche.com/v4/components/button/configurator.react.md#slots');
+  });
+});
+
+describe('documents', () => {
+  const OVERLAY: PageDocument = {
+    kind: 'example-code',
+    id: 'patterns/header/overlay',
+    title: 'Header: Overlay',
+    url: '/examples/patterns/header/overlay/index.html',
+    tree: { type: 'root', children: [] },
+  };
+  const HEADER = page('patterns/header', 'independent');
+
+  it('places the code of a pattern or template next to its built page', () => {
+    expect(documentFile(OVERLAY)).toBe('examples/patterns/header/overlay.md');
+  });
+
+  it('links a document where it is placed, and an anchor within the document as an anchor', () => {
+    expect(resolve({ kind: 'document', document: OVERLAY, hash: '' }, { page: HEADER })).toBe(
+      'https://designsystem.porsche.com/v4/examples/patterns/header/overlay.md'
+    );
+    expect(
+      resolve({ kind: 'document', document: OVERLAY, hash: '#indexhtml' }, { page: HEADER, document: OVERLAY })
+    ).toBe('#indexhtml');
+  });
+
+  it('links the page from its document at its file, not as an anchor of the document', () => {
+    expect(
+      resolve(
+        { kind: 'page', route: HEADER.route, hash: '#overlay', page: HEADER },
+        { page: HEADER, document: OVERLAY }
+      )
+    ).toBe('https://designsystem.porsche.com/v4/patterns/header.md#overlay');
+  });
+
+  it('links the documents of a page in its entry of llms.txt', () => {
+    const header = { ...HEADER, metadata: { description: 'Design a header.' }, documents: [OVERLAY] };
+
+    expect(llmsTxtEntry('https://designsystem.porsche.com/v4', 'Header', 'patterns/header', [header])).toBe(
+      '- [Header](https://designsystem.porsche.com/v4/patterns/header.md): Design a header. ' +
+        'Code: [Header: Overlay](https://designsystem.porsche.com/v4/examples/patterns/header/overlay.md).'
+    );
   });
 });
 

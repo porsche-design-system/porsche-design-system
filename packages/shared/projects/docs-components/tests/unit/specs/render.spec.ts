@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { declareMarkdownComponent, defineMarkdownComponent, MDX_CONTENT } from '../../../src/renderer/define';
+import {
+  declareMarkdownComponent,
+  defineMarkdownComponent,
+  MDX_CONTENT,
+  type PageDocument,
+} from '../../../src/renderer/define';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
-import { renderToMarkdown } from '../../../src/renderer/render';
+import { render, renderToMarkdown } from '../../../src/renderer/render';
 
 const options = { framework: 'react' } as const;
 
@@ -75,5 +80,35 @@ describe('renderToMarkdown', () => {
     expect(() => renderToMarkdown(jsx('button', { children: 'Click' }), options)).toThrow(
       'HTML element <button> is not allowed in MDX'
     );
+  });
+});
+
+describe('render', () => {
+  it('returns the documents the components bring along, each linked by the URL attaching it returns', () => {
+    const document: PageDocument = {
+      kind: 'example-code',
+      id: 'x',
+      title: 'X',
+      url: '/x/index.html',
+      tree: { type: 'root', children: [] },
+    };
+    const Attaching = defineMarkdownComponent<object>('Attaching', (_props, { attach, page }) => [
+      {
+        type: 'paragraph',
+        children: [{ type: 'link', url: attach(document), children: [{ type: 'text', value: page?.title ?? '' }] }],
+      },
+    ]);
+    const { tree, documents } = render(jsx(Attaching, {}), {
+      ...options,
+      page: { route: 'patterns/x', title: 'X page' },
+    });
+
+    expect(documents).toEqual([document]);
+    expect(tree.children).toEqual([
+      {
+        type: 'paragraph',
+        children: [{ type: 'link', url: 'document:example-code/x', children: [{ type: 'text', value: 'X page' }] }],
+      },
+    ]);
   });
 });

@@ -3,7 +3,14 @@ import { toMdast } from 'hast-util-to-mdast';
 import type { Root, RootContent } from 'mdast';
 import { gfmToMarkdown } from 'mdast-util-gfm';
 import { type Options, toMarkdown } from 'mdast-util-to-markdown';
-import { getMarkdownDefinition, isMdxContent, type MarkdownContext, type MarkdownOptions } from './define';
+import {
+  documentLink,
+  getMarkdownDefinition,
+  isMdxContent,
+  type MarkdownContext,
+  type MarkdownOptions,
+  type PageDocument,
+} from './define';
 import { Fragment, isMarkdownElement, type MarkdownElement } from './jsx-runtime';
 
 /**
@@ -140,18 +147,26 @@ const hastToMdast = (children: ElementContent[]): RootContent[] =>
     ) as Root
   ).children;
 
-const createContext = (options: MarkdownOptions): MarkdownContext => {
+const createContext = (options: MarkdownOptions, documents: PageDocument[]): MarkdownContext => {
   const context: MarkdownContext = {
     ...options,
     renderChildren: (children) => hastToMdast(toHast(children, context)),
+    attach: (document) => {
+      documents.push(document);
+      return documentLink(document);
+    },
   };
   return context;
 };
 
-export const renderToMdast = (element: unknown, options: MarkdownOptions): Root => ({
-  type: 'root',
-  children: createContext(options).renderChildren(element),
-});
+/** Renders an element tree, with the documents its components bring along. */
+export const render = (element: unknown, options: MarkdownOptions): { tree: Root; documents: PageDocument[] } => {
+  const documents: PageDocument[] = [];
+  const tree: Root = { type: 'root', children: createContext(options, documents).renderChildren(element) };
+  return { tree, documents };
+};
+
+export const renderToMdast = (element: unknown, options: MarkdownOptions): Root => render(element, options).tree;
 
 export const serializeMarkdown = (tree: Root): string => `${toMarkdown(tree, TO_MARKDOWN_OPTIONS).trim()}\n`;
 
