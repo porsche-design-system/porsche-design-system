@@ -2421,6 +2421,35 @@ exports[`pds-knowledge skill tree content > matches the staged angular content s
 ]
 `;
 
+exports[`pds-knowledge skill tree content > matches the staged angular content snapshots > references/components/p-carousel/examples/ControlsBar.ts 1`] = `
+[
+  "import { ChangeDetectionStrategy, Component } from '@angular/core';",
+  "import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';",
+  "",
+  "@Component({",
+  "  selector: 'porsche-design-system-app',",
+  "  template: \`",
+  "      <p-carousel controlsBackground="frosted" [pagination]="true" [rewind]="true" [aria]="{'aria-label': 'Some carousel'}">",
+  "        <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-dark">",
+  "          Dark slide",
+  "        </div>",
+  "        <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-light">",
+  "          Light slide",
+  "        </div>",
+  "        <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm">",
+  "          Slide in the color scheme of the page",
+  "        </div>",
+  "      </p-carousel>",
+  "  \`,",
+  "  changeDetection: ChangeDetectionStrategy.OnPush,",
+  "  standalone: true,",
+  "  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here",
+  "})",
+  "export class ExampleComponent {}",
+  "",
+]
+`;
+
 exports[`pds-knowledge skill tree content > matches the staged angular content snapshots > references/components/p-carousel/examples/Default.ts 1`] = `
 [
   "import { ChangeDetectionStrategy, Component } from '@angular/core';",
@@ -2715,6 +2744,8 @@ exports[`pds-knowledge skill tree content > matches the staged angular content s
   "- Use when there is insufficient content space to display all items without overlapping or cluttering.",
   "- Keep the number of slides within the carousel to a minimum, preferably five or fewer.",
   "- Use specify the number of slides visible at the same time, either static or for each breakpoint individually.",
+  "- Use \`controlsBackground\` to show the previous and next buttons and the pagination as a bar below the slides, which stays within reach while a slide is higher than the viewport.",
+  "- Use a \`frosted\` controls bar only above images, videos or gradients, and \`surface\` or \`canvas\` above any other content.",
   "",
   "### Don't:",
   "",
@@ -2728,6 +2759,9 @@ exports[`pds-knowledge skill tree content > matches the staged angular content s
   "| Key / state | Function |",
   "| --- | --- |",
   "| \`Tab\`, \`Shift-Tab\` | - Moves focus to the next (or previous) focusable element. - Supports cycling through all items. - Activates "Skip" link (if set through \`skipLinkTarget\`). |",
+  "| \`Enter\`, \`Space\` | - Activates the focused prev/next button. - Moves to the page of the focused bullet of the controls bar (if set through \`controlsBackground\`). |",
+  "",
+  "With \`controlsBackground\` the controls follow the slides in the tab order: the prev button, the bullets of the pages that are shown, then the next button. \`Shift-Tab\` on the prev button moves focus to the active slide.",
   "",
   "### ARIA enhancements",
   "",
@@ -2741,7 +2775,8 @@ exports[`pds-knowledge skill tree content > matches the staged angular content s
   "",
   "| ARIA | Usage |",
   "| --- | --- |",
-  "| \`aria-label="STRING"\` | Defines a string value that labels prev/next and carousel items. |",
+  "| \`aria-label="STRING"\` | Defines a string value that labels prev/next, the bullets of the controls bar and carousel items. |",
+  "| \`aria-current="true"\` | Marks the bullet of the controls bar that belongs to the current page. |",
   "| \`role="region"\` | Defines the carousel as a semantic region. |",
   "| \`role="group"\` | Defines the carousel item as a semantic group. |",
   "| \`aria-labelledby="IDREF"\` | References the accessible name. |",
@@ -2763,6 +2798,8 @@ exports[`pds-knowledge skill tree content > matches the staged angular content s
   "- **Do** configure \`skip-link-target\` for larger carousels or repeated content sections.",
   "- **Do** ensure the skip target points to the next meaningful section.",
   "- **Do** provide a descriptive carousel label via the \`aria\` property.",
+  "- **Do** translate \`slideX\` and \`pageX\` of the \`intl\` property along with the other labels when using \`controlsBackground\`, since they name the bullets of the controls bar.",
+  "- **Do** set \`color-scheme\` on a slide whose content is darker or lighter than the page when using a \`frosted\` controls bar, or use \`surface\` or \`canvas\`, so the controls keep their contrast above it.",
   "- **Don't** force keyboard users to tab through every slide control when a skip path is needed.",
   "- **Don't** use vague labels that do not communicate carousel context.",
   "",
@@ -2830,6 +2867,7 @@ exports[`pds-knowledge skill tree content > matches the staged angular content s
   "| Example | When to use | File |",
   "| --- | --- | --- |",
   "| Default | Minimal default configuration. | [./examples/Default.ts](./examples/Default.ts) |",
+  "| Controls bar | With \`controlsBackground\` the previous and next buttons and the pagination are rendered as a bar below the slides, instead of next to the heading. | [./examples/ControlsBar.ts](./examples/ControlsBar.ts) |",
   "| Slides with flexible widths | In case you want to have slides with different widths you can use \`slidesPerPage\` with a value of \`auto\`. | [./examples/FlexibleWidths.ts](./examples/FlexibleWidths.ts) |",
   "| Jump to slide (activeSlideIndex) | To control the \`p-carousel\` from the outside you can specify its \`activeSlideIndex\` initially but also later. | [./examples/JumpToSlide.ts](./examples/JumpToSlide.ts) |",
   "| Add/remove slides | Slides can be added and removed dynamically. | [./examples/DynamicSlides.ts](./examples/DynamicSlides.ts) |",
@@ -33375,6 +33413,35 @@ exports[`pds-knowledge skill tree content > matches the staged js content snapsh
 ]
 `;
 
+exports[`pds-knowledge skill tree content > matches the staged js content snapshots > references/components/p-carousel/examples/ControlsBar.html 1`] = `
+[
+  "<!doctype html>",
+  "<html lang="en" class="scheme-light">",
+  "<head>",
+  "  <title></title>",
+  "</head>",
+  "<body class="bg-canvas">",
+  "",
+  "<p-carousel controls-background="frosted" pagination="true" rewind="true" aria="{'aria-label': 'Some carousel'}">",
+  "  <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-dark">",
+  "    Dark slide",
+  "  </div>",
+  "  <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-light">",
+  "    Light slide",
+  "  </div>",
+  "  <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm">",
+  "    Slide in the color scheme of the page",
+  "  </div>",
+  "</p-carousel>",
+  "<script>",
+  "",
+  "</script>",
+  "</body>",
+  "</html>",
+  "",
+]
+`;
+
 exports[`pds-knowledge skill tree content > matches the staged js content snapshots > references/components/p-carousel/examples/Default.html 1`] = `
 [
   "<!doctype html>",
@@ -33664,6 +33731,8 @@ exports[`pds-knowledge skill tree content > matches the staged js content snapsh
   "- Use when there is insufficient content space to display all items without overlapping or cluttering.",
   "- Keep the number of slides within the carousel to a minimum, preferably five or fewer.",
   "- Use specify the number of slides visible at the same time, either static or for each breakpoint individually.",
+  "- Use \`controlsBackground\` to show the previous and next buttons and the pagination as a bar below the slides, which stays within reach while a slide is higher than the viewport.",
+  "- Use a \`frosted\` controls bar only above images, videos or gradients, and \`surface\` or \`canvas\` above any other content.",
   "",
   "### Don't:",
   "",
@@ -33677,6 +33746,9 @@ exports[`pds-knowledge skill tree content > matches the staged js content snapsh
   "| Key / state | Function |",
   "| --- | --- |",
   "| \`Tab\`, \`Shift-Tab\` | - Moves focus to the next (or previous) focusable element. - Supports cycling through all items. - Activates "Skip" link (if set through \`skipLinkTarget\`). |",
+  "| \`Enter\`, \`Space\` | - Activates the focused prev/next button. - Moves to the page of the focused bullet of the controls bar (if set through \`controlsBackground\`). |",
+  "",
+  "With \`controlsBackground\` the controls follow the slides in the tab order: the prev button, the bullets of the pages that are shown, then the next button. \`Shift-Tab\` on the prev button moves focus to the active slide.",
   "",
   "### ARIA enhancements",
   "",
@@ -33690,7 +33762,8 @@ exports[`pds-knowledge skill tree content > matches the staged js content snapsh
   "",
   "| ARIA | Usage |",
   "| --- | --- |",
-  "| \`aria-label="STRING"\` | Defines a string value that labels prev/next and carousel items. |",
+  "| \`aria-label="STRING"\` | Defines a string value that labels prev/next, the bullets of the controls bar and carousel items. |",
+  "| \`aria-current="true"\` | Marks the bullet of the controls bar that belongs to the current page. |",
   "| \`role="region"\` | Defines the carousel as a semantic region. |",
   "| \`role="group"\` | Defines the carousel item as a semantic group. |",
   "| \`aria-labelledby="IDREF"\` | References the accessible name. |",
@@ -33712,6 +33785,8 @@ exports[`pds-knowledge skill tree content > matches the staged js content snapsh
   "- **Do** configure \`skip-link-target\` for larger carousels or repeated content sections.",
   "- **Do** ensure the skip target points to the next meaningful section.",
   "- **Do** provide a descriptive carousel label via the \`aria\` property.",
+  "- **Do** translate \`slideX\` and \`pageX\` of the \`intl\` property along with the other labels when using \`controlsBackground\`, since they name the bullets of the controls bar.",
+  "- **Do** set \`color-scheme\` on a slide whose content is darker or lighter than the page when using a \`frosted\` controls bar, or use \`surface\` or \`canvas\`, so the controls keep their contrast above it.",
   "- **Don't** force keyboard users to tab through every slide control when a skip path is needed.",
   "- **Don't** use vague labels that do not communicate carousel context.",
   "",
@@ -33779,6 +33854,7 @@ exports[`pds-knowledge skill tree content > matches the staged js content snapsh
   "| Example | When to use | File |",
   "| --- | --- | --- |",
   "| Default | Minimal default configuration. | [./examples/Default.html](./examples/Default.html) |",
+  "| Controls bar | With \`controlsBackground\` the previous and next buttons and the pagination are rendered as a bar below the slides, instead of next to the heading. | [./examples/ControlsBar.html](./examples/ControlsBar.html) |",
   "| Slides with flexible widths | In case you want to have slides with different widths you can use \`slidesPerPage\` with a value of \`auto\`. | [./examples/FlexibleWidths.html](./examples/FlexibleWidths.html) |",
   "| Jump to slide (activeSlideIndex) | To control the \`p-carousel\` from the outside you can specify its \`activeSlideIndex\` initially but also later. | [./examples/JumpToSlide.html](./examples/JumpToSlide.html) |",
   "| Add/remove slides | Slides can be added and removed dynamically. | [./examples/DynamicSlides.html](./examples/DynamicSlides.html) |",
@@ -63855,6 +63931,32 @@ exports[`pds-knowledge skill tree content > matches the staged react content sna
 ]
 `;
 
+exports[`pds-knowledge skill tree content > matches the staged react content snapshots > references/components/p-carousel/examples/ControlsBar.tsx 1`] = `
+[
+  "import React from 'react';",
+  "import { PCarousel } from '@porsche-design-system/components-react';",
+  "",
+  "export const Example = () => {",
+  "  return (",
+  "    <>",
+  "      <PCarousel controlsBackground="frosted" pagination={true} rewind={true} aria={{'aria-label': 'Some carousel'}}>",
+  "        <div className="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-dark">",
+  "          Dark slide",
+  "        </div>",
+  "        <div className="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-light">",
+  "          Light slide",
+  "        </div>",
+  "        <div className="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm">",
+  "          Slide in the color scheme of the page",
+  "        </div>",
+  "      </PCarousel>",
+  "    </>",
+  "  )",
+  "}",
+  "",
+]
+`;
+
 exports[`pds-knowledge skill tree content > matches the staged react content snapshots > references/components/p-carousel/examples/Default.tsx 1`] = `
 [
   "import React from 'react';",
@@ -64127,6 +64229,8 @@ exports[`pds-knowledge skill tree content > matches the staged react content sna
   "- Use when there is insufficient content space to display all items without overlapping or cluttering.",
   "- Keep the number of slides within the carousel to a minimum, preferably five or fewer.",
   "- Use specify the number of slides visible at the same time, either static or for each breakpoint individually.",
+  "- Use \`controlsBackground\` to show the previous and next buttons and the pagination as a bar below the slides, which stays within reach while a slide is higher than the viewport.",
+  "- Use a \`frosted\` controls bar only above images, videos or gradients, and \`surface\` or \`canvas\` above any other content.",
   "",
   "### Don't:",
   "",
@@ -64140,6 +64244,9 @@ exports[`pds-knowledge skill tree content > matches the staged react content sna
   "| Key / state | Function |",
   "| --- | --- |",
   "| \`Tab\`, \`Shift-Tab\` | - Moves focus to the next (or previous) focusable element. - Supports cycling through all items. - Activates "Skip" link (if set through \`skipLinkTarget\`). |",
+  "| \`Enter\`, \`Space\` | - Activates the focused prev/next button. - Moves to the page of the focused bullet of the controls bar (if set through \`controlsBackground\`). |",
+  "",
+  "With \`controlsBackground\` the controls follow the slides in the tab order: the prev button, the bullets of the pages that are shown, then the next button. \`Shift-Tab\` on the prev button moves focus to the active slide.",
   "",
   "### ARIA enhancements",
   "",
@@ -64153,7 +64260,8 @@ exports[`pds-knowledge skill tree content > matches the staged react content sna
   "",
   "| ARIA | Usage |",
   "| --- | --- |",
-  "| \`aria-label="STRING"\` | Defines a string value that labels prev/next and carousel items. |",
+  "| \`aria-label="STRING"\` | Defines a string value that labels prev/next, the bullets of the controls bar and carousel items. |",
+  "| \`aria-current="true"\` | Marks the bullet of the controls bar that belongs to the current page. |",
   "| \`role="region"\` | Defines the carousel as a semantic region. |",
   "| \`role="group"\` | Defines the carousel item as a semantic group. |",
   "| \`aria-labelledby="IDREF"\` | References the accessible name. |",
@@ -64175,6 +64283,8 @@ exports[`pds-knowledge skill tree content > matches the staged react content sna
   "- **Do** configure \`skip-link-target\` for larger carousels or repeated content sections.",
   "- **Do** ensure the skip target points to the next meaningful section.",
   "- **Do** provide a descriptive carousel label via the \`aria\` property.",
+  "- **Do** translate \`slideX\` and \`pageX\` of the \`intl\` property along with the other labels when using \`controlsBackground\`, since they name the bullets of the controls bar.",
+  "- **Do** set \`color-scheme\` on a slide whose content is darker or lighter than the page when using a \`frosted\` controls bar, or use \`surface\` or \`canvas\`, so the controls keep their contrast above it.",
   "- **Don't** force keyboard users to tab through every slide control when a skip path is needed.",
   "- **Don't** use vague labels that do not communicate carousel context.",
   "",
@@ -64242,6 +64352,7 @@ exports[`pds-knowledge skill tree content > matches the staged react content sna
   "| Example | When to use | File |",
   "| --- | --- | --- |",
   "| Default | Minimal default configuration. | [./examples/Default.tsx](./examples/Default.tsx) |",
+  "| Controls bar | With \`controlsBackground\` the previous and next buttons and the pagination are rendered as a bar below the slides, instead of next to the heading. | [./examples/ControlsBar.tsx](./examples/ControlsBar.tsx) |",
   "| Slides with flexible widths | In case you want to have slides with different widths you can use \`slidesPerPage\` with a value of \`auto\`. | [./examples/FlexibleWidths.tsx](./examples/FlexibleWidths.tsx) |",
   "| Jump to slide (activeSlideIndex) | To control the \`p-carousel\` from the outside you can specify its \`activeSlideIndex\` initially but also later. | [./examples/JumpToSlide.tsx](./examples/JumpToSlide.tsx) |",
   "| Add/remove slides | Slides can be added and removed dynamically. | [./examples/DynamicSlides.tsx](./examples/DynamicSlides.tsx) |",
@@ -94627,6 +94738,29 @@ exports[`pds-knowledge skill tree content > matches the staged vue content snaps
 ]
 `;
 
+exports[`pds-knowledge skill tree content > matches the staged vue content snapshots > references/components/p-carousel/examples/ControlsBar.vue 1`] = `
+[
+  "<script setup lang="ts">",
+  "  import { PCarousel } from '@porsche-design-system/components-vue';",
+  "</script>",
+  "",
+  "<template>",
+  "  <PCarousel controlsBackground="frosted" :pagination="true" :rewind="true" :aria="{'aria-label': 'Some carousel'}">",
+  "    <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-dark">",
+  "      Dark slide",
+  "    </div>",
+  "    <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-light">",
+  "      Light slide",
+  "    </div>",
+  "    <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm">",
+  "      Slide in the color scheme of the page",
+  "    </div>",
+  "  </PCarousel>",
+  "</template>",
+  "",
+]
+`;
+
 exports[`pds-knowledge skill tree content > matches the staged vue content snapshots > references/components/p-carousel/examples/Default.vue 1`] = `
 [
   "<script setup lang="ts">",
@@ -94894,6 +95028,8 @@ exports[`pds-knowledge skill tree content > matches the staged vue content snaps
   "- Use when there is insufficient content space to display all items without overlapping or cluttering.",
   "- Keep the number of slides within the carousel to a minimum, preferably five or fewer.",
   "- Use specify the number of slides visible at the same time, either static or for each breakpoint individually.",
+  "- Use \`controlsBackground\` to show the previous and next buttons and the pagination as a bar below the slides, which stays within reach while a slide is higher than the viewport.",
+  "- Use a \`frosted\` controls bar only above images, videos or gradients, and \`surface\` or \`canvas\` above any other content.",
   "",
   "### Don't:",
   "",
@@ -94907,6 +95043,9 @@ exports[`pds-knowledge skill tree content > matches the staged vue content snaps
   "| Key / state | Function |",
   "| --- | --- |",
   "| \`Tab\`, \`Shift-Tab\` | - Moves focus to the next (or previous) focusable element. - Supports cycling through all items. - Activates "Skip" link (if set through \`skipLinkTarget\`). |",
+  "| \`Enter\`, \`Space\` | - Activates the focused prev/next button. - Moves to the page of the focused bullet of the controls bar (if set through \`controlsBackground\`). |",
+  "",
+  "With \`controlsBackground\` the controls follow the slides in the tab order: the prev button, the bullets of the pages that are shown, then the next button. \`Shift-Tab\` on the prev button moves focus to the active slide.",
   "",
   "### ARIA enhancements",
   "",
@@ -94920,7 +95059,8 @@ exports[`pds-knowledge skill tree content > matches the staged vue content snaps
   "",
   "| ARIA | Usage |",
   "| --- | --- |",
-  "| \`aria-label="STRING"\` | Defines a string value that labels prev/next and carousel items. |",
+  "| \`aria-label="STRING"\` | Defines a string value that labels prev/next, the bullets of the controls bar and carousel items. |",
+  "| \`aria-current="true"\` | Marks the bullet of the controls bar that belongs to the current page. |",
   "| \`role="region"\` | Defines the carousel as a semantic region. |",
   "| \`role="group"\` | Defines the carousel item as a semantic group. |",
   "| \`aria-labelledby="IDREF"\` | References the accessible name. |",
@@ -94942,6 +95082,8 @@ exports[`pds-knowledge skill tree content > matches the staged vue content snaps
   "- **Do** configure \`skip-link-target\` for larger carousels or repeated content sections.",
   "- **Do** ensure the skip target points to the next meaningful section.",
   "- **Do** provide a descriptive carousel label via the \`aria\` property.",
+  "- **Do** translate \`slideX\` and \`pageX\` of the \`intl\` property along with the other labels when using \`controlsBackground\`, since they name the bullets of the controls bar.",
+  "- **Do** set \`color-scheme\` on a slide whose content is darker or lighter than the page when using a \`frosted\` controls bar, or use \`surface\` or \`canvas\`, so the controls keep their contrast above it.",
   "- **Don't** force keyboard users to tab through every slide control when a skip path is needed.",
   "- **Don't** use vague labels that do not communicate carousel context.",
   "",
@@ -95009,6 +95151,7 @@ exports[`pds-knowledge skill tree content > matches the staged vue content snaps
   "| Example | When to use | File |",
   "| --- | --- | --- |",
   "| Default | Minimal default configuration. | [./examples/Default.vue](./examples/Default.vue) |",
+  "| Controls bar | With \`controlsBackground\` the previous and next buttons and the pagination are rendered as a bar below the slides, instead of next to the heading. | [./examples/ControlsBar.vue](./examples/ControlsBar.vue) |",
   "| Slides with flexible widths | In case you want to have slides with different widths you can use \`slidesPerPage\` with a value of \`auto\`. | [./examples/FlexibleWidths.vue](./examples/FlexibleWidths.vue) |",
   "| Jump to slide (activeSlideIndex) | To control the \`p-carousel\` from the outside you can specify its \`activeSlideIndex\` initially but also later. | [./examples/JumpToSlide.vue](./examples/JumpToSlide.vue) |",
   "| Add/remove slides | Slides can be added and removed dynamically. | [./examples/DynamicSlides.vue](./examples/DynamicSlides.vue) |",

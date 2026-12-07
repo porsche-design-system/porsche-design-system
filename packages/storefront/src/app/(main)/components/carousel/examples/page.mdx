@@ -1,6 +1,7 @@
 import { Example } from '@/components/mdx/examples/Example';
 import { ComponentStatus } from '@/components/mdx/structure/ComponentStatus';
 import { TableOfContents } from '@/components/mdx/structure/TableOfContents';
+import controlsBar from '@porsche-design-system/examples/components/carousel/controls-bar';
 import flexibleWidths from '@porsche-design-system/examples/components/carousel/flexible-widths';
 import jumpToSlide from '@porsche-design-system/examples/components/carousel/jump-to-slide';
 import dynamicSlides from '@porsche-design-system/examples/components/carousel/dynamic-slides';
@@ -15,8 +16,19 @@ export const metadata = {
 # Carousel <ComponentStatus tagName="p-carousel"></ComponentStatus>
 
 <TableOfContents
-  headings={[flexibleWidths.title, jumpToSlide.title, dynamicSlides.title, focusOnCenterSlide.title, intl.title]}
+  headings={[
+    controlsBar.title,
+    flexibleWidths.title,
+    jumpToSlide.title,
+    dynamicSlides.title,
+    focusOnCenterSlide.title,
+    intl.title,
+  ]}
 />
+
+## {controlsBar.title}
+
+<Example example={controlsBar} />
 
 ## {flexibleWidths.title}
 

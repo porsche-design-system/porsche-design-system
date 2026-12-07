@@ -5,6 +5,10 @@
 | Key / state        | Function                                                                                                                                                              |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Tab`, `Shift-Tab` | - Moves focus to the next (or previous) focusable element. <br/>- Supports cycling through all items. <br/>- Activates "Skip" link (if set through `skipLinkTarget`). |
+| `Enter`, `Space`   | - Activates the focused prev/next button. <br/>- Moves to the page of the focused bullet of the controls bar (if set through `controlsBackground`).                   |
+
+With `controlsBackground` the controls follow the slides in the tab order: the prev button, the bullets of the pages
+that are shown, then the next button. `Shift-Tab` on the prev button moves focus to the active slide.
 
 ### ARIA enhancements
 
@@ -18,7 +22,8 @@
 
 | ARIA                              | Usage                                                            |
 | --------------------------------- | ---------------------------------------------------------------- |
-| `aria-label="STRING"`             | Defines a string value that labels prev/next and carousel items. |
+| `aria-label="STRING"`             | Defines a string value that labels prev/next, the bullets of the controls bar and carousel items. |
+| `aria-current="true"`             | Marks the bullet of the controls bar that belongs to the current page. |
 | `role="region"`                   | Defines the carousel as a semantic region.                       |
 | `role="group"`                    | Defines the carousel item as a semantic group.                   |
 | `aria-labelledby="IDREF"`         | References the accessible name.                                  |
@@ -41,5 +46,9 @@ over all carousel entries. The skip link is only visible when it receives focus 
 - **Do** configure `skip-link-target` for larger carousels or repeated content sections.
 - **Do** ensure the skip target points to the next meaningful section.
 - **Do** provide a descriptive carousel label via the `aria` property.
+- **Do** translate `slideX` and `pageX` of the `intl` property along with the other labels when using
+  `controlsBackground`, since they name the bullets of the controls bar.
+- **Do** set `color-scheme` on a slide whose content is darker or lighter than the page when using a `frosted` controls
+  bar, or use `surface` or `canvas`, so the controls keep their contrast above it.
 - **Don't** force keyboard users to tab through every slide control when a skip path is needed.
 - **Don't** use vague labels that do not communicate carousel context.

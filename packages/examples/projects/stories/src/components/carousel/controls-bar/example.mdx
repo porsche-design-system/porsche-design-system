@@ -1,0 +1,13 @@
+With `controlsBackground` the previous and next buttons and the pagination are rendered as a bar below the slides,
+instead of next to the heading. The bar sticks to the bottom of the viewport until the end of the carousel is visible,
+so the controls stay within reach while a slide is higher than the viewport. `compact` reduces its height and `rail`
+groups it on a common background. Without a heading, label the carousel through the `aria` property.
+
+A `frosted` bar takes over the `color-scheme` of the slides it floats above, as long as all slides below it have the
+same one. A slide without a `color-scheme` of its own follows the page, and so does the bar. Set
+`--p-carousel-prev-next-color-scheme` to override it.
+
+<Notification heading="Attention" headingTag="h3" state="warning">
+  The bar reads the `color-scheme` a slide declares, not the brightness of its content. Set `color-scheme` on a slide
+  with a dark or a light image, or use `surface` or `canvas`, which bring their own background.
+</Notification>
