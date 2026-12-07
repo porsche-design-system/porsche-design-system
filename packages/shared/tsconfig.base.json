@@ -16,9 +16,10 @@
     // Both equal TypeScript 6's default while strict is on.
     "noImplicitThis": true,
     "noImplicitAny": true,
+    // Added by the "Extend TSConfig" item of the #3086 checklist.
     // TypeScript 6 leaves it off, and strict does not include it.
     "noImplicitReturns": true,
-    // Equals TypeScript 6's default.
+    // Came from @vue/tsconfig, which #2274 copied to create this base. Equals TypeScript 6's default.
     "strict": true,
 
     // A type-only import has to say import type, so tools that compile one file at a time can drop it.
@@ -28,7 +29,8 @@
     // TypeScript lowers no syntax at this target.
     // A config that sets no lib also gets the newest ECMAScript and DOM types. TypeScript 6 defaults to ES2025.
     "target": "ESNext",
-    // Equals TypeScript 6's default for target ESNext.
+    // Came from @vue/tsconfig, which #2274 copied to create this base.
+    // Equals TypeScript 6's default for target ESNext, which every config resolves to, so it changes no config today.
     "useDefineForClassFields": true,
 
     // Changes the output only where a config compiles to CommonJS. components-manager-cli, the components-js
@@ -41,6 +43,7 @@
     // Those errors would fail the typecheck scripts. TypeScript 6 checks every declaration file by default.
     "skipLibCheck": true,
 
+    // Added under the heading PDS custom options when #2274 created this base.
     // TypeScript 6 leaves both off, and strict does not include them.
     "noUnusedLocals": true,
     "noUnusedParameters": true
