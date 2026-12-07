@@ -1,5 +1,6 @@
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { PartialDocs } from '@porsche-design-system/docs-components/reference/PartialDocs';
+import { getPartialDocs } from '@/utils/partials/getPartialDocs';
 
 export const metadata = {
   title: 'Loader Script - Partials',
@@ -38,14 +39,12 @@ included.
 Project integration differs based on the project setup. The following showcases the most common ways.
 
 <PartialDocs
-  name="getLoaderScript"
-  location="body"
-  partialCalls={[
+  partial={getPartialDocs('getLoaderScript', 'body', [
     {
       params: [],
     },
     {
-      comment: 'Alternative: With custom prefix',
+      comment: 'With custom prefix',
       params: [
         {
           key: 'prefix',
@@ -54,7 +53,7 @@ Project integration differs based on the project setup. The following showcases 
       ],
     },
     {
-      comment: 'Alternative: With multiple custom prefixes',
+      comment: 'With multiple custom prefixes',
       params: [
         {
           key: 'prefix',
@@ -62,5 +61,5 @@ Project integration differs based on the project setup. The following showcases 
         },
       ],
     },
-  ]}
+  ])}
 />

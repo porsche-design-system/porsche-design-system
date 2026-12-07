@@ -69,6 +69,10 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
   compilation of an MDX file, in Next and in the Markdown build, that renders a component not imported from
   `@porsche-design-system/docs-components/<topic>/<Name>`. Composed MDX may come from anywhere: a default import of an
   `.mdx` file or a fragment of a data module (`<buttonMeta.introduction />`).
+- **A component renders, it holds no documentation:** what a page documents lives in the package it documents or in the
+  Storefront, and the page imports it and passes it as a prop: `<Example example={…} />`,
+  `<PartialDocs partial={getPartialDocs(…)} />`. Only the data of the meta packages (component meta, tokens, styles) is
+  read by the components that format it.
 - **Strict by design:** an MDX file may only render the HTML elements MDX emits for Markdown syntax, plus `div` and
   `span`, components created with `defineMarkdownComponent` and composed MDX. Anything else throws with the file and
   line. Don't loosen this to make a page pass; give the component a Markdown implementation.

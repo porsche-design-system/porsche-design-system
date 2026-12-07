@@ -1,21 +1,14 @@
-import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
-import { formatPartialParams } from '@/utils/partials/formatPartialParams';
+import type { PartialLocation, PartialParam, Partials } from '@/models/partials';
+import { formatPartialCall } from '@/utils/partials/formatPartialParams';
 
-export const getAngularPartialExample = (name: Partials, location: PartialLocation, partialCalls: PartialCall[]) => {
-  const partialImportPath = '@porsche-design-system/components-angular/partials';
-  const glue = '\n  ';
+const partialImportPath = '@porsche-design-system/components-angular/partials';
 
-  const angularPartials = partialCalls
-    .map(({ comment, params }, i) => {
-      return [
-        comment && `// ${comment}`,
-        `${i === 0 ? 'let ' : ''}partialContent = ${name}(${formatPartialParams(params)});`,
-      ]
-        .filter(Boolean)
-        .join(glue);
-    })
-    .join('\n\n  ');
-  return `<!-- prerequisite -->
+/** The line of the script that calls the partial, the one line of the usage that changes with its options. */
+export const getAngularPartialLine = (name: Partials, params: PartialParam[]) =>
+  `const partialContent = ${formatPartialCall(name, params)};`;
+
+export const getAngularPartialExample = (name: Partials, location: PartialLocation, params: PartialParam[]) =>
+  `<!-- prerequisite -->
 <!-- docs: https://github.com/just-jeb/angular-builders/tree/master/packages/custom-webpack#index-transform -->
 npm install --save-dev @angular-builders/custom-webpack
 
@@ -39,8 +32,7 @@ import type { TargetOptions } from '@angular-builders/custom-webpack';
 import { ${name} } from '${partialImportPath}';
 
 export default (targetOptions: TargetOptions, indexHtml: string): string => {
-  ${angularPartials}
+  ${getAngularPartialLine(name, params)}
 
   return indexHtml.replace(/<\\/${location}>/, \`\${partialContent}$&\`);
 };`;
-};

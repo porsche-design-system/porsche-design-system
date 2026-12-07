@@ -1,5 +1,6 @@
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { PartialDocs } from '@porsche-design-system/docs-components/reference/PartialDocs';
+import { getPartialDocs } from '@/utils/partials/getPartialDocs';
 import { COMPONENT_CHUNK_NAMES } from '../../../../../../components-js/projects/components-wrapper';
 
 export const metadata = {
@@ -42,9 +43,7 @@ Project integration differs based on the project setup. The following showcases 
 **Note:** Make sure to preload only component chunks which are really needed initially!
 
 <PartialDocs
-  name="getComponentChunkLinks"
-  location="head"
-  partialCalls={[
+  partial={getPartialDocs('getComponentChunkLinks', 'head', [
     {
       params: [
         {
@@ -54,13 +53,17 @@ Project integration differs based on the project setup. The following showcases 
       ],
     },
     {
-      comment: 'Alternative: force using China CDN',
+      comment: 'Force using China CDN',
       params: [
+        {
+          key: 'components',
+          value: ['button', 'wordmark'],
+        },
         {
           key: 'cdn',
           value: 'cn',
         },
       ],
     },
-  ]}
+  ])}
 />

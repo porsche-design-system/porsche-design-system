@@ -8,6 +8,7 @@ import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
+import { PartialDocs } from '../../../src/components/reference/PartialDocs';
 import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
 import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
@@ -113,6 +114,55 @@ describe('ElementInternalsComponents', () => {
     expect(renderToMarkdown(tree, react)).toBe(
       `Affected Components: ${tagNames.map((tagName) => `\`${tagName}\``).join(', ')}\n`
     );
+  });
+});
+
+describe('PartialDocs', () => {
+  const frameworks = ['vanilla-js', 'angular', 'react', 'vue', 'next'] as const;
+  /** A value per framework that names it, as the Storefront passes the usage, the calls and the lines. */
+  const perFramework = (value: string) =>
+    Object.fromEntries(frameworks.map((framework) => [framework, `${value} for ${framework}`])) as Record<
+      (typeof frameworks)[number],
+      string
+    >;
+  const fontLinks = {
+    name: 'getFontLinks',
+    usage: perFramework('usage'),
+    alternatives: [{ name: 'Force using China CDN', call: perFramework('call'), line: perFramework('line') }],
+    partialCalls: [{ params: [] }, { comment: 'Force using China CDN', params: [{ key: 'cdn', value: 'cn' }] }],
+  } as const;
+  const partial = jsx(PartialDocs, { partial: fontLinks });
+  const fence = (lang: string, code: string) => `\`\`\`${lang}\n${code}\n\`\`\`\n`;
+  const note =
+    'The output of `getFontLinks()` contains hashed file names, which change with every release: generate it at build ' +
+    'time, as shown, and never copy it into your code.\n';
+  const alternatives =
+    '\n### Alternatives\n\n' +
+    'The same usage with other options: the call that changes, and the line of the usage that holds it.\n\n';
+
+  it('renders the usage for the framework, then the call and the line each alternative changes, without the output', () => {
+    expect(renderToMarkdown(partial, { framework: 'vue' })).toBe(
+      `${fence('ts', 'usage for vue')}\n${note}${alternatives}` +
+        `Force using China CDN: \`call for vue\`\n\n${fence('ts', 'line for vue')}`
+    );
+    expect(renderToMarkdown(partial, { framework: 'vanilla-js' })).toBe(
+      `${fence('html', 'usage for vanilla-js')}\n${note}${alternatives}` +
+        `Force using China CDN: \`call for vanilla-js\`\n\n${fence('json', 'line for vanilla-js')}`
+    );
+  });
+
+  it('renders the usage and the alternatives for Next.js after those for React', () => {
+    expect(renderToMarkdown(partial, react)).toBe(
+      `${fence('html', 'usage for react')}\nWith Next.js:\n\n${fence('tsx', 'usage for next')}\n${note}${alternatives}` +
+        `Force using China CDN: \`call for react\`\n\n${fence('html', 'line for react')}\n` +
+        `With Next.js: \`call for next\`\n\n${fence('tsx', 'line for next')}`
+    );
+  });
+
+  it('renders no alternatives for a partial without them', () => {
+    expect(
+      renderToMarkdown(jsx(PartialDocs, { partial: { ...fontLinks, alternatives: [] } }), { framework: 'vue' })
+    ).toBe(`${fence('ts', 'usage for vue')}\n${note}`);
   });
 });
 

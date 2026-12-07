@@ -1,5 +1,6 @@
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { PartialDocs } from '@porsche-design-system/docs-components/reference/PartialDocs';
+import { getPartialDocs } from '@/utils/partials/getPartialDocs';
 
 export const metadata = {
   title: 'Font Links - Partials',
@@ -47,14 +48,12 @@ Project integration differs based on the project setup. The following showcases 
 **Note:** Make sure to preload only fonts which are really needed initially!
 
 <PartialDocs
-  name="getFontLinks"
-  location="head"
-  partialCalls={[
+  partial={getPartialDocs('getFontLinks', 'head', [
     {
       params: [],
     },
     {
-      comment: 'Alternative: Force using China CDN',
+      comment: 'Force using China CDN',
       params: [
         {
           key: 'cdn',
@@ -62,5 +61,5 @@ Project integration differs based on the project setup. The following showcases 
         },
       ],
     },
-  ]}
+  ])}
 />

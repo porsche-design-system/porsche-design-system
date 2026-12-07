@@ -1,13 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`should return correct partial markup for getVanillaJsPartialExample 1`] = `
-"<head>
-  <%= require('@porsche-design-system/components-react/partials').getFontLinks() %>
-
-  <!-- Alternative: With custom prefix to match your prefixed components -->
-  <%= require('@porsche-design-system/components-react/partials').getFontLinks({ prefix: 'custom-prefix' }) %>
-
-  <!-- Alternative: With multiple prefixes to match prefixed components coming from micro frontends -->
-  <%= require('@porsche-design-system/components-react/partials').getFontLinks({ prefix: ['', 'custom-prefix', 'another-prefix'] }) %>
-</head>"
+exports[`should return the usage of the partial with the options of its call 1`] = `
+"<body>
+  <%= require('@porsche-design-system/components-react/partials').getLoaderScript({ prefix: ['', 'custom-prefix'] }) %>
+</body>"
 `;
