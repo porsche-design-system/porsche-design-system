@@ -1466,6 +1466,25 @@ test.describe('controls bar', () => {
     await expect(getControlNext(page)).toHaveAccessibleName('Nächste Slide');
   });
 
+  test('should have the same size with and without rail', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'frosted' });
+    const host = getHost(page);
+    const controls = getControls(page);
+    const box = await controls.boundingBox();
+
+    await setProperty(host, 'rail', true);
+    await waitForStencilLifecycle(page);
+    expect(await controls.boundingBox()).toEqual(box);
+
+    await setProperty(host, 'compact', true);
+    await waitForStencilLifecycle(page);
+    const compactBox = await controls.boundingBox();
+
+    await setProperty(host, 'rail', false);
+    await waitForStencilLifecycle(page);
+    expect(await controls.boundingBox()).toEqual(compactBox);
+  });
+
   test('should render header for its content only', async ({ page }) => {
     await initCarousel(page, { controlsBackground: 'frosted', heading: '' });
     const host = getHost(page);

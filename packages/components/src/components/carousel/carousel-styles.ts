@@ -335,8 +335,8 @@ export const getComponentCss = (
         gap: ref(spacingStaticXs),
         borderRadius: ref(radiusFull),
         colorScheme: ref(cssVariablePrevNextColorScheme, ref(cssVariableControlsColorScheme)),
+        // the rail has the size of the controls on it, which have no background of their own then
         ...(hasRail && {
-          padding: ref(spacingStaticXs),
           background: controlsBackgroundMap[controlsBackground],
           ...(isFrosted && frostedJssStyle),
           ...forcedColorsMediaQuery({

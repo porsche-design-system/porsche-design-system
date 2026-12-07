@@ -99,7 +99,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
-  padding: var(--p-spacing-static-xs);
   background: var(--p-color-canvas);
 }
 .control {
@@ -339,7 +338,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
-  padding: var(--p-spacing-static-xs);
   background: var(--p-color-surface);
 }
 .control {
@@ -697,7 +695,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
-  padding: var(--p-spacing-static-xs);
   background: var(--p-color-frosted-strong);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
@@ -1897,7 +1894,6 @@ p,::slotted([slot="description"]) {
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
-  padding: var(--p-spacing-static-xs);
   background: var(--p-color-frosted-strong);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
