@@ -24,6 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `slideX` and `pageX` in `intl` label the bullets of the controls bar, e.g. `Go to page %s`
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: a controls bar with `controls-background="frosted"` takes over the `color-scheme` of the slides it floats
+  above, as long as all of them have the same one. Set `--p-carousel-prev-next-color-scheme` to override it.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ### Fixed
 
