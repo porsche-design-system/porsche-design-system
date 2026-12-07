@@ -517,6 +517,132 @@ describe('registerSplideHandlers()', () => {
   });
 });
 
+describe('controls bar', () => {
+  const getSplide = (): Splide => new Splide(getContainerEl(), { i18n: { pageX: 'Page %s', slideX: 'Slide %s' } });
+
+  it('should call renderBullets() instead of renderPagination() with correct parameters on mounted event', () => {
+    vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+    const renderPaginationSpy = vi.spyOn(carouselUtils, 'renderPagination').mockImplementation(() => {});
+    const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+    const component = new Carousel();
+    component.controlsBackground = 'frosted';
+    component['amountOfPages'] = 3;
+    component['paginationEl'] = document.createElement('div');
+    component['splide'] = getSplide();
+    component['registerSplideHandlers'](component['splide']);
+
+    expect(renderBulletsSpy).toHaveBeenCalledWith(component['paginationEl'], 3, 0, 'Page %s');
+    expect(renderPaginationSpy).not.toHaveBeenCalled();
+  });
+
+  it('should call renderBullets() with the label for slides when focusOnCenterSlide is true', () => {
+    vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+    const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+    const component = new Carousel();
+    component.controlsBackground = 'frosted';
+    component.focusOnCenterSlide = true;
+    component['slides'] = Array.from({ length: 4 }, () => document.createElement('div'));
+    component['paginationEl'] = document.createElement('div');
+    component['splide'] = getSplide();
+    component['registerSplideHandlers'](component['splide']);
+
+    expect(renderBulletsSpy).toHaveBeenCalledWith(component['paginationEl'], 4, 0, 'Slide %s');
+  });
+
+  it('should not call renderBullets() as long as splide is not initialized', () => {
+    const renderPaginationSpy = vi.spyOn(carouselUtils, 'renderPagination').mockImplementation(() => {});
+    const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+    const component = new Carousel();
+    component.controlsBackground = 'frosted';
+
+    component['updateAmountOfPages']();
+    expect(renderBulletsSpy).not.toHaveBeenCalled();
+    expect(renderPaginationSpy).not.toHaveBeenCalled();
+  });
+
+  it('should call updateBullets() instead of updatePagination() with correct parameters on move event', () => {
+    vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+    vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+    const updatePaginationSpy = vi.spyOn(carouselUtils, 'updatePagination').mockImplementation(() => {});
+    const updateBulletsSpy = vi.spyOn(carouselUtils, 'updateBullets').mockImplementation(() => {});
+    const component = new Carousel();
+    component.controlsBackground = 'frosted';
+    component['amountOfPages'] = 2;
+    component['splide'] = getSplide();
+    component['update'] = { emit: vi.fn() };
+    component['registerSplideHandlers'](component['splide']);
+
+    component['splide'].emit('move', 1, 0);
+    expect(updateBulletsSpy).toHaveBeenCalledWith(component['paginationEl'], 2, 1);
+    expect(updatePaginationSpy).not.toHaveBeenCalled();
+  });
+
+  describe('onBulletClick()', () => {
+    const initComponent = (): { component: Carousel; goSpy: ReturnType<typeof vi.fn> } => {
+      const goSpy = vi.fn();
+      const component = new Carousel();
+      component['splide'] = { go: goSpy as any } as Splide;
+      component['paginationEl'] = document.createElement('div');
+      carouselUtils.renderBullets(component['paginationEl'], 3, 0, 'Page %s');
+
+      return { component, goSpy };
+    };
+
+    it('should call this.splide.go() with the index of the clicked bullet', () => {
+      const { component, goSpy } = initComponent();
+
+      component['onBulletClick']({ target: component['paginationEl'].children[2] } as unknown as MouseEvent);
+      expect(goSpy).toHaveBeenCalledWith(2);
+    });
+
+    it('should not call this.splide.go() when the click was not on a bullet', () => {
+      const { component, goSpy } = initComponent();
+
+      component['onBulletClick']({ target: component['paginationEl'] } as unknown as MouseEvent);
+      expect(goSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('onPrevKeyDown()', () => {
+    const initComponent = (): { component: Carousel; focusSpy: ReturnType<typeof vi.fn> } => {
+      const focusSpy = vi.fn();
+      const component = new Carousel();
+      component['splide'] = {
+        index: 1,
+        Components: { Elements: { slides: [{ focus: vi.fn() }, { focus: focusSpy }] } },
+      } as unknown as Splide;
+
+      return { component, focusSpy };
+    };
+
+    it('should focus the active slide and prevent the default on Shift+Tab', () => {
+      const { component, focusSpy } = initComponent();
+      const preventDefaultSpy = vi.fn();
+
+      component['onPrevKeyDown']({
+        key: 'Tab',
+        shiftKey: true,
+        preventDefault: preventDefaultSpy,
+      } as unknown as KeyboardEvent);
+      expect(focusSpy).toHaveBeenCalledWith();
+      expect(preventDefaultSpy).toHaveBeenCalledWith();
+    });
+
+    it('should do nothing on Tab', () => {
+      const { component, focusSpy } = initComponent();
+      const preventDefaultSpy = vi.fn();
+
+      component['onPrevKeyDown']({
+        key: 'Tab',
+        shiftKey: false,
+        preventDefault: preventDefaultSpy,
+      } as unknown as KeyboardEvent);
+      expect(focusSpy).not.toHaveBeenCalled();
+      expect(preventDefaultSpy).not.toHaveBeenCalled();
+    });
+  });
+});
+
 describe('observeBreakpointChange()', () => {
   it('should not call observeBreakpointChange() if slidesPerPage is a number', () => {
     const spy = vi.spyOn(breakpointObserverUtils, 'observeBreakpointChange');

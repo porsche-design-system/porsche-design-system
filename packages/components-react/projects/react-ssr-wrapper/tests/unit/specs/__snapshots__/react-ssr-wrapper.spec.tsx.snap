@@ -5003,6 +5003,11 @@ exports[`should render dsr component for PCarousel 1`] = `
   clip: rect(0,0,0,0);
   white-space: nowrap;
 }
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
 .splide {
   overflow: hidden;
   padding: 4px 0;
@@ -5091,22 +5096,26 @@ exports[`should render dsr component for PCarousel 1`] = `
       />
     </div>
     <div
-      class="splide"
-      id="splide"
+      class="body"
     >
       <div
-        class="splide__track"
+        class="splide"
+        id="splide"
       >
         <div
-          class="splide__list"
+          class="splide__track"
         >
           <div
-            class="splide__slide"
-            tabindex="0"
+            class="splide__list"
           >
-            <slot
-              name="slide-0"
-            />
+            <div
+              class="splide__slide"
+              tabindex="0"
+            >
+              <slot
+                name="slide-0"
+              />
+            </div>
           </div>
         </div>
       </div>

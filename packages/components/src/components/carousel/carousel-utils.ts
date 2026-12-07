@@ -4,6 +4,7 @@ import type { BreakpointCustomizable } from '../../types';
 import {
   bulletActiveClass,
   bulletClass,
+  bulletHiddenClass,
   bulletInfiniteClass,
   paginationInfiniteStartCaseClass,
 } from './carousel-styles';
@@ -23,6 +24,9 @@ export type CarouselHeadingSize = (typeof CAROUSEL_HEADING_SIZES)[number];
 export const CAROUSEL_ARIA_ATTRIBUTES = ['aria-label'] as const;
 export type CarouselAriaAttribute = (typeof CAROUSEL_ARIA_ATTRIBUTES)[number];
 
+export const CAROUSEL_CONTROLS_BACKGROUNDS = ['canvas', 'surface', 'frosted'] as const;
+export type CarouselControlsBackground = (typeof CAROUSEL_CONTROLS_BACKGROUNDS)[number];
+
 // The offset value used for calculating the number of infinite bullets
 const INFINITE_BULLET_OFFSET = 2;
 // The total number of infinite bullets including the center bullet
@@ -33,8 +37,8 @@ const INFINITE_BULLET_THRESHOLD = 5;
 // https://splidejs.com/guides/i18n/#default-texts
 // extracted from Options from '@splidejs/splide' but defined locally to not have to rebundle types
 export type CarouselInternationalization =
-  // | Partial<Pick<Options['i18n'], 'prev' | 'next' | 'first' | 'last' | 'slideLabel' | 'slide'>> | string;
-  Partial<Record<'prev' | 'next' | 'first' | 'last' | 'slideLabel' | 'slide', string>> | string; // string to support attribute, gets removed via InputParser
+  // | Partial<Pick<Options['i18n'], 'prev' | 'next' | 'first' | 'last' | 'slideLabel' | 'slide' | 'slideX' | 'pageX'>> | string;
+  Partial<Record<'prev' | 'next' | 'first' | 'last' | 'slideLabel' | 'slide' | 'slideX' | 'pageX', string>> | string; // string to support attribute, gets removed via InputParser
 
 export type CarouselUpdateEventDetail = { activeIndex: number; previousIndex: number };
 
@@ -112,8 +116,8 @@ export const slideNext = (splide: Splide, amountOfPages: number, focusOnCenterSl
 };
 
 export const updatePrevNextButtons = (
-  btnPrev: HTMLPButtonPureElement,
-  btnNext: HTMLPButtonPureElement,
+  btnPrev: HTMLPButtonPureElement | HTMLPButtonElement,
+  btnNext: HTMLPButtonPureElement | HTMLPButtonElement,
   splide: Splide
 ): void => {
   const { i18n, rewind } = splide.options;
@@ -206,6 +210,68 @@ export const updatePagination = (paginationEl: HTMLElement, amountOfPages: numbe
     if (isInfinitePagination(amountOfPages)) {
       updateBulletState(paginationEl, amountOfPages, newIndex);
     }
+  }
+};
+
+/** Label of a bullet within the controls bar, e.g. "Go to page %s" as "Go to page {page number}". */
+export const getBulletLabel = (splide: Splide, focusOnCenterSlide: boolean): string =>
+  splide.options.i18n[focusOnCenterSlide ? 'slideX' : 'pageX'];
+
+/**
+ * Bullets of the controls bar. They are buttons, so the existing ones are kept instead of being rendered anew, which
+ * would take the focus from them.
+ */
+export const renderBullets = (
+  paginationEl: HTMLElement,
+  amountOfPages: number,
+  activeIndex: number,
+  label: string
+): void => {
+  if (paginationEl) {
+    const { children } = paginationEl;
+    while (children.length > amountOfPages) {
+      paginationEl.lastElementChild.remove();
+    }
+    while (children.length < amountOfPages) {
+      const bullet = document.createElement('button');
+      bullet.type = 'button';
+      bullet.className = bulletClass;
+      paginationEl.append(bullet);
+    }
+    Array.from(children).forEach((bullet, i) => {
+      bullet.setAttribute('aria-label', label.replace('%s', String(i + 1)));
+    });
+
+    // sanitize in case of removal of slide since activeIndex is from before splide.refresh()
+    updateBullets(paginationEl, amountOfPages, Math.min(activeIndex, amountOfPages - 1));
+  }
+};
+
+export const updateBullets = (paginationEl: HTMLElement, amountOfPages: number, newIndex: number): void => {
+  if (paginationEl) {
+    const isInfinite = isInfinitePagination(amountOfPages);
+    // with more bullets than fit, only those around the active one are shown
+    const firstVisibleIndex = isInfinite
+      ? Math.min(Math.max(newIndex - INFINITE_BULLET_OFFSET, 0), amountOfPages - INFINITE_BULLET_AMOUNT)
+      : 0;
+    const lastVisibleIndex = isInfinite ? firstVisibleIndex + INFINITE_BULLET_AMOUNT - 1 : amountOfPages - 1;
+
+    Array.from(paginationEl.children).forEach((bullet, i) => {
+      const isActive = i === newIndex;
+      bullet.classList.toggle(bulletActiveClass, isActive);
+      if (isActive) {
+        bullet.setAttribute('aria-current', 'true');
+      } else {
+        bullet.removeAttribute('aria-current');
+      }
+      // a hidden bullet is neither focusable nor exposed to assistive technology
+      bullet.classList.toggle(bulletHiddenClass, i < firstVisibleIndex || i > lastVisibleIndex);
+      // a smaller bullet at either end indicates more bullets beyond it
+      bullet.classList.toggle(
+        bulletInfiniteClass,
+        (i === firstVisibleIndex && i > 0) || (i === lastVisibleIndex && i < amountOfPages - 1)
+      );
+    });
   }
 };
 

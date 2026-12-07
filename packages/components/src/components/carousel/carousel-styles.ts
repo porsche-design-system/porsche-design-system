@@ -10,6 +10,7 @@ import type { JssStyle } from 'jss';
 import {
   addImportantToEachRule,
   addImportantToRule,
+  forcedColorsMediaQuery,
   getFocusBaseStyles,
   getHiddenTextJssStyle,
   hostHiddenStyles,
@@ -17,8 +18,15 @@ import {
   preventFoucOfNestedElementsStyles,
 } from '../../styles';
 import {
+  blurFrosted,
+  colorCanvas,
   colorContrastMedium,
+  colorFrosted,
+  colorFrostedStrong,
   colorPrimary,
+  colorSurface,
+  durationSm,
+  easeInOut,
   fontPorscheNext,
   fontWeightNormal,
   leadingNormal,
@@ -27,6 +35,8 @@ import {
   ref,
   spacingFluidMd,
   spacingFluidSm,
+  spacingStatic2Xs,
+  spacingStaticLg,
   spacingStaticMd,
   spacingStaticSm,
   spacingStaticXs,
@@ -36,7 +46,13 @@ import {
 } from '@porsche-design-system/stylesheets';
 import type { BreakpointCustomizable } from '../../types';
 import { buildResponsiveBooleanStyles, getCss } from '../../utils';
-import type { CarouselAlignControls, CarouselAlignHeader, CarouselHeadingSize, CarouselWidth } from './carousel-utils';
+import type {
+  CarouselAlignControls,
+  CarouselAlignHeader,
+  CarouselControlsBackground,
+  CarouselHeadingSize,
+  CarouselWidth,
+} from './carousel-utils';
 
 /**
  * @css-variable {"name": "--p-carousel-px", "description": "Defines the logical inline start and end padding of the carousel, the extra space is used to show parts of the next/previous slide. When used then the prop `width` has no effect anymore.", "defaultValue": ""}
@@ -54,7 +70,7 @@ export const cssVarPaddingInlineStart = '--p-carousel-ps';
 export const cssVarPaddingInlineEnd = '--p-carousel-pe';
 
 /**
- * @css-variable {"name": "--p-carousel-prev-next-color-scheme", "description": "Color Scheme applied to the navigation (prev/next buttons)"}
+ * @css-variable {"name": "--p-carousel-prev-next-color-scheme", "description": "Color Scheme applied to the navigation (prev/next buttons), and to the whole controls bar when `controlsBackground` is set"}
  */
 const cssVariablePrevNextColorScheme = '--p-carousel-prev-next-color-scheme';
 
@@ -68,6 +84,7 @@ export const paginationInfiniteStartCaseClass = 'pagination--infinite';
 export const bulletClass = 'bullet';
 export const bulletActiveClass = 'bullet--active';
 export const bulletInfiniteClass = 'bullet--infinite';
+export const bulletHiddenClass = 'bullet--hidden';
 
 const paginationVisibleBulletCount = 5;
 const paginationBulletSize = '8px';
@@ -90,6 +107,23 @@ const selectorDescription = 'p,::slotted([slot="description"])';
 const mediaQueryS = getMediaQueryMin('s');
 const mediaQueryXXL = getMediaQueryMin('xxl');
 const mediaQueryPointerCoarse = '@media (pointer: coarse)';
+const mediaQueryReducedMotion = '@media (prefers-reduced-motion: reduce)';
+
+// bullets of the controls bar
+const controlsBulletSize = '24px'; // minimum target size of WCAG 2.2 SC 2.5.8
+const controlsBulletActiveSize = '36px';
+const controlsBulletTransition = `${ref(durationSm)} ${ref(easeInOut)}`;
+
+const controlsBackgroundMap: Record<CarouselControlsBackground, { rail: string; item: string }> = {
+  canvas: { rail: ref(colorCanvas), item: ref(colorCanvas) },
+  surface: { rail: ref(colorSurface), item: ref(colorSurface) },
+  frosted: { rail: ref(colorFrosted), item: ref(colorFrostedStrong) },
+};
+
+const frostedJssStyle: JssStyle = {
+  WebkitBackdropFilter: ref(blurFrosted),
+  backdropFilter: ref(blurFrosted),
+};
 
 const spacingMap: Record<CarouselWidth, { base: string; s: string; xxl: string }> = {
   basic: gridBasicOffset,
@@ -120,9 +154,14 @@ export const getComponentCss = (
   isInfinitePagination: boolean,
   alignHeader: CarouselAlignHeader,
   hasNavigation: boolean,
-  alignControls: CarouselAlignControls
+  alignControls: CarouselAlignControls,
+  controlsBackground: CarouselControlsBackground | undefined,
+  isCompact: boolean,
+  hasRail: boolean
 ): string => {
   const isHeaderAlignCenter = alignHeader === 'center';
+  const isFrosted = controlsBackground === 'frosted';
+  const hasLegacyPagination = hasPagination && !controlsBackground;
 
   return getCss({
     '@global': {
@@ -226,6 +265,12 @@ export const getComponentCss = (
       },
     },
     'slide-status': getHiddenTextJssStyle(),
+    // limits the area the controls bar sticks within to the slides, so that it never covers the header
+    body: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'inherit',
+    },
     splide: {
       overflow: 'hidden',
       padding: '4px 0', // for slide focus outline
@@ -278,7 +323,105 @@ export const getComponentCss = (
         },
       }),
     },
-    ...(hasPagination && {
+    ...(controlsBackground && {
+      controls: {
+        position: 'sticky', // floats above the slides until the end of the carousel is in the viewport
+        bottom: ref(spacingStaticLg),
+        alignSelf: 'center',
+        display: 'flex',
+        alignItems: 'center',
+        gap: ref(spacingStaticXs),
+        borderRadius: ref(radiusFull),
+        colorScheme: ref(cssVariablePrevNextColorScheme),
+        ...(hasRail && {
+          padding: ref(spacingStaticXs),
+          background: controlsBackgroundMap[controlsBackground].rail,
+          ...(isFrosted && frostedJssStyle),
+          ...forcedColorsMediaQuery({
+            outline: '1px solid CanvasText',
+          }),
+        }),
+      },
+      // the frosted background is the one the button comes with
+      ...(!isFrosted && {
+        control: {
+          '--p-button-bg': controlsBackgroundMap[controlsBackground].item,
+        },
+      }),
+      ...(hasPagination && {
+        pagination: {
+          ...buildResponsiveBooleanStyles(hasPagination, (hasPaginationValue: boolean) => ({
+            display: hasPaginationValue ? 'flex' : 'none',
+          })),
+          alignItems: 'center',
+          padding: isCompact ? `calc(6 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticMd),
+          borderRadius: ref(radiusFull),
+          background: controlsBackgroundMap[controlsBackground].item,
+          ...(isFrosted && frostedJssStyle),
+          ...(!hasRail &&
+            forcedColorsMediaQuery({
+              outline: '1px solid CanvasText',
+            })),
+          // the bullets are rendered on the client
+          '&:empty': {
+            display: 'none',
+          },
+        },
+        [bulletClass]: {
+          all: 'unset',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: controlsBulletSize,
+          height: controlsBulletSize,
+          borderRadius: ref(radiusFull),
+          cursor: 'pointer',
+          transition: `width ${controlsBulletTransition}, visibility ${controlsBulletTransition}`,
+          '&::before': {
+            content: '""',
+            width: paginationBulletSize,
+            height: paginationBulletSize,
+            borderRadius: ref(radiusFull),
+            background: ref(colorContrastMedium),
+            transition: `background-color ${controlsBulletTransition}, width ${controlsBulletTransition}, height ${controlsBulletTransition}`,
+            ...forcedColorsMediaQuery({
+              background: 'ButtonText',
+            }),
+          },
+          '&:focus-visible': getFocusBaseStyles(),
+          [mediaQueryReducedMotion]: {
+            '&,&::before': {
+              transition: 'none',
+            },
+          },
+        },
+        [bulletActiveClass]: {
+          width: controlsBulletActiveSize,
+          '&::before': {
+            width: paginationActiveBulletSize,
+            background: ref(colorPrimary),
+            ...forcedColorsMediaQuery({
+              background: 'ButtonText',
+            }),
+          },
+        },
+        [bulletInfiniteClass]: {
+          '&::before': {
+            width: paginationInfiniteBulletSize,
+            height: paginationInfiniteBulletSize,
+          },
+        },
+        [bulletHiddenClass]: {
+          width: '0px',
+          visibility: 'hidden', // neither focusable nor exposed to assistive technology
+          '&::before': {
+            width: '0px',
+            height: '0px',
+          },
+        },
+      }),
+    }),
+    ...(hasLegacyPagination && {
       'pagination-container': {
         ...buildResponsiveBooleanStyles(hasPagination, (hasPaginationValue: boolean) => ({
           display: hasPaginationValue ? 'flex' : 'none',

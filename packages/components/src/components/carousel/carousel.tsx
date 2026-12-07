@@ -40,12 +40,14 @@ import {
   CAROUSEL_ALIGN_CONTROLS,
   CAROUSEL_ALIGN_HEADERS,
   CAROUSEL_ARIA_ATTRIBUTES,
+  CAROUSEL_CONTROLS_BACKGROUNDS,
   CAROUSEL_HEADING_SIZES,
   CAROUSEL_SLIDES_PER_PAGE,
   CAROUSEL_WIDTHS,
   type CarouselAlignControls,
   type CarouselAlignHeader,
   type CarouselAriaAttribute,
+  type CarouselControlsBackground,
   type CarouselHeadingSize,
   type CarouselInternationalization,
   type CarouselSlidesPerPage,
@@ -53,14 +55,17 @@ import {
   type CarouselWidth,
   DEFAULT_SLIDE_LABEL,
   getAmountOfPages,
+  getBulletLabel,
   getLangDirection,
   getSlideStatusMessage,
   getSlidesAndAddAttributes,
   getSplideBreakpoints,
   isInfinitePagination,
+  renderBullets,
   renderPagination,
   slideNext,
   slidePrev,
+  updateBullets,
   updatePagination,
   updatePrevNextButtons,
 } from './carousel-utils';
@@ -87,10 +92,15 @@ const propTypes: PropTypes<typeof Carousel> = {
     last: AllowedTypes.string,
     slideLabel: AllowedTypes.string,
     slide: AllowedTypes.string,
+    slideX: AllowedTypes.string,
+    pageX: AllowedTypes.string,
   }),
   activeSlideIndex: AllowedTypes.number,
   skipLinkTarget: AllowedTypes.string,
   alignControls: AllowedTypes.oneOf<CarouselAlignControls>(CAROUSEL_ALIGN_CONTROLS),
+  controlsBackground: AllowedTypes.oneOf<CarouselControlsBackground>([undefined, ...CAROUSEL_CONTROLS_BACKGROUNDS]),
+  compact: AllowedTypes.boolean,
+  rail: AllowedTypes.boolean,
 };
 
 /**
@@ -132,13 +142,22 @@ export class Carousel {
   /** Sets how many slides are visible at once. Use `auto` to control each slide's width via CSS. Supports responsive breakpoint values. */
   @Prop() public slidesPerPage?: BreakpointCustomizable<CarouselSlidesPerPage> = 1;
 
-  /** Shows pagination dot indicators below the carousel. Supports responsive breakpoint values. */
+  /** Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values. */
   @Prop() public pagination?: BreakpointCustomizable<boolean> = false;
+
+  /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients. Without a value the buttons are rendered above the slides. */
+  @Prop() public controlsBackground?: CarouselControlsBackground;
+
+  /** Reduces the height and padding of the controls bar. Has no effect unless `controlsBackground` is set. */
+  @Prop() public compact?: boolean = false;
+
+  /** Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set. */
+  @Prop() public rail?: boolean = false;
 
   /** Sets ARIA attributes on the carousel region element for improved accessibility. */
   @Prop() public aria?: SelectedAriaAttributes<CarouselAriaAttribute>;
 
-  /** Overrides the default label strings used for the previous, next, and page indicators — useful for localization. */
+  /** Overrides the default label strings used for the previous, next, and page indicators — useful for localization. `slideX` and `pageX` label the pagination of the controls bar, e.g. `Go to page %s`. */
   @Prop() public intl?: CarouselInternationalization;
 
   // TODO: this prop seeds the initial slide and is the controlled value at the same time. React splits
@@ -167,8 +186,8 @@ export class Carousel {
 
   private splide: Splide;
   private container: HTMLElement;
-  private btnPrev: HTMLPButtonPureElement;
-  private btnNext: HTMLPButtonPureElement;
+  private btnPrev: HTMLPButtonPureElement | HTMLPButtonElement;
+  private btnNext: HTMLPButtonPureElement | HTMLPButtonElement;
   private paginationEl: HTMLElement;
   private slideStatusEl: HTMLElement;
   private slides: HTMLElement[] = [];
@@ -252,7 +271,7 @@ export class Carousel {
     this.splide.options = { drag: this.hasNavigation };
     this.splide.refresh(); // needs to happen after render to detect new and removed slides
     if (this.hasNavigation) {
-      renderPagination(this.paginationEl, this.getPageCount(), this.splide?.index || 0, this.splide); // update pagination in case the carousel was not draggable before
+      this.syncPagination(this.splide?.index || 0); // update pagination in case the carousel was not draggable before
       updatePrevNextButtons(this.btnPrev, this.btnNext, this.splide); // go to last/first slide aria might be wrong
     }
   }
@@ -282,7 +301,10 @@ export class Carousel {
       isInfinitePagination(this.focusOnCenterSlide ? this.slides.length : this.amountOfPages),
       this.alignHeader,
       this.hasNavigation,
-      this.alignControls
+      this.alignControls,
+      this.controlsBackground,
+      this.compact,
+      this.rail
     );
 
     const PrefixedTagNames = getPrefixedTagNames(this.host);
@@ -298,80 +320,121 @@ export class Carousel {
 
     return (
       <Host>
-        <div class="header">
-          {hasHeadingPropOrSlot &&
-            (this.heading ? (
-              <h2 class="heading" id={headingId}>
-                {this.heading}
-              </h2>
-            ) : (
-              <div class="heading" id={headingId}>
-                <slot name="heading" />
-              </div>
-            ))}
-          {hasDescriptionPropOrSlot && (this.description ? <p>{this.description}</p> : <slot name="description" />)}
-          {hasControlsSlot && <slot name="controls" />}
-          <div class="nav">
-            {this.skipLinkTarget && (
-              <PrefixedTagNames.pLinkPure
-                href={this.skipLinkTarget}
-                icon="arrow-last"
-                class="btn skip-link"
-                alignLabel="start"
-                hideLabel={true}
-              >
-                {/* TODO: make it i18n configurable */}
-                Skip carousel entries
-              </PrefixedTagNames.pLinkPure>
-            )}
-            {/* Do not render both buttons conditional in an array, this will cause Next.js SSR to throw Warning: Each child in a list should have a unique "key" prop. */}
-            {this.hasNavigation && (
-              <PrefixedTagNames.pButtonPure
-                {...btnProps}
-                icon="arrow-left"
-                ref={(ref: HTMLPButtonPureElement) => (this.btnPrev = ref)}
-                onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-              />
-            )}
-            {this.hasNavigation && (
-              <PrefixedTagNames.pButtonPure
-                {...btnProps}
-                icon="arrow-right"
-                ref={(ref: HTMLPButtonPureElement) => (this.btnNext = ref)}
-                onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-                onKeyDown={this.onNextKeyDown}
-              />
-            )}
-          </div>
-        </div>
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: ok */}
-        <div
-          id="splide"
-          class="splide"
-          {...parseAndGetAriaAttributes({
-            'aria-labelledby': hasHeadingPropOrSlot && !this.aria ? headingId : undefined,
-            ...parseAndGetAriaAttributes(this.aria),
-          })}
-          ref={(ref) => (this.container = ref)}
-          onMouseDown={(e) => e.preventDefault()} // enables native click events on slotted interactive elements
-          onFocusin={this.onSplideFocusIn}
-        >
-          <div class="splide__track">
-            <div class="splide__list">
-              {this.slides.map((_, i) => (
-                <div key={i} class="splide__slide" tabIndex={0}>
-                  <slot name={`slide-${i}`} />
+        {/* with the controls bar the header is rendered for its content only, its key keeps the elements after it in place when it is added or removed */}
+        {(!this.controlsBackground ||
+          hasHeadingPropOrSlot ||
+          hasDescriptionPropOrSlot ||
+          hasControlsSlot ||
+          this.skipLinkTarget) && (
+          <div class="header" key="header">
+            {hasHeadingPropOrSlot &&
+              (this.heading ? (
+                <h2 class="heading" id={headingId}>
+                  {this.heading}
+                </h2>
+              ) : (
+                <div class="heading" id={headingId}>
+                  <slot name="heading" />
                 </div>
               ))}
+            {hasDescriptionPropOrSlot && (this.description ? <p>{this.description}</p> : <slot name="description" />)}
+            {hasControlsSlot && <slot name="controls" />}
+            <div class="nav">
+              {this.skipLinkTarget && (
+                <PrefixedTagNames.pLinkPure
+                  href={this.skipLinkTarget}
+                  icon="arrow-last"
+                  class="btn skip-link"
+                  alignLabel="start"
+                  hideLabel={true}
+                >
+                  {/* TODO: make it i18n configurable */}
+                  Skip carousel entries
+                </PrefixedTagNames.pLinkPure>
+              )}
+              {/* Do not render both buttons conditional in an array, this will cause Next.js SSR to throw Warning: Each child in a list should have a unique "key" prop. */}
+              {!this.controlsBackground && this.hasNavigation && (
+                <PrefixedTagNames.pButtonPure
+                  {...btnProps}
+                  icon="arrow-left"
+                  ref={(ref: HTMLPButtonPureElement) => (this.btnPrev = ref)}
+                  onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                />
+              )}
+              {!this.controlsBackground && this.hasNavigation && (
+                <PrefixedTagNames.pButtonPure
+                  {...btnProps}
+                  icon="arrow-right"
+                  ref={(ref: HTMLPButtonPureElement) => (this.btnNext = ref)}
+                  onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                  onKeyDown={this.onNextKeyDown}
+                />
+              )}
             </div>
           </div>
-        </div>
-
-        {this.parsedPagination && this.hasNavigation && (
-          <div class="pagination-container" aria-hidden="true">
-            <div class="pagination" ref={(ref) => (this.paginationEl = ref)} />
-          </div>
         )}
+        <div class="body">
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: ok */}
+          <div
+            id="splide"
+            class="splide"
+            {...parseAndGetAriaAttributes({
+              'aria-labelledby': hasHeadingPropOrSlot && !this.aria ? headingId : undefined,
+              ...parseAndGetAriaAttributes(this.aria),
+            })}
+            ref={(ref) => (this.container = ref)}
+            onMouseDown={(e) => e.preventDefault()} // enables native click events on slotted interactive elements
+            onFocusin={this.onSplideFocusIn}
+          >
+            <div class="splide__track">
+              <div class="splide__list">
+                {this.slides.map((_, i) => (
+                  <div key={i} class="splide__slide" tabIndex={0}>
+                    <slot name={`slide-${i}`} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* the keys prevent that one is patched into the other, since both render their bullets themselves */}
+          {this.controlsBackground
+            ? this.hasNavigation && (
+                <div class="controls" key="controls">
+                  <PrefixedTagNames.pButton
+                    class="control"
+                    type="button"
+                    variant="secondary"
+                    hideLabel={true}
+                    compact={this.compact}
+                    icon="arrow-head-left"
+                    ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
+                    onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                    onKeyDown={this.onPrevKeyDown}
+                  />
+                  {this.parsedPagination && (
+                    // biome-ignore lint/a11y/noStaticElementInteractions: handles the clicks of its buttons
+                    <div class="pagination" ref={(ref) => (this.paginationEl = ref)} onClick={this.onBulletClick} />
+                  )}
+                  <PrefixedTagNames.pButton
+                    class="control"
+                    type="button"
+                    variant="secondary"
+                    hideLabel={true}
+                    compact={this.compact}
+                    icon="arrow-head-right"
+                    ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
+                    onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                  />
+                </div>
+              )
+            : this.parsedPagination &&
+              this.hasNavigation && (
+                <div class="pagination-container" key="pagination" aria-hidden="true">
+                  <div class="pagination" ref={(ref) => (this.paginationEl = ref)} />
+                </div>
+              )}
+        </div>
         <div class="slide-status" aria-live="polite" aria-atomic="true" ref={(ref) => (this.slideStatusEl = ref)} />
       </Host>
     );
@@ -409,13 +472,17 @@ export class Carousel {
     splide.on('mounted', () => {
       if (this.splide.options.drag) {
         updatePrevNextButtons(this.btnPrev, this.btnNext, splide);
-        renderPagination(this.paginationEl, this.getPageCount(), this.activeSlideIndex, this.splide); // initial pagination
+        this.syncPagination(this.activeSlideIndex); // initial pagination
       }
     });
 
     splide.on('move', (activeIndex, previousIndex): void => {
       updatePrevNextButtons(this.btnPrev, this.btnNext, splide);
-      updatePagination(this.paginationEl, this.getPageCount(), activeIndex);
+      if (this.controlsBackground) {
+        updateBullets(this.paginationEl, this.getPageCount(), activeIndex);
+      } else {
+        updatePagination(this.paginationEl, this.getPageCount(), activeIndex);
+      }
       this.update.emit({ activeIndex, previousIndex });
     });
 
@@ -451,7 +518,7 @@ export class Carousel {
         ? 1
         : Math.round(getCurrentMatchingBreakpointValue(this.parsedSlidesPerPage as number))
     );
-    renderPagination(this.paginationEl, this.getPageCount(), this.splide?.index || 0, this.splide);
+    this.syncPagination(this.splide?.index || 0);
 
     // splideJS needs to be refreshed to apply new 'autoWidth' option which is not supported by splideJS breakpoint feature
     if (this.splide) {
@@ -462,8 +529,37 @@ export class Carousel {
     }
   };
 
+  private syncPagination = (activeIndex: number): void => {
+    if (!this.controlsBackground) {
+      renderPagination(this.paginationEl, this.getPageCount(), activeIndex, this.splide);
+    } else if (this.splide) {
+      renderBullets(
+        this.paginationEl,
+        this.getPageCount(),
+        activeIndex,
+        getBulletLabel(this.splide, this.focusOnCenterSlide)
+      );
+    }
+  };
+
+  private onBulletClick = (e: MouseEvent): void => {
+    const index = Array.from(this.paginationEl.children).indexOf(e.target as HTMLElement);
+    if (index >= 0) {
+      this.splide.go(index);
+    }
+  };
+
   private onNextKeyDown = (e: KeyboardEvent): void => {
     if (e.key === 'Tab' && !e.shiftKey) {
+      const activeSlide = this.splideSlides.at(this.splide.index);
+      activeSlide.focus();
+      e.preventDefault();
+    }
+  };
+
+  // the controls bar comes after the slides, so the way back leads to the active slide instead of the last one
+  private onPrevKeyDown = (e: KeyboardEvent): void => {
+    if (e.key === 'Tab' && e.shiftKey) {
       const activeSlide = this.splideSlides.at(this.splide.index);
       activeSlide.focus();
       e.preventDefault();

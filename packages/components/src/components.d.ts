@@ -12,7 +12,7 @@ import { ButtonIcon, ButtonVariant } from "./components/button/button-utils";
 import { ButtonPureAlignLabel, ButtonPureAriaAttribute, ButtonPureColor, ButtonPureIcon, ButtonPureSize, ButtonPureType } from "./components/button-pure/button-pure-utils";
 import { ButtonTileAlign, ButtonTileAriaAttribute, ButtonTileAspectRatio, ButtonTileIcon, ButtonTileSize, ButtonTileType, ButtonTileWeight } from "./components/button-tile/button-tile-utils";
 import { CanvasBackground, CanvasSidebarStartUpdateEventDetail } from "./components/canvas/canvas-utils";
-import { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
+import { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselControlsBackground, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
 import { CheckboxAriaAttribute, CheckboxBlurEventDetail, CheckboxChangeEventDetail, CheckboxState } from "./components/checkbox/checkbox-utils";
 import { CrestAriaAttribute, CrestTarget } from "./components/crest/crest-utils";
 import { DisplayAlign, DisplayColor, DisplaySize, DisplayTag } from "./components/display/display-utils";
@@ -75,7 +75,7 @@ export { ButtonIcon, ButtonVariant } from "./components/button/button-utils";
 export { ButtonPureAlignLabel, ButtonPureAriaAttribute, ButtonPureColor, ButtonPureIcon, ButtonPureSize, ButtonPureType } from "./components/button-pure/button-pure-utils";
 export { ButtonTileAlign, ButtonTileAriaAttribute, ButtonTileAspectRatio, ButtonTileIcon, ButtonTileSize, ButtonTileType, ButtonTileWeight } from "./components/button-tile/button-tile-utils";
 export { CanvasBackground, CanvasSidebarStartUpdateEventDetail } from "./components/canvas/canvas-utils";
-export { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
+export { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselControlsBackground, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
 export { CheckboxAriaAttribute, CheckboxBlurEventDetail, CheckboxChangeEventDetail, CheckboxState } from "./components/checkbox/checkbox-utils";
 export { CrestAriaAttribute, CrestTarget } from "./components/crest/crest-utils";
 export { DisplayAlign, DisplayColor, DisplaySize, DisplayTag } from "./components/display/display-utils";
@@ -475,6 +475,15 @@ export namespace Components {
          */
         "aria"?: SelectedAriaAttributes<CarouselAriaAttribute>;
         /**
+          * Reduces the height and padding of the controls bar. Has no effect unless `controlsBackground` is set.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients. Without a value the buttons are rendered above the slides.
+         */
+        "controlsBackground"?: CarouselControlsBackground;
+        /**
           * Sets the description text displayed below the heading for additional context.
          */
         "description"?: string;
@@ -498,14 +507,19 @@ export namespace Components {
          */
         "headingSize"?: CarouselHeadingSize;
         /**
-          * Overrides the default label strings used for the previous, next, and page indicators — useful for localization.
+          * Overrides the default label strings used for the previous, next, and page indicators — useful for localization. `slideX` and `pageX` label the pagination of the controls bar, e.g. `Go to page %s`.
          */
         "intl"?: CarouselInternationalization;
         /**
-          * Shows pagination dot indicators below the carousel. Supports responsive breakpoint values.
+          * Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values.
           * @default false
          */
         "pagination"?: BreakpointCustomizable<boolean>;
+        /**
+          * Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set.
+          * @default false
+         */
+        "rail"?: boolean;
         /**
           * Enables infinite looping — navigating past the last slide wraps back to the first, and vice versa.
           * @default false
@@ -4749,6 +4763,15 @@ declare namespace LocalJSX {
          */
         "aria"?: SelectedAriaAttributes<CarouselAriaAttribute>;
         /**
+          * Reduces the height and padding of the controls bar. Has no effect unless `controlsBackground` is set.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients. Without a value the buttons are rendered above the slides.
+         */
+        "controlsBackground"?: CarouselControlsBackground;
+        /**
           * Sets the description text displayed below the heading for additional context.
          */
         "description"?: string;
@@ -4772,7 +4795,7 @@ declare namespace LocalJSX {
          */
         "headingSize"?: CarouselHeadingSize;
         /**
-          * Overrides the default label strings used for the previous, next, and page indicators — useful for localization.
+          * Overrides the default label strings used for the previous, next, and page indicators — useful for localization. `slideX` and `pageX` label the pagination of the controls bar, e.g. `Go to page %s`.
          */
         "intl"?: CarouselInternationalization;
         /**
@@ -4780,10 +4803,15 @@ declare namespace LocalJSX {
          */
         "onUpdate"?: (event: PCarouselCustomEvent<CarouselUpdateEventDetail>) => void;
         /**
-          * Shows pagination dot indicators below the carousel. Supports responsive breakpoint values.
+          * Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values.
           * @default false
          */
         "pagination"?: BreakpointCustomizable<boolean>;
+        /**
+          * Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set.
+          * @default false
+         */
+        "rail"?: boolean;
         /**
           * Enables infinite looping — navigating past the last slide wraps back to the first, and vice versa.
           * @default false
@@ -7864,6 +7892,9 @@ declare namespace LocalJSX {
         "width": CarouselWidth;
         "slidesPerPage": string;
         "pagination": string;
+        "controlsBackground": CarouselControlsBackground;
+        "compact": boolean;
+        "rail": boolean;
         "aria": SelectedAriaAttributes<CarouselAriaAttribute>;
         "intl": CarouselInternationalization;
         "activeSlideIndex": number;
