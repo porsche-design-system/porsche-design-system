@@ -21,7 +21,6 @@ import {
   blurFrosted,
   colorCanvas,
   colorContrastMedium,
-  colorFrosted,
   colorFrostedStrong,
   colorPrimary,
   colorSurface,
@@ -116,10 +115,11 @@ const controlsBulletSize = '24px'; // minimum target size of WCAG 2.2 SC 2.5.8
 const controlsBulletActiveSize = '36px';
 const controlsBulletTransition = `${ref(durationSm)} ${ref(easeInOut)}`;
 
-const controlsBackgroundMap: Record<CarouselControlsBackground, { rail: string; item: string }> = {
-  canvas: { rail: ref(colorCanvas), item: ref(colorCanvas) },
-  surface: { rail: ref(colorSurface), item: ref(colorSurface) },
-  frosted: { rail: ref(colorFrosted), item: ref(colorFrostedStrong) },
+// background of the rail, or of the buttons and the pagination when there is none
+const controlsBackgroundMap: Record<CarouselControlsBackground, string> = {
+  canvas: ref(colorCanvas),
+  surface: ref(colorSurface),
+  frosted: ref(colorFrostedStrong),
 };
 
 const frostedJssStyle: JssStyle = {
@@ -337,7 +337,7 @@ export const getComponentCss = (
         colorScheme: ref(cssVariablePrevNextColorScheme, ref(cssVariableControlsColorScheme)),
         ...(hasRail && {
           padding: ref(spacingStaticXs),
-          background: controlsBackgroundMap[controlsBackground].rail,
+          background: controlsBackgroundMap[controlsBackground],
           ...(isFrosted && frostedJssStyle),
           ...forcedColorsMediaQuery({
             outline: '1px solid CanvasText',
@@ -350,10 +350,13 @@ export const getComponentCss = (
           marginTop: `calc(-1 * ${ref(spacingFluidMd)})`,
         },
       }),
-      // the frosted background is the one the button comes with
-      ...(!isFrosted && {
+      // on a rail the buttons have no background of their own, and the frosted one is the one the button comes with
+      ...((hasRail || !isFrosted) && {
         control: {
-          '--p-button-bg': controlsBackgroundMap[controlsBackground].item,
+          '--p-button-bg': hasRail ? 'transparent' : controlsBackgroundMap[controlsBackground],
+          // the button blurs its backdrop, which within a frosted rail is the background of the rail and would be
+          // painted a second time
+          ...(hasRail && isFrosted && { [blurFrosted]: 'none' }),
         },
       }),
       ...(hasPagination && {
@@ -364,12 +367,13 @@ export const getComponentCss = (
           alignItems: 'center',
           padding: isCompact ? `calc(6 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticMd),
           borderRadius: ref(radiusFull),
-          background: controlsBackgroundMap[controlsBackground].item,
-          ...(isFrosted && frostedJssStyle),
-          ...(!hasRail &&
-            forcedColorsMediaQuery({
+          ...(!hasRail && {
+            background: controlsBackgroundMap[controlsBackground],
+            ...(isFrosted && frostedJssStyle),
+            ...forcedColorsMediaQuery({
               outline: '1px solid CanvasText',
-            })),
+            }),
+          }),
           // the bullets are rendered on the client
           '&:empty': {
             display: 'none',

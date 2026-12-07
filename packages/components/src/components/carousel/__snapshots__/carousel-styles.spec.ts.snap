@@ -103,14 +103,13 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   background: var(--p-color-canvas);
 }
 .control {
-  --p-button-bg: var(--p-color-canvas);
+  --p-button-bg: transparent;
 }
 .pagination {
   display: none;
   align-items: center;
   padding: calc(6 * var(--p-spacing-static-2xs));
   border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .pagination:empty {
   display: none;
@@ -344,7 +343,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   background: var(--p-color-surface);
 }
 .control {
-  --p-button-bg: var(--p-color-surface);
+  --p-button-bg: transparent;
 }
 @media(min-width:760px) {
   .header {
@@ -699,21 +698,22 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
   padding: var(--p-spacing-static-xs);
-  background: var(--p-color-frosted);
+  background: var(--p-color-frosted-strong);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
 }
 .sentinel {
   margin-top: calc(-1 * var(--p-spacing-fluid-md));
 }
+.control {
+  --p-button-bg: transparent;
+  --p-blur-frosted: none;
+}
 .pagination {
   display: flex;
   align-items: center;
   padding: var(--p-spacing-static-md);
   border-radius: var(--p-radius-full);
-  background: var(--p-color-frosted-strong);
-  -webkit-backdrop-filter: var(--p-blur-frosted);
-  backdrop-filter: var(--p-blur-frosted);
 }
 .pagination:empty {
   display: none;
@@ -1898,12 +1898,16 @@ p,::slotted([slot="description"]) {
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
   padding: var(--p-spacing-static-xs);
-  background: var(--p-color-frosted);
+  background: var(--p-color-frosted-strong);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
 }
 .sentinel {
   margin-top: calc(-1 * var(--p-spacing-fluid-md));
+}
+.control {
+  --p-button-bg: transparent;
+  --p-blur-frosted: none;
 }
 @media(min-width:760px) {
   .header {
