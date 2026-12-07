@@ -1,0 +1,40 @@
+---
+title: Popover
+description: Learn how to use a popover to guide users to their local market directly from the header.
+url: https://designsystem.porsche.com/patterns/popover/
+version: <version>
+---
+
+# Popover
+
+**Table of Contents**
+
+- [Local market switch](#local-market-switch)
+- [Priority navigation](#priority-navigation)
+- [Feature tour](#feature-tour)
+
+The popover displays contextual information or actions in a floating layer anchored to a trigger element. It helps surface secondary content on demand without navigating away from the current context, keeping the primary interface clean while remaining accessible.
+
+## Local market switch
+
+On entering the site, a popover anchored to the globe icon in the header suggests switching to the user's local market for correct content and pricing. It is shown on load and can be dismissed via an outside click or the Escape key.
+
+- Live: [Popover: Local market switch](https://designsystem.porsche.com/examples/patterns/popover/local-market-switch/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/popover/local-market-switch.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-crest`](https://designsystem.porsche.com/components/crest/), [`p-drilldown`](https://designsystem.porsche.com/components/drilldown/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-sheet`](https://designsystem.porsche.com/components/sheet/), [`p-tag`](https://designsystem.porsche.com/components/tag/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+
+## Priority navigation
+
+When horizontal space is limited, navigation items that no longer fit are collapsed into a popover behind a "More" trigger, keeping the bar on a single line. Items move in and out of the popover as the available width changes.
+
+- Live: [Popover: Priority navigation](https://designsystem.porsche.com/examples/patterns/popover/priority-navigation/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/popover/priority-navigation.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-tag`](https://designsystem.porsche.com/components/tag/), [`p-text`](https://designsystem.porsche.com/components/text/)
+
+## Feature tour
+
+On first visit, a sequence of popovers guides the user through the key areas of the interface one step at a time ("Step 2 of 4", Back / Next / Skip), each anchored to the element it describes. Only a single step is open at once.
+
+- Live: [Popover: Feature tour](https://designsystem.porsche.com/examples/patterns/popover/feature-tour/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/popover/feature-tour.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-crest`](https://designsystem.porsche.com/components/crest/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)

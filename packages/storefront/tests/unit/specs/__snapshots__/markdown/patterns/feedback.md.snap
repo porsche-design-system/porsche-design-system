@@ -1,0 +1,31 @@
+---
+title: Feedback
+description: Learn how to implement accessible feedback patterns that let users rate their satisfaction on a five-point scale and add an optional comment, either inline or within a dialog.
+url: https://designsystem.porsche.com/patterns/feedback/
+version: <version>
+---
+
+# Feedback
+
+**Table of Contents**
+
+- [Inline](#inline)
+- [Dialog](#dialog)
+
+The feedback pattern lets users rate their satisfaction with a page on a five-point scale and, optionally, add a comment. It gathers quick quantitative and qualitative input with minimal effort, revealing the comment field and submit action only after a rating is chosen. Use it whenever you want to learn how users perceive a page or a specific task.
+
+## Inline
+
+The rating sits directly in the page flow, typically at the end of the content, and stays visible at all times. Once feedback is submitted, it shows a confirmation and offers the option to start over and give new feedback.
+
+- Live: [Feedback: Inline](https://designsystem.porsche.com/examples/patterns/feedback/inline/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/feedback/inline.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-textarea`](https://designsystem.porsche.com/components/textarea/)
+
+## Dialog
+
+A trigger button opens the same rating-and-comment flow inside a dialog, keeping the page uncluttered. It can be launched from any action on the page, which makes it ideal for task-focused or space-constrained contexts where feedback should stay available but out of the way.
+
+- Live: [Feedback: Dialog](https://designsystem.porsche.com/examples/patterns/feedback/dialog/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/feedback/dialog.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-modal`](https://designsystem.porsche.com/components/modal/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-textarea`](https://designsystem.porsche.com/components/textarea/)

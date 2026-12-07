@@ -262,17 +262,17 @@ export const sitemap = {
   patterns: {
     name: 'Patterns',
     pages: {
-      header: { name: 'Header' },
-      footer: { name: 'Footer' },
-      tile: { name: 'Tile' },
-      popover: { name: 'Popover' },
-      feedback: { name: 'Feedback' },
-      forms: { name: 'Forms' },
+      header: { name: 'Header', markdown: true },
+      footer: { name: 'Footer', markdown: true },
+      tile: { name: 'Tile', markdown: true },
+      popover: { name: 'Popover', markdown: true },
+      feedback: { name: 'Feedback', markdown: true },
+      forms: { name: 'Forms', markdown: true },
       notifications: {
         name: 'Notifications',
         tabs: {
-          introduction: { name: 'Introduction' },
-          'decision-tree': { name: 'Decision Tree' },
+          introduction: { name: 'Introduction', markdown: true },
+          'decision-tree': { name: 'Decision Tree', markdown: true },
         },
       },
     },

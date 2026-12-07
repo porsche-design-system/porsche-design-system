@@ -1,0 +1,152 @@
+---
+title: 'Tile: Model Selection'
+description: A model selection lets users pick a model range as entry point, e.g. to browse the available vehicles of the Porsche Finder. The tile shows the model signature and a side view of the vehicle, while a link stretched over the tile makes it clickable as a whole, with the model name as its label for screen readers. On hover, the vehicle zooms in, unless the user prefers reduced motion.
+url: https://designsystem.porsche.com/examples/patterns/tile/model-selection/index.html
+version: <version>
+---
+
+# Tile: Model Selection
+
+- Live: [Tile: Model Selection](https://designsystem.porsche.com/examples/patterns/tile/model-selection/index.html)
+- Shown on: [Tile](https://designsystem.porsche.com/patterns/tile.md)
+- Components: [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/)
+- Color schemes: light and dark
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+```html
+<!doctype html>
+<!--
+  Example of the Porsche Design System, written with web platform technologies – HTML, CSS and JavaScript – but
+  relying on Tailwind CSS, which requires a bundler such as Vite. It is built on the web components and the Tailwind
+  CSS theme of @porsche-design-system/components-js <version>. With another version, check the changelog for
+  changes to the components and the theme.
+
+  To use it in a JavaScript framework, e.g. Next.js, Vue or Angular, adapt it to that framework:
+  - Import the components and the Tailwind CSS theme from the package of your framework instead:
+    @porsche-design-system/components-angular, @porsche-design-system/components-react or
+    @porsche-design-system/components-vue, each with its /tailwindcss entry.
+  - Load the components through the provider or the module of that package instead of the loader script. The other
+    partials vite.config.ts injects are available from its /partials entry.
+  - Pass the attributes as properties: hide-label="true" becomes hideLabel, and a JSON string becomes an object.
+  - Move the behaviour of the page script into the state and the event handlers of your components.
+  - Adapt the :not(:defined) rule of the stylesheet as described there.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tile: Model Selection | Dummy Patterns</title>
+    <meta
+      name="description"
+      content="A model selection lets users pick a model range as entry point, e.g. to browse the available vehicles of the Porsche Finder. The tile shows the model signature and a side view of the vehicle, while a link stretched over the tile makes it clickable as a whole, with the model name as its label for screen readers. On hover, the vehicle zooms in, unless the user prefers reduced motion."
+    />
+  </head>
+  <body class="bg-surface grid content-center min-h-dvh">
+    <main id="main" class="grid-template py-fluid-lg">
+      <!--
+        - Positioned, so that its link can span the whole tile.
+        - Not stretched to its row, so that content exceeding the aspect ratio extends the tile in Safari too.
+      -->
+      <div
+        class="col-basic justify-self-center w-full max-w-[560px] self-start group relative isolate grid place-items-center aspect-16/9 rounded-3xl bg-canvas p-fluid-md"
+      >
+        <!--
+          - The vehicle covers the lower part of the signature, which takes the surface color to stand out subtly from
+            the canvas of the tile.
+          - Its width is a share of the tile, so the vehicle keeps its scale at every size.
+        -->
+        <div class="grid grid-cols-1 w-4/5">
+          <!--
+            Signatures differ in width, Panamera being almost three times as wide as 911. The share below suits the
+            narrow ones: set it anew for another model.
+          -->
+          <p-model-signature
+            class="[grid-area:1/1] justify-self-center [--p-model-signature-width:85%] [--p-model-signature-color:var(--color-surface)]"
+            model="911"
+            safe-zone="false"
+          ></p-model-signature>
+          <!--
+            - Decorative, since the tile already names the model.
+            - Zooms in while the tile is hovered, unless the user prefers reduced motion.
+          -->
+          <img
+            class="[grid-area:1/1] z-1 w-full motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+            src="https://designsystem.porsche.com/examples/media/911-gts-side-view.webp"
+            alt
+            width="1280"
+            height="459"
+          />
+        </div>
+        <!--
+          - Spans the tile above its content, so the whole tile is clickable. Its text is for screen readers only.
+          - It follows the vehicle, which shares its stacking order, so that the link stays on top.
+        -->
+        <a href="#" class="absolute inset-0 z-1 rounded-[inherit] focus-visible:outline outline-focus outline-offset-2">
+          <span class="sr-only">Porsche 911</span>
+        </a>
+      </div>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+## style.css
+
+```css
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+/* Hide custom elements (e.g. `p-button`) until they are defined to prevent a flash of unstyled content. The bare
+ * selector works here because these pages are vanilla JS; other setups need a variant. The React SSR wrappers of
+ * Next.js and React Router mark their server rendered elements with a `data-ssr` attribute, which has to be excluded
+ * (`:not(:defined,[data-ssr])`), and Angular has to list the PDS tags explicitly (`:is(p-button, …):not(:defined)`)
+ * because its own elements like `app-root` never get defined and would stay invisible. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Motion of the personalized mailing template. Kept here as an exception until the examples get a home for page level
+ * keyframes – the page uses them through the generated animate utilities. */
+@theme {
+  --animate-fade-in-up: fade-in-up var(--transition-duration-lg) var(--ease-out) both;
+  --animate-sound-wave: sound-wave 0.85s var(--ease-in-out) infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      scale: 1 0.5;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+}
+```
+
+## main.js
+
+```js
+import './style.css';
+```

@@ -1,0 +1,31 @@
+---
+title: Footer
+description: Learn how to design a user-centric footer for Porsche web applications.
+url: https://designsystem.porsche.com/patterns/footer/
+version: <version>
+---
+
+# Footer
+
+**Table of Contents**
+
+- [Extended](#extended)
+- [Simple](#simple)
+
+The footer closes every page with the legal information it has to carry: consumption and emission disclaimers, the wordmark, the copyright and the legal links. How much it offers beyond that depends on the page it belongs to.
+
+## Extended
+
+The footer of a site. Besides the legal information – consumption and emission disclaimers, the wordmark, the copyright and the legal links – it offers the delivery country, the site navigation in columns, social media and payment service providers, so users can reach key information from wherever they are on the site. All texts and links are placeholders: the legal texts, the legal links and the pages they lead to, such as the imprint or the privacy policy, differ by market and have to be checked for each one.
+
+- Live: [Footer: Extended](https://designsystem.porsche.com/examples/patterns/footer/extended/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/footer/extended.md)
+- Components: [`p-flag`](https://designsystem.porsche.com/components/flag/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+
+## Simple
+
+A reduced footer with nothing but the legal information: consumption and emission disclaimers, the wordmark, the copyright and the legal links. It suits a page that stands on its own, such as a campaign or a personalized landing page, where the site navigation would lead away from it. All texts and links are placeholders: the legal texts, the legal links and the pages they lead to, such as the imprint or the privacy policy, differ by market and have to be checked for each one.
+
+- Live: [Footer: Simple](https://designsystem.porsche.com/examples/patterns/footer/simple/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/footer/simple.md)
+- Components: [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)

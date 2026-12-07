@@ -1,0 +1,161 @@
+---
+title: 'Footer: Simple'
+description: 'A reduced footer with nothing but the legal information: consumption and emission disclaimers, the wordmark, the copyright and the legal links. It suits a page that stands on its own, such as a campaign or a personalized landing page, where the site navigation would lead away from it. All texts and links are placeholders: the legal texts, the legal links and the pages they lead to, such as the imprint or the privacy policy, differ by market and have to be checked for each one.'
+url: https://designsystem.porsche.com/examples/patterns/footer/simple/index.html
+version: <version>
+---
+
+# Footer: Simple
+
+- Live: [Footer: Simple](https://designsystem.porsche.com/examples/patterns/footer/simple/index.html)
+- Shown on: [Footer](https://designsystem.porsche.com/patterns/footer.md)
+- Components: [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+- Color schemes: light and dark
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+```html
+<!doctype html>
+<!--
+  Example of the Porsche Design System, written with web platform technologies – HTML, CSS and JavaScript – but
+  relying on Tailwind CSS, which requires a bundler such as Vite. It is built on the web components and the Tailwind
+  CSS theme of @porsche-design-system/components-js <version>. With another version, check the changelog for
+  changes to the components and the theme.
+
+  To use it in a JavaScript framework, e.g. Next.js, Vue or Angular, adapt it to that framework:
+  - Import the components and the Tailwind CSS theme from the package of your framework instead:
+    @porsche-design-system/components-angular, @porsche-design-system/components-react or
+    @porsche-design-system/components-vue, each with its /tailwindcss entry.
+  - Load the components through the provider or the module of that package instead of the loader script. The other
+    partials vite.config.ts injects are available from its /partials entry.
+  - Pass the attributes as properties: hide-label="true" becomes hideLabel, and a JSON string becomes an object.
+  - Move the behaviour of the page script into the state and the event handlers of your components.
+  - Adapt the :not(:defined) rule of the stylesheet as described there.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Footer: Simple | Dummy Patterns</title>
+    <meta
+      name="description"
+      content="A reduced footer with nothing but the legal information: consumption and emission disclaimers, the wordmark, the copyright and the legal links. It suits a page that stands on its own, such as a campaign or a personalized landing page, where the site navigation would lead away from it. All texts and links are placeholders: the legal texts, the legal links and the pages they lead to, such as the imprint or the privacy policy, differ by market and have to be checked for each one."
+    />
+  </head>
+  <body class="bg-canvas">
+    <main id="main"></main>
+    <footer class="grid-template py-fluid-lg bg-canvas">
+      <article class="col-extended grid gap-fluid-md mt-fluid-md" aria-label="Consumption and emission information">
+        <p-text size="2xs" color="contrast-medium">
+          The consumption and emission values stated were determined in accordance with the legally prescribed
+          measurement procedures. Since September 1, 2017, certain new vehicles have been type-approved in accordance
+          with the Worldwide Harmonized Vehicles Test Procedure (WLTP), a more realistic test procedure for measuring
+          fuel/electricity consumption and CO₂ emissions. Since September 1, 2018, the WLTP has replaced the New
+          European Driving Cycle (NEDC). Due to the more realistic testing conditions, the fuel/electricity consumption
+          and CO₂ emission values measured according to the WLTP are, in many cases, higher than those measured
+          according to the NEDC. As a result, vehicle taxation may change accordingly starting September 1, 2018.
+          Further information on the differences between WLTP and NEDC can be found at www.porsche.com/wltp.
+        </p-text>
+        <p-text size="2xs" color="contrast-medium">
+          Currently, regardless of the applied type-approval procedure, it remains mandatory to communicate NEDC values.
+          The additional disclosure of WLTP values may be done on a voluntary basis until their mandatory use. In the
+          case of new vehicles type-approved according to WLTP, NEDC values are derived from WLTP values and stated
+          during the transitional period. Where NEDC values are stated as ranges, they do not refer to a specific
+          individual vehicle and are not part of the offer. They serve solely for comparison purposes between different
+          vehicle types. Optional equipment and accessories (attachments, tire formats, etc.) can alter relevant vehicle
+          parameters such as weight, rolling resistance, and aerodynamics, and can influence fuel/electricity
+          consumption, CO₂ emissions, and performance values of a vehicle in addition to weather and traffic conditions
+          and individual driving behavior. Further information on the official fuel/electricity consumption and official
+          specific CO₂ emissions of new passenger cars can be found in the &quot;Guide on fuel consumption, CO₂
+          emissions and electricity consumption of new passenger cars,&quot; available free of charge at all sales
+          outlets and from DAT.
+        </p-text>
+        <p-text size="2xs" color="contrast-medium">
+          Neither the number of active users of this Porsche Connect Store nor the number of active users of the App
+          Center available in the connected vehicle (Macan electric) upon activation of the Connect services exceeds the
+          threshold of 45 million active users in the European Union as defined by the Digital Services Act (DSA).
+          Important information regarding fully electric Porsche models can be found here.
+        </p-text>
+      </article>
+      <div class="col-extended grid gap-fluid-md justify-items-center mt-fluid-md">
+        <p-wordmark></p-wordmark>
+        <p-text size="2xs" color="contrast-medium" align="center">© 2026 Porsche Sales and Marketplace, Inc.</p-text>
+        <ul class="flex flex-wrap justify-center gap-fluid-md text-center">
+          <li>
+            <p-link-pure icon="none" size="xs" underline><a href="#">Legal notice</a></p-link-pure>
+          </li>
+          <li>
+            <p-link-pure icon="none" size="xs" underline><a href="#">Privacy notice</a></p-link-pure>
+          </li>
+          <li>
+            <p-link-pure icon="none" size="xs" underline><a href="#">Accessibility Statement</a></p-link-pure>
+          </li>
+          <li>
+            <p-link-pure icon="none" size="xs" underline><a href="#">Open Source Software Notice</a></p-link-pure>
+          </li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+## style.css
+
+```css
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+/* Hide custom elements (e.g. `p-button`) until they are defined to prevent a flash of unstyled content. The bare
+ * selector works here because these pages are vanilla JS; other setups need a variant. The React SSR wrappers of
+ * Next.js and React Router mark their server rendered elements with a `data-ssr` attribute, which has to be excluded
+ * (`:not(:defined,[data-ssr])`), and Angular has to list the PDS tags explicitly (`:is(p-button, …):not(:defined)`)
+ * because its own elements like `app-root` never get defined and would stay invisible. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Motion of the personalized mailing template. Kept here as an exception until the examples get a home for page level
+ * keyframes – the page uses them through the generated animate utilities. */
+@theme {
+  --animate-fade-in-up: fade-in-up var(--transition-duration-lg) var(--ease-out) both;
+  --animate-sound-wave: sound-wave 0.85s var(--ease-in-out) infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      scale: 1 0.5;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+}
+```
+
+## main.js
+
+```js
+import './style.css';
+```

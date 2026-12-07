@@ -1,0 +1,200 @@
+---
+title: 'Tile: Video'
+description: A video tile links to a category with an autoplaying mood video, e.g. a model range on porsche.com. The muted, looped video is decorative and covers the whole tile, a dark gradient at the bottom ensures the legibility of the heading. Moving content that starts on its own has to be pausable, so a pause button sits next to the link, which stretches its clickable area over the tile. The video does not start if the user prefers reduced motion.
+url: https://designsystem.porsche.com/examples/patterns/tile/video/index.html
+version: <version>
+---
+
+# Tile: Video
+
+- Live: [Tile: Video](https://designsystem.porsche.com/examples/patterns/tile/video/index.html)
+- Shown on: [Tile](https://designsystem.porsche.com/patterns/tile.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/)
+- Color schemes: light and dark
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+```html
+<!doctype html>
+<!--
+  Example of the Porsche Design System, written with web platform technologies – HTML, CSS and JavaScript – but
+  relying on Tailwind CSS, which requires a bundler such as Vite. It is built on the web components and the Tailwind
+  CSS theme of @porsche-design-system/components-js <version>. With another version, check the changelog for
+  changes to the components and the theme.
+
+  To use it in a JavaScript framework, e.g. Next.js, Vue or Angular, adapt it to that framework:
+  - Import the components and the Tailwind CSS theme from the package of your framework instead:
+    @porsche-design-system/components-angular, @porsche-design-system/components-react or
+    @porsche-design-system/components-vue, each with its /tailwindcss entry.
+  - Load the components through the provider or the module of that package instead of the loader script. The other
+    partials vite.config.ts injects are available from its /partials entry.
+  - Pass the attributes as properties: hide-label="true" becomes hideLabel, and a JSON string becomes an object.
+  - Move the behaviour of the page script into the state and the event handlers of your components.
+  - Adapt the :not(:defined) rule of the stylesheet as described there.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tile: Video | Dummy Patterns</title>
+    <meta
+      name="description"
+      content="A video tile links to a category with an autoplaying mood video, e.g. a model range on porsche.com. The muted, looped video is decorative and covers the whole tile, a dark gradient at the bottom ensures the legibility of the heading. Moving content that starts on its own has to be pausable, so a pause button sits next to the link, which stretches its clickable area over the tile. The video does not start if the user prefers reduced motion."
+    />
+  </head>
+  <body class="bg-canvas grid content-center min-h-dvh">
+    <main id="main" class="grid-template py-fluid-lg">
+      <!--
+        - Positioned, so that its covering link spans it. The cover radius variable gives the focus indicator of that
+          link the corners of the tile.
+        - Light text on dark media, whatever the color scheme of the page.
+        - Not stretched to its row, so that content exceeding the aspect ratio extends the tile in Safari too.
+      -->
+      <div
+        class="col-basic justify-self-center w-full max-w-[560px] self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-4/3 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+      >
+        <!--
+          - Clips the zooming media to the corners, which the tile cannot do without cutting off the focus indicator of
+            its link.
+          - Adopts the two rows of the tile, the lower one as high as the text. Its gradient is twice as high as that
+            row, so the text lies in the dark half and stays legible on any image.
+        -->
+        <div
+          class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+        >
+          <!--
+            - Decorative, muted and looped. It does not start if the user prefers reduced motion, see the script.
+            - Zooms in while the tile is hovered, unless the user prefers reduced motion.
+          -->
+          <video
+            id="tile-video"
+            class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+            poster="https://designsystem.porsche.com/examples/media/mood-porsche-gts.webp"
+            aria-hidden="true"
+            loop
+            muted
+            autoplay
+            playsinline
+          >
+            <source src="https://designsystem.porsche.com/examples/media/mood-porsche-gts.mp4" type="video/mp4" />
+            <source src="https://designsystem.porsche.com/examples/media/mood-porsche-gts.webm" type="video/webm" />
+          </video>
+        </div>
+        <div class="col-start-1 row-start-2 flex flex-wrap items-center gap-fluid-sm p-fluid-md">
+          <p-heading tag="h2" size="md">GTS models</p-heading>
+          <!--
+            - Moving content that starts on its own has to be pausable. The button follows the actual state of the
+              video, see the script.
+            - Placed above the link spanning the tile, so it stays clickable on its own.
+          -->
+          <p-button
+            id="tile-video-button"
+            class="ms-auto relative z-2"
+            type="button"
+            variant="secondary"
+            icon="play"
+            hide-label="true"
+            compact="true"
+          >
+            Play video
+          </p-button>
+          <!-- Covers the whole tile, so a single link names and opens it. -->
+          <p-link variant="secondary" icon="arrow-up-right" hide-label="true" compact="true" cover>
+            <a href="#">GTS models</a>
+          </p-link>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+## style.css
+
+```css
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+/* Hide custom elements (e.g. `p-button`) until they are defined to prevent a flash of unstyled content. The bare
+ * selector works here because these pages are vanilla JS; other setups need a variant. The React SSR wrappers of
+ * Next.js and React Router mark their server rendered elements with a `data-ssr` attribute, which has to be excluded
+ * (`:not(:defined,[data-ssr])`), and Angular has to list the PDS tags explicitly (`:is(p-button, …):not(:defined)`)
+ * because its own elements like `app-root` never get defined and would stay invisible. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Motion of the personalized mailing template. Kept here as an exception until the examples get a home for page level
+ * keyframes – the page uses them through the generated animate utilities. */
+@theme {
+  --animate-fade-in-up: fade-in-up var(--transition-duration-lg) var(--ease-out) both;
+  --animate-sound-wave: sound-wave 0.85s var(--ease-in-out) infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      scale: 1 0.5;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+}
+```
+
+## main.js
+
+```js
+import './style.css';
+
+// DO NOT USE IN PRODUCTION!
+// EXAMPLE CODE FOR DEMONSTRATION PURPOSE ONLY.
+
+// Behaviour of the video tile: a pause button that follows the actual state of the video.
+
+const tileVideo = document.getElementById('tile-video');
+const tileVideoButton = document.getElementById('tile-video-button');
+
+// Derived from the media events rather than the last click, since the autoplay can be refused by the browser.
+// A video is paused until it plays, so the button starts in its paused state.
+const syncTileVideoButton = () => {
+  tileVideoButton.textContent = tileVideo.paused ? 'Play video' : 'Pause video';
+  tileVideoButton.icon = tileVideo.paused ? 'play' : 'pause';
+};
+
+tileVideo.addEventListener('play', syncTileVideoButton);
+tileVideo.addEventListener('pause', syncTileVideoButton);
+
+tileVideoButton.addEventListener('click', () => {
+  tileVideo[tileVideo.paused ? 'play' : 'pause']();
+});
+
+// An animation that starts on its own must not start at all when the user prefers reduced motion.
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  tileVideo.autoplay = false;
+  tileVideo.pause();
+}
+
+syncTileVideoButton();
+```

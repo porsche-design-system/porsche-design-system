@@ -1,0 +1,193 @@
+---
+title: 'Tile: Vehicle Listing'
+description: 'A vehicle listing presents a single vehicle in a search result, e.g. of the Porsche Finder, with the vehicle cut out above its details. The tile adapts its height to the content. It carries several controls of its own – a popover explaining the price, a link to the technical data and the two actions, one below the other – so it is no link as a whole: a link covering the tile would lie over all of them.'
+url: https://designsystem.porsche.com/examples/patterns/tile/vehicle-listing/index.html
+version: <version>
+---
+
+# Tile: Vehicle Listing
+
+- Live: [Tile: Vehicle Listing](https://designsystem.porsche.com/examples/patterns/tile/vehicle-listing/index.html)
+- Shown on: [Tile](https://designsystem.porsche.com/patterns/tile.md)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-tag`](https://designsystem.porsche.com/components/tag/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Color schemes: light and dark
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+```html
+<!doctype html>
+<!--
+  Example of the Porsche Design System, written with web platform technologies – HTML, CSS and JavaScript – but
+  relying on Tailwind CSS, which requires a bundler such as Vite. It is built on the web components and the Tailwind
+  CSS theme of @porsche-design-system/components-js <version>. With another version, check the changelog for
+  changes to the components and the theme.
+
+  To use it in a JavaScript framework, e.g. Next.js, Vue or Angular, adapt it to that framework:
+  - Import the components and the Tailwind CSS theme from the package of your framework instead:
+    @porsche-design-system/components-angular, @porsche-design-system/components-react or
+    @porsche-design-system/components-vue, each with its /tailwindcss entry.
+  - Load the components through the provider or the module of that package instead of the loader script. The other
+    partials vite.config.ts injects are available from its /partials entry.
+  - Pass the attributes as properties: hide-label="true" becomes hideLabel, and a JSON string becomes an object.
+  - Move the behaviour of the page script into the state and the event handlers of your components.
+  - Adapt the :not(:defined) rule of the stylesheet as described there.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tile: Vehicle Listing | Dummy Patterns</title>
+    <meta
+      name="description"
+      content="A vehicle listing presents a single vehicle in a search result, e.g. of the Porsche Finder, with the vehicle cut out above its details. The tile adapts its height to the content. It carries several controls of its own – a popover explaining the price, a link to the technical data and the two actions, one below the other – so it is no link as a whole: a link covering the tile would lie over all of them."
+    />
+  </head>
+  <body class="bg-surface grid content-center min-h-dvh">
+    <main id="main" class="grid-template py-fluid-lg">
+      <!--
+        No link covers the tile: it would lie over its four controls. The heading names the vehicle, the actions open
+        it.
+      -->
+      <div
+        class="col-basic justify-self-center w-full max-w-[400px] grid gap-fluid-md rounded-3xl bg-canvas p-fluid-md"
+      >
+        <!--
+          - Decorative, since the tile already names the model.
+          - Cut out against the tile, so no box has to be clipped around it.
+          - Its width is a share of the tile, so the vehicle keeps its scale at every size.
+        -->
+        <img
+          class="justify-self-center w-4/5"
+          src="https://designsystem.porsche.com/examples/media/718-gt4-rs-side-view.webp"
+          alt
+          width="1000"
+          height="313"
+        />
+        <div class="grid gap-fluid-sm">
+          <div class="grid gap-static-xs">
+            <p-heading tag="h2" size="lg">718 Cayman GTS 4.0</p-heading>
+            <!-- The popover sits in the line it explains, so it is reached right after the price. -->
+            <p-text color="contrast-medium">
+              From €103,500.00 incl. VAT or e.g. €1,256.94 / month 
+              <p-popover aria="{ 'aria-label': 'More information about the price' }">
+                The price includes VAT and country-specific equipment. The rate is an example and depends on the term,
+                the deposit and the final instalment.
+              </p-popover>
+            </p-text>
+          </div>
+          <!-- A list, so the number of properties is announced before the first is read. -->
+          <ul class="flex flex-wrap gap-static-xs">
+            <li><p-tag variant="primary">2027</p-tag></li>
+            <li><p-tag>Petrol</p-tag></li>
+            <li><p-tag>Rear-wheel drive</p-tag></li>
+            <li><p-tag>Manual</p-tag></li>
+          </ul>
+        </div>
+        <!--
+          A description list, so that every value is read with its term. The term comes first in the markup and is shown
+          below its value.
+        -->
+        <dl class="grid grid-cols-2 gap-fluid-md">
+          <div class="flex flex-col-reverse justify-end gap-static-xs">
+            <dt>
+              <p-text tag="span" size="xs" color="contrast-medium">
+                Acceleration 0 - 100 km/h with Launch Control
+              </p-text>
+            </dt>
+            <dd><p-text tag="span" size="md" weight="semibold">4.5 s</p-text></dd>
+          </div>
+          <div class="flex flex-col-reverse justify-end gap-static-xs">
+            <dt><p-text tag="span" size="xs" color="contrast-medium">Power up to (kW) / Power up to (PS)</p-text></dt>
+            <dd><p-text tag="span" size="md" weight="semibold">294 kW / 400 PS</p-text></dd>
+          </div>
+          <div class="flex flex-col-reverse justify-end gap-static-xs">
+            <dt><p-text tag="span" size="xs" color="contrast-medium">Top speed</p-text></dt>
+            <dd><p-text tag="span" size="md" weight="semibold">293 km/h</p-text></dd>
+          </div>
+          <div class="flex flex-col-reverse justify-end gap-static-xs">
+            <dt><p-text tag="span" size="xs" color="contrast-medium">Fuel consumption combined (WLTP)</p-text></dt>
+            <dd><p-text tag="span" size="md" weight="semibold">10.9 l/100 km</p-text></dd>
+          </div>
+        </dl>
+        <!--
+          - The three links each name the vehicle for screen readers, since a result list repeats these labels on every
+            tile.
+          - One below the other at any width: side by side, the first would look like the lesser half of the second.
+        -->
+        <div class="grid gap-static-md">
+          <p-link-pure class="justify-self-center" icon="none" underline>
+            <a href="#" aria-label="Technical data and standard equipment of the 718 Cayman GTS 4.0">
+              Technical data and standard equipment
+            </a>
+          </p-link-pure>
+          <p-link variant="primary"><a href="#" aria-label="Discover the 718 Cayman GTS 4.0">Discover</a></p-link>
+          <p-link variant="secondary"><a href="#" aria-label="Configure the 718 Cayman GTS 4.0">Configure</a></p-link>
+        </div>
+        <p-text size="2xs" color="contrast-medium" align="center">
+          Fuel consumption combined (WLTP): 10.9 l/100 km, CO₂ emissions combined (WLTP): 247 g/km, CO₂ class: G
+        </p-text>
+      </div>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+## style.css
+
+```css
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+/* Hide custom elements (e.g. `p-button`) until they are defined to prevent a flash of unstyled content. The bare
+ * selector works here because these pages are vanilla JS; other setups need a variant. The React SSR wrappers of
+ * Next.js and React Router mark their server rendered elements with a `data-ssr` attribute, which has to be excluded
+ * (`:not(:defined,[data-ssr])`), and Angular has to list the PDS tags explicitly (`:is(p-button, …):not(:defined)`)
+ * because its own elements like `app-root` never get defined and would stay invisible. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Motion of the personalized mailing template. Kept here as an exception until the examples get a home for page level
+ * keyframes – the page uses them through the generated animate utilities. */
+@theme {
+  --animate-fade-in-up: fade-in-up var(--transition-duration-lg) var(--ease-out) both;
+  --animate-sound-wave: sound-wave 0.85s var(--ease-in-out) infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      scale: 1 0.5;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+}
+```
+
+## main.js
+
+```js
+import './style.css';
+```

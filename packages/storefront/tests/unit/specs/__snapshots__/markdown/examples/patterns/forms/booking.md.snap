@@ -1,0 +1,565 @@
+---
+title: Booking form
+description: 'A three-step test drive booking flow with a horizontal stepper: date and time selection, personal details, and a confirmation summary with optional promotion code.'
+url: https://designsystem.porsche.com/examples/patterns/forms/booking/index.html
+version: <version>
+---
+
+# Booking form
+
+- Live: [Booking form](https://designsystem.porsche.com/examples/patterns/forms/booking/index.html)
+- Shown on: [Forms](https://designsystem.porsche.com/patterns/forms.md)
+- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/), [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-date`](https://designsystem.porsche.com/components/input-date/), [`p-input-email`](https://designsystem.porsche.com/components/input-email/), [`p-input-tel`](https://designsystem.porsche.com/components/input-tel/), [`p-input-text`](https://designsystem.porsche.com/components/input-text/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-stepper-horizontal`](https://designsystem.porsche.com/components/stepper-horizontal/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Color schemes: light and dark
+- Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction/#setup), with a bundler such as Vite
+
+**Table of Contents**
+
+- [index.html](#indexhtml)
+- [style.css](#stylecss)
+- [main.js](#mainjs)
+
+## index.html
+
+```html
+<!doctype html>
+<!--
+  Example of the Porsche Design System, written with web platform technologies – HTML, CSS and JavaScript – but
+  relying on Tailwind CSS, which requires a bundler such as Vite. It is built on the web components and the Tailwind
+  CSS theme of @porsche-design-system/components-js <version>. With another version, check the changelog for
+  changes to the components and the theme.
+
+  To use it in a JavaScript framework, e.g. Next.js, Vue or Angular, adapt it to that framework:
+  - Import the components and the Tailwind CSS theme from the package of your framework instead:
+    @porsche-design-system/components-angular, @porsche-design-system/components-react or
+    @porsche-design-system/components-vue, each with its /tailwindcss entry.
+  - Load the components through the provider or the module of that package instead of the loader script. The other
+    partials vite.config.ts injects are available from its /partials entry.
+  - Pass the attributes as properties: hide-label="true" becomes hideLabel, and a JSON string becomes an object.
+  - Move the behaviour of the page script into the state and the event handlers of your components.
+  - Adapt the :not(:defined) rule of the stylesheet as described there.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Booking form | Dummy Patterns</title>
+    <meta
+      name="description"
+      content="A three-step test drive booking flow with a horizontal stepper: date and time selection, personal details, and a confirmation summary with optional promotion code."
+    />
+  </head>
+  <body class="bg-canvas">
+    <main id="main" class="grid-template gap-y-fluid-md py-fluid-lg">
+      <div class="col-narrow lg:col-start-7 lg:col-end-13 grid gap-fluid-md">
+        <div class="grid gap-static-xs">
+          <p-heading tag="h1" size="lg">Booking</p-heading>
+          <p-text size="sm" color="contrast-medium">* Required fields</p-text>
+        </div>
+        <p-stepper-horizontal id="booking-stepper" size="small">
+          <p-stepper-horizontal-item id="booking-stepper-date-time" state="current">
+            Date &amp; time
+          </p-stepper-horizontal-item>
+          <p-stepper-horizontal-item id="booking-stepper-personal-data">
+            Personal data
+            <span class="sr-only"> (complete previous step first)</span>
+          </p-stepper-horizontal-item>
+          <p-stepper-horizontal-item id="booking-stepper-confirmation">
+            Confirmation
+            <span class="sr-only"> (complete previous step first)</span>
+          </p-stepper-horizontal-item>
+        </p-stepper-horizontal>
+        <form id="booking-form" class="grid gap-fluid-md" novalidate>
+          <div class="grid gap-static-xs">
+            <p-heading
+              id="booking-heading"
+              class="focus-visible:outline outline-focus outline-offset-2 rounded-md"
+              tag="h2"
+              size="md"
+              tabindex="-1"
+            >
+              Choose your date and time
+            </p-heading>
+            <p-text id="booking-description" size="sm" color="contrast-medium">
+              Select a day for your test drive.
+            </p-text>
+          </div>
+          <section id="booking-step-0" class="grid gap-fluid-md" aria-labelledby="booking-stepper-date-time">
+            <div class="grid gap-static-md">
+              <p-input-date
+                name="date"
+                label="Date"
+                hide-label="true"
+                value="2026-04-16"
+                min="2026-04-16"
+                required
+                data-error="Please choose a date for your test drive."
+                data-error-format="Please choose a date on or after 16.04.2026."
+              ></p-input-date>
+              <p-segmented-control
+                name="time"
+                label="Time"
+                hide-label="true"
+                columns="3"
+                required
+                data-error="Please select a time slot."
+              >
+                <p-segmented-control-item value="14:45">14:45</p-segmented-control-item>
+                <p-segmented-control-item value="15:00">15:00</p-segmented-control-item>
+                <p-segmented-control-item value="15:15">15:15</p-segmented-control-item>
+                <p-segmented-control-item value="15:30">15:30</p-segmented-control-item>
+                <p-segmented-control-item value="15:45">15:45</p-segmented-control-item>
+                <p-segmented-control-item value="16:00">16:00</p-segmented-control-item>
+                <p-segmented-control-item value="16:15">16:15</p-segmented-control-item>
+                <p-segmented-control-item value="16:30">16:30</p-segmented-control-item>
+                <p-segmented-control-item value="16:45">16:45</p-segmented-control-item>
+                <p-segmented-control-item value="17:00">17:00</p-segmented-control-item>
+                <p-segmented-control-item value="17:15">17:15</p-segmented-control-item>
+                <p-segmented-control-item value="17:30">17:30</p-segmented-control-item>
+                <p-segmented-control-item value="17:45">17:45</p-segmented-control-item>
+                <p-segmented-control-item value="18:00">18:00</p-segmented-control-item>
+                <p-segmented-control-item value="18:15">18:15</p-segmented-control-item>
+              </p-segmented-control>
+            </div>
+            <p-button class="w-full" type="submit">Continue</p-button>
+          </section>
+          <section id="booking-step-1" class="grid gap-fluid-md" aria-labelledby="booking-stepper-personal-data" hidden>
+            <div class="grid gap-static-md">
+              <p-segmented-control name="salutation" label="Salutation" columns="3">
+                <p-segmented-control-item value="mr" aria="{ 'aria-label': 'Mister' }">Mr</p-segmented-control-item>
+                <p-segmented-control-item value="mrs" aria="{ 'aria-label': 'Missus' }">Mrs</p-segmented-control-item>
+                <p-segmented-control-item value="other">Other</p-segmented-control-item>
+              </p-segmented-control>
+              <div class="grid xs:grid-cols-2 gap-static-md xs:gap-static-sm items-start">
+                <p-input-text
+                  name="first-name"
+                  label="First name"
+                  aria="{ 'aria-description': 'As shown on your ID card' }"
+                  auto-complete="given-name"
+                  required
+                  data-error="Please enter your first name."
+                ></p-input-text>
+                <p-input-text
+                  name="last-name"
+                  label="Last name"
+                  aria="{ 'aria-description': 'As shown on your ID card' }"
+                  auto-complete="family-name"
+                  required
+                  data-error="Please enter your last name."
+                ></p-input-text>
+              </div>
+              <p-input-date
+                name="date-of-birth"
+                label="Date of Birth"
+                aria="{ 'aria-description': 'As shown on your ID card' }"
+                auto-complete="bday"
+                max="2008-12-31"
+                required
+                data-error="Please enter your date of birth."
+                data-error-format="Please enter a valid date of birth."
+              ></p-input-date>
+              <div class="grid gap-static-sm px-static-lg py-static-md rounded-xl bg-frosted">
+                <p-checkbox name="driving-licence" label="I confirm that I hold a valid driving licence."></p-checkbox>
+              </div>
+            </div>
+            <div class="grid gap-static-md">
+              <div class="grid xs:grid-cols-[130px_minmax(0,1fr)] gap-static-md xs:gap-static-sm items-start">
+                <p-select
+                  name="country-code"
+                  label="Phone number"
+                  description="Country code"
+                  value="+49"
+                  required
+                  data-error="Please select a country code."
+                >
+                  <p-select-option value="+49">+49</p-select-option>
+                  <p-select-option value="+43">+43</p-select-option>
+                  <p-select-option value="+41">+41</p-select-option>
+                  <p-select-option value="+44">+44</p-select-option>
+                  <p-select-option value="+1">+1</p-select-option>
+                </p-select>
+                <p-input-tel
+                  class="xs:pt-[calc(var(--leading-normal)+var(--spacing-static-xs))]"
+                  name="phone"
+                  description="Phone number, e.g. 01512 3994 3392"
+                  auto-complete="tel-national"
+                  indicator
+                  required
+                  data-error="Please enter your phone number."
+                  aria="{ 'aria-label': 'Phone number' }"
+                ></p-input-tel>
+              </div>
+              <p-input-email
+                name="email"
+                label="Email"
+                auto-complete="email"
+                required
+                data-error="Please enter your email address."
+                data-error-format="Please enter a valid email address."
+              ></p-input-email>
+              <p-select name="country" label="Country" value="de">
+                <p-select-option value="de">Germany</p-select-option>
+                <p-select-option value="at">Austria</p-select-option>
+                <p-select-option value="ch">Switzerland</p-select-option>
+                <p-select-option value="gb">United Kingdom</p-select-option>
+                <p-select-option value="us">United States</p-select-option>
+              </p-select>
+            </div>
+            <div class="grid gap-static-lg justify-items-center">
+              <p-button class="w-full" type="submit">Continue</p-button>
+              <p-button-pure id="booking-back-1" icon="none" type="button" data-novalidate="true">Back</p-button-pure>
+            </div>
+          </section>
+          <section id="booking-step-2" class="grid gap-fluid-md" aria-labelledby="booking-stepper-confirmation" hidden>
+            <div class="grid gap-static-sm">
+              <div class="flex gap-static-sm items-center px-static-lg py-static-md rounded-xl bg-frosted">
+                <div class="grow grid gap-static-xs min-w-0">
+                  <p-heading tag="h3" size="2xs" weight="semibold" color="contrast-medium">Date</p-heading>
+                  <div class="grid">
+                    <p-text id="booking-summary-date" size="sm">16 April 2026</p-text>
+                    <p-text id="booking-summary-time" size="2xs">15:30 – 16:00</p-text>
+                  </div>
+                </div>
+                <p-button id="booking-edit-date" type="button" variant="secondary" compact>Edit</p-button>
+              </div>
+              <div class="flex gap-static-sm items-center px-static-lg py-static-md rounded-xl bg-frosted">
+                <div class="grow grid gap-static-sm min-w-0">
+                  <p-heading tag="h3" size="2xs" weight="semibold" color="contrast-medium">Personal data</p-heading>
+                  <div class="grid gap-static-xs text-sm leading-normal text-primary">
+                    <div class="grid">
+                      <span id="booking-summary-name"></span>
+                      <span id="booking-summary-dob"></span>
+                    </div>
+                    <div class="grid">
+                      <span id="booking-summary-email"></span>
+                      <span id="booking-summary-phone"></span>
+                    </div>
+                    <span id="booking-summary-country"></span>
+                  </div>
+                </div>
+                <p-button id="booking-edit-personal" type="button" variant="secondary" compact>Edit</p-button>
+              </div>
+              <p-accordion id="booking-promo" align-marker="end" background="frosted">
+                <p-heading slot="summary" tag="h3" size="sm">Add promotion code or voucher</p-heading>
+                <p-input-text
+                  name="promotion-code"
+                  label="Promotion code"
+                  description="Enter a code or voucher number."
+                  hide-label="true"
+                  auto-complete="off"
+                >
+                  <p-button id="booking-promo-apply" slot="end" type="button" variant="secondary" compact>
+                    Apply
+                  </p-button>
+                </p-input-text>
+              </p-accordion>
+            </div>
+            <p-checkbox name="terms" required data-error="Please agree to the General Terms and Conditions.">
+              <span slot="label">
+                I agree to the
+                <p-link-pure icon="none" underline><a href="#">General Terms and Conditions</a></p-link-pure>
+                and consent to the processing of my personal data by the Porsche Group and its authorised business
+                partners to provide the services I requested, as the
+                <p-link-pure icon="none" underline><a href="#">Porsche Privacy Policy</a></p-link-pure>
+                describes.
+              </span>
+            </p-checkbox>
+            <div class="grid gap-static-lg justify-items-center">
+              <p-button class="w-full" type="submit">Confirm booking</p-button>
+              <p-button-pure id="booking-back-2" icon="none" type="button" data-novalidate="true">Back</p-button-pure>
+            </div>
+          </section>
+        </form>
+      </div>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+```
+
+## style.css
+
+```css
+@import "@porsche-design-system/components-js";
+@import "tailwindcss";
+@import "@porsche-design-system/components-js/tailwindcss";
+
+/* Hide custom elements (e.g. `p-button`) until they are defined to prevent a flash of unstyled content. The bare
+ * selector works here because these pages are vanilla JS; other setups need a variant. The React SSR wrappers of
+ * Next.js and React Router mark their server rendered elements with a `data-ssr` attribute, which has to be excluded
+ * (`:not(:defined,[data-ssr])`), and Angular has to list the PDS tags explicitly (`:is(p-button, …):not(:defined)`)
+ * because its own elements like `app-root` never get defined and would stay invisible. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+/* Motion of the personalized mailing template. Kept here as an exception until the examples get a home for page level
+ * keyframes – the page uses them through the generated animate utilities. */
+@theme {
+  --animate-fade-in-up: fade-in-up var(--transition-duration-lg) var(--ease-out) both;
+  --animate-sound-wave: sound-wave 0.85s var(--ease-in-out) infinite;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes sound-wave {
+    0%,
+    100% {
+      scale: 1 0.5;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+}
+```
+
+## main.js
+
+```js
+import './style.css';
+
+// DO NOT USE IN PRODUCTION!
+// EXAMPLE CODE FOR DEMONSTRATION PURPOSE ONLY.
+
+// Validates required and format constraints on PDS form controls.
+
+// A checkbox is empty while it is unchecked: its value is set whether it is checked or not.
+const isEmpty = (field) => {
+  const value = field.value;
+  return field.tagName === 'P-CHECKBOX'
+    ? !field.checked
+    : field.tagName === 'P-FIELDSET'
+      ? !Array.from(field.querySelectorAll('p-checkbox')).some((checkbox) => checkbox.checked)
+      : Array.isArray(value)
+        ? value.length === 0
+        : value === undefined || value === null || String(value).trim() === '';
+};
+
+const validateField = (field) => {
+  const innerControls = Array.from(field.shadowRoot?.querySelectorAll('input, textarea') ?? []);
+  const nativeInvalid = innerControls.some((control) => !control.checkValidity());
+  const empty = isEmpty(field);
+
+  const isInvalid = nativeInvalid || (field.required && empty);
+  field.state = isInvalid ? 'error' : 'none';
+  field.message = isInvalid
+    ? (!empty && field.dataset.errorFormat) || field.dataset.error || `Please fill in ${field.label || 'this field'}.`
+    : '';
+  return !isInvalid;
+};
+
+for (const form of document.querySelectorAll('form[novalidate]')) {
+  // Skip fields in a [hidden] ancestor so multi-step forms only validate the visible step.
+  const getFields = () =>
+    Array.from(form.querySelectorAll('[required], [data-error], [data-error-format]')).filter(
+      (field) => !field.closest('[hidden]')
+    );
+
+  const onFieldBlur = (event) => {
+    if (!(event instanceof CustomEvent)) return;
+    const nextFocus = event.detail?.relatedTarget ?? event.relatedTarget;
+    if (nextFocus?.closest?.('[type="reset"], [data-novalidate]')) return;
+
+    const field = event.target;
+    if (field.closest?.('[hidden]')) return;
+    const canValidateOnBlur = field.dataset.dirty === 'true' || form.dataset.submitted === 'true' || !isEmpty(field);
+
+    if (canValidateOnBlur && field.matches?.('[required], [data-error], [data-error-format]')) {
+      validateField(field);
+    }
+    const fieldset = field.closest?.('p-fieldset[required]');
+    if (fieldset && canValidateOnBlur && !fieldset.contains(nextFocus)) {
+      validateField(fieldset);
+    }
+  };
+
+  const onFieldUpdate = (event) => {
+    const field = event.target;
+    field.dataset.dirty = 'true';
+    if (field.state === 'error') {
+      validateField(field);
+    }
+    const fieldset = field.closest?.('p-fieldset[required]');
+    if (fieldset) {
+      fieldset.dataset.dirty = 'true';
+      if (fieldset.state === 'error') {
+        validateField(fieldset);
+      }
+    }
+  };
+
+  form.addEventListener('blur', onFieldBlur, true);
+  form.addEventListener('change', onFieldUpdate);
+  form.addEventListener('input', onFieldUpdate);
+
+  form.addEventListener('reset', () => {
+    delete form.dataset.submitted;
+    for (const field of form.querySelectorAll('[required], [data-error], [data-error-format], [data-dirty]')) {
+      delete field.dataset.dirty;
+      field.state = 'none';
+      field.message = '';
+    }
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    form.dataset.submitted = 'true';
+    const invalidFields = getFields().filter((field) => !validateField(field));
+    const firstInvalid = invalidFields[0];
+    if (firstInvalid) {
+      (
+        firstInvalid.querySelector('p-segmented-control-item:not([disabled]), p-checkbox:not([disabled])') ??
+        firstInvalid
+      ).focus();
+      return;
+    }
+    delete form.dataset.submitted;
+    form.dispatchEvent(new CustomEvent('formvalid', { bubbles: true }));
+  });
+}
+
+// Drives the three-step booking workflow: stepper state, step visibility, summary and promo accordion.
+{
+  const stepCopy = [
+    { title: 'Choose your date and time', description: 'Select a day for your test drive.' },
+    { title: 'Your details', description: 'We need a few details to confirm your test drive.' },
+    { title: 'Confirm your booking', description: 'Please check your details before you book your test drive.' },
+  ];
+  const stepper = document.getElementById('booking-stepper');
+  const form = document.getElementById('booking-form');
+  const heading = document.getElementById('booking-heading');
+  const description = document.getElementById('booking-description');
+  const steps = [0, 1, 2].map((index) => document.getElementById('booking-step-' + index));
+  const stepItems = Array.from(stepper.querySelectorAll('p-stepper-horizontal-item'));
+  const promo = document.getElementById('booking-promo');
+  const countries = {
+    de: 'Germany',
+    at: 'Austria',
+    ch: 'Switzerland',
+    gb: 'United Kingdom',
+    us: 'United States',
+  };
+  const salutations = { mr: 'Mr.', mrs: 'Mrs.', other: 'Other' };
+  let currentStep = 0;
+
+  const field = (name) => form.querySelector('[name="' + name + '"]');
+
+  const formatDate = (value, style = 'long') => {
+    if (!value) return '';
+    const date = new Date(value + 'T00:00:00');
+    if (Number.isNaN(date.getTime())) return value;
+    if (style === 'short') {
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      return day + '.' + month + '.' + date.getFullYear();
+    }
+    return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  };
+
+  const formatTimeRange = (time) => {
+    if (!time) return '';
+    const [hours, minutes] = time.split(':').map(Number);
+    const end = new Date(0, 0, 0, hours, minutes + 30);
+    const endTime = String(end.getHours()).padStart(2, '0') + ':' + String(end.getMinutes()).padStart(2, '0');
+    return time + ' – ' + endTime;
+  };
+
+  const syncStepper = () => {
+    stepItems.forEach((item, index) => {
+      if (index < currentStep) {
+        item.state = 'complete';
+      } else if (index === currentStep) {
+        item.state = 'current';
+      } else {
+        item.state = undefined;
+      }
+      const isDisabled = !item.state || item.disabled;
+      const hint = item.querySelector('.sr-only');
+      if (isDisabled && !hint) {
+        const span = document.createElement('span');
+        span.className = 'sr-only';
+        span.textContent = ' (complete previous step first)';
+        item.append(span);
+      } else if (!isDisabled && hint) {
+        hint.remove();
+      }
+    });
+  };
+
+  const updateSummary = () => {
+    const salutation = field('salutation')?.value;
+    const firstName = field('first-name')?.value?.trim() || '';
+    const lastName = field('last-name')?.value?.trim() || '';
+    const name = [salutations[salutation], firstName, lastName].filter(Boolean).join(' ');
+    const countryCode = field('country-code')?.value || '';
+    const phone = field('phone')?.value?.trim() || '';
+    const country = field('country')?.value || '';
+
+    document.getElementById('booking-summary-date').textContent = formatDate(field('date')?.value) || '—';
+    document.getElementById('booking-summary-time').textContent = formatTimeRange(field('time')?.value) || '—';
+    document.getElementById('booking-summary-name').textContent = name || '—';
+    document.getElementById('booking-summary-dob').textContent =
+      formatDate(field('date-of-birth')?.value, 'short') || '—';
+    document.getElementById('booking-summary-email').textContent = field('email')?.value?.trim() || '—';
+    document.getElementById('booking-summary-phone').textContent =
+      [countryCode, phone].filter(Boolean).join(' ') || '—';
+    document.getElementById('booking-summary-country').textContent = countries[country] || country || '—';
+  };
+
+  const showStep = (index, { focus = true } = {}) => {
+    currentStep = index;
+    steps.forEach((step, stepIndex) => {
+      step.hidden = stepIndex !== index;
+    });
+    heading.textContent = stepCopy[index].title;
+    description.textContent = stepCopy[index].description;
+    syncStepper();
+    if (index === 2) {
+      updateSummary();
+    }
+    if (focus) {
+      heading.focus();
+    }
+  };
+
+  form.addEventListener('formvalid', () => {
+    if (currentStep < steps.length - 1) {
+      showStep(currentStep + 1);
+    }
+  });
+
+  document.getElementById('booking-back-1').addEventListener('click', () => showStep(0));
+  document.getElementById('booking-back-2').addEventListener('click', () => showStep(1));
+  document.getElementById('booking-edit-date').addEventListener('click', () => showStep(0));
+  document.getElementById('booking-edit-personal').addEventListener('click', () => showStep(1));
+
+  stepper.addEventListener('update', (event) => {
+    const nextIndex = event.detail.activeStepIndex;
+    if (nextIndex < currentStep) {
+      showStep(nextIndex);
+    }
+  });
+
+  promo.addEventListener('update', (event) => {
+    promo.open = event.detail.open;
+  });
+
+  document.getElementById('booking-promo-apply').addEventListener('click', () => {
+    const promotionCode = field('promotion-code');
+    if (!promotionCode) return;
+    const empty = !String(promotionCode.value ?? '').trim();
+    promotionCode.state = empty ? 'error' : 'none';
+    promotionCode.message = empty ? 'Please enter a promotion code or voucher number.' : '';
+  });
+}
+```
