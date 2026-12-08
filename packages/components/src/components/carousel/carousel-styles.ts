@@ -417,7 +417,13 @@ export const getComponentCss = (
           height: controlsBulletSize,
           borderRadius: ref(radiusFull),
           cursor: 'pointer',
-          transition: `width ${controlsBulletTransition}, visibility ${controlsBulletTransition}`,
+          transition: `width ${controlsBulletTransition}, visibility ${controlsBulletTransition}, background-color ${controlsBulletTransition}`,
+          // as the buttons next to it and the tabs of the tabs bar, except for the bullet of the current page
+          ...hoverMediaQuery({
+            [`&:hover:not(.${bulletActiveClass})`]: {
+              backgroundColor: ref(colorFrosted),
+            },
+          }),
           '&::before': {
             content: '""',
             width: paginationBulletSize,

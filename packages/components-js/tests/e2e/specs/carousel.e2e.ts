@@ -1490,6 +1490,22 @@ test.describe('controls bar', () => {
     });
   }
 
+  test('should highlight a bullet on hover unless it is the one of the current page', async ({ page }) => {
+    await initCarousel(page, { controlsBackground: 'surface' });
+    const bullets = getBullets(page);
+    const transparent = 'rgba(0, 0, 0, 0)';
+
+    expect(await getElementStyle(bullets.nth(1), 'backgroundColor')).toBe(transparent);
+
+    await bullets.nth(1).hover();
+    await expect.poll(() => getElementStyle(bullets.nth(1), 'backgroundColor')).not.toBe(transparent);
+
+    // the bullet of the current page
+    await bullets.nth(0).hover();
+    await expect.poll(() => getElementStyle(bullets.nth(1), 'backgroundColor')).toBe(transparent);
+    expect(await getElementStyle(bullets.nth(0), 'backgroundColor')).toBe(transparent);
+  });
+
   test('should have the same height with and without rail, with the controls inset by the rail', async ({ page }) => {
     await initCarousel(page, { controlsBackground: 'frosted' });
     const host = getHost(page);
