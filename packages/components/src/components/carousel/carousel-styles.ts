@@ -519,8 +519,12 @@ export const getComponentCss = (
               height: paginationBulletSize,
               transition: `background-color ${carouselTransitionDuration}, width ${carouselTransitionDuration}`,
             }),
+        // on hover a bullet gets the color of the bullet of the current page
         ...hoverMediaQuery({
           cursor: 'pointer',
+          '&:hover': {
+            background: ref(colorPrimary),
+          },
         }),
       },
       ...(isInfinitePagination && {

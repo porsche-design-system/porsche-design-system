@@ -1724,6 +1724,9 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
@@ -1914,6 +1917,9 @@ p,::slotted([slot="description"]) {
 @media(hover:hover) {
   .bullet {
     cursor: pointer;
+  }
+  .bullet:hover {
+    background: var(--p-color-primary);
   }
 }
 "
@@ -2137,6 +2143,9 @@ p,::slotted([slot="description"]) {
 @media(hover:hover) {
   .bullet {
     cursor: pointer;
+  }
+  .bullet:hover {
+    background: var(--p-color-primary);
   }
 }
 "
@@ -2857,6 +2866,9 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
@@ -3342,6 +3354,9 @@ exports[`getComponentCss() > should return correct css for gradientColor: true, 
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
@@ -3725,6 +3740,9 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
@@ -3954,6 +3972,9 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
@@ -4154,6 +4175,9 @@ p,::slotted([slot="description"]) {
 @media(hover:hover) {
   .bullet {
     cursor: pointer;
+  }
+  .bullet:hover {
+    background: var(--p-color-primary);
   }
 }
 "
@@ -4388,6 +4412,9 @@ p,::slotted([slot="description"]) {
 @media(hover:hover) {
   .bullet {
     cursor: pointer;
+  }
+  .bullet:hover {
+    background: var(--p-color-primary);
   }
 }
 "

@@ -476,6 +476,22 @@ test('should navigate to slide when pagination is clicked', async ({ page }) => 
   await waitForSlideToBeActive(slide1);
 });
 
+test('should give a bullet of the pagination the color of the active bullet on hover', async ({ page }) => {
+  await initCarousel(page);
+  const bullets = getPagination(page).locator('span');
+  const getColor = (bullet: Locator): Promise<string> => getElementStyle(bullet, 'backgroundColor');
+  const activeColor = await getColor(bullets.nth(0));
+  const color = await getColor(bullets.nth(1));
+
+  expect(color).not.toBe(activeColor);
+
+  await bullets.nth(1).hover();
+  await expect.poll(() => getColor(bullets.nth(1))).toBe(activeColor);
+
+  await bullets.nth(2).hover();
+  await expect.poll(() => getColor(bullets.nth(1))).toBe(color);
+});
+
 test('should navigate to slide when infinite pagination is clicked', async ({ page }) => {
   await initCarousel(page, { amountOfSlides: 6 });
   const bullets = await getPaginationBullets(page);
