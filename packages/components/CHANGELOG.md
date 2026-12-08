@@ -34,6 +34,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 - `Carousel`: a bullet of the pagination gets the color of the active bullet on hover
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: the previous and next buttons use the `arrow-head-left` and `arrow-head-right` icons instead of
+  `arrow-left` and `arrow-right` ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ### Deprecated
 
