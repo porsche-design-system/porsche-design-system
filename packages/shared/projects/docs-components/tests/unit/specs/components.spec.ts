@@ -18,6 +18,7 @@ import { FrameworkLink } from '../../../src/components/framework/FrameworkLink';
 import { FrameworkName, FrameworkPackage, FrameworkSkill } from '../../../src/components/framework/FrameworkName';
 import { FrameworkTabs } from '../../../src/components/framework/FrameworkTabs';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
+import { Configurator } from '../../../src/components/playground/Configurator';
 import { ColorSchemeClassesTable } from '../../../src/components/reference/ColorSchemeClassesTable';
 import { ComponentApi } from '../../../src/components/reference/ComponentApi';
 import { ComponentOverview } from '../../../src/components/reference/ComponentOverview';
@@ -795,6 +796,34 @@ describe('ComponentOverview', () => {
     expect(markdown).toMatch(/\n- `p-select-option`\n {2}- Properties: /);
     expect(markdown).toMatch(
       /- \[`p-accordion`\]\(\/components\/accordion\/api\)\n {2}- Properties: .*`heading` \(deprecated\)/
+    );
+  });
+});
+
+describe('Configurator', () => {
+  const code = {
+    'vanilla-js': '<p-button>Some label</p-button>',
+    angular: "@Component({ template: '<p-button>Some label</p-button>' })",
+    react: '<PButton>Some label</PButton>',
+    vue: '<template><PButton>Some label</PButton></template>',
+  };
+
+  it('renders the code of the default example, then links the API of its component', () => {
+    const example = { id: 'components/button/default', kind: 'story', title: 'Default', code } as const;
+
+    expect(renderToMarkdown(jsx(Configurator, { example }), react)).toBe(
+      '```tsx\n<PButton>Some label</PButton>\n```\n\nIts properties, slots, events and CSS variables are listed in its [API](/components/button/api).\n'
+    );
+    expect(renderToMarkdown(jsx(Configurator, { example }), { framework: 'vanilla-js' })).toMatch(
+      /^```html\n<p-button>Some label<\/p-button>\n```\n/
+    );
+  });
+
+  it('renders the code alone of an example that is not the default of a component', () => {
+    const example = { id: 'ag-grid/theme/default', kind: 'framework', title: 'Default', code } as const;
+
+    expect(renderToMarkdown(jsx(Configurator, { example, disableDemo: true }), react)).toBe(
+      '```tsx\n<PButton>Some label</PButton>\n```\n'
     );
   });
 });
