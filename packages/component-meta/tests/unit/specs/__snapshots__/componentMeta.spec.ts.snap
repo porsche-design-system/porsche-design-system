@@ -2358,7 +2358,8 @@ exports[`should match snapshot 1`] = `
           "center",
         ],
         "defaultValue": "start",
-        "description": "Controls the horizontal alignment of the heading and description.",
+        "description": "@deprecated Will be removed in the next major release, along with the \`heading\` and the \`description\`. Controls the horizontal alignment of the heading and description.",
+        "isDeprecated": true,
         "type": "CarouselAlignHeader",
       },
       "aria": {
@@ -2393,7 +2394,8 @@ exports[`should match snapshot 1`] = `
           "edges",
         ],
         "defaultValue": "bar",
-        "description": "Sets the arrangement of the controls. With \`edges\` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint \`s\`. Has no effect unless \`controlsBackground\` is set.",
+        "description": "@experimental Sets the arrangement of the controls. With \`edges\` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint \`s\`. Has no effect unless \`controlsBackground\` is set.",
+        "isExperimental": true,
         "type": "CarouselControlsLayout",
       },
       "description": {
@@ -2469,7 +2471,7 @@ exports[`should match snapshot 1`] = `
       "skipLinkTarget": {
         "allowedValues": "string",
         "defaultValue": null,
-        "description": "Sets the \`href\` of an in-page skip link that lets keyboard users jump past the carousel slides.",
+        "description": "Sets the \`href\` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: next to the previous and next buttons above the slides, and with \`controlsBackground\` above the start of the slides.",
         "type": "string",
       },
       "slidesPerPage": {

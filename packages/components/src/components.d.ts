@@ -466,7 +466,7 @@ export namespace Components {
          */
         "alignControls"?: CarouselAlignControls;
         /**
-          * Controls the horizontal alignment of the heading and description.
+          * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Controls the horizontal alignment of the heading and description.
           * @default 'start'
          */
         "alignHeader"?: CarouselAlignHeader;
@@ -484,7 +484,7 @@ export namespace Components {
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**
-          * Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set.
+          * @experimental Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set.
           * @default 'bar'
          */
         "controlsLayout"?: CarouselControlsLayout;
@@ -531,7 +531,7 @@ export namespace Components {
          */
         "rewind"?: boolean;
         /**
-          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides.
+          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: next to the previous and next buttons above the slides, and with `controlsBackground` above the start of the slides.
          */
         "skipLinkTarget"?: string;
         /**
@@ -4764,7 +4764,7 @@ declare namespace LocalJSX {
          */
         "alignControls"?: CarouselAlignControls;
         /**
-          * Controls the horizontal alignment of the heading and description.
+          * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Controls the horizontal alignment of the heading and description.
           * @default 'start'
          */
         "alignHeader"?: CarouselAlignHeader;
@@ -4782,7 +4782,7 @@ declare namespace LocalJSX {
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**
-          * Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set.
+          * @experimental Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set.
           * @default 'bar'
          */
         "controlsLayout"?: CarouselControlsLayout;
@@ -4833,7 +4833,7 @@ declare namespace LocalJSX {
          */
         "rewind"?: boolean;
         /**
-          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides.
+          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: next to the previous and next buttons above the slides, and with `controlsBackground` above the start of the slides.
          */
         "skipLinkTarget"?: string;
         /**

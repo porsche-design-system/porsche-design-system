@@ -9,10 +9,10 @@ A `frosted` bar that is `sticky` takes over the `color-scheme` of the slides it 
 below it have the same one. A slide without a `color-scheme` of its own follows the page, and so does the bar. Set
 `--p-carousel-prev-next-color-scheme` to override it.
 
-With `controlsLayout="edges"` the previous and next buttons are placed at the start and the end edge of the slides,
-vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller
-than breakpoint `s`, and `rail` has no effect. With `sticky` the buttons stay within the viewport as well. A `frosted`
-button takes over the `color-scheme` of the slide it is above, with and without `sticky`.
+With `controlsLayout="edges"`, which is experimental, the previous and next buttons are placed at the start and the end
+edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden
+on viewports smaller than breakpoint `s`, and `rail` has no effect. With `sticky` the buttons stay within the viewport
+as well. A `frosted` button takes over the `color-scheme` of the slide it is above, with and without `sticky`.
 
 <Notification heading="Attention" headingTag="h3" state="warning">
   The bar reads the `color-scheme` a slide declares, not the brightness of its content. Set `color-scheme` on a slide
