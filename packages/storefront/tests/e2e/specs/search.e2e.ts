@@ -6,30 +6,38 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => (window as any).componentsReady());
 });
 
+// Every row links its title by an id SearchResults writes, `search-result-<category>-<page>` then `-tab-<n>` and `-section-<n>`.
+const ROW = 'a[aria-labelledby^="search-result-"]';
+const PAGE_ROW = `${ROW}:not([aria-labelledby*="-tab-"], [aria-labelledby*="-section-"])`;
+const TAB_ROW = `${ROW}[aria-labelledby*="-tab-"]:not([aria-labelledby*="-section-"])`;
+const SECTION_ROW = `${ROW}[aria-labelledby*="-section-"]`;
+
 const getOpenSearchButton = (page: Page) => page.getByRole('button', { name: 'Search' });
 // The label is slotted into p-button, so the text sits on the host and not in the button of its shadow root.
 const getOpenSearchButtonHost = (page: Page) => page.locator('p-button', { has: getOpenSearchButton(page) });
 const getSearchModal = (page: Page) => page.getByRole('dialog', { name: 'Search' });
 const getSearchInput = (page: Page) => page.getByPlaceholder('What are you looking for?');
-const getSearchPages = (page: Page) => page.locator('.search-page');
+const getResultsArea = (page: Page) => page.locator('#search-results');
+const getRows = (page: Page) => getResultsArea(page).locator(ROW);
+const getPageRows = (page: Page) => getResultsArea(page).locator(PAGE_ROW);
+const getTabRows = (page: Page) => getResultsArea(page).locator(TAB_ROW);
+const getSectionRows = (page: Page) => getResultsArea(page).locator(SECTION_ROW);
+const getPageRow = (page: Page, name: string) => getPageRows(page).and(page.getByRole('link', { name, exact: true }));
+const getSectionRow = (page: Page, name: string) =>
+  getSectionRows(page).and(page.getByRole('link', { name, exact: true }));
+// A category is its heading followed by the list of its pages.
+const getCategoryPageRows = (page: Page, category: string) =>
+  getResultsArea(page)
+    .locator(':scope > div > div')
+    .filter({ has: page.locator(':scope > p-heading', { hasText: new RegExp(`^\\s*${category}\\s*$`) }) })
+    .locator(PAGE_ROW);
 const getRecommendationsHeading = (page: Page) => page.getByRole('heading', { name: 'Recommended links' });
-const getActiveLink = (page: Page) => page.locator('p-modal a[data-active]');
-const getResultLinks = (page: Page) => page.locator('p-modal .search-page a');
-const getResultsArea = (page: Page) => page.locator('p-modal .overflow-y-auto');
-const getCategoryButton = (page: Page, name: string) =>
-  page.locator('p-modal').getByRole('button', { name, exact: true });
-const getCategoryButtonHost = (page: Page, name: string) =>
-  page.locator('p-modal p-button', { has: page.getByRole('button', { name, exact: true }) });
-// The React wrapper sets the variant as a property, so the host has no attribute for it.
-const getNonSecondaryCategories = (page: Page) =>
-  page
-    .getByRole('group', { name: 'Filter by category' })
-    .locator('p-button')
-    .evaluateAll((hosts) =>
-      hosts
-        .filter((host) => (host as HTMLElement & { variant: string }).variant !== 'secondary')
-        .map((host) => host.textContent)
-    );
+const getCount = (page: Page) => page.locator('p-modal p').filter({ hasText: /^\d+ results?$/ });
+const getFilter = (page: Page) => page.getByRole('tablist', { name: 'Filter by category' });
+// The tablist sits in the shadow root of p-tabs-bar and the tabs are slotted, so they are found through the host.
+const getFilterHost = (page: Page) => page.locator('p-modal p-tabs-bar');
+const getFilterTab = (page: Page, name: string) => getFilterHost(page).getByRole('tab', { name, exact: true });
+const getSelectedFilterTabs = (page: Page) => getFilterHost(page).getByRole('tab', { selected: true });
 // The heading text is slotted, so the host carries it and not the h3 in its shadow root.
 const getCategoryHeadings = (page: Page) => page.locator('p-modal p-heading', { has: page.locator('h3') });
 const getEdges = (locator: Locator) =>
@@ -54,7 +62,7 @@ const wasSearchingTextShown = (page: Page) =>
 // The rows are blocked only for a moment, so an observer records every time the results area is blocked.
 const watchBlockedResults = (page: Page) =>
   page.evaluate(() => {
-    const area = document.querySelector('p-modal .overflow-y-auto');
+    const area = document.querySelector('#search-results');
     const win = window as Window & { wereResultsBlocked?: boolean };
     win.wereResultsBlocked = false;
     if (!area) throw new Error('The dialog has no results area');
@@ -66,16 +74,16 @@ const wereResultsBlocked = (page: Page) =>
   page.evaluate(() => (window as Window & { wereResultsBlocked?: boolean }).wereResultsBlocked);
 // Checks every frame before it is painted, so results shown for a single frame are recorded too.
 const watchResultsInOpenModal = (page: Page) =>
-  page.evaluate(() => {
+  page.evaluate((row) => {
     const win = window as Window & { wereResultsShown?: boolean };
     win.wereResultsShown = false;
     const check = () => {
       const modal = document.querySelector('p-modal') as HTMLElement & { open: boolean };
-      if (modal.open && modal.querySelector('.search-page')) win.wereResultsShown = true;
+      if (modal.open && modal.querySelector(row)) win.wereResultsShown = true;
       requestAnimationFrame(check);
     };
     requestAnimationFrame(check);
-  });
+  }, ROW);
 const wereResultsShownInOpenModal = (page: Page) =>
   page.evaluate(() => (window as Window & { wereResultsShown?: boolean }).wereResultsShown);
 
@@ -93,7 +101,33 @@ const openSearchModal = async (page: Page) => {
 const searchFor = async (page: Page, query: string) => {
   await openSearchModal(page);
   await getSearchInput(page).fill(query);
-  await expect(getSearchPages(page).first()).toBeVisible();
+  await expect(getRows(page).first()).toBeVisible();
+};
+
+// The count keeps its number while the next search runs, so the busy results area marks the end of a search.
+const waitForNextSearch = async (page: Page) => {
+  await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'true');
+  await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'false');
+};
+
+const expectClearedAfterClose = async (page: Page, close: (page: Page) => Promise<void>) => {
+  await searchFor(page, 'button');
+  await getFilterTab(page, 'Components').click();
+  await expect(getCategoryHeadings(page)).toHaveText(['Components']);
+
+  await close(page);
+  await expect(getSearchModal(page)).toBeHidden();
+  // The content stays until the dialog opens again, so the fading dialog does not change.
+  await expect(getSearchInput(page)).toHaveValue('button');
+  await expect(getCategoryHeadings(page)).toHaveText(['Components']);
+  await watchResultsInOpenModal(page);
+  await openSearchModal(page);
+
+  await expect(getSearchInput(page)).toHaveValue('');
+  await expect(getRecommendationsHeading(page)).toBeVisible();
+  await expect(getRows(page)).toHaveCount(0);
+  await expect(getFilter(page)).toHaveCount(0);
+  expect(await wereResultsShownInOpenModal(page)).toBe(false);
 };
 
 test.describe('search', () => {
@@ -108,41 +142,38 @@ test.describe('search', () => {
 
   test('should display recommendations and no results initially', async ({ page }) => {
     await openSearchModal(page);
-    await expect(getSearchPages(page)).toHaveCount(0);
+    await expect(getRows(page)).toHaveCount(0);
     await expect(getRecommendationsHeading(page)).toBeVisible();
   });
 
   test('should list the page Button with its tabs after typing "button"', async ({ page }) => {
-    await openSearchModal(page);
-    await getSearchInput(page).fill('button');
+    await searchFor(page, 'button');
 
-    const firstPage = getSearchPages(page).first();
-    await expect(firstPage.getByRole('link', { name: 'Button', exact: true })).toHaveAttribute(
-      'href',
-      /\/components\/button\/$/
-    );
-    await expect(firstPage.locator('.search-tab').first()).toBeVisible();
+    await expect(getPageRow(page, 'Button')).toHaveAttribute('href', /\/components\/button\/$/);
+    await expect(getTabRows(page).first()).toBeVisible();
     // The results are slotted into p-modal, so the dialog in its shadow root does not contain them.
     await expect(page.locator('p-modal').getByRole('heading', { name: 'Components', exact: true })).toBeVisible();
-    await expect(page.getByText(/^\d+ results for button$/)).toBeVisible();
+    await expect(getCount(page)).toHaveText(/^\d+ results$/);
   });
 
   test('should list the page Button before Button Pure after typing "Button API"', async ({ page }) => {
-    await openSearchModal(page);
-    await getSearchInput(page).fill('Button API');
+    await searchFor(page, 'Button API');
 
-    const pageTitles = page
-      .locator('p-modal p-heading', { hasText: /^\s*Components\s*$/ })
-      .locator('xpath=following-sibling::ol[1]/li/a/p[1]');
-    await expect(pageTitles.nth(0)).toHaveText('Button');
-    await expect(pageTitles.nth(1)).toHaveText('Button Pure');
+    const pageRows = getCategoryPageRows(page, 'Components');
+    await expect(pageRows.nth(0)).toHaveAccessibleName('Button');
+    await expect(pageRows.nth(1)).toHaveAccessibleName('Button Pure');
+  });
+
+  test('should mark the searched word in a title', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    await expect(getPageRow(page, 'Button').locator('[id$="-title"] mark')).toHaveText(['Button']);
   });
 
   test('should show matched words in mark', async ({ page }) => {
-    await openSearchModal(page);
-    await getSearchInput(page).fill('accordion examples');
+    await searchFor(page, 'accordion examples');
 
-    await expect(page.locator('.search-section mark').first()).toBeVisible();
+    await expect(getSectionRows(page).locator('[id$="-excerpt"] mark').first()).toBeVisible();
   });
 
   test.describe('in a window 1280 px wide', () => {
@@ -151,7 +182,7 @@ test.describe('search', () => {
     test('should show the first match of a section excerpt', async ({ page }) => {
       await searchFor(page, 'skipLinkTarget');
 
-      const excerpt = page.locator('.search-section a[href$="/components/carousel/api/#properties"] [id$="-excerpt"]');
+      const excerpt = getResultsArea(page).locator('a[href$="/components/carousel/api/#properties"] [id$="-excerpt"]');
       const mark = excerpt.locator('mark').first();
       await expect(mark).toBeAttached();
       // The excerpt is cut off at its right edge, so a mark beyond it is hidden.
@@ -162,25 +193,15 @@ test.describe('search', () => {
   test('should not list a component heading as a section after typing "select api"', async ({ page }) => {
     await searchFor(page, 'select api');
 
-    await expect(page.locator('.search-section').getByRole('link', { name: /^#\s*Select( Option)?$/ })).toHaveCount(0);
-    await expect(
-      page
-        .locator('.search-section')
-        .getByRole('link', { name: /^#\s*Select › Properties$/ })
-        .first()
-    ).toBeVisible();
-    await expect(
-      page
-        .locator('.search-section')
-        .getByRole('link', { name: /^#\s*Select Option › Properties$/ })
-        .first()
-    ).toBeVisible();
+    await expect(getSectionRows(page).and(page.getByRole('link', { name: /^Select( Option)?$/ }))).toHaveCount(0);
+    await expect(getSectionRow(page, 'Select › Properties').first()).toBeVisible();
+    await expect(getSectionRow(page, 'Select Option › Properties').first()).toBeVisible();
   });
 
   test('should leave the # of the heading link out of the section excerpts', async ({ page }) => {
     await searchFor(page, 'select api');
 
-    const excerpts = await page.locator('.search-section [id$="-excerpt"]').allTextContents();
+    const excerpts = await getSectionRows(page).locator('[id$="-excerpt"]').allTextContents();
     expect(excerpts.length).toBeGreaterThan(0);
     // The link renders as a # right after the heading text, as in "Properties# Property".
     expect(excerpts.filter((excerpt) => /\S#(\s|$)/.test(excerpt))).toEqual([]);
@@ -189,11 +210,7 @@ test.describe('search', () => {
   test('should open the table of Select Option for "Select Option › Properties"', async ({ page }) => {
     await searchFor(page, 'select api');
 
-    await page
-      .locator('.search-section')
-      .getByRole('link', { name: /^#\s*Select Option › Properties$/ })
-      .first()
-      .click();
+    await getSectionRow(page, 'Select Option › Properties').first().click();
 
     await expect(page).toHaveURL(/\/components\/select\/api\/#select-option-properties$/);
     await expect(page.locator('p-heading#select-option-properties')).toHaveCount(1);
@@ -225,42 +242,35 @@ test.describe('search', () => {
   });
 
   test('should close the dialog and open the page after clicking on a result', async ({ page }) => {
-    await openSearchModal(page);
-    await getSearchInput(page).fill('button');
+    await searchFor(page, 'button');
 
-    await page.locator('.search-tab').first().getByRole('link').first().click();
+    await getPageRow(page, 'Button').click();
+
     await expect(getSearchModal(page)).toBeHidden();
     await expect(page).toHaveURL(/\/components\/button\//);
   });
 
   test.describe('should clear the query and the category after closing and reopening', () => {
     const closeActions: [string, (page: Page) => Promise<void>][] = [
-      ['the X', (page) => page.getByRole('button', { name: 'Dismiss modal' }).click()],
       ['Escape', (page) => page.keyboard.press('Escape')],
-      ['clicking a result', (page) => getSearchPages(page).first().getByRole('link').first().click()],
+      // The dialog sits in the middle, so the corner of the window is its backdrop.
+      ['the backdrop', (page) => page.mouse.click(5, 5)],
+      ['clicking a result', (page) => getRows(page).first().click()],
     ];
 
     for (const [name, close] of closeActions) {
       test(`after closing with ${name}`, async ({ page }) => {
-        await searchFor(page, 'button');
-        await getCategoryButton(page, 'Components').click();
-        await expect(getCategoryHeadings(page)).toHaveText(['Components']);
-
-        await close(page);
-        await expect(getSearchModal(page)).toBeHidden();
-        // The content stays until the dialog opens again, so the fading dialog does not change.
-        await expect(getSearchInput(page)).toHaveValue('button');
-        await expect(getCategoryHeadings(page)).toHaveText(['Components']);
-        await watchResultsInOpenModal(page);
-        await openSearchModal(page);
-
-        await expect(getSearchInput(page)).toHaveValue('');
-        await expect(getRecommendationsHeading(page)).toBeVisible();
-        await expect(getSearchPages(page)).toHaveCount(0);
-        await expect(page.getByRole('group', { name: 'Filter by category' })).toHaveCount(0);
-        expect(await wereResultsShownInOpenModal(page)).toBe(false);
+        await expectClearedAfterClose(page, close);
       });
     }
+
+    test.describe('on a touch screen', () => {
+      test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+      test('after closing with the back arrow', async ({ page }) => {
+        await expectClearedAfterClose(page, (page) => page.getByRole('button', { name: 'Close search' }).tap());
+      });
+    });
   });
 
   test('should close the dialog on the first Escape with text in the input', async ({ page }) => {
@@ -272,19 +282,31 @@ test.describe('search', () => {
     await expect(getSearchModal(page)).toBeHidden();
   });
 
+  test('should close the dialog on Escape from a focused result', async ({ page }) => {
+    await searchFor(page, 'button');
+    await getRows(page).first().focus();
+
+    await page.keyboard.press('Escape');
+
+    await expect(getSearchModal(page)).toBeHidden();
+  });
+
+  test('should show the back arrow only on a touch screen', async ({ page }) => {
+    await openSearchModal(page);
+
+    await expect(page.getByRole('button', { name: 'Close search' })).toBeHidden();
+  });
+
   test('should not bring the text back from a search that was still waiting at close', async ({ page }) => {
     await openSearchModal(page);
     // The page clock times the last input against the close, without the time Playwright needs for its commands.
     await page.evaluate(() => {
       const win = window as Window & { inputAt?: number; closeAt?: number };
       document.addEventListener('input', () => (win.inputAt = performance.now()), true);
-      document.addEventListener('click', () => (win.closeAt = performance.now()), true);
+      document.addEventListener('keydown', ({ key }) => key === 'Escape' && (win.closeAt = performance.now()), true);
     });
-    const dismissButton = page.getByRole('button', { name: 'Dismiss modal' });
-    // A trial waits for the dialog to stand still, so the real click lands within the wait.
-    await dismissButton.click({ trial: true });
     await getSearchInput(page).fill('button');
-    await dismissButton.click();
+    await page.keyboard.press('Escape');
     // The input waits 400 ms before it searches, so the dialog closed while that wait was still running.
     expect(
       await page.evaluate(() => {
@@ -294,12 +316,12 @@ test.describe('search', () => {
     ).toBeLessThan(400);
     await expect(getSearchModal(page)).toBeHidden();
     await page.waitForTimeout(600);
-    await expect(getSearchPages(page)).toHaveCount(0);
+    await expect(getRows(page)).toHaveCount(0);
     await openSearchModal(page);
 
     await expect(getSearchInput(page)).toHaveValue('');
     await expect(getRecommendationsHeading(page)).toBeVisible();
-    await expect(getSearchPages(page)).toHaveCount(0);
+    await expect(getRows(page)).toHaveCount(0);
   });
 
   test('should show Searching while the typed text is searched', async ({ page }) => {
@@ -307,17 +329,20 @@ test.describe('search', () => {
     await watchSearchingText(page);
 
     await getSearchInput(page).fill('form');
-    await expect(getSearchPages(page).first()).toBeVisible();
+    await expect(getRows(page).first()).toBeVisible();
 
     expect(await wasSearchingTextShown(page)).toBe(true);
   });
 
   test('should block the rows of the previous text until the new text is searched', async ({ page }) => {
-    await searchFor(page, 'form');
+    await searchFor(page, 'accordion');
+    // Only the new text lists this page, so its row shows that the new search has finished.
+    const newRow = getPageRow(page, 'Pagination');
+    await expect(newRow).toHaveCount(0);
     await watchBlockedResults(page);
 
-    await getSearchInput(page).fill('input');
-    await expect(page.getByText(/^\d+ results? for input$/)).toBeVisible();
+    await getSearchInput(page).fill('pagination');
+    await expect(newRow).toBeVisible();
 
     expect(await wereResultsBlocked(page)).toBe(true);
     await expect(getResultsArea(page)).not.toHaveAttribute('inert');
@@ -325,26 +350,20 @@ test.describe('search', () => {
   });
 
   test('should remove results after clearing the search', async ({ page }) => {
-    await openSearchModal(page);
-    const input = getSearchInput(page);
-    await input.fill('button');
-    await expect(getSearchPages(page).first()).toBeVisible();
+    await searchFor(page, 'button');
 
-    await input.fill('');
+    await getSearchInput(page).fill('');
 
-    await expect(getSearchPages(page)).toHaveCount(0);
+    await expect(getRows(page)).toHaveCount(0);
   });
 
   test('should treat spaces as no query', async ({ page }) => {
-    await openSearchModal(page);
-    const input = getSearchInput(page);
-    await input.fill('button');
-    await expect(getSearchPages(page).first()).toBeVisible();
+    await searchFor(page, 'button');
 
-    await input.fill('   ');
+    await getSearchInput(page).fill('   ');
 
     await expect(getRecommendationsHeading(page)).toBeVisible();
-    await expect(getSearchPages(page)).toHaveCount(0);
+    await expect(getRows(page)).toHaveCount(0);
   });
 
   test('should show "No results" for an unknown word', async ({ page }) => {
@@ -355,30 +374,35 @@ test.describe('search', () => {
   });
 
   test('should show page text that looks like markup as text', async ({ page }) => {
-    await openSearchModal(page);
-    await getSearchInput(page).fill('p-button');
+    await searchFor(page, 'p-button');
 
-    await expect(page.locator('.search-section').first()).toBeVisible();
-    await expect(page.locator('.search-section :is(p-button, script, template)')).toHaveCount(0);
+    await expect(getSectionRows(page).first()).toBeVisible();
+    await expect(getRows(page).locator(':is(p-button, script, template)')).toHaveCount(0);
   });
 
   test.describe('categories', () => {
+    test('should select All for a new query', async ({ page }) => {
+      await searchFor(page, 'form');
+
+      await expect(getFilterTab(page, 'All')).toHaveAttribute('aria-selected', 'true');
+      await expect(getSelectedFilterTabs(page)).toHaveText(['All']);
+      await expect.poll(async () => new Set(await getCategoryHeadings(page).allTextContents()).size).toBeGreaterThan(1);
+    });
+
     test('should only list Patterns pages after choosing Patterns', async ({ page }) => {
       await searchFor(page, 'form');
 
-      await getCategoryButton(page, 'Patterns').click();
+      await getFilterTab(page, 'Patterns').click();
 
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
-      await expect(getCategoryButton(page, 'Patterns')).toHaveAttribute('aria-pressed', 'true');
-      await expect(getCategoryButtonHost(page, 'Patterns')).toHaveJSProperty('variant', 'primary');
-      expect(await getNonSecondaryCategories(page)).toEqual(['Patterns']);
+      await expect(getSelectedFilterTabs(page)).toHaveText(['Patterns']);
     });
 
     test('should not show Searching when only the category changes', async ({ page }) => {
       await searchFor(page, 'form');
       await watchSearchingText(page);
 
-      await getCategoryButton(page, 'Patterns').click();
+      await getFilterTab(page, 'Patterns').click();
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
 
       expect(await wasSearchingTextShown(page)).toBe(false);
@@ -388,148 +412,93 @@ test.describe('search', () => {
       await searchFor(page, 'form');
       await watchBlockedResults(page);
 
-      await getCategoryButton(page, 'Patterns').click();
+      await getFilterTab(page, 'Patterns').click();
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
 
       expect(await wereResultsBlocked(page)).toBe(true);
       await expect(getResultsArea(page)).not.toHaveAttribute('inert');
     });
 
-    test('should name the category buttons as a group', async ({ page }) => {
+    test('should name the category tabs and start them with All', async ({ page }) => {
       await searchFor(page, 'form');
 
-      await expect(
-        page.getByRole('group', { name: 'Filter by category' }).getByRole('button', { name: 'Patterns', exact: true })
-      ).toBeVisible();
+      await expect(getFilter(page)).toBeAttached();
+      await expect(getFilterHost(page).getByRole('tab').first()).toHaveAccessibleName('All');
+      await expect(getFilterTab(page, 'Patterns')).toBeVisible();
     });
 
-    test('should list all categories again after pressing Patterns twice', async ({ page }) => {
+    test('should list all categories again after choosing All', async ({ page }) => {
       await searchFor(page, 'form');
-      const button = getCategoryButton(page, 'Patterns');
-      await button.click();
+      await getFilterTab(page, 'Patterns').click();
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
 
-      await button.click();
+      await getFilterTab(page, 'All').click();
 
-      await expect(button).toHaveAttribute('aria-pressed', 'false');
-      await expect(getCategoryButtonHost(page, 'Patterns')).toHaveJSProperty('variant', 'secondary');
-      expect(await getNonSecondaryCategories(page)).toEqual([]);
+      await expect(getSelectedFilterTabs(page)).toHaveText(['All']);
       await expect.poll(async () => new Set(await getCategoryHeadings(page).allTextContents()).size).toBeGreaterThan(1);
     });
 
     test('should keep the category for a new query and clear it on close', async ({ page }) => {
       await searchFor(page, 'form');
-      await getCategoryButton(page, 'Patterns').click();
+      await getFilterTab(page, 'Patterns').click();
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
 
       await getSearchInput(page).fill('input');
-      await expect(page.getByText(/^\d+ results? for input$/)).toBeVisible();
+      await waitForNextSearch(page);
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+      await expect(getSelectedFilterTabs(page)).toHaveText(['Patterns']);
 
-      await page.getByRole('button', { name: 'Dismiss modal' }).click();
+      await page.keyboard.press('Escape');
       await expect(getSearchModal(page)).toBeHidden();
-      await openSearchModal(page);
+      await searchFor(page, 'form');
 
-      await getSearchInput(page).fill('form');
-      await expect(page.getByText(/^\d+ results for form$/)).toBeVisible();
-      await expect(page.locator('p-modal').getByRole('button', { pressed: true })).toHaveCount(0);
+      await expect(getSelectedFilterTabs(page)).toHaveText(['All']);
       await expect.poll(async () => new Set(await getCategoryHeadings(page).allTextContents()).size).toBeGreaterThan(1);
     });
 
     test('should say No results when the category has none', async ({ page }) => {
       await searchFor(page, 'accordion');
 
-      await getCategoryButton(page, 'Help').click();
+      await getFilterTab(page, 'Help').click();
 
       await expect(page.getByText('No results for “accordion”')).toBeVisible();
     });
 
-    test('should not show the category buttons without a query', async ({ page }) => {
+    test('should not show the category tabs without a query', async ({ page }) => {
       await openSearchModal(page);
 
       await expect(getRecommendationsHeading(page)).toBeVisible();
-      await expect(getCategoryButton(page, 'Patterns')).toHaveCount(0);
-    });
-
-    test.describe('with forced colors', () => {
-      test.use({ forcedColors: 'active' });
-
-      test('should mark only the chosen category with a check icon', async ({ page }) => {
-        await searchFor(page, 'form');
-
-        await getCategoryButton(page, 'Patterns').click();
-
-        await expect(getCategoryButtonHost(page, 'Patterns')).toHaveJSProperty('icon', 'check');
-        await expect(getCategoryButtonHost(page, 'Patterns').locator('p-icon')).toBeVisible();
-        await expect(
-          page.getByRole('group', { name: 'Filter by category' }).locator('p-button').locator('p-icon')
-        ).toHaveCount(1);
-      });
+      await expect(getFilter(page)).toHaveCount(0);
     });
   });
 
   test.describe('keys', () => {
-    test('should keep the dialog and its results after Enter without a highlight', async ({ page }) => {
+    test('should open the first result on Enter', async ({ page }) => {
       await searchFor(page, 'button');
-      const input = getSearchInput(page);
-
-      await input.press('Enter');
-      // A reload would close the dialog, so a second search only succeeds without one.
-      await input.pressSequentially(' api');
-
-      await expect(page.getByText(/^\d+ results for button api$/)).toBeVisible();
-      await expect(page).not.toHaveURL(/search-input/);
-    });
-
-    test('should keep the input in view while the results scroll', async ({ page }) => {
-      await searchFor(page, 'button');
-
-      await getSearchPages(page).last().scrollIntoViewIfNeeded();
-
-      await expect(getSearchInput(page)).toBeInViewport();
-    });
-
-    test('should move the highlight with the arrow keys and keep the focus in the input', async ({ page }) => {
-      await searchFor(page, 'button');
-      const input = getSearchInput(page);
-      const links = getResultLinks(page);
-
-      await input.press('ArrowDown');
-      await expect(links.nth(0)).toHaveAttribute('data-active');
-      await expect(getActiveLink(page)).toHaveCount(1);
-      await expect(input).toBeFocused();
-
-      await input.press('ArrowDown');
-      await expect(links.nth(1)).toHaveAttribute('data-active');
-      await expect(getActiveLink(page)).toHaveCount(1);
-      await expect(input).toBeFocused();
-
-      await input.press('ArrowUp');
-      await expect(links.nth(0)).toHaveAttribute('data-active');
-      await expect(getActiveLink(page)).toHaveCount(1);
-
-      await input.press('ArrowUp');
-      await expect(getActiveLink(page)).toHaveCount(0);
-      await expect(input).toBeFocused();
-    });
-
-    test('should open the highlighted row on Enter', async ({ page }) => {
-      await searchFor(page, 'button');
-      const input = getSearchInput(page);
-
-      await input.press('ArrowDown');
-      await input.press('ArrowDown');
-      await input.press('ArrowDown');
-      await expect(getResultLinks(page).nth(2)).toHaveAttribute('data-active');
-      const href = await getResultLinks(page)
-        .nth(2)
+      const href = await getRows(page)
+        .first()
         .evaluate((link: HTMLAnchorElement) => link.href);
-      // A section's address is shared by no other row, a page's address redirects to its first tab.
-      expect(href).toContain('#');
-      await input.press('Enter');
+
+      await getSearchInput(page).press('Enter');
 
       await expect(getSearchModal(page)).toBeHidden();
-      await expect(page).toHaveURL(href);
+      // A page's address leads on to its first tab, so only the start of the address is the row's.
+      await expect(page).toHaveURL((url) => url.href.startsWith(href));
+    });
+
+    test('should reach a result with Tab and open it with Enter', async ({ page }) => {
+      await searchFor(page, 'button');
+      const isRowFocused = () => page.evaluate((row) => !!document.activeElement?.matches(row), ROW);
+
+      for (let tabs = 0; tabs < 30 && !(await isRowFocused()); tabs++) {
+        await page.keyboard.press('Tab');
+      }
+      expect(await isRowFocused()).toBe(true);
+      const href = await page.evaluate(() => (document.activeElement as HTMLAnchorElement).href);
+      await page.keyboard.press('Enter');
+
+      await expect(getSearchModal(page)).toBeHidden();
+      await expect(page).toHaveURL((url) => url.href.startsWith(href));
     });
 
     test('should not open a row of the previous query on Enter', async ({ page }) => {
@@ -537,116 +506,35 @@ test.describe('search', () => {
       const input = getSearchInput(page);
       const url = page.url();
 
-      await input.press('ArrowDown');
-      await expect(getActiveLink(page)).toHaveCount(1);
       // Enter comes before the delayed search for the new text has started.
       await input.pressSequentially('s');
       await input.press('Enter');
+      await waitForNextSearch(page);
 
-      await expect(page.getByText(/^\d+ results? for buttons$/)).toBeVisible();
+      await expect(getSearchModal(page)).toBeVisible();
       await expect(page).toHaveURL(url);
     });
 
-    test('should remove the highlight when the query changes', async ({ page }) => {
-      await searchFor(page, 'button');
-      const input = getSearchInput(page);
-
-      await input.press('ArrowDown');
-      await expect(getActiveLink(page)).toHaveCount(1);
-      await input.pressSequentially(' api');
-
-      await expect(page.getByText(/^\d+ results for button api$/)).toBeVisible();
-      await expect(getActiveLink(page)).toHaveCount(0);
-    });
-
-    test('should not highlight a row after the dialog was closed and opened again', async ({ page }) => {
-      await searchFor(page, 'button');
-
-      await getSearchInput(page).press('ArrowDown');
-      await expect(getActiveLink(page)).toHaveCount(1);
-      await page.getByRole('button', { name: 'Dismiss modal' }).click();
-      await expect(getSearchModal(page)).toBeHidden();
-      await openSearchModal(page);
-
-      await expect(getRecommendationsHeading(page)).toBeVisible();
-      await expect(getActiveLink(page)).toHaveCount(0);
-    });
-
-    test('should keep a highlighted row below the input', async ({ page }) => {
-      await searchFor(page, 'button');
-      const input = getSearchInput(page);
-
-      for (let i = 0; i < 25; i++) {
-        await input.press('ArrowDown');
-      }
-      await expect(getResultLinks(page).nth(24)).toHaveAttribute('data-active');
-
-      const row = await getEdges(getActiveLink(page));
-      const field = await getEdges(input);
-      const results = await getEdges(getResultsArea(page));
-      expect(row.top).toBeGreaterThanOrEqual(field.bottom);
-      expect(row.top).toBeGreaterThanOrEqual(results.top);
-      expect(row.bottom).toBeLessThanOrEqual(results.bottom);
-    });
-
-    test('should highlight a recommended link with an empty input', async ({ page }) => {
-      await openSearchModal(page);
-
-      await getSearchInput(page).press('ArrowDown');
-
-      // The home page has a link of the same name.
-      await expect(page.locator('p-modal').getByRole('link', { name: 'Start Coding' })).toHaveAttribute('data-active');
-    });
-
-    test('should ignore the arrow keys and Enter without a result', async ({ page }) => {
+    test('should do nothing on Enter without a result', async ({ page }) => {
       await openSearchModal(page);
       const input = getSearchInput(page);
       await input.fill('zzqqxxyy');
       await expect(page.getByText('No results for “zzqqxxyy”')).toBeVisible();
 
-      await input.press('ArrowDown');
-      await expect(getActiveLink(page)).toHaveCount(0);
       await input.press('Enter');
       // A reload would close the dialog, so a second search only succeeds without one.
       await input.fill('button');
 
-      await expect(getSearchPages(page).first()).toBeVisible();
+      await expect(getRows(page).first()).toBeVisible();
       await expect(page).not.toHaveURL(/search-input/);
     });
 
-    test.describe('with forced colors', () => {
-      test.use({ forcedColors: 'active' });
+    test('should keep the input in view while the results scroll', async ({ page }) => {
+      await searchFor(page, 'button');
 
-      test('should outline the highlighted row', async ({ page }) => {
-        await searchFor(page, 'button');
+      await getRows(page).last().scrollIntoViewIfNeeded();
 
-        await getSearchInput(page).press('ArrowDown');
-
-        await expect(getActiveLink(page)).toHaveCSS('outline-style', 'solid');
-      });
-
-      test('should outline the highlighted recommended link', async ({ page }) => {
-        await openSearchModal(page);
-
-        await getSearchInput(page).press('ArrowDown');
-
-        await expect(getActiveLink(page)).toHaveCSS('outline-style', 'solid');
-      });
-    });
-
-    test.describe('in a low window', () => {
-      test.use({ viewport: { width: 320, height: 256 } });
-
-      test('should keep a highlighted row fully visible', async ({ page }) => {
-        await searchFor(page, 'button');
-        const input = getSearchInput(page);
-
-        for (let i = 0; i < 5; i++) {
-          await input.press('ArrowDown');
-        }
-
-        await expect(getActiveLink(page)).toBeInViewport({ ratio: 1 });
-      });
+      await expect(getSearchInput(page)).toBeInViewport();
     });
   });
 
@@ -667,7 +555,7 @@ test.describe('search', () => {
       const recommendations = await measure(page);
 
       await getSearchInput(page).fill('button');
-      await expect(getSearchPages(page).first()).toBeVisible();
+      await expect(getRows(page).first()).toBeVisible();
       const results = await measure(page);
 
       await getSearchInput(page).fill('zzqqxxyy');
@@ -790,7 +678,7 @@ test.describe('search', () => {
       await page.unroute('**/pagefind/pagefind.js*');
       await input.fill('accordion');
 
-      await expect(getSearchPages(page).first()).toBeVisible();
+      await expect(getRows(page).first()).toBeVisible();
     });
   });
 
@@ -813,7 +701,7 @@ test.describe('search', () => {
       await page.unroute('**/pagefind/pagefind-entry.json*');
       await input.fill('accordion');
 
-      await expect(getSearchPages(page).first()).toBeVisible();
+      await expect(getRows(page).first()).toBeVisible();
     });
   });
 });
