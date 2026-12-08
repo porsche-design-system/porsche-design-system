@@ -161,7 +161,10 @@ dist/
 
 - **Tab files:** one per HTML page, at its route, with framework variants where the tab differs per framework. A page
   without tabs is its own tab file. Examples are part of the tab that shows them, as in HTML: their description and
-  their code. A component's examples tab is 1–3 KB per framework for most components and about 25 KB for the largest.
+  their code. A component's examples tab is 1–3 KB per framework for most components and about 31,000 characters for the
+  largest, Icon. The configurator of a component is the code of its default example and a link to its API, which lists
+  what the controls of the configurator set. Its accessibility examples, an anti-pattern and its recommendation each,
+  are resolved by the page (`getAccessibilityExamples`) and passed to the component, like every example.
 - **Documents a page brings along:** by default an MDX file is written as it is. Where content a page shows is a file of
   its own in Markdown, the component that renders it says so: it brings the content along as a document of a kind
   (`attach`) and links it by its identity, never by a path. Where a document is written and how it is linked is up to
@@ -184,6 +187,10 @@ dist/
 - **Alternatives the HTML shows as tabs** (`ContentTabs`, the ways to install a skill) follow each other, each under its
   label as a heading. A component can't know the level of the heading it stands under, so it writes a `subheading` and
   the renderer sets its level, one below the heading before it.
+- **Tables keep their columns aligned,** padded to the widest cell, so one long cell widens every row: the icon names in
+  a cell made the API of `p-icon` 34,000 characters, of which 27,000 were spaces. A component therefore keeps long
+  content out of a table: `ComponentApi` lists a union of more than 30 values below its table, and `ComponentOverview`,
+  a table of every component in the HTML, is a list with an item per component, 20,000 characters instead of 49,000.
 - **Table of contents:** `TableOfContents`, which every page with two or more `##` sections has, renders its links in
   Markdown too, at the top of the page. An agent that reads only the first lines of a file, as agents commonly do, still
   sees what it covers
@@ -219,12 +226,12 @@ dist/
   The documents a page brings along are linked on its line, `Code: [Header: Overlay](…)`, so an agent reaches the code
   of a pattern without reading its page; with 30 of them that adds about 3,000 characters. The tabs are listed per page,
   from the sitemap, so the list holds however tabs differ between pages. The header explains the paths once instead of
-  listing every tab and variant. With 174 sitemap pages and 492 tabs it stays around 30 KB, and an agent reaches any tab
-  in two fetches. `SKILL.md` needs the same shape, since a skill links its reference files directly. A last section,
-  `Optional`, which the proposal keeps for what an agent can skip, lists the pages outside the sitemap
-  (`OPTIONAL_PAGES`: the license and the accessibility statement). A page whose Markdown is published elsewhere keeps
-  its place in the sitemap and links it there (`LINKED_PAGES`): the changelog, which agents need for upgrades, links its
-  `CHANGELOG.md` on GitHub from News.
+  listing every tab and variant. With 175 sitemap pages and 545 pages and tabs it has about 46,500 characters, below the
+  size budget, and an agent reaches any tab in two fetches. `SKILL.md` needs the same shape, since a skill links its
+  reference files directly. A last section, `Optional`, which the proposal keeps for what an agent can skip, lists the
+  pages outside the sitemap (`OPTIONAL_PAGES`: the license and the accessibility statement). A page whose Markdown is
+  published elsewhere keeps its place in the sitemap and links it there (`LINKED_PAGES`): the changelog, which agents
+  need for upgrades, links its `CHANGELOG.md` on GitHub from News.
 - **Alternate links:** every HTML page links its Markdown with `<link rel="alternate" type="text/markdown">`; a
   switchable page links its index and each variant, titled by framework. A page with tabs, which only redirects, links
   the Markdown of its first tab. Every page links `llms.txt` with `<link rel="describedby">`, as the `llms.txt` proposal
