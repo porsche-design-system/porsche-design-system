@@ -37,7 +37,10 @@ the prev button moves focus to the active slide.
 ### Skip Carousel Entries
 
 Through the `skipLinkTarget` property, a skip link for keyboard users can be provided to give the possibility to skip
-over all carousel entries. The skip link is only visible when it receives focus from the keyboard.
+over all carousel entries. The skip link is only visible when it receives focus from the keyboard. With
+`controlsBackground` it comes right before the slides and is shown above their start, on every viewport. Without it, the
+skip link is shown next to the prev/next buttons above the slides, which are hidden on viewports smaller than breakpoint
+`s`.
 
 - Use the `skipLinkTarget` property if you have >5 carousel items
 - The target of the skip link should point to the next heading or element right after the carousel

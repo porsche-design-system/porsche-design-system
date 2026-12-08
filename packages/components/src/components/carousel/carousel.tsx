@@ -368,11 +368,7 @@ export class Carousel {
     return (
       <Host>
         {/* with the controls bar the header is rendered for its content only, its key keeps the elements after it in place when it is added or removed */}
-        {(!this.controlsBackground ||
-          hasHeadingPropOrSlot ||
-          hasDescriptionPropOrSlot ||
-          hasControlsSlot ||
-          this.skipLinkTarget) && (
+        {(!this.controlsBackground || hasHeadingPropOrSlot || hasDescriptionPropOrSlot || hasControlsSlot) && (
           <div class="header" key="header">
             {hasHeadingPropOrSlot &&
               (this.heading ? (
@@ -387,7 +383,7 @@ export class Carousel {
             {hasDescriptionPropOrSlot && (this.description ? <p>{this.description}</p> : <slot name="description" />)}
             {hasControlsSlot && <slot name="controls" />}
             <div class="nav">
-              {this.skipLinkTarget && (
+              {!this.controlsBackground && this.skipLinkTarget && (
                 <PrefixedTagNames.pLinkPure
                   href={this.skipLinkTarget}
                   icon="arrow-last"
@@ -421,11 +417,19 @@ export class Carousel {
           </div>
         )}
         <div class="body">
-          {/* the area of the slides, which the buttons of the edges layout are placed above */}
+          {/* the area of the slides, which the skip link and the buttons of the edges layout are placed above */}
           <div class="stage">
+            {/* with the controls bar there is no header left for the skip link, it comes right before the slides */}
+            {this.controlsBackground && this.skipLinkTarget && (
+              <PrefixedTagNames.pLinkPure href={this.skipLinkTarget} icon="arrow-last" class="skip-link">
+                {/* TODO: make it i18n configurable */}
+                Skip carousel entries
+              </PrefixedTagNames.pLinkPure>
+            )}
             {/* biome-ignore lint/a11y/noStaticElementInteractions: ok */}
             <div
               id="splide"
+              key="splide"
               class="splide"
               {...parseAndGetAriaAttributes({
                 'aria-labelledby': hasHeadingPropOrSlot && !this.aria ? headingId : undefined,

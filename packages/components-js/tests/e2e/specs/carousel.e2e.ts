@@ -1790,14 +1790,11 @@ test.describe('controls bar', () => {
       await initHighCarousel(page);
       const controls = getControls(page);
       const [slide1] = await getSlideElements(page);
-      const gap = Number.parseFloat(await getElementStyle(controls, 'marginTop'));
-
-      expect(gap).toBeGreaterThanOrEqual(16);
 
       // too little of the slides is visible for the bar to stick to the bottom of the viewport
       for (const top of [390, 350, 320]) {
         await scrollSlidesTo(page, top);
-        expect((await getBox(controls)).top - (await getBox(slide1)).top).toBeCloseTo(gap, 0);
+        expect((await getBox(controls)).top - (await getBox(slide1)).top).toBeCloseTo(16, 0);
       }
 
       await scrollSlidesTo(page, 200);
@@ -2035,6 +2032,83 @@ test.describe('controls bar', () => {
     });
   });
 
+  test.describe('skip link', () => {
+    const getSkipLinkHost = (page: Page) => page.locator('p-carousel .skip-link');
+    const initCarouselWithSkipLink = (page: Page, attrs = 'controls-background="surface"') =>
+      setContentWithDesignSystem(
+        page,
+        `<a id="link-before" href="#">Link before</a>
+<p-carousel pagination="true" skip-link-target="#link-after" ${attrs}>
+  <div style="height: 200px">Slide 1</div>
+  <div style="height: 200px">Slide 2</div>
+  <div style="height: 200px">Slide 3</div>
+</p-carousel>
+<a id="link-after" href="#">Link after</a>`
+      );
+
+    test('should render the skip link above the start of the slides instead of within a header', async ({ page }) => {
+      await initCarouselWithSkipLink(page);
+      const skipLinkHost = getSkipLinkHost(page);
+      const [slide1] = await getSlideElements(page);
+
+      await expect(getHeader(page)).toHaveCount(0);
+      await expect(page.locator('p-carousel .stage > .skip-link')).toHaveCount(1);
+      expect(await getElementStyle(skipLinkHost, 'opacity')).toBe('0');
+
+      await getSkipLink(page).focus();
+      expect(await getElementStyle(skipLinkHost, 'opacity')).toBe('1');
+      await expect(skipLinkHost).toHaveText('Skip carousel entries');
+
+      const skipLinkBox = await skipLinkHost.boundingBox();
+      const slideBox = await slide1.boundingBox();
+      assertDefined(skipLinkBox);
+      assertDefined(slideBox);
+      expect(skipLinkBox.x - slideBox.x).toBe(16);
+      expect(skipLinkBox.y - slideBox.y).toBe(16);
+    });
+
+    test('should be shown on viewports smaller than breakpoint s', async ({ page }) => {
+      await page.setViewportSize({ width: 480, height: 600 });
+      await initCarouselWithSkipLink(page, 'controls-background="frosted" controls-layout="edges"');
+
+      await getSkipLink(page).focus();
+      await expect(getSkipLink(page)).toBeInViewport({ ratio: 1 });
+      expect(await getElementStyle(getSkipLinkHost(page), 'opacity')).toBe('1');
+    });
+
+    test('should stay next to the buttons above the slides without controlsBackground', async ({ page }) => {
+      await initCarouselWithSkipLink(page, '');
+
+      await expect(page.locator('p-carousel .nav > .skip-link')).toHaveCount(1);
+      await expect(page.locator('p-carousel .stage > .skip-link')).toHaveCount(0);
+    });
+
+    test.describe('focus behavior', () => {
+      skipInBrowsers(['firefox', 'webkit']);
+
+      test('should come before the slides in the focus cycle and move the focus to its target', async ({ page }) => {
+        await goto(page, ''); // need to have actual window.location
+        await initCarouselWithSkipLink(page);
+        const host = getHost(page);
+
+        await page.keyboard.press('Tab');
+        expect(await getActiveElementId(page)).toBe('link-before');
+
+        await page.keyboard.press('Tab');
+        await expect(getSkipLink(page)).toBeFocused();
+
+        await page.keyboard.press('Tab');
+        expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide01');
+
+        await page.keyboard.press('Shift+Tab');
+        await expect(getSkipLink(page)).toBeFocused();
+
+        await page.keyboard.press('Enter');
+        expect(await getActiveElementId(page)).toBe('link-after');
+      });
+    });
+  });
+
   test.describe('edges layout', () => {
     type Box = { left: number; right: number; top: number; bottom: number; centerY: number };
     const getBox = async (locator: Locator): Promise<Box> => {
@@ -2219,6 +2293,7 @@ test.describe('controls bar', () => {
         // only the start of the slides is visible
         await scrollSlidesTo(page, 350);
         expect((await getBox(prev)).top - (await getBox(slide1)).top).toBe(16);
+        expect((await getBox(getControls(page))).top - (await getBox(slide1)).top).toBeCloseTo(16, 0);
 
         // only the end of the slides is visible
         await scrollSlidesTo(page, -760);

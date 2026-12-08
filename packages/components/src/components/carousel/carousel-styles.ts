@@ -280,6 +280,22 @@ export const getComponentCss = (
         opacity: 0,
         pointerEvents: 'none',
       },
+      // without a header the skip link is shown above the start of the slides, on every viewport
+      ...(controlsBackground && {
+        position: 'absolute',
+        zIndex: 1, // the slides come after it and would be painted above it
+        top: edgeInset,
+        insetInlineStart: `calc(${ref(cssVarPaddingInlineStart, ref(cssVarPaddingInline, spacingMap[width].base))} + ${edgeInset})`,
+        [mediaQueryS]: {
+          insetInlineStart: `calc(${ref(cssVarPaddingInlineStart, ref(cssVarPaddingInline, spacingMap[width].s))} + ${edgeInset})`,
+        },
+        [mediaQueryXXL]: {
+          insetInlineStart: `calc(${ref(cssVarPaddingInlineStart, ref(cssVarPaddingInline, spacingMap[width].xxl))} + ${edgeInset})`,
+        },
+        padding: `${ref(spacingStaticSm)} ${ref(spacingStaticMd)}`,
+        borderRadius: ref(radiusFull),
+        background: ref(colorCanvas),
+      }),
     },
     'slide-status': getHiddenTextJssStyle(),
     // limits the area a sticky controls bar sticks within to the slides, so that it never covers the header
@@ -287,7 +303,31 @@ export const getComponentCss = (
       display: 'flex',
       flexDirection: 'column',
       gap: controlsBackground ? '0px' : 'inherit', // the controls bar brings the gap as its margin
+      // A sticky bar stays within the body with its margin, which is the gap to the slides. The body starts above the
+      // slides by the difference, so that the bar keeps the same distance to their start as the buttons of the edges
+      // layout do.
+      ...(controlsBackground &&
+        isSticky && {
+          marginTop: `calc(${edgeInset} - ${ref(spacingFluidMd)})`,
+        }),
     },
+    ...(controlsBackground && {
+      // the area of the slides, which the skip link and the buttons of the edges layout are placed above
+      stage: {
+        position: 'relative',
+        ...(isSticky && {
+          marginTop: `calc(${ref(spacingFluidMd)} - ${edgeInset})`,
+        }),
+        // the slides and both buttons share the only cell of a grid, which the buttons are aligned and stick within
+        ...(isEdgesLayout && {
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0px,1fr)',
+          '& > *': {
+            gridArea: '1/1',
+          },
+        }),
+      },
+    }),
     splide: {
       overflow: 'hidden',
       padding: '4px 0', // for slide focus outline
@@ -341,14 +381,6 @@ export const getComponentCss = (
       }),
     },
     ...(isEdgesLayout && {
-      // the slides and both buttons share the only cell of a grid, which the buttons are aligned and stick within
-      stage: {
-        display: 'grid',
-        gridTemplateColumns: 'minmax(0px,1fr)',
-        '& > *': {
-          gridArea: '1/1',
-        },
-      },
       'control--prev': {
         justifySelf: 'start',
         [mediaQueryS]: {
