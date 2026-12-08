@@ -20,6 +20,7 @@ import { FrameworkTabs } from '../../../src/components/framework/FrameworkTabs';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ColorSchemeClassesTable } from '../../../src/components/reference/ColorSchemeClassesTable';
 import { ComponentApi } from '../../../src/components/reference/ComponentApi';
+import { ComponentOverview } from '../../../src/components/reference/ComponentOverview';
 import { CssVariablesTable } from '../../../src/components/reference/CssVariablesTable';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
@@ -777,5 +778,23 @@ describe('ComponentApi', () => {
     expect(rows('<slot>')).toEqual([['`<slot>`', 'The label.']]);
     expect(rows('<slot name="icon">')).toEqual([['`<slot name="icon">` *(deprecated)*', 'An icon.']]);
     expect(rows('--p-button-bg')).toEqual([['`--p-button-bg`', 'The background.', '']]);
+  });
+});
+
+describe('ComponentOverview', () => {
+  const markdown = renderToMarkdown(jsx(ComponentOverview, {}), react);
+
+  it('lists every component with its props, events, slots and nested components', () => {
+    expect(markdown).toContain(
+      '- [`p-banner`](/components/banner/api)\n  - Properties: `open`, `heading`, `headingTag`, `description`, `position`, `state`, `dismissButton`\n  - Required properties: `open`\n  - Events: `dismiss`\n'
+    );
+  });
+
+  it('names the status of a component and of what it has, and links only a component with a page', () => {
+    expect(markdown).toContain('- [`p-display`](/components/display/api) (deprecated)\n');
+    expect(markdown).toMatch(/\n- `p-select-option`\n {2}- Properties: /);
+    expect(markdown).toMatch(
+      /- \[`p-accordion`\]\(\/components\/accordion\/api\)\n {2}- Properties: .*`heading` \(deprecated\)/
+    );
   });
 });
