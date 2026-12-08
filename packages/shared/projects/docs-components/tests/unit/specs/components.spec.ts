@@ -1,3 +1,4 @@
+import { ICON_NAMES } from '@porsche-design-system/icons';
 import { describe, expect, it } from 'vitest';
 import { getComponentPaths, getReactAliases } from '../../../src/aliases.mjs';
 import { Code } from '../../../src/components/content/Code';
@@ -18,6 +19,7 @@ import { FrameworkName, FrameworkPackage, FrameworkSkill } from '../../../src/co
 import { FrameworkTabs } from '../../../src/components/framework/FrameworkTabs';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ColorSchemeClassesTable } from '../../../src/components/reference/ColorSchemeClassesTable';
+import { ComponentApi } from '../../../src/components/reference/ComponentApi';
 import { CssVariablesTable } from '../../../src/components/reference/CssVariablesTable';
 import { ElementInternalsComponents } from '../../../src/components/reference/ElementInternalsComponents';
 import { getElementInternalsTagNames } from '../../../src/components/reference/ElementInternalsComponents/data';
@@ -653,5 +655,127 @@ describe('ComponentStatus', () => {
     expect(renderToMarkdown(heading('p-display'), react)).toBe('# Name (deprecated)\n');
     expect(renderToMarkdown(heading('p-drilldown'), react)).toBe('# Name (experimental)\n');
     expect(renderToMarkdown(heading('p-button'), react)).toBe('# Name\n');
+  });
+});
+
+describe('ComponentApi', () => {
+  const api = {
+    propsMeta: {
+      variant: {
+        description: 'Sets the style. Use `ghost` sparingly.',
+        type: 'ButtonVariant',
+        defaultValue: 'primary',
+        allowedValues: ['primary', 'ghost', 'tertiary'],
+        deprecatedValues: ['tertiary'],
+      },
+      hideLabel: {
+        description: 'Hides the label.',
+        type: 'boolean',
+        defaultValue: false,
+        allowedValues: 'boolean',
+        isBreakpointCustomizable: true,
+      },
+      aria: {
+        description: '@deprecated Sets ARIA attributes.',
+        type: 'ButtonAria',
+        defaultValue: null,
+        isAria: true,
+        isDeprecated: true,
+        allowedValues: { 'aria-label': 'string' },
+      },
+      icon: {
+        description: 'Sets the icon.',
+        type: 'ButtonIcon',
+        defaultValue: 'none',
+        allowedValues: ['none', ...ICON_NAMES],
+      },
+      size: {
+        description: 'Sets the size.',
+        type: 'ButtonSize',
+        defaultValue: 1,
+        allowedValues: Array.from({ length: 31 }, (_, index) => index + 1),
+      },
+    },
+    eventsMeta: {
+      update: { description: 'Emitted on change.', type: 'UpdateDetail', typeDetail: '{ value: string }' },
+      blur: { description: 'Emitted on blur.', type: 'void' },
+    },
+    slotsMeta: { '': { description: 'The label.' }, icon: { description: 'An icon.', isDeprecated: true } },
+    cssVariablesMeta: { '--p-button-bg': { description: 'The background.', defaultValue: '' } },
+  } as never;
+
+  const markdown = renderToMarkdown(
+    jsx(Fragment, { children: [jsx('h1', { children: 'Button' }), jsx(ComponentApi, { api })] }),
+    react
+  );
+  const rows = (name: string) =>
+    markdown
+      .split('\n')
+      .filter((line) => line.startsWith(`| \`${name}`))
+      .map((line) =>
+        line
+          .split(/(?<!\\)\|/)
+          .map((cell) => cell.trim())
+          .slice(1, -1)
+      );
+
+  it('lists its sections, each under a heading below the one of the page', () => {
+    expect(markdown).toContain(
+      '**Table of Contents**\n\n- [Properties](#properties)\n- [Events](#events)\n- [Slots](#slots)\n- [CSS Variables](#css-variables)\n\n## Properties\n'
+    );
+    expect(renderToMarkdown(jsx(ComponentApi, { api, showTableOfContents: false }), react)).toMatch(/^## Properties\n/);
+  });
+
+  it('names the type BreakpointCustomizable where a prop is', () => {
+    expect(markdown).toContain('```ts\ntype BreakpointCustomizable<T> = {\n  base: T;');
+  });
+
+  it('writes a prop with its attribute, description, type and default, sorted by name', () => {
+    expect(markdown.indexOf('| `aria`')).toBeLessThan(markdown.indexOf('| `hideLabel`'));
+    expect(rows('variant')).toEqual([
+      [
+        '`variant`',
+        '`variant`',
+        'Sets the style. Use `ghost` sparingly.',
+        "`ButtonVariant`<br>`'primary' \\| 'ghost'`<br>*deprecated:* `'tertiary'`",
+        "`'primary'`",
+      ],
+    ]);
+    expect(rows('hideLabel')).toEqual([
+      [
+        '`hideLabel` *(breakpoint customizable)*',
+        '`hide-label`',
+        'Hides the label.',
+        '`boolean`<br>`BreakpointCustomizable<boolean>`',
+        '`false`',
+      ],
+    ]);
+    expect(rows('aria')).toEqual([
+      [
+        '`aria` *(deprecated)*',
+        '`aria`',
+        '**deprecated** Sets ARIA attributes.',
+        "`type ButtonAria = { 'aria-label'?: string }`",
+        '`undefined`',
+      ],
+    ]);
+  });
+
+  it('refers to the icon names for a union that holds them all, and lists another long union below the table', () => {
+    expect(rows('icon')[0][3]).toBe(
+      `\`ButtonIcon\`<br>\`'none'\` or one of the [${ICON_NAMES.length} icon names](/components/icon/api)`
+    );
+    expect(rows('size')[0][3]).toBe('`ButtonSize`<br>one of 31 values, listed below the table');
+    expect(markdown).toContain('\n\n`ButtonSize`: `1`, `2`, `3`,');
+  });
+
+  it('writes events with their type, slots and CSS variables', () => {
+    expect(rows('update')).toEqual([
+      ['`update`', 'Emitted on change.', '`CustomEvent<UpdateDetail>`<br>`type UpdateDetail = { value: string }`'],
+    ]);
+    expect(rows('blur')).toEqual([['`blur`', 'Emitted on blur.', '`CustomEvent<void>`']]);
+    expect(rows('<slot>')).toEqual([['`<slot>`', 'The label.']]);
+    expect(rows('<slot name="icon">')).toEqual([['`<slot name="icon">` *(deprecated)*', 'An icon.']]);
+    expect(rows('--p-button-bg')).toEqual([['`--p-button-bg`', 'The background.', '']]);
   });
 });
