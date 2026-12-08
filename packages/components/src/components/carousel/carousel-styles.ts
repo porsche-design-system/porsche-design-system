@@ -165,6 +165,10 @@ export const getComponentCss = (
 ): string => {
   const isHeaderAlignCenter = alignHeader === 'center';
   const isFrosted = controlsBackground === 'frosted';
+  // As within the tabs bar, the rail has an inset, by which the controls on it are smaller, so that the bar keeps its
+  // height with and without a rail.
+  const railInset = isCompact ? `calc(3 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticXs);
+  const controlPadding = isCompact ? `calc(6 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticMd);
   const hasLegacyPagination = hasPagination && !controlsBackground;
 
   return getCss({
@@ -337,8 +341,8 @@ export const getComponentCss = (
         gap: ref(spacingStaticXs),
         borderRadius: ref(radiusFull),
         colorScheme: ref(cssVariablePrevNextColorScheme, ref(cssVariableControlsColorScheme)),
-        // the rail has the size of the controls on it, which have no background of their own then
         ...(hasRail && {
+          padding: railInset,
           background: controlsBackgroundMap[controlsBackground],
           ...(isFrosted && frostedJssStyle),
           ...forcedColorsMediaQuery({
@@ -358,7 +362,12 @@ export const getComponentCss = (
       ...((hasRail || !isFrosted) && {
         control: {
           '--p-button-bg': 'transparent',
-          ...(!hasRail && { background: controlsBackgroundMap[controlsBackground] }),
+          ...(hasRail
+            ? {
+                '--p-button-px': `calc(${controlPadding} - ${railInset})`,
+                '--p-button-py': `calc(${controlPadding} - ${railInset})`,
+              }
+            : { background: controlsBackgroundMap[controlsBackground] }),
           // The button blurs its backdrop, which shows once its own background is transparent: the blur draws the
           // surroundings of the bar into the button, and paints the background of a frosted rail a second time.
           [blurFrosted]: 'none',
@@ -383,7 +392,7 @@ export const getComponentCss = (
             display: hasPaginationValue ? 'flex' : 'none',
           })),
           alignItems: 'center',
-          padding: isCompact ? `calc(6 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticMd),
+          padding: hasRail ? `calc(${controlPadding} - ${railInset}) ${controlPadding}` : controlPadding,
           borderRadius: ref(radiusFull),
           ...(!hasRail && {
             background: controlsBackgroundMap[controlsBackground],

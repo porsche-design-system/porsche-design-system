@@ -1490,23 +1490,32 @@ test.describe('controls bar', () => {
     });
   }
 
-  test('should have the same size with and without rail', async ({ page }) => {
+  test('should have the same height with and without rail, with the controls inset by the rail', async ({ page }) => {
     await initCarousel(page, { controlsBackground: 'frosted' });
     const host = getHost(page);
     const controls = getControls(page);
-    const box = await controls.boundingBox();
+    // rounded, since the height of the button derives from the ex unit, which Firefox resolves to a fraction of a pixel
+    const getHeight = async (locator: Locator): Promise<number> => {
+      const box = await locator.boundingBox();
+      assertDefined(box);
+      return Math.round(box.height);
+    };
 
-    await setProperty(host, 'rail', true);
-    await waitForStencilLifecycle(page);
-    expect(await controls.boundingBox()).toEqual(box);
+    for (const [compact, height, inset] of [
+      [false, 56, 4],
+      [true, 36, 3],
+    ] as const) {
+      // polls for the height that changes, since the styles are applied with the next render
+      await setProperty(host, 'compact', compact);
+      await setProperty(host, 'rail', false);
+      await expect.poll(() => getHeight(getControlNext(page))).toBe(height);
+      expect(await getHeight(controls)).toBe(height);
 
-    await setProperty(host, 'compact', true);
-    await waitForStencilLifecycle(page);
-    const compactBox = await controls.boundingBox();
-
-    await setProperty(host, 'rail', false);
-    await waitForStencilLifecycle(page);
-    expect(await controls.boundingBox()).toEqual(compactBox);
+      await setProperty(host, 'rail', true);
+      await expect.poll(() => getHeight(getControlNext(page))).toBe(height - 2 * inset);
+      expect(await getHeight(getPagination(page))).toBe(height - 2 * inset);
+      expect(await getHeight(controls)).toBe(height);
+    }
   });
 
   test('should render header for its content only', async ({ page }) => {

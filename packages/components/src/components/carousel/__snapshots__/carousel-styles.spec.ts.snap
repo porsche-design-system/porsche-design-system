@@ -99,16 +99,19 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: calc(3 * var(--p-spacing-static-2xs));
   background: var(--p-color-canvas);
 }
 .control {
   --p-button-bg: transparent;
+  --p-button-px: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-button-py: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
   --p-blur-frosted: none;
 }
 .pagination {
   display: none;
   align-items: center;
-  padding: calc(6 * var(--p-spacing-static-2xs));
+  padding: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs))) calc(6 * var(--p-spacing-static-2xs));
   border-radius: var(--p-radius-full);
 }
 .pagination:empty {
@@ -345,10 +348,13 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: var(--p-spacing-static-xs);
   background: var(--p-color-surface);
 }
 .control {
   --p-button-bg: transparent;
+  --p-button-px: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs));
+  --p-button-py: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs));
   --p-blur-frosted: none;
 }
 @media(min-width:760px) {
@@ -722,6 +728,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: var(--p-spacing-static-xs);
   background: var(--p-color-frosted-strong);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
@@ -731,12 +738,14 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .control {
   --p-button-bg: transparent;
+  --p-button-px: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs));
+  --p-button-py: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs));
   --p-blur-frosted: none;
 }
 .pagination {
   display: flex;
   align-items: center;
-  padding: var(--p-spacing-static-md);
+  padding: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs)) var(--p-spacing-static-md);
   border-radius: var(--p-radius-full);
 }
 .pagination:empty {
@@ -1940,6 +1949,7 @@ p,::slotted([slot="description"]) {
   gap: var(--p-spacing-static-xs);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: calc(3 * var(--p-spacing-static-2xs));
   background: var(--p-color-frosted-strong);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
@@ -1949,6 +1959,8 @@ p,::slotted([slot="description"]) {
 }
 .control {
   --p-button-bg: transparent;
+  --p-button-px: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-button-py: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
   --p-blur-frosted: none;
 }
 @media(min-width:760px) {
