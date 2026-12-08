@@ -45,6 +45,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Carousel`: `heading`, `heading-size` and `description` props and the `heading` and `description` slots. Render the
   heading and the description above the carousel instead, e.g. with `p-heading` and `p-text`, and label the carousel
   with the `aria` prop. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `controls` slot and `align-controls` prop. Render custom controls outside of the carousel instead.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ### Fixed
 
