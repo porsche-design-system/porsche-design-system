@@ -24,8 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `sticky` prop makes the controls bar stick to the bottom of the viewport until the end of the carousel is
   visible ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
-- `Carousel`: `controls-layout="edges"` places the previous and next buttons at the start and the end edge of the
-  slides, vertically centered above them, while the pagination stays below the slides
+- `Carousel` (🧪Experimental): `controls-layout="edges"` places the previous and next buttons at the start and the end
+  edge of the slides, vertically centered above them, while the pagination stays below the slides
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `slideX` and `pageX` in `intl` label the bullets of the controls bar, e.g. `Go to page %s`
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
@@ -46,6 +46,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   heading and the description above the carousel instead, e.g. with `p-heading` and `p-text`, and label the carousel
   with the `aria` prop. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `controls` slot and `align-controls` prop. Render custom controls outside of the carousel instead.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `align-header` prop, along with the heading and the description it aligns
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ### Fixed
