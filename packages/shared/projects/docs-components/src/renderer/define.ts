@@ -1,5 +1,5 @@
 import type { Framework } from '@porsche-design-system/shared/models';
-import type { Root, RootContent } from 'mdast';
+import type { Heading, PhrasingContent, Root, RootContent } from 'mdast';
 
 /**
  * Rendering depends only on the framework and the version described. Where the Markdown is read changes only where its
@@ -52,6 +52,22 @@ export type MarkdownContext = MarkdownOptions & {
 };
 
 export type MarkdownRenderer<P> = (props: P, context: MarkdownContext) => RootContent[];
+
+const SUBHEADING = 'subheading';
+
+/**
+ * A heading for a part of what a component writes, one level below the heading of the page it stands under. A component
+ * can't know that level, so the renderer sets it once the page is rendered.
+ */
+export const subheading = (children: PhrasingContent[]): Heading => ({
+  type: 'heading',
+  depth: 6,
+  children,
+  data: { [SUBHEADING]: true } as Heading['data'],
+});
+
+export const isSubheading = (heading: Heading): boolean =>
+  (heading.data as Record<string, unknown> | undefined)?.[SUBHEADING] === true;
 
 const MARKDOWN_COMPONENT = Symbol.for('@porsche-design-system/docs-components/markdown-component');
 

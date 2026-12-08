@@ -1,12 +1,14 @@
 import type { ElementContent, Properties } from 'hast';
 import { toMdast } from 'hast-util-to-mdast';
-import type { Root, RootContent } from 'mdast';
+import type { Heading, Root, RootContent, Text } from 'mdast';
 import { gfmToMarkdown } from 'mdast-util-gfm';
 import { type Options, toMarkdown } from 'mdast-util-to-markdown';
+import { visit } from 'unist-util-visit';
 import {
   documentLink,
   getMarkdownDefinition,
   isMdxContent,
+  isSubheading,
   type MarkdownContext,
   type MarkdownOptions,
   type PageDocument,
@@ -130,7 +132,12 @@ const toHast = (node: unknown, context: MarkdownContext): ElementContent[] => {
     throw new Error(`Component "${definition.name}" in MDX${position(node)} has no Markdown implementation yet.`);
   }
   if (definition?.render) {
-    const embedded: EmbeddedMdast = { type: 'mdast', nodes: definition.render(props, context) };
+    const nodes = definition.render(props, context);
+    // Plain text joins the text around it, so that it can stand in an element that only holds text, such as `code`.
+    if (nodes.length > 0 && nodes.every((child) => child.type === 'text')) {
+      return nodes.map((child) => ({ type: 'text', value: (child as Text).value }));
+    }
+    const embedded: EmbeddedMdast = { type: 'mdast', nodes };
     return [embedded as unknown as ElementContent];
   }
   throw new Error(
@@ -159,10 +166,27 @@ const createContext = (options: MarkdownOptions, documents: PageDocument[]): Mar
   return context;
 };
 
+/**
+ * Gives each heading a component wrote with `subheading` its depth: one below the heading of the page before it, which
+ * the component can't know.
+ */
+const resolveSubheadings = (tree: Root): void => {
+  let depth: Heading['depth'] = 1;
+  visit(tree, 'heading', (heading) => {
+    if (isSubheading(heading)) {
+      heading.depth = Math.min(depth + 1, 6) as Heading['depth'];
+      delete heading.data;
+    } else {
+      depth = heading.depth;
+    }
+  });
+};
+
 /** Renders an element tree, with the documents its components bring along. */
 export const render = (element: unknown, options: MarkdownOptions): { tree: Root; documents: PageDocument[] } => {
   const documents: PageDocument[] = [];
   const tree: Root = { type: 'root', children: createContext(options, documents).renderChildren(element) };
+  resolveSubheadings(tree);
   return { tree, documents };
 };
 

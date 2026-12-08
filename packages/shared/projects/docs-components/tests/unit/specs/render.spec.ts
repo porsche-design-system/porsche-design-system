@@ -4,6 +4,7 @@ import {
   defineMarkdownComponent,
   MDX_CONTENT,
   type PageDocument,
+  subheading,
 } from '../../../src/renderer/define';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
 import { render, renderToMarkdown } from '../../../src/renderer/render';
@@ -110,5 +111,45 @@ describe('render', () => {
         children: [{ type: 'link', url: 'document:example-code/x', children: [{ type: 'text', value: 'X page' }] }],
       },
     ]);
+  });
+});
+
+describe('subheading', () => {
+  const Part = defineMarkdownComponent<{ title: string }>('Part', ({ title }) => [
+    subheading([{ type: 'text', value: title }]),
+  ]);
+
+  it('is one level below the heading before it, wherever that heading is written', () => {
+    const tree = jsx(Fragment, {
+      children: [
+        jsx('h1', { children: 'Page' }),
+        jsx(Part, { title: 'Below the page' }),
+        jsx('h3', { children: 'Section' }),
+        jsx(Part, { title: 'Below the section' }),
+        jsx(Part, { title: 'Next to it' }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, options)).toBe(
+      '# Page\n\n## Below the page\n\n### Section\n\n#### Below the section\n\n#### Next to it\n'
+    );
+  });
+
+  it('stays within the six levels of Markdown', () => {
+    const tree = jsx(Fragment, { children: [jsx('h6', { children: 'Deep' }), jsx(Part, { title: 'Deeper' })] });
+
+    expect(renderToMarkdown(tree, options)).toBe('###### Deep\n\n###### Deeper\n');
+  });
+});
+
+describe('a component that renders text', () => {
+  const Name = defineMarkdownComponent<object>('Name', () => [{ type: 'text', value: 'react' }]);
+
+  it('joins the text around it, in a sentence and in inline code', () => {
+    const tree = jsx('p', {
+      children: ['Install ', jsx('code', { children: ['components-', jsx(Name, {})] }), ' for ', jsx(Name, {}), '.'],
+    });
+
+    expect(renderToMarkdown(tree, options)).toBe('Install `components-react` for react.\n');
   });
 });
