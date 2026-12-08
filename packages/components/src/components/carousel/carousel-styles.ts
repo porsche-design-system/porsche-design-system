@@ -406,6 +406,8 @@ export const getComponentCss = (
             ...(isSticky && {
               top: ref(spacingStaticLg),
               bottom: ref(spacingStaticLg),
+              // keeps the distance to the start and the end of the slides the buttons have to their edges
+              marginBlock: edgeInset,
             }),
             colorScheme: ref(cssVariablePrevNextColorScheme, ref(cssVariableControlsColorScheme)),
           }),
@@ -446,9 +448,10 @@ export const getComponentCss = (
             display: hasPaginationValue ? 'flex' : 'none',
           })),
           alignItems: 'center',
-          padding: hasRail ? `calc(${controlPadding} - ${railInset}) ${controlPadding}` : controlPadding,
           borderRadius: ref(radiusFull),
+          // on a rail the pagination has no padding, so that the buttons are close to it
           ...(!hasRail && {
+            padding: controlPadding,
             background: controlsBackgroundMap[controlsBackground],
             ...(isFrosted && frostedJssStyle),
             ...forcedColorsMediaQuery({

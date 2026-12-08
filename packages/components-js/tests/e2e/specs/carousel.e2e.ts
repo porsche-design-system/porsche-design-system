@@ -1555,8 +1555,9 @@ test.describe('controls bar', () => {
 
       await setProperty(host, 'rail', true);
       await expect.poll(() => getHeight(getControlNext(page))).toBe(height - 2 * inset);
-      expect(await getHeight(getPagination(page))).toBe(height - 2 * inset);
       expect(await getHeight(controls)).toBe(height);
+      // without a padding of its own, so that the buttons are close to it
+      expect(await getElementStyle(getPagination(page), 'padding')).toBe('0px');
     }
   });
 
@@ -2208,6 +2209,20 @@ test.describe('controls bar', () => {
         await scrollSlidesTo(page, -600);
         expect((await getBox(prev)).top).toBe(32);
         expect((await getBox(next)).top).toBe(32);
+      });
+
+      test('should keep the distance to the start and the end of the slides', async ({ page }) => {
+        await initHighCarousel(page);
+        const prev = getEdgePrev(page);
+        const [slide1] = await getSlideElements(page);
+
+        // only the start of the slides is visible
+        await scrollSlidesTo(page, 350);
+        expect((await getBox(prev)).top - (await getBox(slide1)).top).toBe(16);
+
+        // only the end of the slides is visible
+        await scrollSlidesTo(page, -760);
+        expect((await getBox(slide1)).bottom - (await getBox(prev)).bottom).toBe(16);
       });
 
       test('should stay at the center of the slides without sticky', async ({ page }) => {
