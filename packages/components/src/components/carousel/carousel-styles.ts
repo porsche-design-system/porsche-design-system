@@ -346,7 +346,8 @@ export const getComponentCss = (
         alignSelf: 'center',
         display: 'flex',
         alignItems: 'center',
-        gap: ref(spacingStaticXs),
+        // on a rail the gap equals the inset of the rail, so that hovered controls are as far apart as from its edge
+        gap: ref(hasRail || isCompact ? spacingStaticXs : spacingStaticSm),
         borderRadius: ref(radiusFull),
         colorScheme: ref(cssVariablePrevNextColorScheme, ref(cssVariableControlsColorScheme)),
         ...(hasRail && {

@@ -500,7 +500,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   align-self: center;
   display: flex;
   align-items: center;
-  gap: var(--p-spacing-static-xs);
+  gap: var(--p-spacing-static-sm);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
 }
@@ -729,7 +729,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   align-self: center;
   display: flex;
   align-items: center;
-  gap: var(--p-spacing-static-xs);
+  gap: var(--p-spacing-static-sm);
   border-radius: var(--p-radius-full);
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
 }
