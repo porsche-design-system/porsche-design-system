@@ -9,7 +9,7 @@ import { Flag } from '../../../src/components/content/Flag';
 import { Notification } from '../../../src/components/content/Notification';
 import { PromptBox } from '../../../src/components/content/PromptBox';
 import { Example } from '../../../src/components/examples/Example';
-import type { DocsPageExample } from '../../../src/components/examples/types';
+import type { DocsCodeExample, DocsPageExample } from '../../../src/components/examples/types';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
 import { FrameworkCodeBlock } from '../../../src/components/framework/FrameworkCodeBlock';
 import { normalizeCodeBlock } from '../../../src/components/framework/FrameworkCodeBlock/data';
@@ -35,6 +35,7 @@ import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/Ope
 import { Pangram } from '../../../src/components/widgets/Pangram';
 import { SkillFacts } from '../../../src/components/widgets/SkillFacts';
 import { SKILL_FACTS_NOTE } from '../../../src/components/widgets/SkillFacts/data';
+import { MDX_CONTENT } from '../../../src/renderer/define';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
 import { renderToMarkdown } from '../../../src/renderer/render';
 
@@ -402,11 +403,32 @@ describe('Example', () => {
     );
   });
 
-  it('fails for a story or a framework example, which have no Markdown implementation yet', () => {
-    const story = { id: 'components/button/form', kind: 'story', title: 'Form', code: {} } as never;
+  const CODE = {
+    'vanilla-js': '<p-button>Send</p-button>',
+    angular: "@Component({ template: '<p-button>Send</p-button>' })",
+    react: '<PButton>Send</PButton>',
+    vue: '<template><PButton>Send</PButton></template>',
+  };
+  const Description = Object.assign(() => jsx('p', { children: 'A button that submits a form.' }), {
+    [MDX_CONTENT]: true,
+  });
 
-    expect(() => renderToMarkdown(jsx(Example, { example: story }), react)).toThrow(
-      'no Markdown implementation for stories and framework examples yet ("components/button/form")'
+  it.each(['story', 'framework'] as const)('renders the description of a %s example, then its code', (kind) => {
+    const example: DocsCodeExample = { id: 'components/button/form', kind, title: 'Form', code: CODE, Description };
+
+    expect(renderToMarkdown(jsx(Example, { example }), react)).toBe(
+      'A button that submits a form.\n\n```tsx\n<PButton>Send</PButton>\n```\n'
+    );
+    expect(renderToMarkdown(jsx(Example, { example }), { framework: 'vanilla-js' })).toBe(
+      'A button that submits a form.\n\n```html\n<p-button>Send</p-button>\n```\n'
+    );
+  });
+
+  it('renders the code alone of an example without a description', () => {
+    const example: DocsCodeExample = { id: 'components/button/form', kind: 'story', title: 'Form', code: CODE };
+
+    expect(renderToMarkdown(jsx(Example, { example }), { framework: 'vue' })).toBe(
+      '```vue\n<template><PButton>Send</PButton></template>\n```\n'
     );
   });
 });

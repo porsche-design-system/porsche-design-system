@@ -1,7 +1,7 @@
-import type { Framework } from '@porsche-design-system/shared/models';
 import { getStoryMarkup, type HTMLTagOrComponent, type Story } from '@porsche-design-system/story-generator';
 import { defineMarkdownComponent } from '../../../renderer/define';
 import type { BackgroundColor } from '../../examples/types';
+import { CODE_LANGUAGES } from './data';
 
 export type ComponentStoryProps = {
   story: Story<HTMLTagOrComponent>;
@@ -9,14 +9,6 @@ export type ComponentStoryProps = {
   /** Shows the story's code next to its preview; the default. */
   showCodeBlock?: boolean;
 };
-
-/** The info string of the fence of a framework's code: the extension of its file, as the skills name them. */
-const CODE_LANGUAGES = {
-  'vanilla-js': 'html',
-  angular: 'ts',
-  react: 'tsx',
-  vue: 'vue',
-} as const satisfies Record<Framework, string>;
 
 type StoryNode = ReturnType<Story<HTMLTagOrComponent>['generator']>[number];
 
