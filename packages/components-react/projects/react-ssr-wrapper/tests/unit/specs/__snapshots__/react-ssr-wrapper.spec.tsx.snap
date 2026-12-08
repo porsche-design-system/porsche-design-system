@@ -5099,22 +5099,26 @@ exports[`should render dsr component for PCarousel 1`] = `
       class="body"
     >
       <div
-        class="splide"
-        id="splide"
+        class="stage"
       >
         <div
-          class="splide__track"
+          class="splide"
+          id="splide"
         >
           <div
-            class="splide__list"
+            class="splide__track"
           >
             <div
-              class="splide__slide"
-              tabindex="0"
+              class="splide__list"
             >
-              <slot
-                name="slide-0"
-              />
+              <div
+                class="splide__slide"
+                tabindex="0"
+              >
+                <slot
+                  name="slide-0"
+                />
+              </div>
             </div>
           </div>
         </div>

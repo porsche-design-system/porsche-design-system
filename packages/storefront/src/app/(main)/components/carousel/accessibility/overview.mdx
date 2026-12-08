@@ -8,7 +8,8 @@
 | `Enter`, `Space`   | - Activates the focused prev/next button. <br/>- Moves to the page of the focused bullet of the controls bar (if set through `controlsBackground`).                   |
 
 With `controlsBackground` the controls follow the slides in the tab order: the prev button, the bullets of the pages
-that are shown, then the next button. `Shift-Tab` on the prev button moves focus to the active slide.
+that are shown, then the next button. With `controlsLayout="edges"` both buttons come before the bullets. `Shift-Tab` on
+the prev button moves focus to the active slide.
 
 ### ARIA enhancements
 
@@ -49,8 +50,10 @@ over all carousel entries. The skip link is only visible when it receives focus 
 - **Do** translate `slideX` and `pageX` of the `intl` property along with the other labels when using
   `controlsBackground`, since they name the bullets of the controls bar.
 - **Do** set `color-scheme` on a slide whose content is darker or lighter than the page when using a `frosted` controls
-  bar that is `sticky`, or use `surface` or `canvas`, so the controls keep their contrast above it.
+  bar that is `sticky` or `frosted` buttons with `controlsLayout="edges"`, or use `surface` or `canvas`, so the controls
+  keep their contrast above it.
 - **Don't** place a focusable element where a `sticky` controls bar floats above the slides, since the bar would cover
-  it while it has the focus.
+  it while it has the focus. The same goes for the start and the end edge of a slide when using
+  `controlsLayout="edges"`, where the prev/next buttons are.
 - **Don't** force keyboard users to tab through every slide control when a skip path is needed.
 - **Don't** use vague labels that do not communicate carousel context.

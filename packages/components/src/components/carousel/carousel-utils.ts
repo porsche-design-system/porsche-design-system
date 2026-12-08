@@ -29,6 +29,9 @@ export type CarouselAriaAttribute = (typeof CAROUSEL_ARIA_ATTRIBUTES)[number];
 export const CAROUSEL_CONTROLS_BACKGROUNDS = ['canvas', 'surface', 'frosted'] as const;
 export type CarouselControlsBackground = (typeof CAROUSEL_CONTROLS_BACKGROUNDS)[number];
 
+export const CAROUSEL_CONTROLS_LAYOUTS = ['bar', 'edges'] as const;
+export type CarouselControlsLayout = (typeof CAROUSEL_CONTROLS_LAYOUTS)[number];
+
 // The offset value used for calculating the number of infinite bullets
 const INFINITE_BULLET_OFFSET = 2;
 // The total number of infinite bullets including the center bullet

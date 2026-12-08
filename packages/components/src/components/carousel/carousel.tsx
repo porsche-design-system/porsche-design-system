@@ -46,6 +46,7 @@ import {
   CAROUSEL_ALIGN_HEADERS,
   CAROUSEL_ARIA_ATTRIBUTES,
   CAROUSEL_CONTROLS_BACKGROUNDS,
+  CAROUSEL_CONTROLS_LAYOUTS,
   CAROUSEL_HEADING_SIZES,
   CAROUSEL_SLIDES_PER_PAGE,
   CAROUSEL_WIDTHS,
@@ -53,6 +54,7 @@ import {
   type CarouselAlignHeader,
   type CarouselAriaAttribute,
   type CarouselControlsBackground,
+  type CarouselControlsLayout,
   type CarouselHeadingSize,
   type CarouselInternationalization,
   type CarouselSlidesPerPage,
@@ -107,6 +109,7 @@ const propTypes: PropTypes<typeof Carousel> = {
   skipLinkTarget: AllowedTypes.string,
   alignControls: AllowedTypes.oneOf<CarouselAlignControls>(CAROUSEL_ALIGN_CONTROLS),
   controlsBackground: AllowedTypes.oneOf<CarouselControlsBackground>([undefined, ...CAROUSEL_CONTROLS_BACKGROUNDS]),
+  controlsLayout: AllowedTypes.oneOf<CarouselControlsLayout>(CAROUSEL_CONTROLS_LAYOUTS),
   compact: AllowedTypes.boolean,
   rail: AllowedTypes.boolean,
   sticky: AllowedTypes.boolean,
@@ -163,13 +166,16 @@ export class Carousel {
   /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides. */
   @Prop() public controlsBackground?: CarouselControlsBackground;
 
-  /** Reduces the height and padding of the controls bar. Has no effect unless `controlsBackground` is set. */
+  /** Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set. */
+  @Prop() public controlsLayout?: CarouselControlsLayout = 'bar';
+
+  /** Reduces the height and padding of the controls. Has no effect unless `controlsBackground` is set. */
   @Prop() public compact?: boolean = false;
 
-  /** Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set. */
+  /** Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set, or when `controlsLayout` is `edges`. */
   @Prop() public rail?: boolean = false;
 
-  /** Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. Has no effect unless `controlsBackground` is set. */
+  /** Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect unless `controlsBackground` is set. */
   @Prop() public sticky?: boolean = false;
 
   /** Sets ARIA attributes on the carousel region element for improved accessibility. */
@@ -333,7 +339,8 @@ export class Carousel {
       this.controlsBackground,
       this.compact,
       this.rail,
-      this.sticky
+      this.sticky,
+      this.controlsLayout
     );
 
     const PrefixedTagNames = getPrefixedTagNames(this.host);
@@ -345,8 +352,16 @@ export class Carousel {
       // 'aria-controls': 'splide-track', // TODO: cross shadow dom? use native button tag instead of p-button-pure?
     };
 
+    const controlProps = {
+      type: 'button',
+      variant: 'secondary',
+      hideLabel: true,
+      compact: this.compact,
+    } as const;
+
     const headingId = 'heading';
     const parsedIntl = parseJSONAttribute(this.intl || {}) as Partial<Record<'prev' | 'next', string>>;
+    const isEdgesLayout = !!this.controlsBackground && this.controlsLayout === 'edges';
 
     return (
       <Host>
@@ -404,67 +419,100 @@ export class Carousel {
           </div>
         )}
         <div class="body">
-          {/* biome-ignore lint/a11y/noStaticElementInteractions: ok */}
-          <div
-            id="splide"
-            class="splide"
-            {...parseAndGetAriaAttributes({
-              'aria-labelledby': hasHeadingPropOrSlot && !this.aria ? headingId : undefined,
-              ...parseAndGetAriaAttributes(this.aria),
-            })}
-            ref={(ref) => (this.container = ref)}
-            onMouseDown={(e) => e.preventDefault()} // enables native click events on slotted interactive elements
-            onFocusin={this.onSplideFocusIn}
-          >
-            <div class="splide__track">
-              <div class="splide__list">
-                {this.slides.map((_, i) => (
-                  <div key={i} class="splide__slide" tabIndex={0}>
-                    <slot name={`slide-${i}`} />
-                  </div>
-                ))}
+          {/* the area of the slides, which the buttons of the edges layout are placed above */}
+          <div class="stage">
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: ok */}
+            <div
+              id="splide"
+              class="splide"
+              {...parseAndGetAriaAttributes({
+                'aria-labelledby': hasHeadingPropOrSlot && !this.aria ? headingId : undefined,
+                ...parseAndGetAriaAttributes(this.aria),
+              })}
+              ref={(ref) => (this.container = ref)}
+              onMouseDown={(e) => e.preventDefault()} // enables native click events on slotted interactive elements
+              onFocusin={this.onSplideFocusIn}
+            >
+              <div class="splide__track">
+                <div class="splide__list">
+                  {this.slides.map((_, i) => (
+                    <div key={i} class="splide__slide" tabIndex={0}>
+                      <slot name={`slide-${i}`} />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
+            {/* Do not render both buttons conditional in an array, see the buttons of the header */}
+            {isEdgesLayout && this.hasNavigation && (
+              <PrefixedTagNames.pButton
+                {...controlProps}
+                class="control control--prev"
+                icon="arrow-head-left"
+                ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
+                onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                onKeyDown={this.onPrevKeyDown}
+              >
+                {parsedIntl.prev || DEFAULT_PREV_LABEL}
+              </PrefixedTagNames.pButton>
+            )}
+            {isEdgesLayout && this.hasNavigation && (
+              <PrefixedTagNames.pButton
+                {...controlProps}
+                class="control control--next"
+                icon="arrow-head-right"
+                ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
+                onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+              >
+                {parsedIntl.next || DEFAULT_NEXT_LABEL}
+              </PrefixedTagNames.pButton>
+            )}
           </div>
 
           {/* marks the end of the slides for the controls bar that takes over their color scheme */}
-          {this.controlsBackground === 'frosted' && this.sticky && this.hasNavigation && (
-            <div key="sentinel" ref={(ref) => (this.sentinelEl = ref)} />
-          )}
+          {this.controlsBackground === 'frosted' &&
+            this.sticky &&
+            this.hasNavigation &&
+            (!isEdgesLayout || this.parsedPagination) && <div key="sentinel" ref={(ref) => (this.sentinelEl = ref)} />}
           {/* the keys prevent that one is patched into the other, since both render their bullets themselves */}
           {this.controlsBackground
-            ? this.hasNavigation && (
+            ? this.hasNavigation &&
+              (!isEdgesLayout || this.parsedPagination) && (
                 <div class="controls" key="controls" ref={(ref) => (this.controlsEl = ref)}>
-                  <PrefixedTagNames.pButton
-                    class="control"
-                    type="button"
-                    variant="secondary"
-                    hideLabel={true}
-                    compact={this.compact}
-                    icon="arrow-head-left"
-                    ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
-                    onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-                    onKeyDown={this.onPrevKeyDown}
-                  >
-                    {/* names the button until its aria-label is set, which happens after its first render */}
-                    {parsedIntl.prev || DEFAULT_PREV_LABEL}
-                  </PrefixedTagNames.pButton>
-                  {this.parsedPagination && (
-                    // biome-ignore lint/a11y/noStaticElementInteractions: handles the clicks of its buttons
-                    <div class="pagination" ref={(ref) => (this.paginationEl = ref)} onClick={this.onBulletClick} />
+                  {!isEdgesLayout && (
+                    <PrefixedTagNames.pButton
+                      {...controlProps}
+                      class="control"
+                      icon="arrow-head-left"
+                      ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
+                      onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                      onKeyDown={this.onPrevKeyDown}
+                    >
+                      {/* names the button until its aria-label is set, which happens after its first render */}
+                      {parsedIntl.prev || DEFAULT_PREV_LABEL}
+                    </PrefixedTagNames.pButton>
                   )}
-                  <PrefixedTagNames.pButton
-                    class="control"
-                    type="button"
-                    variant="secondary"
-                    hideLabel={true}
-                    compact={this.compact}
-                    icon="arrow-head-right"
-                    ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
-                    onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-                  >
-                    {parsedIntl.next || DEFAULT_NEXT_LABEL}
-                  </PrefixedTagNames.pButton>
+                  {this.parsedPagination && (
+                    // the key keeps the element and its bullets, when the buttons next to it are added or removed
+                    // biome-ignore lint/a11y/noStaticElementInteractions: handles the clicks of its buttons
+                    <div
+                      class="pagination"
+                      key="bullets"
+                      ref={(ref) => (this.paginationEl = ref)}
+                      onClick={this.onBulletClick}
+                    />
+                  )}
+                  {!isEdgesLayout && (
+                    <PrefixedTagNames.pButton
+                      {...controlProps}
+                      class="control"
+                      icon="arrow-head-right"
+                      ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
+                      onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                    >
+                      {parsedIntl.next || DEFAULT_NEXT_LABEL}
+                    </PrefixedTagNames.pButton>
+                  )}
                 </div>
               )
             : this.parsedPagination &&
@@ -617,14 +665,23 @@ export class Carousel {
   }
 
   private syncControlsColorScheme = (): void => {
-    if (this.controlsEl) {
-      const colorScheme =
-        this.isControlsFloating && getColorSchemeBelowControls(this.controlsEl, this.splideSlides, this.slides);
+    // the bar is above the slides while it floats, the frosted buttons of the edges layout always are
+    const isEdgesFrosted = this.controlsBackground === 'frosted' && this.controlsLayout === 'edges';
+    const controls: [HTMLElement, boolean][] = [
+      [this.controlsEl, this.isControlsFloating],
+      [this.btnPrev, isEdgesFrosted],
+      [this.btnNext, isEdgesFrosted],
+    ];
 
-      if (colorScheme) {
-        this.controlsEl.style.setProperty(cssVariableControlsColorScheme, colorScheme);
-      } else {
-        this.controlsEl.style.removeProperty(cssVariableControlsColorScheme);
+    for (const [el, isAboveSlides] of controls) {
+      if (el) {
+        const colorScheme = isAboveSlides && getColorSchemeBelowControls(el, this.splideSlides, this.slides);
+
+        if (colorScheme) {
+          el.style.setProperty(cssVariableControlsColorScheme, colorScheme);
+        } else {
+          el.style.removeProperty(cssVariableControlsColorScheme);
+        }
       }
     }
   };

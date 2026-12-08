@@ -750,6 +750,52 @@ describe('controls bar', () => {
       component['splide'].emit('moved', 1);
       expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('light');
     });
+
+    it.each<[Carousel['controlsBackground'], Carousel['controlsLayout'], string]>([
+      ['frosted', 'edges', 'dark'], // frosted buttons above the slides
+      ['frosted', 'bar', ''],
+      ['surface', 'edges', ''],
+      [undefined, 'edges', ''],
+    ])(
+      'should for controlsBackground: %s and controlsLayout: %s set color scheme "%s" on the prev/next buttons without a floating controls bar',
+      (controlsBackground, controlsLayout, expected) => {
+        const spy = vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
+        const component = initComponent();
+        component.controlsBackground = controlsBackground;
+        component.controlsLayout = controlsLayout;
+        component['sentinelEl'] = undefined;
+        component['btnPrev'] = document.createElement('div') as any;
+        component['btnNext'] = document.createElement('div') as any;
+        // left over from another layout
+        component['btnPrev'].style.setProperty('--_p-carousel-a', 'light');
+
+        component['observeControls']();
+        expect(component['btnPrev'].style.getPropertyValue('--_p-carousel-a')).toBe(expected);
+        expect(component['btnNext'].style.getPropertyValue('--_p-carousel-a')).toBe(expected);
+        expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('');
+        if (expected) {
+          expect(spy).toHaveBeenCalledWith(component['btnPrev'], [], component['slides']);
+          expect(spy).toHaveBeenCalledWith(component['btnNext'], [], component['slides']);
+          expect(spy).toHaveBeenCalledTimes(2);
+        } else {
+          expect(spy).not.toHaveBeenCalled();
+        }
+      }
+    );
+
+    it('should not fail without a controls bar, as with the edges layout without pagination', () => {
+      const spy = vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
+      const component = initComponent();
+      component.controlsBackground = 'frosted';
+      component.controlsLayout = 'edges';
+      component['sentinelEl'] = undefined;
+      component['controlsEl'] = undefined;
+      component['btnPrev'] = document.createElement('div') as any;
+
+      component['observeControls']();
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(component['btnPrev'].style.getPropertyValue('--_p-carousel-a')).toBe('dark');
+    });
   });
 
   describe('onBulletClick()', () => {

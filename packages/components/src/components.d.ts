@@ -12,7 +12,7 @@ import { ButtonIcon, ButtonVariant } from "./components/button/button-utils";
 import { ButtonPureAlignLabel, ButtonPureAriaAttribute, ButtonPureColor, ButtonPureIcon, ButtonPureSize, ButtonPureType } from "./components/button-pure/button-pure-utils";
 import { ButtonTileAlign, ButtonTileAriaAttribute, ButtonTileAspectRatio, ButtonTileIcon, ButtonTileSize, ButtonTileType, ButtonTileWeight } from "./components/button-tile/button-tile-utils";
 import { CanvasBackground, CanvasSidebarStartUpdateEventDetail } from "./components/canvas/canvas-utils";
-import { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselControlsBackground, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
+import { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselControlsBackground, CarouselControlsLayout, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
 import { CheckboxAriaAttribute, CheckboxBlurEventDetail, CheckboxChangeEventDetail, CheckboxState } from "./components/checkbox/checkbox-utils";
 import { CrestAriaAttribute, CrestTarget } from "./components/crest/crest-utils";
 import { DisplayAlign, DisplayColor, DisplaySize, DisplayTag } from "./components/display/display-utils";
@@ -75,7 +75,7 @@ export { ButtonIcon, ButtonVariant } from "./components/button/button-utils";
 export { ButtonPureAlignLabel, ButtonPureAriaAttribute, ButtonPureColor, ButtonPureIcon, ButtonPureSize, ButtonPureType } from "./components/button-pure/button-pure-utils";
 export { ButtonTileAlign, ButtonTileAriaAttribute, ButtonTileAspectRatio, ButtonTileIcon, ButtonTileSize, ButtonTileType, ButtonTileWeight } from "./components/button-tile/button-tile-utils";
 export { CanvasBackground, CanvasSidebarStartUpdateEventDetail } from "./components/canvas/canvas-utils";
-export { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselControlsBackground, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
+export { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselControlsBackground, CarouselControlsLayout, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
 export { CheckboxAriaAttribute, CheckboxBlurEventDetail, CheckboxChangeEventDetail, CheckboxState } from "./components/checkbox/checkbox-utils";
 export { CrestAriaAttribute, CrestTarget } from "./components/crest/crest-utils";
 export { DisplayAlign, DisplayColor, DisplaySize, DisplayTag } from "./components/display/display-utils";
@@ -475,7 +475,7 @@ export namespace Components {
          */
         "aria"?: SelectedAriaAttributes<CarouselAriaAttribute>;
         /**
-          * Reduces the height and padding of the controls bar. Has no effect unless `controlsBackground` is set.
+          * Reduces the height and padding of the controls. Has no effect unless `controlsBackground` is set.
           * @default false
          */
         "compact"?: boolean;
@@ -483,6 +483,11 @@ export namespace Components {
           * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides.
          */
         "controlsBackground"?: CarouselControlsBackground;
+        /**
+          * Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set.
+          * @default 'bar'
+         */
+        "controlsLayout"?: CarouselControlsLayout;
         /**
           * @deprecated Will be removed in the next major release. Render the description above the carousel instead. Sets the description text displayed below the heading for additional context.
          */
@@ -516,7 +521,7 @@ export namespace Components {
          */
         "pagination"?: BreakpointCustomizable<boolean>;
         /**
-          * Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set.
+          * Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set, or when `controlsLayout` is `edges`.
           * @default false
          */
         "rail"?: boolean;
@@ -535,7 +540,7 @@ export namespace Components {
          */
         "slidesPerPage"?: BreakpointCustomizable<CarouselSlidesPerPage>;
         /**
-          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. Has no effect unless `controlsBackground` is set.
+          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect unless `controlsBackground` is set.
           * @default false
          */
         "sticky"?: boolean;
@@ -4768,7 +4773,7 @@ declare namespace LocalJSX {
          */
         "aria"?: SelectedAriaAttributes<CarouselAriaAttribute>;
         /**
-          * Reduces the height and padding of the controls bar. Has no effect unless `controlsBackground` is set.
+          * Reduces the height and padding of the controls. Has no effect unless `controlsBackground` is set.
           * @default false
          */
         "compact"?: boolean;
@@ -4776,6 +4781,11 @@ declare namespace LocalJSX {
           * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides.
          */
         "controlsBackground"?: CarouselControlsBackground;
+        /**
+          * Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set.
+          * @default 'bar'
+         */
+        "controlsLayout"?: CarouselControlsLayout;
         /**
           * @deprecated Will be removed in the next major release. Render the description above the carousel instead. Sets the description text displayed below the heading for additional context.
          */
@@ -4813,7 +4823,7 @@ declare namespace LocalJSX {
          */
         "pagination"?: BreakpointCustomizable<boolean>;
         /**
-          * Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set.
+          * Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set, or when `controlsLayout` is `edges`.
           * @default false
          */
         "rail"?: boolean;
@@ -4832,7 +4842,7 @@ declare namespace LocalJSX {
          */
         "slidesPerPage"?: BreakpointCustomizable<CarouselSlidesPerPage>;
         /**
-          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. Has no effect unless `controlsBackground` is set.
+          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect unless `controlsBackground` is set.
           * @default false
          */
         "sticky"?: boolean;
@@ -7903,6 +7913,7 @@ declare namespace LocalJSX {
         "slidesPerPage": string;
         "pagination": string;
         "controlsBackground": CarouselControlsBackground;
+        "controlsLayout": CarouselControlsLayout;
         "compact": boolean;
         "rail": boolean;
         "sticky": boolean;

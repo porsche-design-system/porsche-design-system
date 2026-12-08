@@ -172,3 +172,49 @@
     <div>Slide 3</div>
   </p-carousel>
 </div>
+
+<div class="playground" title="should render carousel with edges layout frosted">
+  <p-carousel
+    controls-background="frosted"
+    controls-layout="edges"
+    pagination="true"
+    aria="{ 'aria-label': 'Some carousel' }"
+    class="a11ytree-snapshot-test"
+  >
+    <div>Slide 1</div>
+    <div>Slide 2</div>
+    <div>Slide 3</div>
+  </p-carousel>
+</div>
+
+<div class="playground" title="should render carousel with edges layout frosted above slides with a color scheme of their own">
+  <p-carousel controls-background="frosted" controls-layout="edges" pagination="true" slides-per-page="2" rewind="true">
+    <div style="color-scheme: dark; background: #0e0e12; color: #fff">Dark slide</div>
+    <div style="color-scheme: light; background: #eeeff2; color: #000">Light slide</div>
+    <div style="color-scheme: dark; background: #0e0e12; color: #fff">Dark slide</div>
+    <div style="color-scheme: light; background: #eeeff2; color: #000">Light slide</div>
+  </p-carousel>
+</div>
+
+<div class="playground" title="should render carousel with edges layout surface, compact and ignored rail">
+  <p-carousel
+    controls-background="surface"
+    controls-layout="edges"
+    compact="true"
+    rail="true"
+    pagination="true"
+    rewind="true"
+  >
+    <div>Slide 1</div>
+    <div>Slide 2</div>
+    <div>Slide 3</div>
+  </p-carousel>
+</div>
+
+<div class="playground" title="should render carousel with edges layout canvas without pagination">
+  <p-carousel controls-background="canvas" controls-layout="edges">
+    <div>Slide 1</div>
+    <div>Slide 2</div>
+    <div>Slide 3</div>
+  </p-carousel>
+</div>

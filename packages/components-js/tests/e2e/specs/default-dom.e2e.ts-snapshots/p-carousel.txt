@@ -2,23 +2,25 @@
   <div class="nav"></div>
 </div>
 <div class="body">
-  <div
-    id="splide"
-    class="splide splide--slide splide--ltr is-active is-initialized"
-    role="region"
-    aria-roledescription="carousel"
-  >
+  <div class="stage">
     <div
-      class="splide__track splide__track--slide splide__track--ltr"
-      id="splide-track"
-      style="padding-left: 0px; padding-right: 0px"
+      id="splide"
+      class="splide splide--slide splide--ltr is-active is-initialized"
+      role="region"
+      aria-roledescription="carousel"
     >
       <div
-        class="splide__list"
-        id="splide-list"
-        role="presentation"
-        style="transform: translateX(0px)"
-      ></div>
+        class="splide__track splide__track--slide splide__track--ltr"
+        id="splide-track"
+        style="padding-left: 0px; padding-right: 0px"
+      >
+        <div
+          class="splide__list"
+          id="splide-list"
+          role="presentation"
+          style="transform: translateX(0px)"
+        ></div>
+      </div>
     </div>
   </div>
 </div>

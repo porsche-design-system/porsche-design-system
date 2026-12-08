@@ -106,6 +106,7 @@ exports[`should call validateProps() with correct parameters via render for p-ca
   "aria": "aria",
   "compact": "boolean",
   "controlsBackground": "oneOf",
+  "controlsLayout": "oneOf",
   "description": "string",
   "focusOnCenterSlide": "boolean",
   "gradient": "boolean",

@@ -50,6 +50,7 @@ import type {
   CarouselAlignControls,
   CarouselAlignHeader,
   CarouselControlsBackground,
+  CarouselControlsLayout,
   CarouselHeadingSize,
   CarouselWidth,
 } from './carousel-utils';
@@ -161,11 +162,16 @@ export const getComponentCss = (
   alignControls: CarouselAlignControls,
   controlsBackground: CarouselControlsBackground | undefined,
   isCompact: boolean,
-  hasRail: boolean,
-  isSticky: boolean
+  isRail: boolean,
+  isSticky: boolean,
+  controlsLayout: CarouselControlsLayout
 ): string => {
   const isHeaderAlignCenter = alignHeader === 'center';
   const isFrosted = controlsBackground === 'frosted';
+  // with the edges layout the buttons are placed above the slides, only the pagination is left below them
+  const isEdgesLayout = !!controlsBackground && controlsLayout === 'edges';
+  const hasRail = isRail && !isEdgesLayout; // there is nothing to group but the pagination
+  const edgeInset = ref(isCompact ? spacingStaticSm : spacingStaticMd);
   // As within the tabs bar, the rail has an inset, by which the controls on it are smaller, so that the bar keeps its
   // height with and without a rail.
   const railInset = isCompact ? `calc(3 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticXs);
@@ -334,6 +340,34 @@ export const getComponentCss = (
         },
       }),
     },
+    ...(isEdgesLayout && {
+      // the slides and both buttons share the only cell of a grid, which the buttons are aligned and stick within
+      stage: {
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0px,1fr)',
+        '& > *': {
+          gridArea: '1/1',
+        },
+      },
+      'control--prev': {
+        justifySelf: 'start',
+        [mediaQueryS]: {
+          marginInlineStart: `calc(${ref(cssVarPaddingInlineStart, ref(cssVarPaddingInline, spacingMap[width].s))} + ${edgeInset})`,
+        },
+        [mediaQueryXXL]: {
+          marginInlineStart: `calc(${ref(cssVarPaddingInlineStart, ref(cssVarPaddingInline, spacingMap[width].xxl))} + ${edgeInset})`,
+        },
+      },
+      'control--next': {
+        justifySelf: 'end',
+        [mediaQueryS]: {
+          marginInlineEnd: `calc(${ref(cssVarPaddingInlineEnd, ref(cssVarPaddingInline, spacingMap[width].s))} + ${edgeInset})`,
+        },
+        [mediaQueryXXL]: {
+          marginInlineEnd: `calc(${ref(cssVarPaddingInlineEnd, ref(cssVarPaddingInline, spacingMap[width].xxl))} + ${edgeInset})`,
+        },
+      },
+    }),
     ...(controlsBackground && {
       controls: {
         // A margin instead of the gap of the body, since a sticky element stays within its containing block with its
@@ -359,36 +393,53 @@ export const getComponentCss = (
           }),
         }),
       },
-      // The frosted button without a rail is the button as it comes, hover included. Any other gets its background
-      // from the rail or from its host, since the one of the button itself is the same in every state: it is
-      // transparent and becomes frosted on hover, as the tabs of the tabs bar do.
-      ...((hasRail || !isFrosted) && {
+      ...((isEdgesLayout || hasRail || !isFrosted) && {
         control: {
-          '--p-button-bg': 'transparent',
-          ...(hasRail
-            ? {
-                '--p-button-px': `calc(${controlPadding} - ${railInset})`,
-                '--p-button-py': `calc(${controlPadding} - ${railInset})`,
-              }
-            : { background: controlsBackgroundMap[controlsBackground] }),
-          // The button blurs its backdrop, which shows once its own background is transparent: the blur draws the
-          // surroundings of the bar into the button, and paints the background of a frosted rail a second time.
-          [blurFrosted]: 'none',
-          ...hoverMediaQuery({
-            [`&:hover:not(.${controlDisabledClass})`]: {
-              '--p-button-bg': ref(colorFrosted),
+          ...(isEdgesLayout && {
+            display: 'none', // as the buttons above the slides, which are hidden on small viewports too
+            [mediaQueryS]: {
+              display: 'block',
             },
+            alignSelf: 'center',
+            // positioned to be painted above the slides, sticky to stay within the viewport while the slides are higher
+            position: isSticky ? 'sticky' : 'relative',
+            ...(isSticky && {
+              top: ref(spacingStaticLg),
+              bottom: ref(spacingStaticLg),
+            }),
+            colorScheme: ref(cssVariablePrevNextColorScheme, ref(cssVariableControlsColorScheme)),
+          }),
+          // The frosted button without a rail is the button as it comes, hover included. Any other gets its background
+          // from the rail or from its host, since the one of the button itself is the same in every state: it is
+          // transparent and becomes frosted on hover, as the tabs of the tabs bar do.
+          ...((hasRail || !isFrosted) && {
+            '--p-button-bg': 'transparent',
+            ...(hasRail
+              ? {
+                  '--p-button-px': `calc(${controlPadding} - ${railInset})`,
+                  '--p-button-py': `calc(${controlPadding} - ${railInset})`,
+                }
+              : { background: controlsBackgroundMap[controlsBackground] }),
+            // The button blurs its backdrop, which shows once its own background is transparent: the blur draws the
+            // surroundings of the bar into the button, and paints the background of a frosted rail a second time.
+            [blurFrosted]: 'none',
+            ...hoverMediaQuery({
+              [`&:hover:not(.${controlDisabledClass})`]: {
+                '--p-button-bg': ref(colorFrosted),
+              },
+            }),
           }),
         },
-        // a disabled button fades as a whole, background included, which only the button itself can do
-        ...(!hasRail && {
+      }),
+      // a disabled button fades as a whole, background included, which only the button itself can do
+      ...(!hasRail &&
+        !isFrosted && {
           [controlDisabledClass]: {
             '--p-button-bg': controlsBackgroundMap[controlsBackground],
             background: 'transparent',
             [blurFrosted]: 'inherit',
           },
         }),
-      }),
       ...(hasPagination && {
         pagination: {
           ...buildResponsiveBooleanStyles(hasPagination, (hasPaginationValue: boolean) => ({
