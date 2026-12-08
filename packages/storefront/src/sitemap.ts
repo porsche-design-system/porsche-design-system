@@ -48,6 +48,9 @@ const COMPONENTS_WITHOUT_EXAMPLES: TagName[] = [
   'p-toast',
 ];
 
+/** The tabs of the component pages that are written as Markdown; the others follow (#4142). */
+const COMPONENT_TABS_WITH_MARKDOWN: string[] = ['usage'];
+
 /** The tabs of every component page, in order. */
 const COMPONENT_TABS = {
   configurator: 'Configurator',
@@ -83,7 +86,10 @@ const getComponentPages = () =>
         const tabs = Object.fromEntries(
           Object.entries(COMPONENT_TABS)
             .filter(([tab]) => tab !== 'examples' || !COMPONENTS_WITHOUT_EXAMPLES.includes(tagName))
-            .map(([tab, name]) => [tab, { name }])
+            .map(([tab, name]) => [
+              tab,
+              { name, ...(COMPONENT_TABS_WITH_MARKDOWN.includes(tab) && { markdown: true }) },
+            ])
         );
         return [component, { name: getComponentName(component), tagName, tabs }];
       })

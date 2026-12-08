@@ -1,0 +1,33 @@
+---
+title: 'Crest: Usage'
+description: Guidance for using the Crest component effectively in design and development.
+url: https://designsystem.porsche.com/components/crest/usage/
+version: <version>
+---
+
+# Crest
+
+**Table of Contents**
+
+- [Usage](#usage)
+- [Related Components](#related-components)
+
+## Usage
+
+The following section provides guidance for designers and developers on how to use this component in different situations.
+
+### Do:
+
+- Use the [Wordmark](https://designsystem.porsche.com/components/wordmark/) as the main brand identifier.
+- Use the crest only as an additional small brand identifier (e.g., within contact cards).
+- Switch from the wordmark to the crest on small viewports below 480px (automatically implemented in global navigation and footer).
+
+### Don't:
+
+- Use the crest as the primary brand identifier by default.
+
+---
+
+## Related Components
+
+- [Wordmark](https://designsystem.porsche.com/components/wordmark/)

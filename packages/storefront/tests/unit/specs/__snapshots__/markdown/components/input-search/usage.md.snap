@@ -1,0 +1,50 @@
+---
+title: 'Input Search: Usage'
+description: Guidance for using the Input Search component effectively in design and development.
+url: https://designsystem.porsche.com/components/input-search/usage/
+version: <version>
+---
+
+# Input Search
+
+**Table of Contents**
+
+- [Usage](#usage)
+- [Related Components](#related-components)
+
+## Usage
+
+The following section provides guidance for designers and developers on how to use this component in different situations.
+
+### Do:
+
+- Use when a keyword or key value for a search request is necessary.
+- Use without a label only when the context is clear.
+- Use with a slotted locate button when a locate action can be performed.
+- Use a loading state to indicate a search is being performed.
+- Use an asterisk to indicate required fields.
+- Use success or error messages if the user input was inappropriate.
+- Use search suggestions or recent history when it adds contextual value.
+
+### Don't:
+
+- Don’t use labels with more than two words whenever possible (keep them short and descriptive).
+- Don’t use instructional or descriptive text as the label.
+- Don’t use p-input-search for purposes other than search.
+- Don’t use compact variants in marketing applications.
+- Don’t manipulate or replace the default search icon.
+
+---
+
+## Related Components
+
+- [Input Date](https://designsystem.porsche.com/components/input-date/)
+- [Input Email](https://designsystem.porsche.com/components/input-email/)
+- [Input Month](https://designsystem.porsche.com/components/input-month/)
+- [Input Number](https://designsystem.porsche.com/components/input-number/)
+- [Input Password](https://designsystem.porsche.com/components/input-password/)
+- [Input Tel](https://designsystem.porsche.com/components/input-tel/)
+- [Input Text](https://designsystem.porsche.com/components/input-text/)
+- [Input Time](https://designsystem.porsche.com/components/input-time/)
+- [Input URL](https://designsystem.porsche.com/components/input-url/)
+- [Input Week](https://designsystem.porsche.com/components/input-week/)
