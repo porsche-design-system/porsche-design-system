@@ -33,7 +33,6 @@ const STOREFRONT_DEPENDENCIES = [
   '@/utils/exampleMediaOrigin',
   '@/utils/getBasePath',
   '@/utils/getFlags',
-  '@/utils/normalizeCodeBlock',
   '@/utils/porscheDesignSystemVersion',
   '@/utils/splitVanillaJsCode',
 ];

@@ -8,6 +8,11 @@ import { Notification } from '../../../src/components/content/Notification';
 import { Example } from '../../../src/components/examples/Example';
 import type { DocsPageExample } from '../../../src/components/examples/types';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
+import { FrameworkCodeBlock } from '../../../src/components/framework/FrameworkCodeBlock';
+import { normalizeCodeBlock } from '../../../src/components/framework/FrameworkCodeBlock/data';
+import { FrameworkLink } from '../../../src/components/framework/FrameworkLink';
+import { FrameworkName, FrameworkPackage, FrameworkSkill } from '../../../src/components/framework/FrameworkName';
+import { FrameworkTabs } from '../../../src/components/framework/FrameworkTabs';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory';
 import { ColorSchemeClassesTable } from '../../../src/components/reference/ColorSchemeClassesTable';
 import { CssVariablesTable } from '../../../src/components/reference/CssVariablesTable';
@@ -398,6 +403,108 @@ describe('Example', () => {
     expect(() => renderToMarkdown(jsx(Example, { example: story }), react)).toThrow(
       'no Markdown implementation for stories and framework examples yet ("components/button/form")'
     );
+  });
+});
+
+describe('FrameworkTabs', () => {
+  it('renders nothing, as a page is written once per framework', () => {
+    expect(renderToMarkdown(jsx(FrameworkTabs, { label: 'Select the framework' }), react)).toBe('\n');
+  });
+});
+
+describe('FrameworkCodeBlock', () => {
+  const tree = jsx(FrameworkCodeBlock, {
+    language: 'bash',
+    render: ({
+      componentPackageName,
+      getSkillName,
+    }: {
+      componentPackageName: string;
+      getSkillName: (skill: 'knowledge') => string;
+    }) => `
+      npx pds-skill --package ${componentPackageName} \\
+        --skill ${getSkillName('knowledge')}
+    `,
+  });
+
+  it('renders the code of the framework being written, without the indentation of its template', () => {
+    expect(renderToMarkdown(tree, react)).toBe(
+      '```bash\nnpx pds-skill --package @porsche-design-system/components-react \\\n  --skill pds-knowledge-react\n```\n'
+    );
+    expect(renderToMarkdown(tree, { framework: 'vanilla-js' })).toBe(
+      '```bash\nnpx pds-skill --package @porsche-design-system/components-js \\\n  --skill pds-knowledge-js\n```\n'
+    );
+  });
+});
+
+describe('normalizeCodeBlock', () => {
+  it('normalizes outer blank lines and common indentation', () => {
+    expect(
+      normalizeCodeBlock(`
+        first
+          second
+
+        third
+      `)
+    ).toBe('first\n  second\n\nthird');
+  });
+
+  it('normalizes line endings and empty input', () => {
+    expect(normalizeCodeBlock('\r\n  first\r\n  second\r\n')).toBe('first\nsecond');
+    expect(normalizeCodeBlock(' \n\t')).toBe('');
+  });
+});
+
+describe('FrameworkName, FrameworkPackage and FrameworkSkill', () => {
+  it('render the value of the framework being written as text', () => {
+    const tree = jsx('p', {
+      children: [
+        jsx(FrameworkName, {}),
+        ', ',
+        jsx(FrameworkName, { format: 'name' }),
+        ', ',
+        jsx(FrameworkPackage, {}),
+        ', ',
+        jsx(FrameworkSkill, {}),
+        ', ',
+        jsx(FrameworkSkill, { skill: 'audit-deprecations' }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe(
+      'react, React, @porsche-design-system/components-react, pds-knowledge-react, pds-audit-deprecations-react\n'
+    );
+    expect(renderToMarkdown(tree, { framework: 'vanilla-js' })).toBe(
+      'js, Vanilla JS, @porsche-design-system/components-js, pds-knowledge-js, pds-audit-deprecations-js\n'
+    );
+  });
+
+  it('join the text around them within inline code', () => {
+    const tree = jsx('p', { children: ['Invoke ', jsx('code', { children: ['/', jsx(FrameworkSkill, {})] }), '.'] });
+
+    expect(renderToMarkdown(tree, react)).toBe('Invoke `/pds-knowledge-react`.\n');
+  });
+});
+
+describe('FrameworkLink', () => {
+  const href = ({ framework }: { framework: string }) => `/developing/${framework}/getting-started`;
+
+  it('renders the link of the framework being written, on lines of its own', () => {
+    const tree = jsx(FrameworkLink, {
+      href,
+      children: jsx('p', { children: [jsx(FrameworkName, { format: 'name' }), ' Getting Started guide'] }),
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe('[React Getting Started guide](/developing/react/getting-started)\n');
+    expect(renderToMarkdown(tree, { framework: 'vanilla-js' })).toBe(
+      '[Vanilla JS Getting Started guide](/developing/vanilla-js/getting-started)\n'
+    );
+  });
+
+  it('renders the link within a sentence', () => {
+    const tree = jsx('p', { children: ['See the ', jsx(FrameworkLink, { href, children: 'guide' }), '.'] });
+
+    expect(renderToMarkdown(tree, react)).toBe('See the [guide](/developing/react/getting-started).\n');
   });
 });
 

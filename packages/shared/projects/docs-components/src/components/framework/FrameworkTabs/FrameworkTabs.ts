@@ -1,4 +1,4 @@
-import { declareMarkdownComponent } from '../../../renderer/define';
+import { defineMarkdownComponent } from '../../../renderer/define';
 
 export type FrameworkTabsProps = {
   /** Additionally offers a Next tab, for content that has a Next.js specific variant. */
@@ -11,5 +11,10 @@ export type FrameworkTabsProps = {
   className?: string;
 };
 
-/** The selector of the framework every framework-aware component on the page follows. */
-export const FrameworkTabs = declareMarkdownComponent<FrameworkTabsProps>('FrameworkTabs');
+/**
+ * The selector of the framework every framework-aware component on the page follows.
+ *
+ * In Markdown, nothing: a page that differs per framework is written once for each, and its frontmatter names the
+ * framework.
+ */
+export const FrameworkTabs = defineMarkdownComponent<FrameworkTabsProps>('FrameworkTabs', () => []);

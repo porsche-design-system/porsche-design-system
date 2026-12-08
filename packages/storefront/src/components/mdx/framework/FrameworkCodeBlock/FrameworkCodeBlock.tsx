@@ -1,7 +1,7 @@
 import type { FrameworkCodeBlock as FrameworkCodeBlockContract } from '@porsche-design-system/docs-components/framework/FrameworkCodeBlock';
+import { normalizeCodeBlock } from '@porsche-design-system/docs-components/framework/FrameworkCodeBlock/data';
 import { resolveFrameworkValues } from '@porsche-design-system/shared';
 import type { ReactComponentOf } from '@/models/docsComponents';
-import { normalizeCodeBlock } from '@/utils/normalizeCodeBlock';
 import { CodeBlock } from '../../elements/CodeBlock';
 import { FrameworkContent } from '../FrameworkContent';
 
