@@ -79,12 +79,6 @@ describe('MDX to Markdown', () => {
       /unregistered\.mdx:5:1.*<LiveDemo> must be imported from @porsche-design-system\/docs-components\/<topic>\/<Name>, not from \.\/LiveDemo/
     );
   });
-
-  it('fails the build for a component whose Markdown implementation is still to come', async () => {
-    await expect(renderFixture('pending')).rejects.toThrow(
-      /Component "A11yIntegrationExamples" in MDX \(.*pending\.mdx:5:1\) has no Markdown implementation yet\./
-    );
-  });
 });
 
 describe('links', () => {

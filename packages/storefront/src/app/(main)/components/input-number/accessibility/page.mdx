@@ -2,6 +2,7 @@ import { ComponentStatus } from '@porsche-design-system/docs-components/structur
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
 import { inputNumberMeta } from '@/app/(main)/components/input-number/input-number.meta';
+import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
   title: 'Input Number: Accessibility - Components',
@@ -16,6 +17,6 @@ export const metadata = {
 
 <inputNumberMeta.accessibility.overview />
 
-<A11yIntegrationExamples examples={inputNumberMeta.accessibility.examples} />
+<A11yIntegrationExamples examples={getAccessibilityExamples(inputNumberMeta.accessibility.examples)} />
 
 <inputNumberMeta.accessibility.tests />

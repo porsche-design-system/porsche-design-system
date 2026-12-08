@@ -2,6 +2,7 @@ import { ComponentStatus } from '@porsche-design-system/docs-components/structur
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
 import { tabsMeta } from '@/app/(main)/components/tabs/tabs.meta';
+import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
   title: 'Tabs: Accessibility - Components',
@@ -16,6 +17,6 @@ export const metadata = {
 
 <tabsMeta.accessibility.overview />
 
-<A11yIntegrationExamples examples={tabsMeta.accessibility.examples} />
+<A11yIntegrationExamples examples={getAccessibilityExamples(tabsMeta.accessibility.examples)} />
 
 <tabsMeta.accessibility.tests />

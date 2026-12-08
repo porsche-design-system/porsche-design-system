@@ -2,6 +2,7 @@ import { ComponentStatus } from '@porsche-design-system/docs-components/structur
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
 import { inputSearchMeta } from '@/app/(main)/components/input-search/input-search.meta';
+import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
   title: 'Input Search: Accessibility - Components',
@@ -16,6 +17,6 @@ export const metadata = {
 
 <inputSearchMeta.accessibility.overview />
 
-<A11yIntegrationExamples examples={inputSearchMeta.accessibility.examples} />
+<A11yIntegrationExamples examples={getAccessibilityExamples(inputSearchMeta.accessibility.examples)} />
 
 <inputSearchMeta.accessibility.tests />

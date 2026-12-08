@@ -9,6 +9,7 @@ import { DownloadList } from '../../../src/components/content/DownloadList';
 import { Flag } from '../../../src/components/content/Flag';
 import { Notification } from '../../../src/components/content/Notification';
 import { PromptBox } from '../../../src/components/content/PromptBox';
+import { A11yIntegrationExamples } from '../../../src/components/examples/A11yIntegrationExamples';
 import { Example } from '../../../src/components/examples/Example';
 import type { DocsCodeExample, DocsPageExample } from '../../../src/components/examples/types';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
@@ -861,5 +862,43 @@ describe('BrowserSupport', () => {
     expect(renderToMarkdown(jsx(BrowserSupport, { support: partial }), react)).toContain(
       '| Firefox            | >= 129  | Without the animation. |'
     );
+  });
+});
+
+describe('A11yIntegrationExamples', () => {
+  const snippets = (label: string) => ({
+    'vanilla-js': `<p-button icon="close">${label}</p-button>`,
+    angular: `<p-button icon="close">${label}</p-button>`,
+    react: `<PButton icon="close">${label}</PButton>`,
+    vue: `<PButton icon="close">${label}</PButton>`,
+  });
+  const examples = [
+    {
+      id: 'components/button/accessibility/icon-only',
+      kind: 'accessibility',
+      title: 'Icon-only button without accessible name',
+      antiPattern: snippets(''),
+      recommended: snippets('Close'),
+    },
+  ] as const;
+
+  it('renders each example under its title, with both snippets for the framework being written', () => {
+    expect(renderToMarkdown(jsx(A11yIntegrationExamples, { examples }), react)).toBe(
+      `${[
+        '## Integration examples',
+        '### Icon-only button without accessible name',
+        '❌ Anti-pattern',
+        '```tsx\n<PButton icon="close"></PButton>\n```',
+        '✅ Recommended',
+        '```tsx\n<PButton icon="close">Close</PButton>\n```',
+      ].join('\n\n')}\n`
+    );
+    expect(renderToMarkdown(jsx(A11yIntegrationExamples, { examples }), { framework: 'vue' })).toContain(
+      '```html\n<PButton icon="close">Close</PButton>\n```'
+    );
+  });
+
+  it('renders nothing without examples', () => {
+    expect(renderToMarkdown(jsx(A11yIntegrationExamples, { examples: [] }), react)).toBe('\n');
   });
 });
