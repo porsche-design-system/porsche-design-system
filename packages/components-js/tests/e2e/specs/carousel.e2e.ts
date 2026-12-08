@@ -1490,20 +1490,25 @@ test.describe('controls bar', () => {
     });
   }
 
-  test('should highlight a bullet on hover unless it is the one of the current page', async ({ page }) => {
+  test('should give a bullet the color of the bullet of the current page on hover', async ({ page }) => {
     await initCarousel(page, { controlsBackground: 'surface' });
     const bullets = getBullets(page);
-    const transparent = 'rgba(0, 0, 0, 0)';
+    const getColor = (bullet: Locator): Promise<string> =>
+      getElementStyle(bullet, 'backgroundColor', { pseudo: '::before' });
+    const activeColor = await getColor(bullets.nth(0));
+    const color = await getColor(bullets.nth(1));
 
-    expect(await getElementStyle(bullets.nth(1), 'backgroundColor')).toBe(transparent);
+    expect(color).not.toBe(activeColor);
 
     await bullets.nth(1).hover();
-    await expect.poll(() => getElementStyle(bullets.nth(1), 'backgroundColor')).not.toBe(transparent);
+    await expect.poll(() => getColor(bullets.nth(1))).toBe(activeColor);
+    // only its color changes
+    expect(await getElementStyle(bullets.nth(1), 'backgroundColor')).toBe('rgba(0, 0, 0, 0)');
+    await expect(bullets.nth(1)).toHaveClass('bullet');
 
-    // the bullet of the current page
     await bullets.nth(0).hover();
-    await expect.poll(() => getElementStyle(bullets.nth(1), 'backgroundColor')).toBe(transparent);
-    expect(await getElementStyle(bullets.nth(0), 'backgroundColor')).toBe(transparent);
+    await expect.poll(() => getColor(bullets.nth(1))).toBe(color);
+    expect(await getColor(bullets.nth(0))).toBe(activeColor);
   });
 
   test('should have the same height with and without rail, with the controls inset by the rail', async ({ page }) => {

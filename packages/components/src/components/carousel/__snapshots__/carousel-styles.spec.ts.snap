@@ -126,7 +126,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   height: 24px;
   border-radius: var(--p-radius-full);
   cursor: pointer;
-  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out), background-color var(--p-duration-sm) var(--p-ease-in-out);
+  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out);
 }
 .bullet::before {
   content: "";
@@ -234,7 +234,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
     outline-color: Highlight;
   }
   .bullet::before {
-    background: ButtonText;
+    background: ButtonText !important;
   }
   .bullet--active::before {
     background: ButtonText;
@@ -245,8 +245,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   .control:hover:not(.control--disabled) {
     --p-button-bg: var(--p-color-frosted);
   }
-  .bullet:hover:not(.bullet--active) {
-    background-color: var(--p-color-frosted);
+  .bullet:hover::before {
+    background: var(--p-color-primary);
   }
 }
 "
@@ -536,7 +536,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   height: 24px;
   border-radius: var(--p-radius-full);
   cursor: pointer;
-  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out), background-color var(--p-duration-sm) var(--p-ease-in-out);
+  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out);
 }
 .bullet::before {
   content: "";
@@ -617,7 +617,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
     outline-color: Highlight;
   }
   .bullet::before {
-    background: ButtonText;
+    background: ButtonText !important;
   }
   .bullet--active::before {
     background: ButtonText;
@@ -628,8 +628,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   .control:hover:not(.control--disabled) {
     --p-button-bg: var(--p-color-frosted);
   }
-  .bullet:hover:not(.bullet--active) {
-    background-color: var(--p-color-frosted);
+  .bullet:hover::before {
+    background: var(--p-color-primary);
   }
 }
 "
@@ -766,7 +766,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   height: 24px;
   border-radius: var(--p-radius-full);
   cursor: pointer;
-  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out), background-color var(--p-duration-sm) var(--p-ease-in-out);
+  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out);
 }
 .bullet::before {
   content: "";
@@ -847,7 +847,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
     outline-color: Highlight;
   }
   .bullet::before {
-    background: ButtonText;
+    background: ButtonText !important;
   }
   .bullet--active::before {
     background: ButtonText;
@@ -858,8 +858,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   .control:hover:not(.control--disabled) {
     --p-button-bg: var(--p-color-frosted);
   }
-  .bullet:hover:not(.bullet--active) {
-    background-color: var(--p-color-frosted);
+  .bullet:hover::before {
+    background: var(--p-color-primary);
   }
 }
 "
@@ -994,7 +994,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   height: 24px;
   border-radius: var(--p-radius-full);
   cursor: pointer;
-  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out), background-color var(--p-duration-sm) var(--p-ease-in-out);
+  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out);
 }
 .bullet::before {
   content: "";
@@ -1075,7 +1075,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
     outline-color: Highlight;
   }
   .bullet::before {
-    background: ButtonText;
+    background: ButtonText !important;
   }
   .bullet--active::before {
     background: ButtonText;
@@ -1086,8 +1086,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   .control:hover:not(.control--disabled) {
     --p-button-bg: var(--p-color-frosted);
   }
-  .bullet:hover:not(.bullet--active) {
-    background-color: var(--p-color-frosted);
+  .bullet:hover::before {
+    background: var(--p-color-primary);
   }
 }
 "

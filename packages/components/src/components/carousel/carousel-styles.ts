@@ -417,11 +417,11 @@ export const getComponentCss = (
           height: controlsBulletSize,
           borderRadius: ref(radiusFull),
           cursor: 'pointer',
-          transition: `width ${controlsBulletTransition}, visibility ${controlsBulletTransition}, background-color ${controlsBulletTransition}`,
-          // as the buttons next to it and the tabs of the tabs bar, except for the bullet of the current page
+          transition: `width ${controlsBulletTransition}, visibility ${controlsBulletTransition}`,
+          // on hover a bullet gets the color of the bullet of the current page
           ...hoverMediaQuery({
-            [`&:hover:not(.${bulletActiveClass})`]: {
-              backgroundColor: ref(colorFrosted),
+            '&:hover::before': {
+              background: ref(colorPrimary),
             },
           }),
           '&::before': {
@@ -431,8 +431,9 @@ export const getComponentCss = (
             borderRadius: ref(radiusFull),
             background: ref(colorContrastMedium),
             transition: `background-color ${controlsBulletTransition}, width ${controlsBulletTransition}, height ${controlsBulletTransition}`,
+            // overwrites the hover color, which is no system color and would be dropped, and the bullet with it
             ...forcedColorsMediaQuery({
-              background: 'ButtonText',
+              background: addImportantToRule('ButtonText'),
             }),
           },
           '&:focus-visible': getFocusBaseStyles(),
