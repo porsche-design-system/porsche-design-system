@@ -423,10 +423,16 @@ export class Carousel {
           <div class="stage">
             {/* with the controls bar there is no header left for the skip link, it comes right before the slides */}
             {this.controlsBackground && this.skipLinkTarget && (
-              <PrefixedTagNames.pLinkPure href={this.skipLinkTarget} icon="arrow-last" class="skip-link">
+              <PrefixedTagNames.pLink
+                href={this.skipLinkTarget}
+                icon="arrow-last"
+                class="skip-link"
+                variant="primary"
+                compact={true}
+              >
                 {/* TODO: make it i18n configurable */}
                 Skip carousel entries
-              </PrefixedTagNames.pLinkPure>
+              </PrefixedTagNames.pLink>
             )}
             {/* biome-ignore lint/a11y/noStaticElementInteractions: ok */}
             <div

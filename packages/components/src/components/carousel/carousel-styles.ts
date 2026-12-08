@@ -292,9 +292,6 @@ export const getComponentCss = (
         [mediaQueryXXL]: {
           insetInlineStart: `calc(${ref(cssVarPaddingInlineStart, ref(cssVarPaddingInline, spacingMap[width].xxl))} + ${edgeInset})`,
         },
-        padding: `${ref(spacingStaticSm)} ${ref(spacingStaticMd)}`,
-        borderRadius: ref(radiusFull),
-        background: ref(colorCanvas),
       }),
     },
     'slide-status': getHiddenTextJssStyle(),

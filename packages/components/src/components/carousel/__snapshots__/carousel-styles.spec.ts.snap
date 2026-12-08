@@ -33,9 +33,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -301,9 +298,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -473,9 +467,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -718,9 +709,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -956,9 +944,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -1199,9 +1184,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -1465,9 +1447,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -1738,9 +1717,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -1983,9 +1959,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -2443,9 +2416,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -2688,9 +2658,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   z-index: 1;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;
@@ -3675,9 +3642,6 @@ p,::slotted([slot="description"]) {
   z-index: 1;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
-  padding: var(--p-spacing-static-sm) var(--p-spacing-static-md);
-  border-radius: var(--p-radius-full);
-  background: var(--p-color-canvas);
 }
 .skip-link:not(:focus) {
   opacity: 0;

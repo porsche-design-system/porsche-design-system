@@ -2332,6 +2332,7 @@ exports[`should match snapshot 1`] = `
     "nestedComponents": [
       "p-link-pure",
       "p-button-pure",
+      "p-link",
       "p-button",
     ],
     "propsMeta": {
