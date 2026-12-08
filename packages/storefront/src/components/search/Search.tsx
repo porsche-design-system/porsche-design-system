@@ -1,6 +1,7 @@
 'use client';
 
-import { PButton, PHeading, PModal, PScroller } from '@porsche-design-system/components-react/ssr';
+import type { TabsBarUpdateEventDetail } from '@porsche-design-system/components-react';
+import { PHeading, PModal, PSpinner, PTabsBar } from '@porsche-design-system/components-react/ssr';
 import type React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
@@ -15,6 +16,8 @@ import { loadPagefind, searchPagefind } from '@/lib/pagefind/client';
 import { sitemap } from '@/sitemap';
 
 const categoryNames = Object.values(sitemap).map(({ name }) => name);
+// The first tab searches every category.
+const filterNames = ['All', ...categoryNames];
 
 type SearchProps = {
   isSearchOpen: boolean;
@@ -31,7 +34,6 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const [categories, setCategories] = useState<SearchCategory[]>([]);
   const [total, setTotal] = useState(0);
   const resultsRef = useRef<HTMLDivElement | null>(null);
-  const [activeIndex, setActiveIndex] = useState(-1);
 
   // A layout effect clears before the opened dialog is painted, so the old content never shows for a frame.
   useLayoutEffect(() => {
@@ -45,43 +47,23 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
       requestAnimationFrame(() => {
         inputRef.current?.focus();
       });
-    } else {
-      setActiveIndex(-1);
     }
   }, [isSearchOpen]);
 
-  useEffect(() => {
-    const links = resultsRef.current?.querySelectorAll('a') ?? [];
-    for (const link of links) {
-      link.removeAttribute('data-active');
-    }
-    links[activeIndex]?.setAttribute('data-active', '');
-    links[activeIndex]?.scrollIntoView({ block: 'nearest' });
-  }, [activeIndex]);
-
-  // The focus stays in the input, so the keys move a mark over the links instead of the focus.
   const onInputKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.nativeEvent.isComposing) return;
-    const links = resultsRef.current?.querySelectorAll('a') ?? [];
 
     if (event.key === 'Escape') {
       // A filled search input would clear its text on the first Escape and close only on the second.
       event.preventDefault();
       onDismissSearch();
-    } else if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      setActiveIndex((index) => Math.min(index + 1, links.length - 1));
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      setActiveIndex((index) => Math.max(index - 1, -1));
-    } else if (event.key === 'Enter' && status !== 'searching' && inputRef.current?.value.trim() === query) {
+    } else if (event.key === 'Enter' && query && status === 'done' && inputRef.current?.value.trim() === query) {
       // Until the search for the typed text has finished, the rows on screen belong to an older text.
-      links[activeIndex]?.click();
+      resultsRef.current?.querySelector('a')?.click();
     }
   };
 
   useEffect(() => {
-    setActiveIndex(-1);
     if (!query) {
       setStatus('idle');
       setSearchedQuery('');
@@ -99,7 +81,6 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
           setTotal(found.total);
           setSearchedQuery(query);
           setStatus('done');
-          setActiveIndex(-1);
         }
       })
       .catch(() => {
@@ -112,18 +93,28 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
 
   // The rows on screen belong to an older text or category until the search for the current ones has finished.
   const areResultsStale = status === 'searching' || typedQuery !== query;
+  // Keeps the last count while a new search runs, so it does not flicker.
+  const hasCount = !!query && total > 0 && status !== 'unavailable';
 
   return (
     <PModal
       className="[--p-modal-spacing-top:10vh] [--p-modal-spacing-bottom:10vh] [--p-modal-width:clamp(276px,45.25vw+131px,640px)]"
       open={isSearchOpen}
+      // The search field has its own clear button, so a close button beside it would read as a second one. Escape and
+      // the backdrop close it, and on touch the back arrow at the start of the field does.
+      dismissButton={false}
       onDismiss={onDismissSearch}
       aria={{ 'aria-label': 'Search' }}
     >
       {/* The dialog keeps one height so the input does not move, and only the results scroll.
           A low window has no room for that, so there the whole modal scrolls. */}
-      <div className="flex flex-col gap-fluid-sm min-h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))] [@media(min-height:40rem)]:h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))]">
-        <PHeading size="md" tag="h2">
+      {/* TODO(search-spacing) PREVIEW WORKAROUND, remove before merge: p-modal has no API for its padding, so the
+          negative margins pull the content from the modal's fluid-lg inline padding (and bottom radius + fluid-md) out
+          to fluid-md, and the heights grow by the bottom margin. To undo, restore the class below to:
+          flex flex-col gap-fluid-sm min-h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))] [@media(min-height:40rem)]:h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))] */}
+      <div className="flex flex-col gap-fluid-sm mx-[calc(var(--spacing-fluid-md)_-_var(--ref-p-modal-px))] mb-[calc(var(--spacing-fluid-md)_-_var(--ref-p-modal-pb))] min-h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--spacing-fluid-md))] [@media(min-height:40rem)]:h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--spacing-fluid-md))]">
+        {/* Seen as a search by its field already, and kept for screen readers so the result headings below follow an h2. */}
+        <PHeading size="md" tag="h2" className="sr-only">
           Search
         </PHeading>
         <SearchInput
@@ -132,42 +123,63 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
           onQueryChange={setQuery}
           onType={setTypedQuery}
           onKeyDown={onInputKeyDown}
+          onDismiss={onDismissSearch}
           // A new category searches the same text again, which is no progress the reader is waiting for.
           isSearching={status === 'searching' && query !== searchedQuery}
         />
         {query && (
-          <div role="group" aria-label="Filter by category">
-            <PScroller compact>
-              {categoryNames.map((name) => (
-                <PButton
-                  key={name}
-                  variant={name === category ? 'primary' : 'secondary'}
-                  // Forced colors give every variant the same look, so the icon marks the chosen category there.
-                  icon={name === category ? 'check' : 'none'}
-                  compact
-                  aria={{ 'aria-pressed': name === category }}
-                  onClick={() => setCategory(name === category ? undefined : name)}
-                >
-                  {name}
-                </PButton>
-              ))}
-            </PScroller>
-          </div>
+          <PTabsBar
+            compact={true}
+            activeTabIndex={category ? filterNames.indexOf(category) : 0}
+            aria={{ 'aria-label': 'Filter by category' }}
+            onUpdate={(event) => {
+              const { activeTabIndex } = (event as CustomEvent<TabsBarUpdateEventDetail>).detail;
+              setCategory(activeTabIndex ? filterNames[activeTabIndex] : undefined);
+            }}
+          >
+            {filterNames.map((name, index) => (
+              <button key={name} id={`search-filter-${index}`} type="button" aria-controls="search-results">
+                {name}
+              </button>
+            ))}
+          </PTabsBar>
         )}
         {/* The padding keeps a row's focus ring from being cut off at the edge of the scroll area. */}
+        <div className="relative flex-1 min-h-0 flex flex-col">
+          <div
+            ref={resultsRef}
+            id="search-results"
+            className="flex-1 min-h-0 overflow-y-auto p-1 -m-1"
+            inert={areResultsStale}
+            aria-busy={areResultsStale}
+            {...(query && {
+              role: 'tabpanel',
+              'aria-labelledby': `search-filter-${category ? filterNames.indexOf(category) : 0}`,
+            })}
+          >
+            <SearchResults query={query} status={status} categories={categories} onResultClick={onDismissSearch} />
+          </div>
+          {status === 'searching' && (
+            // Fades in late, so a quick search never shows it.
+            <div className="absolute inset-0 grid place-items-center pointer-events-none transition-opacity duration-200 delay-300 starting:opacity-0">
+              <PSpinner size="small" aria={{ 'aria-label': 'Searching' }} />
+            </div>
+          )}
+        </div>
         <div
-          ref={resultsRef}
-          className="flex-1 min-h-0 overflow-y-auto p-1 -m-1"
-          inert={areResultsStale}
-          aria-busy={areResultsStale}
+          className={`flex items-start gap-fluid-sm text-xs text-contrast-medium ${hasCount ? '' : 'pointer-coarse:hidden'}`}
         >
-          <SearchResults
-            query={query}
-            status={status}
-            categories={categories}
-            total={total}
-            onResultClick={onDismissSearch}
-          />
+          <p className="flex flex-wrap gap-x-fluid-sm gap-y-1 pointer-coarse:hidden [&_kbd]:inline-grid [&_kbd]:place-items-center [&_kbd]:min-w-5 [&_kbd]:h-5 [&_kbd]:px-1 [&_kbd]:me-1 [&_kbd]:rounded-sm [&_kbd]:bg-frosted [&_kbd]:font-sans">
+            <span>
+              <kbd>↵</kbd>
+              to open
+            </span>
+          </p>
+          {hasCount && (
+            <p className="ms-auto shrink-0 leading-5">
+              {total} {total === 1 ? 'result' : 'results'}
+            </p>
+          )}
         </div>
       </div>
     </PModal>
