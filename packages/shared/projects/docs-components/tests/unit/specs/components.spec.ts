@@ -33,6 +33,8 @@ import { SubsectionHeading } from '../../../src/components/structure/SubsectionH
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
 import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
 import { Pangram } from '../../../src/components/widgets/Pangram';
+import { SkillFacts } from '../../../src/components/widgets/SkillFacts';
+import { SKILL_FACTS_NOTE } from '../../../src/components/widgets/SkillFacts/data';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
 import { renderToMarkdown } from '../../../src/renderer/render';
 
@@ -555,6 +557,38 @@ describe('ContentTabs', () => {
   it('renders the labels as headings of the second level without a heading before them', () => {
     expect(renderToMarkdown(tabs, react)).toBe(
       '## Bundled binary\n\nRun the binary.\n\n## Manual symlink\n\nCreate the link.\n'
+    );
+  });
+});
+
+describe('SkillFacts', () => {
+  it('renders a table of the aspects and their details, then the note', () => {
+    const tree = jsx(SkillFacts, {
+      caption: 'Knowledge Skill facts',
+      invocation: jsx(Fragment, {
+        children: ['Your agent activates ', jsx('code', { children: jsx(FrameworkSkill, {}) }), ' on its own.'],
+      }),
+      dependencies: jsx(Fragment, {
+        children: ['The ', jsx('a', { href: '/skills/knowledge', children: 'Knowledge Skill' }), '.'],
+      }),
+      reads: 'Its own reference files.',
+      writes: 'Nothing of its own.',
+      executes: 'Nothing.',
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe(
+      [
+        '| Aspect       | Detail                                                 |',
+        '| ------------ | ------------------------------------------------------ |',
+        '| Invocation   | Your agent activates `pds-knowledge-react` on its own. |',
+        '| Dependencies | The [Knowledge Skill](/skills/knowledge).              |',
+        '| Reads        | Its own reference files.                               |',
+        '| Writes       | Nothing of its own.                                    |',
+        '| Executes     | Nothing.                                               |',
+        '',
+        SKILL_FACTS_NOTE,
+        '',
+      ].join('\n')
     );
   });
 });
