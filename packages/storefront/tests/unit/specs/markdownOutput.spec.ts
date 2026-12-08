@@ -44,10 +44,16 @@ const VERSION_IN_FRONTMATTER = /^(---\n(?:.*\n)*?)version: .*\n/;
 /** The code of an example names the package it is built on, with its version, in the comment at its top. */
 const EXAMPLE_PACKAGE = `@porsche-design-system/components-js ${localPorscheDesignSystemVersion}`;
 
+/** The example report of the Audit Deprecations Skill names the version it audited, and the one of its sources. */
+const AUDITED_VERSION = `**PDS version audited:** \`${localPorscheDesignSystemVersion}\``;
+const AUDIT_SOURCE_VERSION = `(PDS ${localPorscheDesignSystemVersion})`;
+
 const withVersionPlaceholder = (content: string): string =>
   content
     .replace(VERSION_IN_FRONTMATTER, '$1version: <version>\n')
-    .replaceAll(EXAMPLE_PACKAGE, '@porsche-design-system/components-js <version>');
+    .replaceAll(EXAMPLE_PACKAGE, '@porsche-design-system/components-js <version>')
+    .replaceAll(AUDITED_VERSION, '**PDS version audited:** `<version>`')
+    .replaceAll(AUDIT_SOURCE_VERSION, '(PDS <version>)');
 
 describe('Storefront Markdown', () => {
   it('has a file for every page flagged in the sitemap', () => {

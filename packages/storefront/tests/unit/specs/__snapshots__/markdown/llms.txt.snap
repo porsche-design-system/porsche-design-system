@@ -35,6 +35,12 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Vue](https://designsystem.porsche.com/developing/vue/getting-started.md): Start developing in Vue with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
 - [Components Ready](https://designsystem.porsche.com/developing/components-ready.md): Find out when Porsche Design Systems components are fully initialized with `componentsReady()`.
 
+## Skills
+
+- [Introduction](https://designsystem.porsche.com/skills/introduction/general.md): Learn how the Porsche Design System Agent Skills work and which skills are available for AI coding tools. Tabs: `general` (per framework), `installation` (per framework).
+- [Knowledge](https://designsystem.porsche.com/skills/knowledge.md): Version-exact Porsche Design System guidance for Claude Code, GitHub Copilot, Codex and compatible AI coding tools. Per framework.
+- [Audit Deprecations](https://designsystem.porsche.com/skills/audit-deprecations.md): Audit a project for deprecated Porsche Design System API usage with Claude Code, GitHub Copilot, Codex and compatible AI coding tools. Per framework.
+
 ## Stylesheets
 
 - [Introduction](https://designsystem.porsche.com/stylesheets/introduction.md): Learn how to set up and use global styles in the Porsche Design System.

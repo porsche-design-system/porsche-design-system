@@ -211,12 +211,12 @@ export const sitemap = {
       introduction: {
         name: 'Introduction',
         tabs: {
-          general: { name: 'General' },
-          installation: { name: 'Installation' },
+          general: { name: 'General', markdown: true },
+          installation: { name: 'Installation', markdown: true },
         },
       },
-      knowledge: { name: 'Knowledge' },
-      'audit-deprecations': { name: 'Audit Deprecations' },
+      knowledge: { name: 'Knowledge', markdown: true },
+      'audit-deprecations': { name: 'Audit Deprecations', markdown: true },
     },
   },
   components: {

@@ -15,7 +15,7 @@ version: <version>
 
 Install generation-time guardrails for **WCAG 2.2 AA** and applicable **EN 301 549** with [**web-accessibility-codegen**](https://github.com/porsche-design-system/skills/tree/main/packages/web-accessibility-codegen). After install, generate UI as usual: an always-on instruction loads the `accessible-frontend` skill when markup or behavior changes.
 
-This package does **not** install Porsche Design System knowledge skills. Expose the version-matched PDS skill separately via the [PDS Agent Skills documentation](https://designsystem.porsche.com/skills/introduction/general/). Use that skill for PDS component APIs; use `accessible-frontend` for generic page and application accessibility.
+This package does **not** install Porsche Design System knowledge skills. Expose the version-matched PDS skill separately via the [PDS Agent Skills documentation](https://designsystem.porsche.com/skills/introduction/general.md). Use that skill for PDS component APIs; use `accessible-frontend` for generic page and application accessibility.
 
 To audit generated UI, see [**AI Accessibility Audit**](https://designsystem.porsche.com/must-know/accessibility/ai-accessibility-audit.md).
 
@@ -66,7 +66,7 @@ Always-on guardrails cover semantic or installed primitives, keyboard and focus,
 
 **Generate a page:** the skill loads structure, routing, links, media, and each pattern on the page.
 
-**Generate UI with PDS:** use the separately installed `pds-knowledge-*` skill for component APIs; this package covers the surrounding page. If no PDS skill is available, it stays generic and does not guess PDS APIs. Setup: [PDS skill installation](https://designsystem.porsche.com/skills/introduction/installation/).
+**Generate UI with PDS:** use the separately installed `pds-knowledge-*` skill for component APIs; this package covers the surrounding page. If no PDS skill is available, it stays generic and does not guess PDS APIs. Setup: [PDS skill installation](https://designsystem.porsche.com/skills/introduction/installation.md).
 
 Deploy paths and compile notes for Gemini/Codex live in the [package README](https://github.com/porsche-design-system/skills/tree/main/packages/web-accessibility-codegen). Do not overwrite an existing project `AGENTS.md` with a stub.
 

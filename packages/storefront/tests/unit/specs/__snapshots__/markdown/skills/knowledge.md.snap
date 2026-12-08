@@ -1,0 +1,15 @@
+---
+title: Knowledge
+description: Version-exact Porsche Design System guidance for Claude Code, GitHub Copilot, Codex and compatible AI coding tools.
+url: https://designsystem.porsche.com/skills/knowledge/
+version: <version>
+---
+
+# Knowledge
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/skills/knowledge.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/skills/knowledge.angular.md)
+- [React](https://designsystem.porsche.com/skills/knowledge.react.md)
+- [Vue](https://designsystem.porsche.com/skills/knowledge.vue.md)

@@ -1,0 +1,50 @@
+---
+title: 'Introduction: General'
+description: Learn how the Porsche Design System Agent Skills work and which skills are available for AI coding tools.
+url: https://designsystem.porsche.com/skills/introduction/general/
+version: <version>
+framework: angular
+---
+
+# Introduction
+
+**Table of Contents**
+
+- [What Are Agent Skills?](#what-are-agent-skills)
+- [How It Works](#how-it-works)
+- [Available Skills](#available-skills)
+
+## What Are Agent Skills?
+
+Agent Skills are a lightweight, [open standard](https://agentskills.io) format used to give AI agents specialized capabilities, instructions and workflows on demand. They are structured as a folder containing a `SKILL.md` text file alongside optional code, scripts and reference assets.
+
+Because the format is standardized, the same skill works across compatible tools such as Claude Code, GitHub Copilot and Codex. The Porsche Design System uses them to support a range of tasks around working with the Porsche Design System, always matching the version a project actually has installed.
+
+## How It Works
+
+All Porsche Design System Agent Skills ship inside the Porsche Design System npm packages and are released together with them. Since AI integrations discover skills in dedicated directories rather than `node_modules`, a directory symlink exposes a bundled skill to your agent:
+
+```text
+.agents/skills/pds-knowledge-angular
+  -> node_modules/@porsche-design-system/components-angular/skills/pds-knowledge-angular
+```
+
+Some AI integrations and editors additionally let you configure extra skill lookup locations. In that case, the package's `skills` directory can be referenced directly and no symlink is needed.
+
+This **skill-in-package** approach provides two benefits:
+
+- Updating the Porsche Design System dependency automatically updates the skills; there is no separately versioned skill to maintain.
+- Keeping the skills in the package itself and linking them from the project where the package is installed avoids version mismatches.
+
+To expose a skill to your AI coding tool, follow the [installation guide](https://designsystem.porsche.com/skills/introduction/installation.angular.md), which covers all available approaches in detail.
+
+## Available Skills
+
+Additional skills are planned and will be added here as they become available.
+
+| Skill              | Skill directory name             | Documentation                                                                                     |
+| ------------------ | -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Knowledge          | `pds-knowledge-angular`          | [Knowledge Skill](https://designsystem.porsche.com/skills/knowledge.angular.md)                   |
+| Audit Deprecations | `pds-audit-deprecations-angular` | [Audit Deprecations Skill](https://designsystem.porsche.com/skills/audit-deprecations.angular.md) |
+
+Every skill is bundled in the `skills` directory of the selected framework's package, `@porsche-design-system/components-angular`.

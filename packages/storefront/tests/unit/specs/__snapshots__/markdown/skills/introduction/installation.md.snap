@@ -1,0 +1,15 @@
+---
+title: 'Introduction: Installation'
+description: Install the version-matched Porsche Design System Agent Skills for Claude Code, GitHub Copilot, Codex and compatible AI coding tools.
+url: https://designsystem.porsche.com/skills/introduction/installation/
+version: <version>
+---
+
+# Introduction: Installation
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/skills/introduction/installation.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/skills/introduction/installation.angular.md)
+- [React](https://designsystem.porsche.com/skills/introduction/installation.react.md)
+- [Vue](https://designsystem.porsche.com/skills/introduction/installation.vue.md)
