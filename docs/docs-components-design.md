@@ -137,7 +137,9 @@ links map one to one. The switch stays client state; a framework in the URL woul
 - **The index of a switchable page** lists its variants, so an agent that guesses `<route>.md` from the HTML URL never
   gets code for the wrong framework.
 - Framework-aware components read the framework from the render context in Markdown, and from the Storefront's framework
-  state in React.
+  state in React. In Markdown they write what the framework being written has: `FrameworkCodeBlock` its code,
+  `FrameworkLink` its link, and `FrameworkName`, `FrameworkPackage` and `FrameworkSkill` its text, which joins the text
+  around it, also in inline code. `FrameworkTabs`, the selector, writes nothing.
 
 ## Output
 
@@ -179,6 +181,9 @@ dist/
   shows its sections. Tabs aren't combined into one file: fetch tools truncate large files or summarize them through a
   smaller model, so small targeted files serve agents reading the web best. Reading everything at once is left to a
   later `llms-full.txt`.
+- **Alternatives the HTML shows as tabs** (`ContentTabs`, the ways to install a skill) follow each other, each under its
+  label as a heading. A component can't know the level of the heading it stands under, so it writes a `subheading` and
+  the renderer sets its level, one below the heading before it.
 - **Table of contents:** `TableOfContents`, which every page with two or more `##` sections has, renders its links in
   Markdown too, at the top of the page. An agent that reads only the first lines of a file, as agents commonly do, still
   sees what it covers
@@ -303,6 +308,7 @@ To settle before the stack is merged:
 
 1. [Where the Markdown differs in structure from the HTML](#where-the-markdown-differs-in-structure-from-the-html)
 2. [What the Markdown writes for a preview without its code](#what-the-markdown-writes-for-a-preview-without-its-code)
+3. [How a page is split per framework](#how-a-page-is-split-per-framework)
 
 ### Where the Markdown differs in structure from the HTML
 
@@ -344,6 +350,10 @@ rather than in structure, but ask the same question, what an output writes in th
   it out: the page names the import of the file, which is where the installed package has it, in the installed version.
   The sentence that introduces the file is part of the viewer, so it goes with it.
 - **The color swatch** of the tables of tokens and styles: left out, the value names the color.
+- **A sentence that addresses the framework selector:** the Skills pages asked the reader to "select your framework to
+  adapt the package name, skill name and commands below", above `FrameworkTabs`. The Markdown is written for one
+  framework, so the sentence asked for a choice that is made. Removed from the pages, in the HTML too, where the
+  selector shows the frameworks to choose from.
 
 **An option raised with these cases:** wrappers that say in the MDX what one output leaves out, `StorefrontOnly` and
 `MarkdownOnly`. They are explicit where the page is written and need no change to a component. Against them: differences
@@ -391,6 +401,32 @@ preview without text writes nothing.
 
 #4931 describes the code of the examples. Whichever option is taken, `ComponentStory` should not keep writing the text
 of a preview once the examples show their code.
+
+### How a page is split per framework
+
+To look at more closely, rather than a decision with options yet.
+
+**What is there** (see [Frameworks](#frameworks)): nothing declares that a page differs per framework. Every page
+without a `framework` on its sitemap page is rendered for each of the four frameworks, and the results are compared
+(`collectPages`): the same, and it is one file; different anywhere, and it is a file per framework,
+`<route>.<framework>.md`, with `<route>.md` as the index of them (`markdownFile`). One `<FrameworkSkill />` is enough.
+Links keep their Storefront route until every page and its kind is known; the resolver then leads a link from a file
+written for a framework to the variant of that framework, and one from a page that is the same for every framework to
+the index (`markdownLinks`). The comparison runs before the links are resolved, so a page does not differ per framework
+because it links one that does.
+
+**Why to look at it:**
+
+- It is a difference in structure, one HTML page and five files, that the table of the
+  [first decision](#where-the-markdown-differs-in-structure-from-the-html) does not name: it is derived, where the
+  others are defined.
+- A page that starts or stops differing per framework changes its files and what `<route>.md` holds, an index instead of
+  the page. Nothing but the snapshots and `llms.txt` show it.
+- A link to a heading passes when any variant of its target has that heading, not the variant the link leads to.
+- The skills hold one framework each, so they need neither the split nor the index.
+
+**Options to weigh:** keep it derived, with a test that lists the pages that differ per framework, so a change of kind
+is a change to that list; or declare it in the sitemap and fail when the comparison disagrees.
 
 ## Later
 

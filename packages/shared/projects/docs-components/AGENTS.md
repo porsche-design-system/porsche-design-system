@@ -79,6 +79,11 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
 - **Markdown implementations return mdast**, never Markdown strings, so nesting and escaping stay structural, and emit
   links with Storefront routes (`/components/button/usage#do`), never finished URLs. Each output resolves routes through
   its map once every page is known.
+- **Text joins the text around it:** a component that returns only `text` nodes, such as `FrameworkSkill`, can stand in
+  a sentence and in an element that only holds text: `<code>/<FrameworkSkill /></code>` is one inline code.
+- **A heading within a component is a `subheading`:** a component can't know the level of the heading it stands under,
+  so it writes its headings with `subheading(children)` and the renderer sets their level, one below the heading before
+  them (`ContentTabs`).
 - **Links are checked on the output:** `resolveLinks` fails for a route that doesn't exist, a file the site doesn't
   serve (`SiteOptions.files`), an anchor that isn't a heading of its target where the target has Markdown, and a
   relative path. Routes and files are written from the root; a path with a file extension is a file.
