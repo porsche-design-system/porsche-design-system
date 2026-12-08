@@ -118,7 +118,7 @@ const propTypes: PropTypes<typeof Carousel> = {
 /**
  * @slot {"name": "heading", "description": "Renders a heading above the carousel.", "isDeprecated": true }
  * @slot {"name": "description", "description": "Renders descriptive content below the heading.", "isDeprecated": true }
- * @slot {"name": "controls", "description": "Renders custom controls such as navigation buttons or indicators." }
+ * @slot {"name": "controls", "description": "Renders custom controls such as navigation buttons or indicators.", "isDeprecated": true }
  * @slot {"name": "", "description": "Default slot for the carousel slides." }
  *
  * @controlled { "props": ["activeSlideIndex"], "event": "update", "isInternallyMutated": true }
@@ -148,7 +148,9 @@ export class Carousel {
   /** Controls the horizontal alignment of the heading and description. */
   @Prop() public alignHeader?: CarouselAlignHeader = 'start';
 
-  /** Controls the alignment of custom slotted controls within the header area. */
+  /**
+   * @deprecated Will be removed in the next major release, along with the `controls` slot. Render custom controls outside of the carousel instead.
+   * Controls the alignment of custom slotted controls within the header area. */
   @Prop() public alignControls?: CarouselAlignControls = 'auto';
 
   /** Enables infinite looping — navigating past the last slide wraps back to the first, and vice versa. */

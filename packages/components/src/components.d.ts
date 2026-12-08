@@ -461,7 +461,7 @@ export namespace Components {
          */
         "activeSlideIndex"?: number;
         /**
-          * Controls the alignment of custom slotted controls within the header area.
+          * @deprecated Will be removed in the next major release, along with the `controls` slot. Render custom controls outside of the carousel instead. Controls the alignment of custom slotted controls within the header area.
           * @default 'auto'
          */
         "alignControls"?: CarouselAlignControls;
@@ -4759,7 +4759,7 @@ declare namespace LocalJSX {
          */
         "activeSlideIndex"?: number;
         /**
-          * Controls the alignment of custom slotted controls within the header area.
+          * @deprecated Will be removed in the next major release, along with the `controls` slot. Render custom controls outside of the carousel instead. Controls the alignment of custom slotted controls within the header area.
           * @default 'auto'
          */
         "alignControls"?: CarouselAlignControls;

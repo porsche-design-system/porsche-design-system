@@ -7,13 +7,11 @@
   "p-button-tile": ["disabled", "iconSource", "loading", "size=inherit", "slot-default", "type"],
   "p-carousel": [
     "activeSlideIndex",
-    "alignControls",
     "focusOnCenterSlide",
     "intl",
     "rewind",
     "skipLinkTarget",
     "slidesPerPage",
-    "slot-controls",
     "trimSpace"
   ],
   "p-crest": ["href", "target"],

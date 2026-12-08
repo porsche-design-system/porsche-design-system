@@ -61,7 +61,9 @@ export type SplideBreakpoints = Options['breakpoints'];
 
 export type CarouselLanguageDirection = Extract<Options['direction'], 'ltr' | 'rtl'>;
 
+/** @deprecated */
 export const CAROUSEL_ALIGN_CONTROLS = ['start', 'center', 'auto'] as const;
+/** @deprecated */
 export type CarouselAlignControls = (typeof CAROUSEL_ALIGN_CONTROLS)[number];
 
 export const getSplideBreakpoints = (

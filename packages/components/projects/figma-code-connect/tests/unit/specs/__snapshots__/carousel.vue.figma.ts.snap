@@ -11,7 +11,6 @@ import { slotted } from '../../../figma/helpers/slotted';
 const instance = figma.selectedInstance;
 
 const alignHeader = read.oneOf('alignHeader', ['start', 'center']);
-const alignControls = read.oneOf('alignControls', ['start', 'center', 'auto']);
 const rewind = read.flag('rewind');
 const width = read.oneOf('width', ['basic', 'extended', 'wide', 'full']);
 const slidesPerPage = read.oneOf('slidesPerPage', ['auto', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
@@ -28,7 +27,7 @@ const gradient = read.flag('gradient');
 const trimSpace = read.flag('trimSpace');
 
 export default {
-  example: figma.code`<PCarousel${alignHeader ? ` alignHeader="${alignHeader}"` : ''}${alignControls ? ` alignControls="${alignControls}"` : ''}${rewind ? ' :rewind="true"' : ''}${width ? ` width="${width}"` : ''}${slidesPerPage ? ` slidesPerPage="${slidesPerPage}"` : ''}${pagination ? ' :pagination="true"' : ''}${controlsBackground ? ` controlsBackground="${controlsBackground}"` : ''}${controlsLayout ? ` controlsLayout="${controlsLayout}"` : ''}${compact ? ' :compact="true"' : ''}${rail ? ' :rail="true"' : ''}${sticky ? ' :sticky="true"' : ''}${activeSlideIndex ? ` :activeSlideIndex="${activeSlideIndex}"` : ''}${skipLinkTarget ? ` skipLinkTarget="${escapeAttribute(skipLinkTarget)}"` : ''}${focusOnCenterSlide ? ' :focusOnCenterSlide="true"' : ''}${gradient ? ' :gradient="true"' : ''}${trimSpace ? ' :trimSpace="true"' : ''}>${read.has('slot-controls') ? slotted(instance.getSlot('slot-controls'), 'slot-controls', 'controls') : ''}${read.isSlot('slot-default') ? slotted(instance.getSlot('slot-default'), 'slot-default') : escapeText(read.text('slot-default') ?? '')}</PCarousel>`,
+  example: figma.code`<PCarousel${alignHeader ? ` alignHeader="${alignHeader}"` : ''}${rewind ? ' :rewind="true"' : ''}${width ? ` width="${width}"` : ''}${slidesPerPage ? ` slidesPerPage="${slidesPerPage}"` : ''}${pagination ? ' :pagination="true"' : ''}${controlsBackground ? ` controlsBackground="${controlsBackground}"` : ''}${controlsLayout ? ` controlsLayout="${controlsLayout}"` : ''}${compact ? ' :compact="true"' : ''}${rail ? ' :rail="true"' : ''}${sticky ? ' :sticky="true"' : ''}${activeSlideIndex ? ` :activeSlideIndex="${activeSlideIndex}"` : ''}${skipLinkTarget ? ` skipLinkTarget="${escapeAttribute(skipLinkTarget)}"` : ''}${focusOnCenterSlide ? ' :focusOnCenterSlide="true"' : ''}${gradient ? ' :gradient="true"' : ''}${trimSpace ? ' :trimSpace="true"' : ''}>${read.isSlot('slot-default') ? slotted(instance.getSlot('slot-default'), 'slot-default') : escapeText(read.text('slot-default') ?? '')}</PCarousel>`,
   imports: [
     '// Setup: https://designsystem.porsche.com/v0.0.0/developing/vue/getting-started/',
     '// Docs: https://designsystem.porsche.com/v0.0.0/components/carousel/api/',

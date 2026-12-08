@@ -2348,7 +2348,8 @@ exports[`should match snapshot 1`] = `
           "auto",
         ],
         "defaultValue": "auto",
-        "description": "Controls the alignment of custom slotted controls within the header area.",
+        "description": "@deprecated Will be removed in the next major release, along with the \`controls\` slot. Render custom controls outside of the carousel instead. Controls the alignment of custom slotted controls within the header area.",
+        "isDeprecated": true,
         "type": "CarouselAlignControls",
       },
       "alignHeader": {
@@ -2520,6 +2521,7 @@ exports[`should match snapshot 1`] = `
       },
       "controls": {
         "description": "Renders custom controls such as navigation buttons or indicators.",
+        "isDeprecated": true,
       },
       "description": {
         "description": "Renders descriptive content below the heading.",
