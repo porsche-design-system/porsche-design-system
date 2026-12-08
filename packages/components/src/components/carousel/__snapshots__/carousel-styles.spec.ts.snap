@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: canvas, isCompact: true and hasRail: true 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: canvas, isCompact: true, hasRail: true and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -45,7 +45,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 .body {
   display: flex;
   flex-direction: column;
-  gap: inherit;
+  gap: 0px;
 }
 .splide {
   overflow: hidden;
@@ -91,8 +91,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
-  position: sticky;
-  bottom: var(--p-spacing-static-lg);
+  margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
   align-items: center;
@@ -252,7 +251,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: start, hasNavigation: false, alignControls: auto, controlsBackground: surface, isCompact: false and hasRail: true 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: start, hasNavigation: false, alignControls: auto, controlsBackground: surface, isCompact: false, hasRail: true and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -297,7 +296,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 .body {
   display: flex;
   flex-direction: column;
-  gap: inherit;
+  gap: 0px;
 }
 .splide {
   overflow: hidden;
@@ -343,8 +342,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
-  position: sticky;
-  bottom: var(--p-spacing-static-lg);
+  margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
   align-items: center;
@@ -407,7 +405,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: canvas, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: canvas, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -452,7 +450,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 .body {
   display: flex;
   flex-direction: column;
-  gap: inherit;
+  gap: 0px;
 }
 .splide {
   overflow: hidden;
@@ -498,8 +496,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
-  position: sticky;
-  bottom: var(--p-spacing-static-lg);
+  margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
   align-items: center;
@@ -635,7 +632,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false and hasRail: true 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, hasRail: false and isSticky: true 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -680,7 +677,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 .body {
   display: flex;
   flex-direction: column;
-  gap: inherit;
+  gap: 0px;
 }
 .splide {
   overflow: hidden;
@@ -726,8 +723,225 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  margin-top: var(--p-spacing-fluid-md);
   position: sticky;
   bottom: var(--p-spacing-static-lg);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  padding: var(--p-spacing-static-md);
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-frosted-strong);
+  -webkit-backdrop-filter: var(--p-blur-frosted);
+  backdrop-filter: var(--p-blur-frosted);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-duration-sm) var(--p-ease-in-out), width var(--p-duration-sm) var(--p-ease-in-out), height var(--p-duration-sm) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, hasRail: true and isSticky: false 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
   align-items: center;
@@ -738,9 +952,6 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   background: var(--p-color-frosted);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
-}
-.sentinel {
-  margin-top: calc(-1 * var(--p-spacing-fluid-md));
 }
 .control {
   --p-button-bg: transparent;
@@ -865,7 +1076,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: surface, isCompact: true and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: surface, isCompact: true, hasRail: true and isSticky: true 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -910,7 +1121,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 .body {
   display: flex;
   flex-direction: column;
-  gap: inherit;
+  gap: 0px;
 }
 .splide {
   overflow: hidden;
@@ -956,8 +1167,233 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  margin-top: var(--p-spacing-fluid-md);
   position: sticky;
   bottom: var(--p-spacing-static-lg);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: calc(3 * var(--p-spacing-static-2xs));
+  background: var(--p-color-surface);
+}
+.control {
+  --p-button-bg: transparent;
+  --p-button-px: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-button-py: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-blur-frosted: none;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  padding: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs))) calc(6 * var(--p-spacing-static-2xs));
+  border-radius: var(--p-radius-full);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-duration-sm) var(--p-ease-in-out), visibility var(--p-duration-sm) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-duration-sm) var(--p-ease-in-out), width var(--p-duration-sm) var(--p-ease-in-out), height var(--p-duration-sm) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .controls {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: surface, isCompact: true, hasRail: false and isSticky: false 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
   align-items: center;
@@ -1093,7 +1529,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: start, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: start, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1292,7 +1728,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1483,7 +1919,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: center, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: center, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1706,7 +2142,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1844,7 +2280,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: true and hasRail: true 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: true, hasRail: true and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1907,7 +2343,7 @@ p,::slotted([slot="description"]) {
 .body {
   display: flex;
   flex-direction: column;
-  gap: inherit;
+  gap: 0px;
 }
 .splide {
   overflow: hidden;
@@ -1953,8 +2389,7 @@ p,::slotted([slot="description"]) {
   -webkit-touch-callout: none;
 }
 .controls {
-  position: sticky;
-  bottom: var(--p-spacing-static-lg);
+  margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
   align-items: center;
@@ -1965,9 +2400,6 @@ p,::slotted([slot="description"]) {
   background: var(--p-color-frosted);
   -webkit-backdrop-filter: var(--p-blur-frosted);
   backdrop-filter: var(--p-blur-frosted);
-}
-.sentinel {
-  margin-top: calc(-1 * var(--p-spacing-fluid-md));
 }
 .control {
   --p-button-bg: transparent;
@@ -2023,7 +2455,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -2170,7 +2602,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -2429,7 +2861,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -2569,7 +3001,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: false, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: false, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -2717,7 +3149,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: false, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: center, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: false, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: center, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -2914,7 +3346,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: true, 
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -3071,7 +3503,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -3297,7 +3729,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -3526,7 +3958,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: false, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: false, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -3727,7 +4159,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: true, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false and hasRail: false 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: true, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: undefined, isCompact: false, hasRail: false and isSticky: false 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;

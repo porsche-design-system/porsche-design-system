@@ -19,6 +19,7 @@ const pagination = read.flag('pagination');
 const controlsBackground = read.oneOf('controlsBackground', ['canvas', 'surface', 'frosted']);
 const compact = read.flag('compact');
 const rail = read.flag('rail');
+const sticky = read.flag('sticky');
 const activeSlideIndex = read.number('activeSlideIndex');
 const skipLinkTarget = read.text('skipLinkTarget');
 const focusOnCenterSlide = read.flag('focusOnCenterSlide');
@@ -26,7 +27,7 @@ const gradient = read.flag('gradient');
 const trimSpace = read.flag('trimSpace');
 
 export default {
-  example: figma.code`<p-carousel${alignHeader ? ` align-header="${alignHeader}"` : ''}${alignControls ? ` align-controls="${alignControls}"` : ''}${rewind ? ' rewind="true"' : ''}${width ? ` width="${width}"` : ''}${slidesPerPage ? ` slides-per-page="${slidesPerPage}"` : ''}${pagination ? ' pagination="true"' : ''}${controlsBackground ? ` controls-background="${controlsBackground}"` : ''}${compact ? ' compact="true"' : ''}${rail ? ' rail="true"' : ''}${activeSlideIndex ? ` active-slide-index="${activeSlideIndex}"` : ''}${skipLinkTarget ? ` skip-link-target="${escapeAttribute(skipLinkTarget)}"` : ''}${focusOnCenterSlide ? ' focus-on-center-slide="true"' : ''}${gradient ? ' gradient="true"' : ''}${trimSpace ? ' trim-space="true"' : ''}>${read.has('slot-controls') ? slotted(instance.getSlot('slot-controls'), 'slot-controls', 'controls') : ''}${read.isSlot('slot-default') ? slotted(instance.getSlot('slot-default'), 'slot-default') : escapeText(read.text('slot-default') ?? '')}</p-carousel>`,
+  example: figma.code`<p-carousel${alignHeader ? ` align-header="${alignHeader}"` : ''}${alignControls ? ` align-controls="${alignControls}"` : ''}${rewind ? ' rewind="true"' : ''}${width ? ` width="${width}"` : ''}${slidesPerPage ? ` slides-per-page="${slidesPerPage}"` : ''}${pagination ? ' pagination="true"' : ''}${controlsBackground ? ` controls-background="${controlsBackground}"` : ''}${compact ? ' compact="true"' : ''}${rail ? ' rail="true"' : ''}${sticky ? ' sticky="true"' : ''}${activeSlideIndex ? ` active-slide-index="${activeSlideIndex}"` : ''}${skipLinkTarget ? ` skip-link-target="${escapeAttribute(skipLinkTarget)}"` : ''}${focusOnCenterSlide ? ' focus-on-center-slide="true"' : ''}${gradient ? ' gradient="true"' : ''}${trimSpace ? ' trim-space="true"' : ''}>${read.has('slot-controls') ? slotted(instance.getSlot('slot-controls'), 'slot-controls', 'controls') : ''}${read.isSlot('slot-default') ? slotted(instance.getSlot('slot-default'), 'slot-default') : escapeText(read.text('slot-default') ?? '')}</p-carousel>`,
   imports: [
     '// Setup: https://designsystem.porsche.com/v0.0.0/developing/vanilla-js/getting-started/',
     '// Docs: https://designsystem.porsche.com/v0.0.0/components/carousel/api/',

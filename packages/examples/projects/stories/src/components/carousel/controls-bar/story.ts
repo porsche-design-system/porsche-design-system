@@ -6,6 +6,7 @@ export const carouselStoryControlsBar: Story<'p-carousel'> = {
   state: {
     properties: {
       controlsBackground: 'frosted',
+      sticky: true,
       pagination: true,
       rewind: true,
       aria: { 'aria-label': 'Some carousel' },

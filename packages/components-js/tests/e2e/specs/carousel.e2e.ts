@@ -1723,31 +1723,85 @@ test.describe('controls bar', () => {
     await waitForSlideToBeActive(slide3);
   });
 
-  test('should stick to the bottom of the viewport until the end of the carousel is visible', async ({ page }) => {
-    await page.setViewportSize({ width: 1000, height: 400 });
-    await setContentWithDesignSystem(
-      page,
-      `<p-carousel controls-background="frosted" pagination="true">
+  test.describe('sticky', () => {
+    // slides higher than the viewport, below content of the same height
+    const initHighCarousel = async (page: Page, attrs = 'sticky="true"'): Promise<void> => {
+      await page.setViewportSize({ width: 1000, height: 400 });
+      await setContentWithDesignSystem(
+        page,
+        `<div style="height: 400px"></div>
+<p-carousel controls-background="frosted" pagination="true" ${attrs}>
   <div style="height: 800px">Slide 1</div>
   <div style="height: 800px">Slide 2</div>
 </p-carousel>
 <div style="height: 1000px"></div>`
-    );
-    const controls = getControls(page);
-    const getBottom = async (locator: Locator): Promise<number> => {
+      );
+    };
+    const getBox = async (locator: Locator): Promise<{ top: number; bottom: number }> => {
       const box = await locator.boundingBox();
       assertDefined(box);
-      return box.y + box.height;
+      return { top: box.y, bottom: box.y + box.height };
     };
+    // scrolls until the start of the slides is at the given position of the viewport
+    const scrollSlidesTo = (page: Page, top: number): Promise<void> =>
+      getSplide(page).evaluate(
+        (el, top) => window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - top),
+        top
+      );
 
-    // floats above the slides
-    expect(await getBottom(controls)).toBe(400 - 32);
-    expect(await getBottom(controls)).toBeLessThan(await getBottom(getSplide(page)));
+    test('should stick to the bottom of the viewport until the end of the carousel is visible', async ({ page }) => {
+      await initHighCarousel(page);
+      const controls = getControls(page);
 
-    // stays below the slides once the end of the carousel is visible
-    await page.evaluate(() => window.scrollTo(0, 800));
-    expect(await getBottom(controls)).toBeLessThan(400 - 32);
-    expect(await getBottom(controls)).toBe(await getBottom(getHost(page)));
+      // floats above the slides
+      await scrollSlidesTo(page, 0);
+      expect((await getBox(controls)).bottom).toBe(400 - 32);
+      expect((await getBox(controls)).bottom).toBeLessThan((await getBox(getSplide(page))).bottom);
+
+      // stays below the slides once the end of the carousel is visible
+      await scrollSlidesTo(page, -700);
+      expect((await getBox(controls)).bottom).toBeLessThan(400 - 32);
+      expect((await getBox(controls)).bottom).toBe((await getBox(getHost(page))).bottom);
+    });
+
+    test('should keep its distance to the start of the slides while only their start is visible', async ({ page }) => {
+      await initHighCarousel(page);
+      const controls = getControls(page);
+      const [slide1] = await getSlideElements(page);
+      const gap = Number.parseFloat(await getElementStyle(controls, 'marginTop'));
+
+      expect(gap).toBeGreaterThanOrEqual(16);
+
+      // too little of the slides is visible for the bar to stick to the bottom of the viewport
+      for (const top of [390, 350, 320]) {
+        await scrollSlidesTo(page, top);
+        expect((await getBox(controls)).top - (await getBox(slide1)).top).toBeCloseTo(gap, 0);
+      }
+
+      await scrollSlidesTo(page, 200);
+      expect((await getBox(controls)).bottom).toBe(400 - 32);
+    });
+
+    test('should stay below the slides without sticky', async ({ page }) => {
+      await initHighCarousel(page, '');
+      const controls = getControls(page);
+
+      await scrollSlidesTo(page, 0);
+      await expect(controls).not.toBeInViewport();
+      expect((await getBox(controls)).bottom).toBe((await getBox(getHost(page))).bottom);
+    });
+
+    test('should have the same position below the slides with and without sticky', async ({ page }) => {
+      await initCarousel(page, { controlsBackground: 'frosted' });
+      const host = getHost(page);
+      const controls = getControls(page);
+      const box = await controls.boundingBox();
+
+      await setProperty(host, 'sticky', true);
+      await waitForStencilLifecycle(page);
+      await expect.poll(() => getElementStyle(controls, 'position')).toBe('sticky');
+      expect(await controls.boundingBox()).toEqual(box);
+    });
   });
 
   test.describe('color scheme', () => {
@@ -1760,7 +1814,7 @@ test.describe('controls bar', () => {
       await page.setViewportSize({ width: 1000, height: 400 });
       await setContentWithDesignSystem(
         page,
-        `<p-carousel ${attrs} rewind="true">
+        `<p-carousel ${attrs} sticky="true" rewind="true">
   ${colorSchemes
     .map((colorScheme, i) => `<div style="height: 800px; color-scheme: ${colorScheme}">Slide ${i + 1}</div>`)
     .join('\n  ')}
@@ -1834,6 +1888,23 @@ test.describe('controls bar', () => {
 
       await getHost(page).evaluate((host) => host.style.setProperty('--p-carousel-prev-next-color-scheme', 'light'));
       expect(await getColorScheme(controls)).toBe('light');
+    });
+
+    test('should not take over the color scheme without sticky', async ({ page }) => {
+      await initFloatingControls(page, ['dark', 'dark']);
+      const host = getHost(page);
+      const controls = getControls(page);
+      const pageColorScheme = await getColorScheme(host);
+
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
+
+      await setProperty(host, 'sticky', false);
+      await waitForStencilLifecycle(page);
+      await expect.poll(() => getColorScheme(controls)).toBe(pageColorScheme);
+
+      await setProperty(host, 'sticky', true);
+      await waitForStencilLifecycle(page);
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
     });
 
     test('should not take over the color scheme unless controlsBackground is frosted', async ({ page }) => {

@@ -109,6 +109,7 @@ const propTypes: PropTypes<typeof Carousel> = {
   controlsBackground: AllowedTypes.oneOf<CarouselControlsBackground>([undefined, ...CAROUSEL_CONTROLS_BACKGROUNDS]),
   compact: AllowedTypes.boolean,
   rail: AllowedTypes.boolean,
+  sticky: AllowedTypes.boolean,
 };
 
 /**
@@ -159,7 +160,7 @@ export class Carousel {
   /** Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values. */
   @Prop() public pagination?: BreakpointCustomizable<boolean> = false;
 
-  /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. The bar sticks to the bottom of the viewport until the end of the carousel is visible. Use `frosted` only when the bar is placed on top of images, videos, or gradients: it then takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides. */
+  /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides. */
   @Prop() public controlsBackground?: CarouselControlsBackground;
 
   /** Reduces the height and padding of the controls bar. Has no effect unless `controlsBackground` is set. */
@@ -167,6 +168,9 @@ export class Carousel {
 
   /** Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set. */
   @Prop() public rail?: boolean = false;
+
+  /** Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. Has no effect unless `controlsBackground` is set. */
+  @Prop() public sticky?: boolean = false;
 
   /** Sets ARIA attributes on the carousel region element for improved accessibility. */
   @Prop() public aria?: SelectedAriaAttributes<CarouselAriaAttribute>;
@@ -328,7 +332,8 @@ export class Carousel {
       this.alignControls,
       this.controlsBackground,
       this.compact,
-      this.rail
+      this.rail,
+      this.sticky
     );
 
     const PrefixedTagNames = getPrefixedTagNames(this.host);
@@ -422,8 +427,9 @@ export class Carousel {
             </div>
           </div>
 
-          {this.controlsBackground === 'frosted' && this.hasNavigation && (
-            <div class="sentinel" key="sentinel" ref={(ref) => (this.sentinelEl = ref)} />
+          {/* marks the end of the slides for the controls bar that takes over their color scheme */}
+          {this.controlsBackground === 'frosted' && this.sticky && this.hasNavigation && (
+            <div key="sentinel" ref={(ref) => (this.sentinelEl = ref)} />
           )}
           {/* the keys prevent that one is patched into the other, since both render their bullets themselves */}
           {this.controlsBackground

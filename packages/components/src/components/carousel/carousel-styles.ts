@@ -161,7 +161,8 @@ export const getComponentCss = (
   alignControls: CarouselAlignControls,
   controlsBackground: CarouselControlsBackground | undefined,
   isCompact: boolean,
-  hasRail: boolean
+  hasRail: boolean,
+  isSticky: boolean
 ): string => {
   const isHeaderAlignCenter = alignHeader === 'center';
   const isFrosted = controlsBackground === 'frosted';
@@ -275,11 +276,11 @@ export const getComponentCss = (
       },
     },
     'slide-status': getHiddenTextJssStyle(),
-    // limits the area the controls bar sticks within to the slides, so that it never covers the header
+    // limits the area a sticky controls bar sticks within to the slides, so that it never covers the header
     body: {
       display: 'flex',
       flexDirection: 'column',
-      gap: 'inherit',
+      gap: controlsBackground ? '0px' : 'inherit', // the controls bar brings the gap as its margin
     },
     splide: {
       overflow: 'hidden',
@@ -335,8 +336,13 @@ export const getComponentCss = (
     },
     ...(controlsBackground && {
       controls: {
-        position: 'sticky', // floats above the slides until the end of the carousel is in the viewport
-        bottom: ref(spacingStaticLg),
+        // A margin instead of the gap of the body, since a sticky element stays within its containing block with its
+        // margin: the bar keeps this distance to the top of the slides as well, while only their start is in the viewport.
+        marginTop: ref(spacingFluidMd),
+        ...(isSticky && {
+          position: 'sticky', // floats above the slides until the end of the carousel is in the viewport
+          bottom: ref(spacingStaticLg),
+        }),
         alignSelf: 'center',
         display: 'flex',
         alignItems: 'center',
@@ -352,12 +358,6 @@ export const getComponentCss = (
           }),
         }),
       },
-      // marks the end of the slides without taking up space, the gap before it is the one of the body
-      ...(isFrosted && {
-        sentinel: {
-          marginTop: `calc(-1 * ${ref(spacingFluidMd)})`,
-        },
-      }),
       // The frosted button without a rail is the button as it comes, hover included. Any other gets its background
       // from the rail or from its host, since the one of the button itself is the same in every state: it is
       // transparent and becomes frosted on hover, as the tabs of the tabs bar do.

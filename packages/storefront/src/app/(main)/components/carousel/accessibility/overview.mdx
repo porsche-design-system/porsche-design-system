@@ -49,6 +49,8 @@ over all carousel entries. The skip link is only visible when it receives focus 
 - **Do** translate `slideX` and `pageX` of the `intl` property along with the other labels when using
   `controlsBackground`, since they name the bullets of the controls bar.
 - **Do** set `color-scheme` on a slide whose content is darker or lighter than the page when using a `frosted` controls
-  bar, or use `surface` or `canvas`, so the controls keep their contrast above it.
+  bar that is `sticky`, or use `surface` or `canvas`, so the controls keep their contrast above it.
+- **Don't** place a focusable element where a `sticky` controls bar floats above the slides, since the bar would cover
+  it while it has the focus.
 - **Don't** force keyboard users to tab through every slide control when a skip path is needed.
 - **Don't** use vague labels that do not communicate carousel context.
