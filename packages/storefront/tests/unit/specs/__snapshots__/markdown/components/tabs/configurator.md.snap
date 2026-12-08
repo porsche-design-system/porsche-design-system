@@ -1,0 +1,15 @@
+---
+title: 'Tabs: Configurator'
+description: Learn how to use the Porsche Design System's Tabs component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/tabs/configurator/
+version: <version>
+---
+
+# Tabs: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/tabs/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/tabs/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/tabs/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/tabs/configurator.vue.md)

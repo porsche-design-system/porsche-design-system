@@ -1,0 +1,38 @@
+---
+title: 'Radio Group: Configurator'
+description: Learn how to use the Porsche Design System's Radio Group component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/radio-group/configurator/
+version: <version>
+framework: vue
+---
+
+# Radio Group
+
+The `p-radio-group` component is a versatile custom form element that enables the selection of a single option.
+
+> **Attention**
+>
+> The `blur` event is emitted whenever the focused `p-radio-group-option` changes — not only when the entire `p-radio-group` loses focus. This means that switching between options within the same group will also trigger a `blur` event for the previously focused option.
+
+Options are slotted using the `p-radio-group-option` component. Each option needs an assigned `string` or `number` value. The `p-radio-group` value matches an option strictly by type and value, so a number does not match the equivalent string. `undefined` and `null` are reserved for the radio group's unselected state and are not valid option values. Initial selection states can only be achieved using the `value` property on the `p-radio-group` component. If an option should be visible but not selectable, it can be disabled using the `disabled` attribute.
+
+A `label` is a caption which informs the user what information a particular form field is asking for. The `p-radio-group` component can be used with or without a label, but it's recommended to keep the label visible for better accessibility whenever possible. When used without a label, it's best practice to provide a descriptive label text for screen readers.
+
+```vue
+<script setup lang="ts">
+  import { PRadioGroup, PRadioGroupOption } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PRadioGroup name="options" label="Some Label" description="Some description">
+    <PRadioGroupOption value="a" label="Option A"></PRadioGroupOption>
+    <PRadioGroupOption value="b" label="Option B"></PRadioGroupOption>
+    <PRadioGroupOption value="c" label="Option C"></PRadioGroupOption>
+    <PRadioGroupOption value="d" label="Option D"></PRadioGroupOption>
+    <PRadioGroupOption value="e" label="Option E"></PRadioGroupOption>
+    <PRadioGroupOption value="f" label="Option F"></PRadioGroupOption>
+  </PRadioGroup>
+</template>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/radio-group/api.md).

@@ -1,0 +1,32 @@
+---
+title: 'Crest: Configurator'
+description: Learn how to use the Porsche Design System's Crest component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/crest/configurator/
+version: <version>
+framework: react
+---
+
+# Crest
+
+The `p-crest` gives the Porsche brand a distinctive look, sets it apart from others within the overall external image and represents the quality of the product.
+
+> **Usage hint**
+>
+> This component shall only be used on viewports below 480px (breakpoint "S"). Otherwise, the [Wordmark](https://designsystem.porsche.com/components/wordmark/configurator.react.md) has to be used.
+
+You can use native `click`, `focus`, `focusin`, `blur` and `focusout` events on the `p-crest`.
+
+```tsx
+import React from 'react';
+import { PCrest } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PCrest></PCrest>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/crest/api.md).

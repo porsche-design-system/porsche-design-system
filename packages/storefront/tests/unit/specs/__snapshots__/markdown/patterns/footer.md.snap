@@ -20,7 +20,7 @@ The footer of a site. Besides the legal information – consumption and emission
 
 - Live: [Footer: Extended](https://designsystem.porsche.com/examples/patterns/footer/extended/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/footer/extended.md)
-- Components: [`p-flag`](https://designsystem.porsche.com/components/flag/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+- Components: [`p-flag`](https://designsystem.porsche.com/components/flag/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-select`](https://designsystem.porsche.com/components/select/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
 
 ## Simple
 
@@ -28,4 +28,4 @@ A reduced footer with nothing but the legal information: consumption and emissio
 
 - Live: [Footer: Simple](https://designsystem.porsche.com/examples/patterns/footer/simple/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/footer/simple.md)
-- Components: [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+- Components: [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)

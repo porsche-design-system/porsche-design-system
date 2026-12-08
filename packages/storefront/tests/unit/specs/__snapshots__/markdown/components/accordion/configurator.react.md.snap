@@ -1,0 +1,42 @@
+---
+title: 'Accordion: Configurator'
+description: Learn how to use the Porsche Design System's Accordion component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/accordion/configurator/
+version: <version>
+framework: react
+---
+
+# Accordion
+
+The `p-accordion` is a component that reveals or hides associated sections of content. Accordions are flexible in the context and can include other components of the Porsche Design System.
+
+It is a controlled component. This means it does not contain any internal state, and you got full control over its behavior.
+
+```tsx
+import React from 'react';
+import { useState } from 'react';
+import { PAccordion, PHeading, PText, type AccordionUpdateEventDetail } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  const [open, setOpen] = useState(false);
+
+  const onUpdate = (e: CustomEvent<AccordionUpdateEventDetail>) => {
+    setOpen(e.detail.open);
+  }
+
+  return (
+    <>
+      <PAccordion open={open} onUpdate={onUpdate}>
+        <PHeading slot="summary" tag="h2" size="sm" weight="semibold">
+          Some summary
+        </PHeading>
+        <PText>
+          Some details. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore agna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.
+        </PText>
+      </PAccordion>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/accordion/api.md).

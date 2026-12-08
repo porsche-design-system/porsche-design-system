@@ -1,0 +1,25 @@
+---
+title: 'Tag: Configurator'
+description: Learn how to use the Porsche Design System's Tag component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/tag/configurator/
+version: <version>
+framework: vue
+---
+
+# Tag
+
+`p-tag` is used to label, categorize, or organize items by using keywords that describe them.
+
+```vue
+<script setup lang="ts">
+  import { PTag } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PTag>
+    Some label
+  </PTag>
+</template>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/tag/api.md).

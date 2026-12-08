@@ -19,10 +19,10 @@ The following section provides guidance for designers and developers on how to u
 ### Do:
 
 - Use a Link to navigate to another page.
-- Use a [Button](https://designsystem.porsche.com/components/button/) instead of a Link if you want to change a state (e.g. send form)
+- Use a [Button](https://designsystem.porsche.com/components/button/configurator.md) instead of a Link if you want to change a state (e.g. send form)
 - Use a Primary Link filled for one or two high-priority actions within a page.
 - Use a Secondary Link for all other stand-alone Links that aren't high priority.
-- Use a [Link Pure](https://designsystem.porsche.com/components/link-pure/) as a subordinated link version in combination with a filled link (primary or secondary) or stand-alone when the priority of the action is lower compared to all other link actions within the page.
+- Use a [Link Pure](https://designsystem.porsche.com/components/link-pure/configurator.md) as a subordinated link version in combination with a filled link (primary or secondary) or stand-alone when the priority of the action is lower compared to all other link actions within the page.
 - Use an Icon and text variant only when appropriate (e.g. external link).
 - Use an Icon-only variant only in cases where the user is fully aware of the link function.
 - Ensure that the link remains legible even in a multiline state by using max. 100 characters per line.
@@ -37,5 +37,5 @@ The following section provides guidance for designers and developers on how to u
 
 ## Related components
 
-- [Button](https://designsystem.porsche.com/components/button/)
-- [Link Pure](https://designsystem.porsche.com/components/link-pure/)
+- [Button](https://designsystem.porsche.com/components/button/configurator.md)
+- [Link Pure](https://designsystem.porsche.com/components/link-pure/configurator.md)

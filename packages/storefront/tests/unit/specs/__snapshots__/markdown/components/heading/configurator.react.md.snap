@@ -1,0 +1,32 @@
+---
+title: 'Heading: Configurator'
+description: Learn how to use the Porsche Design System's Heading component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/heading/configurator/
+version: <version>
+framework: react
+---
+
+# Heading
+
+`p-heading` is used to highlight and specify heading styling and hierarchy in documents.
+
+> **Recommendation**
+>
+> Although the component is very sophisticated, it's recommended (if possible) to use the corresponding utility classes of the "@porsche-design-system/components-{js | angular | react | vue}/tailwindcss" sub-package or any of the other styling solutions for best performance since way less DOM nodes are required to render. See the [Tailwind CSS typography examples](https://designsystem.porsche.com/tailwindcss/typography/examples.react.md) for details.
+
+```tsx
+import React from 'react';
+import { PHeading } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PHeading>
+        The quick brown fox jumps over the lazy dog
+      </PHeading>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/heading/api.md).

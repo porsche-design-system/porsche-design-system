@@ -1,0 +1,28 @@
+---
+title: 'Inline Notification: Configurator'
+description: Learn how to use the Porsche Design System's Inline Notification component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/inline-notification/configurator/
+version: <version>
+framework: react
+---
+
+# Inline Notification
+
+The `p-inline-notification` is a controlled component that provides action-based feedback messages (e.g. after performing a task) or to convey informational and/or critical notification like some site related topics.
+
+Review the [notification decision tree](https://designsystem.porsche.com/patterns/notifications/decision-tree.md) to determine which notification component is best for a particular scenario.
+
+```tsx
+import React from 'react';
+import { PInlineNotification } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PInlineNotification heading="Some heading" headingTag="h2" description="Some description."></PInlineNotification>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/inline-notification/api.md).

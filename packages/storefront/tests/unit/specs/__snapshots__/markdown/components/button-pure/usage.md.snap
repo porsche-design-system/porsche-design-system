@@ -23,4 +23,4 @@ The following section provides guidance for designers and developers on how to u
 
 - Don't use Button Pure as the primary or only call to action.
 - Don't use long labels that do not give a clear indication of the action.
-- Don't use buttons to link/navigate to other pages. Use regular [Link](https://designsystem.porsche.com/components/link/) instead.
+- Don't use buttons to link/navigate to other pages. Use regular [Link](https://designsystem.porsche.com/components/link/configurator.md) instead.

@@ -1,0 +1,15 @@
+---
+title: 'Carousel: Configurator'
+description: Learn how to use the Porsche Design System's Carousel component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/carousel/configurator/
+version: <version>
+---
+
+# Carousel: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/carousel/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/carousel/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/carousel/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/carousel/configurator.vue.md)

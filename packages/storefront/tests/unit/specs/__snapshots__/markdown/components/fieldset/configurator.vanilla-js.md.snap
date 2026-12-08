@@ -1,0 +1,31 @@
+---
+title: 'Fieldset: Configurator'
+description: Learn how to use the Porsche Design System's Fieldset component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/fieldset/configurator/
+version: <version>
+framework: vanilla-js
+---
+
+# Fieldset
+
+The `p-fieldset` is a grouping component for wrapping contextual associated form elements. Its visible part is an HTML *legend* element, which can be seen like a headline for describing the meaning of a form block.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-fieldset label="Some legend label">
+  <p-input-text label="Some label" name="some-name"></p-input-text>
+</p-fieldset>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/fieldset/api.md).

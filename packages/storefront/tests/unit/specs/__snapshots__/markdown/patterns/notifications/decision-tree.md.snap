@@ -36,9 +36,9 @@ Status: Neutral
 
 ### Related Components:
 
-- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/)
-- [Modal](https://designsystem.porsche.com/components/modal/)
-- [Toast](https://designsystem.porsche.com/components/toast/)
+- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/configurator.md)
+- [Modal](https://designsystem.porsche.com/components/modal/configurator.md)
+- [Toast](https://designsystem.porsche.com/components/toast/configurator.md)
 
 ---
 
@@ -58,9 +58,9 @@ Status: Success
 
 ### Related Components:
 
-- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/)
+- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/configurator.md)
 - Inline Validation (supported by all form elements)
-- [Toast](https://designsystem.porsche.com/components/toast/)
+- [Toast](https://designsystem.porsche.com/components/toast/configurator.md)
 
 ---
 
@@ -79,9 +79,9 @@ Status: Warning
 
 ### Related Components:
 
-- [Banner](https://designsystem.porsche.com/components/banner/)
-- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/)
-- [Modal](https://designsystem.porsche.com/components/modal/)
+- [Banner](https://designsystem.porsche.com/components/banner/configurator.md)
+- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/configurator.md)
+- [Modal](https://designsystem.porsche.com/components/modal/configurator.md)
 
 ---
 
@@ -102,7 +102,7 @@ Status: Error
 
 ### Related Components:
 
-- [Banner](https://designsystem.porsche.com/components/banner/)
-- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/)
+- [Banner](https://designsystem.porsche.com/components/banner/configurator.md)
+- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/configurator.md)
 - Inline Validation (supported by all form elements)
-- [Modal](https://designsystem.porsche.com/components/modal/)
+- [Modal](https://designsystem.porsche.com/components/modal/configurator.md)

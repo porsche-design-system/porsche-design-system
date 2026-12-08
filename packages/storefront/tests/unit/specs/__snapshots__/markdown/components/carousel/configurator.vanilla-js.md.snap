@@ -1,0 +1,60 @@
+---
+title: 'Carousel: Configurator'
+description: Learn how to use the Porsche Design System's Carousel component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/carousel/configurator/
+version: <version>
+framework: vanilla-js
+---
+
+# Carousel
+
+The `p-carousel` component allows related or similar content to be consumed on a step by step basis with a better overview than just showing them in a grid or as a list. The reason for this is, that only a certain amount of slides is visible at the same time.
+
+Therefore, the `p-carousel`'s content has to be divided into multiple parts or slides. The amount of slides visible can be specified on a per-breakpoint basis.
+
+> **Layout hint**
+>
+> When using the `width` prop to align with the **[Porsche Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.vanilla-js.md)**, the component must span the full viewport width.
+>
+> When using the `--p-carousel-px` CSS variable, the component can be placed within any container, allowing you to customize the horizontal padding that reveals parts of the next/previous slide.
+>
+> When using the `--p-carousel-ps` and `--p-carousel-pe` CSS variables, the component can be placed within any container, allowing you to customize the horizontal padding asymmetric that reveals parts of the next/previous slide.
+
+> **Dynamic changes**
+>
+> This component has limited support for dynamic property changes due to the way it is implemented.
+>
+>
+>
+> If you need to use a specific property dynamically, please open a [feature request](https://designsystem.porsche.com/help/feature-request.md).
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-carousel heading="Some heading" trim-space="true" pagination="true" rewind="true">
+  <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
+    Slide 1
+  </div>
+  <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
+    Slide 2
+  </div>
+  <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
+    Slide 3
+  </div>
+  <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
+    Slide 4
+  </div>
+</p-carousel>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/carousel/api.md).

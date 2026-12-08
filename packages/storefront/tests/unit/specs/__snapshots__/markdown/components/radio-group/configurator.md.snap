@@ -1,0 +1,15 @@
+---
+title: 'Radio Group: Configurator'
+description: Learn how to use the Porsche Design System's Radio Group component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/radio-group/configurator/
+version: <version>
+---
+
+# Radio Group: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/radio-group/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/radio-group/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/radio-group/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/radio-group/configurator.vue.md)

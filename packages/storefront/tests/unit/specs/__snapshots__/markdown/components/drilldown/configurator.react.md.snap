@@ -1,0 +1,156 @@
+---
+title: 'Drilldown: Configurator'
+description: Learn how to use the Porsche Design System's Drilldown component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/drilldown/configurator/
+version: <version>
+framework: react
+---
+
+# Drilldown (experimental)
+
+> **Experimental Component**
+>
+> The `p-drilldown` component is experimental and might be changed or removed in a future release.
+
+The `p-drilldown` component is meant for displaying an infinite multilevel structure in a drilldown menu that overlays the page content from the start side of the screen. It is a controlled component that gives you flexible control over its behavior.
+
+The basic concept of the component is to have a button that opens the `p-drilldown` with an infinite multilevel structure. The levels are generated out of `p-drilldown-item` which generates a list of cascade buttons to navigate to a deeper level, back buttons and a header section on mobile view. These items can be filled with e.g. `p-drilldown-link`, another `p-drilldown-item` or any HTML element.
+
+The visibility of `p-drilldown` can be controlled by its `open` property.
+
+It's **obligatory** that each `p-drilldown-item` has a unique `identifier` and `label` defined.
+
+Since it's a controlled component it's necessary to register an event listener for the `dismiss` and `update` event in order to get notified when `p-drilldown` needs to be closed or navigated to another hierarchy level.
+
+```tsx
+import React from 'react';
+import { useState } from 'react';
+import { PButton, PDrilldown, PDrilldownItem, PDrilldownLink, type DrilldownUpdateEventDetail } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  const [activeIdentifier, setActiveIdentifier] = useState(undefined);
+  const [open, setOpen] = useState(false);
+
+  const onClick = () => {
+    setOpen(true);
+  }
+  const onUpdate = (e: CustomEvent<DrilldownUpdateEventDetail>) => {
+    setActiveIdentifier(e.detail.activeIdentifier);
+  }
+  const onDismiss = () => {
+    setOpen(false);
+  }
+
+  return (
+    <>
+      <nav aria-label="Main">
+        <PButton type="button" aria={{'aria-haspopup': 'dialog'}} onClick={onClick}>
+          Open Drilldown
+        </PButton>
+        <PDrilldown open={open} activeIdentifier={activeIdentifier} onUpdate={onUpdate} onDismiss={onDismiss}>
+          <PDrilldownItem identifier="id-1" label="Some Label (1)">
+            <PDrilldownItem identifier="id-1-1" label="Some Label (1-1)">
+              <PDrilldownLink href="#">
+                Some anchor (1-1)
+              </PDrilldownLink>
+              <PDrilldownLink>
+                <a href="#">
+                  Some anchor (1-1)
+                </a>
+              </PDrilldownLink>
+            </PDrilldownItem>
+            <PDrilldownItem identifier="id-1-2" label="Some Label (1-2)">
+              <PDrilldownLink href="#">
+                Some anchor (1-2)
+              </PDrilldownLink>
+              <PDrilldownLink href="#">
+                Some anchor (1-2)
+              </PDrilldownLink>
+              <PDrilldownLink href="#">
+                Some anchor (1-2)
+              </PDrilldownLink>
+              <PDrilldownItem identifier="id-1-2-1" label="Some Label (1-2-1)">
+                <PDrilldownLink href="#">
+                  Some anchor (1-2-1)
+                </PDrilldownLink>
+                <PDrilldownLink href="#">
+                  Some anchor (1-2-1)
+                </PDrilldownLink>
+              </PDrilldownItem>
+              <PDrilldownLink href="#">
+                Some anchor (1-2)
+              </PDrilldownLink>
+            </PDrilldownItem>
+            <PDrilldownLink href="#">
+              Some anchor (1-1)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (1-1)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (1-1)
+            </PDrilldownLink>
+          </PDrilldownItem>
+          <PDrilldownItem identifier="id-2" label="Some Label (2)">
+            <PDrilldownLink href="#">
+              Some anchor (2)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (2)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (2)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (2)
+            </PDrilldownLink>
+          </PDrilldownItem>
+          <PDrilldownItem identifier="id-3" label="Some Label (3)">
+            <PDrilldownLink href="#">
+              Some anchor (3)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (3)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (3)
+            </PDrilldownLink>
+          </PDrilldownItem>
+          <PDrilldownItem identifier="id-4" label="Some Label (4)">
+            <PDrilldownLink href="#">
+              Some anchor (4)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (4)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (4)
+            </PDrilldownLink>
+          </PDrilldownItem>
+          <PDrilldownItem identifier="id-5" label="Some Label (5)">
+            <PDrilldownLink href="#">
+              Some anchor (5)
+            </PDrilldownLink>
+            <PDrilldownLink href="#">
+              Some anchor (5)
+            </PDrilldownLink>
+          </PDrilldownItem>
+        </PDrilldown>
+      </nav>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/drilldown/api.md).
+
+## Browser Support
+
+| Browser            | Version |
+| ------------------ | ------- |
+| Chrome             | >= 120  |
+| Edge               | >= 120  |
+| Safari             | >= 17.4 |
+| Firefox            | >= 129  |
+| Chrome for Android | >= 120  |
+| Safari for iOS     | >= 17.4 |

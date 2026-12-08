@@ -1,0 +1,35 @@
+---
+title: 'Link Pure: Configurator'
+description: Learn how to use the Porsche Design System's Link Pure component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/link-pure/configurator/
+version: <version>
+framework: vanilla-js
+---
+
+# Link Pure
+
+The `p-link-pure` component is essential for performing changes in **page routes**. A Link Pure can be used with or without a label, but it's recommended to keep the **label visible** for better **usability** whenever possible. When used without a label, it is mandatory for **accessibility** to provide a descriptive label text for screen readers.
+
+In case you want the user to execute an action, you should select the [Button](https://designsystem.porsche.com/components/button/configurator.vanilla-js.md) or [Button Pure](https://designsystem.porsche.com/components/button-pure/configurator.vanilla-js.md) component instead.
+
+You can use native `click`, `focus`, `focusin`, `blur` and `focusout` events on the `p-link-pure`.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-link-pure href="https://porsche.com">
+  Some label
+</p-link-pure>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/link-pure/api.md).

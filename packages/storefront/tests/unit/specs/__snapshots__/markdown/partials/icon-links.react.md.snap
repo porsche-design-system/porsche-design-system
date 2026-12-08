@@ -21,7 +21,7 @@ Therefore, we provide a ready to use partial in all `@porsche-design-system/comp
 
 ## Supported options
 
-Each entry is an [`IconName`](https://designsystem.porsche.com/components/icon/) — one of the Porsche Design System icon names (see the icon component for the complete list).
+Each entry is an [`IconName`](https://designsystem.porsche.com/components/icon/configurator.react.md) — one of the Porsche Design System icon names (see the icon component for the complete list).
 
 | Option   | Description                                                                                                                                                                           | Type                      | Default           |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------- |

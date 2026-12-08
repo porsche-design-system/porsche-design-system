@@ -20,7 +20,7 @@ The header lies on top of the content, typically a full-bleed hero image or vide
 
 - Live: [Header: Overlay](https://designsystem.porsche.com/examples/patterns/header/overlay/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/header/overlay.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-crest`](https://designsystem.porsche.com/components/crest/), [`p-drilldown`](https://designsystem.porsche.com/components/drilldown/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-crest`](https://designsystem.porsche.com/components/crest/configurator.md), [`p-drilldown`](https://designsystem.porsche.com/components/drilldown/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
 
 ## Stacked
 
@@ -28,4 +28,4 @@ The header sits above the content instead of lying on top of it: a note on top, 
 
 - Live: [Header: Stacked](https://designsystem.porsche.com/examples/patterns/header/stacked/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/header/stacked.md)
-- Components: [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-crest`](https://designsystem.porsche.com/components/crest/), [`p-drilldown`](https://designsystem.porsche.com/components/drilldown/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-tabs-bar`](https://designsystem.porsche.com/components/tabs-bar/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+- Components: [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-crest`](https://designsystem.porsche.com/components/crest/configurator.md), [`p-drilldown`](https://designsystem.porsche.com/components/drilldown/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-tabs-bar`](https://designsystem.porsche.com/components/tabs-bar/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)

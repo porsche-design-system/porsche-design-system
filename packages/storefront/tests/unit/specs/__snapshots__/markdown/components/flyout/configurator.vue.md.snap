@@ -1,0 +1,69 @@
+---
+title: 'Flyout: Configurator'
+description: Learn how to use the Porsche Design System's Flyout component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/flyout/configurator/
+version: <version>
+framework: vue
+---
+
+# Flyout
+
+The `p-flyout` is a overlay from the left or right side of the screen. It is commonly used as a temporary workspace that allows users to complete tasks without navigating to a new page or as a mobile navigation.
+
+It is a controlled component. This grants flexible control over the flyout's behavior especially whether it should stay open after user interaction like submission of a form.
+
+> **Scroll-lock**
+>
+> This component sets `overflow: hidden` on the body when opened in order to prevent background scrolling.
+>
+>
+>
+> This doesn't work completely reliable under iOS but is the most stable solution.
+>
+>
+>
+> Feel free to address this issue in an Open Source PR, if you can provide a better solution. See the [current implementation of the scroll lock](https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/src/utils/setScrollLock.ts).
+
+```vue
+<script setup lang="ts">
+  import { ref } from 'vue';
+  import { PButton, PFlyout, PHeading, PText } from '@porsche-design-system/components-vue';
+
+  const open = ref(false);
+
+  const onClick = () => {
+    open.value = true;
+  }
+  const onDismiss = () => {
+    open.value = false;
+  }
+</script>
+
+<template>
+  <PButton type="button" :aria="{'aria-haspopup': 'dialog'}" @click="onClick">
+    Open Flyout
+  </PButton>
+
+  <PFlyout :open="open" :aria="{'aria-label': 'Some Heading'}" @dismiss="onDismiss">
+    <PHeading slot="header" size="lg" tag="h2">
+      Some Heading
+    </PHeading>
+    <PText>
+      Some Content
+    </PText>
+    <div slot="footer">
+      <PButton type="button">
+        Proceed
+      </PButton>
+      <PButton type="button" variant="secondary">
+        Cancel
+      </PButton>
+    </div>
+    <PText slot="sub-footer">
+      Some additional Sub-Footer
+    </PText>
+  </PFlyout>
+</template>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/flyout/api.md).

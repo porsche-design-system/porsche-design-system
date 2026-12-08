@@ -30,15 +30,15 @@ The following section provides guidance for designers and developers on how to u
 
 ### Don't:
 
-- Don't use it to filter or navigate content (use [Tabs](https://designsystem.porsche.com/components/tabs/) instead).
-- Don't use it for more than 5 options (use the [Select](https://designsystem.porsche.com/components/select/) component).
-- Don't use it with mixed values (use [Radio Group](https://designsystem.porsche.com/components/radio-group/) or [Select](https://designsystem.porsche.com/components/select/) instead).
+- Don't use it to filter or navigate content (use [Tabs](https://designsystem.porsche.com/components/tabs/configurator.md) instead).
+- Don't use it for more than 5 options (use the [Select](https://designsystem.porsche.com/components/select/configurator.md) component).
+- Don't use it with mixed values (use [Radio Group](https://designsystem.porsche.com/components/radio-group/configurator.md) or [Select](https://designsystem.porsche.com/components/select/configurator.md) instead).
 - Don't exceed maximum width so the values turn multiline.
 
 ---
 
 ## Related components
 
-- [Select](https://designsystem.porsche.com/components/select/)
-- [Radio Button](https://designsystem.porsche.com/components/radio-group/)
-- [Tabs](https://designsystem.porsche.com/components/tabs/)
+- [Select](https://designsystem.porsche.com/components/select/configurator.md)
+- [Radio Button](https://designsystem.porsche.com/components/radio-group/configurator.md)
+- [Tabs](https://designsystem.porsche.com/components/tabs/configurator.md)

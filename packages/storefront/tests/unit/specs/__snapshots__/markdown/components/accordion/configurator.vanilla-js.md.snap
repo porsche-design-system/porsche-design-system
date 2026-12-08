@@ -1,0 +1,39 @@
+---
+title: 'Accordion: Configurator'
+description: Learn how to use the Porsche Design System's Accordion component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/accordion/configurator/
+version: <version>
+framework: vanilla-js
+---
+
+# Accordion
+
+The `p-accordion` is a component that reveals or hides associated sections of content. Accordions are flexible in the context and can include other components of the Porsche Design System.
+
+It is a controlled component. This means it does not contain any internal state, and you got full control over its behavior.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-accordion>
+  <p-heading slot="summary" tag="h2" size="sm" weight="semibold">
+    Some summary
+  </p-heading>
+  <p-text>
+    Some details. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore agna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.
+  </p-text>
+</p-accordion>
+<script>
+  const pAccordion = document.querySelector("p-accordion");
+  pAccordion.addEventListener('update', (e) => e.target.open = e.detail.open);
+</script>
+</body>
+</html>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/accordion/api.md).

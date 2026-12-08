@@ -20,7 +20,7 @@ The rating sits directly in the page flow, typically at the end of the content, 
 
 - Live: [Feedback: Inline](https://designsystem.porsche.com/examples/patterns/feedback/inline/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/feedback/inline.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-textarea`](https://designsystem.porsche.com/components/textarea/)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-textarea`](https://designsystem.porsche.com/components/textarea/configurator.md)
 
 ## Dialog
 
@@ -28,4 +28,4 @@ A trigger button opens the same rating-and-comment flow inside a dialog, keeping
 
 - Live: [Feedback: Dialog](https://designsystem.porsche.com/examples/patterns/feedback/dialog/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/feedback/dialog.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-modal`](https://designsystem.porsche.com/components/modal/), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-textarea`](https://designsystem.porsche.com/components/textarea/)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-modal`](https://designsystem.porsche.com/components/modal/configurator.md), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-textarea`](https://designsystem.porsche.com/components/textarea/configurator.md)

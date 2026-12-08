@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Footer: Simple](https://designsystem.porsche.com/examples/patterns/footer/simple/index.html)
 - Shown on: [Footer](https://designsystem.porsche.com/patterns/footer.md)
-- Components: [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+- Components: [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
 - Color schemes: light and dark
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 

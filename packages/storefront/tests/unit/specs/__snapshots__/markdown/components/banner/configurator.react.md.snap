@@ -1,0 +1,42 @@
+---
+title: 'Banner: Configurator'
+description: Learn how to use the Porsche Design System's Banner component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/banner/configurator/
+version: <version>
+framework: react
+---
+
+# Banner
+
+The `p-banner` component provides action-based feedback messages (e.g. after performing a task) or to convey informational and/or critical notification like some site related topics.
+
+Review the [notification decision tree](https://designsystem.porsche.com/patterns/notifications/decision-tree.md) to determine which notification component is best for a particular scenario.
+
+```tsx
+import React from 'react';
+import { useState } from 'react';
+import { PBanner, PButton } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  const [open, setOpen] = useState(false);
+
+  const onClick = () => {
+    setOpen(true);
+  }
+  const onDismiss = () => {
+    setOpen(false);
+  }
+
+  return (
+    <>
+      <PButton type="button" onClick={onClick}>
+        Open Banner
+      </PButton>
+
+      <PBanner open={open} heading="Some Heading" headingTag="h3" description="Some Description" onDismiss={onDismiss}></PBanner>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/banner/api.md).

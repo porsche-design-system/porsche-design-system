@@ -28,7 +28,7 @@ An image tile links to a category with a mood image, e.g. a model range on porsc
 
 - Live: [Tile: Image](https://designsystem.porsche.com/examples/patterns/tile/image/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/image.md)
-- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md)
 
 ### Video
 
@@ -36,7 +36,7 @@ A video tile links to a category with an autoplaying mood video, e.g. a model ra
 
 - Live: [Tile: Video](https://designsystem.porsche.com/examples/patterns/tile/video/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/video.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md)
 
 ### Call to Action
 
@@ -44,7 +44,7 @@ A call to action tile promotes a service with a mood image and a link to it, e.g
 
 - Live: [Tile: Call to Action](https://designsystem.porsche.com/examples/patterns/tile/call-to-action/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/call-to-action.md)
-- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 
 ### Model Teaser
 
@@ -52,7 +52,7 @@ A model teaser introduces a model range with its starting price and links to dis
 
 - Live: [Tile: Model Teaser](https://designsystem.porsche.com/examples/patterns/tile/model-teaser/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/model-teaser.md)
-- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/), [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 
 ### Category
 
@@ -62,7 +62,7 @@ A category tile links to a category of a shop, e.g. vehicle accessories of the P
 
 - Live: [Tile: Category](https://designsystem.porsche.com/examples/patterns/tile/category/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/category.md)
-- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md)
 
 ### Model Navigation
 
@@ -72,7 +72,7 @@ A model navigation tile links to the vehicles of a model, e.g. within the naviga
 
 - Live: [Tile: Model Navigation](https://designsystem.porsche.com/examples/patterns/tile/model-navigation/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/model-navigation.md)
-- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-tag`](https://designsystem.porsche.com/components/tag/)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-tag`](https://designsystem.porsche.com/components/tag/configurator.md)
 
 ### Model Selection
 
@@ -80,7 +80,7 @@ A model selection lets users pick a model range as entry point, e.g. to browse t
 
 - Live: [Tile: Model Selection](https://designsystem.porsche.com/examples/patterns/tile/model-selection/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/model-selection.md)
-- Components: [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/)
+- Components: [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/configurator.md)
 
 ### Product
 
@@ -88,7 +88,7 @@ A product tile links to the detail page of a product, e.g. within a product list
 
 - Live: [Tile: Product](https://designsystem.porsche.com/examples/patterns/tile/product/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/product.md)
-- Components: [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/), [`p-tag`](https://designsystem.porsche.com/components/tag/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-tag`](https://designsystem.porsche.com/components/tag/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 
 ## Content Tiles
 
@@ -102,7 +102,7 @@ An equipment tile describes a single option of a vehicle, e.g. within a configur
 
 - Live: [Tile: Equipment](https://designsystem.porsche.com/examples/patterns/tile/equipment/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/equipment.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 
 ### Equipment Stacked
 
@@ -112,7 +112,7 @@ The equipment tile with its two panels stacked rather than beside one another, e
 
 - Live: [Tile: Equipment Stacked](https://designsystem.porsche.com/examples/patterns/tile/equipment-stacked/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/equipment-stacked.md)
-- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 
 ### Disclosure
 
@@ -122,7 +122,7 @@ A disclosure tile presents a subject with a mood image and reveals further detai
 
 - Live: [Tile: Disclosure](https://designsystem.porsche.com/examples/patterns/tile/disclosure/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/disclosure.md)
-- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 
 ### Vehicle Listing
 
@@ -132,4 +132,4 @@ A vehicle listing presents a single vehicle in a search result, e.g. of the Pors
 
 - Live: [Tile: Vehicle Listing](https://designsystem.porsche.com/examples/patterns/tile/vehicle-listing/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/vehicle-listing.md)
-- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link`](https://designsystem.porsche.com/components/link/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-tag`](https://designsystem.porsche.com/components/tag/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-popover`](https://designsystem.porsche.com/components/popover/configurator.md), [`p-tag`](https://designsystem.porsche.com/components/tag/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)

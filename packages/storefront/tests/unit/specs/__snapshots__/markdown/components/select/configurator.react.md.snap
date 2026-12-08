@@ -1,0 +1,49 @@
+---
+title: 'Select: Configurator'
+description: Learn how to use the Porsche Design System's Select component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/select/configurator/
+version: <version>
+framework: react
+---
+
+# Select
+
+The `p-select` component is a versatile custom form element that enables the selection of a single option.
+
+Options are slotted using the `p-select-option` component. Each option needs to have an assigned value, which can be passed via an attribute or property and needs to be of type string. Initial selection states can only be achieved using the value property on the `p-select` component ([More Info](https://designsystem.porsche.com/components/select/examples/#set-value)). Options don't have a selected attribute or property. If an option should be visible but not selectable, it can be disabled by using the `disabled` attribute. If the selection isn't required or should be clearable again, you can use an empty `p-select-option` as default selection ([More Info](https://designsystem.porsche.com/components/select/examples/#basic-example-without-preselection)).
+
+**Hint:** The `p-select` utilizes the [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) to render its dropdown on the `#top-layer` which enables it to be shown correctly even when used e.g. within a scroll container.
+
+```tsx
+import React from 'react';
+import { PSelect, PSelectOption } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PSelect name="options" label="Some Label" description="Some description">
+        <PSelectOption value="a">
+          Option A
+        </PSelectOption>
+        <PSelectOption value="b">
+          Option B
+        </PSelectOption>
+        <PSelectOption value="c">
+          Option C
+        </PSelectOption>
+        <PSelectOption value="d">
+          Option D
+        </PSelectOption>
+        <PSelectOption value="e">
+          Option E
+        </PSelectOption>
+        <PSelectOption value="f">
+          Option F
+        </PSelectOption>
+      </PSelect>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/select/api.md).

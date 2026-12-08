@@ -1,0 +1,51 @@
+---
+title: 'Toast: Configurator'
+description: Learn how to use the Porsche Design System's Toast component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/toast/configurator/
+version: <version>
+framework: react
+---
+
+# Toast
+
+The `p-toast` component manages both, the queue and display of toast messages. Therefore, you can only have a single instance of this component within your application. Its messages are rendered on the `#top-layer` which ensures the element to be on top of the page, independent of where `p-toast` is placed in the DOM hierarchy (z-index is not relevant anymore and won't have any effect).
+
+Review the [notification decision tree](https://designsystem.porsche.com/patterns/notifications/decision-tree.md) to determine which notification component is best for a particular scenario.
+
+Queuing messages on `p-toast` component happens via its `addMessage()` method. For Angular users, we offer the injectable `ToastManager` service; for React and Vue, there is the `useToastManager()` hook (a composable in Vue). All expose the `addMessage()` method, which needs to be called with a parameter that has the following structure:
+
+```ts
+type ToastMessage = {
+  text: string;
+  state?: 'info' | 'success' | 'warning' | 'error';
+};
+```
+
+The bottom position of the `p-toast` can be adjusted via the `--p-toast-position-bottom` CSS variable.
+
+```tsx
+import React from 'react';
+import { PToast, useToastManager } from '@porsche-design-system/components-react';
+import { useState } from 'react';
+
+export const Example = () => {
+  const { addMessage } = useToastManager();
+  const [counter, setCounter] = useState(1);
+
+  const onButtonClick = () => {
+    addMessage({ text: `Some message ${counter}`, state: 'success' });
+    setCounter((prev) => prev + 1);
+  };
+
+  return (
+    <>
+      <button type="button" onClick={onButtonClick}>
+        Queue Toast
+      </button>
+      <PToast />
+    </>
+  );
+};
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/toast/api.md).

@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Tile: Model Selection](https://designsystem.porsche.com/examples/patterns/tile/model-selection/index.html)
 - Shown on: [Tile](https://designsystem.porsche.com/patterns/tile.md)
-- Components: [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/)
+- Components: [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/configurator.md)
 - Color schemes: light and dark
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 

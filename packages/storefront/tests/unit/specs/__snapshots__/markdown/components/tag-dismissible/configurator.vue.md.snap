@@ -1,0 +1,25 @@
+---
+title: 'Tag Dismissible: Configurator'
+description: Learn how to use the Porsche Design System's Tag Dismissible component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/tag-dismissible/configurator/
+version: <version>
+framework: vue
+---
+
+# Tag Dismissible
+
+`p-tag-dismissible` is used in contexts where the user can actively remove a tag. It is often seen in filtering.
+
+```vue
+<script setup lang="ts">
+  import { PTagDismissible } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PTagDismissible>
+    Some label
+  </PTagDismissible>
+</template>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/tag-dismissible/api.md).

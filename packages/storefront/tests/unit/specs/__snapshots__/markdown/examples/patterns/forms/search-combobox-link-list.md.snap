@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Search: Combobox link list](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-link-list/index.html)
 - Shown on: [Forms](https://designsystem.porsche.com/patterns/forms.md)
-- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-input-search`](https://designsystem.porsche.com/components/input-search/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-popover`](https://designsystem.porsche.com/components/popover/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-input-search`](https://designsystem.porsche.com/components/input-search/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-popover`](https://designsystem.porsche.com/components/popover/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 - Color schemes: light and dark
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 

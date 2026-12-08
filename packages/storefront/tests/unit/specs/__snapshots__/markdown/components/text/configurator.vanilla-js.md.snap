@@ -1,0 +1,35 @@
+---
+title: 'Text: Configurator'
+description: Learn how to use the Porsche Design System's Text component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/text/configurator/
+version: <version>
+framework: vanilla-js
+---
+
+# Text
+
+`p-text` is used to specify paragraph styling in documents.
+
+> **Recommendation**
+>
+> Although the component is very sophisticated, it's recommended (if possible) to use the corresponding utility classes of the "@porsche-design-system/components-{js | angular | react | vue}/tailwindcss" sub-package or any of the other styling solutions for best performance since way less DOM nodes are required to render. See the [Tailwind CSS typography examples](https://designsystem.porsche.com/tailwindcss/typography/examples.vanilla-js.md) for details.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-text>
+  The quick brown fox jumps over the lazy dog
+</p-text>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/text/api.md).

@@ -1,0 +1,15 @@
+---
+title: 'Input URL: Configurator'
+description: Learn how to use the Porsche Design System's Input URL component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/input-url/configurator/
+version: <version>
+---
+
+# Input URL: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-url/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-url/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/input-url/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-url/configurator.vue.md)

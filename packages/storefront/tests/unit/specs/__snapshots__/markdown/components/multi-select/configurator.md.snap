@@ -1,0 +1,15 @@
+---
+title: 'Multi Select: Configurator'
+description: Learn how to use the Porsche Design System's Multi Select component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/multi-select/configurator/
+version: <version>
+---
+
+# Multi Select: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/multi-select/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/multi-select/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/multi-select/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/multi-select/configurator.vue.md)

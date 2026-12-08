@@ -1,0 +1,15 @@
+---
+title: 'Model Signature: Configurator'
+description: Learn how to use the Porsche Design System's Model Signature component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/model-signature/configurator/
+version: <version>
+---
+
+# Model Signature: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/model-signature/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/model-signature/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/model-signature/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/model-signature/configurator.vue.md)

@@ -1,0 +1,15 @@
+---
+title: 'Text: Configurator'
+description: Learn how to use the Porsche Design System's Text component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/text/configurator/
+version: <version>
+---
+
+# Text: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/text/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/text/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/text/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/text/configurator.vue.md)

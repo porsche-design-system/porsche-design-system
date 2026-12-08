@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Tile: Equipment](https://designsystem.porsche.com/examples/patterns/tile/equipment/index.html)
 - Shown on: [Tile](https://designsystem.porsche.com/patterns/tile.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-text`](https://designsystem.porsche.com/components/text/)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 - Color schemes: light and dark
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 

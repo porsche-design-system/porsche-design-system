@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Footer: Extended](https://designsystem.porsche.com/examples/patterns/footer/extended/index.html)
 - Shown on: [Footer](https://designsystem.porsche.com/patterns/footer.md)
-- Components: [`p-flag`](https://designsystem.porsche.com/components/flag/), [`p-heading`](https://designsystem.porsche.com/components/heading/), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/), [`p-select`](https://designsystem.porsche.com/components/select/), [`p-text`](https://designsystem.porsche.com/components/text/), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/)
+- Components: [`p-flag`](https://designsystem.porsche.com/components/flag/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-select`](https://designsystem.porsche.com/components/select/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
 - Color schemes: light and dark
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 
