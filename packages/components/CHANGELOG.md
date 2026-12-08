@@ -17,15 +17,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 ### Added
 
 - `Carousel`: `controls-background` prop (`canvas`, `surface` or `frosted`) renders the previous and next buttons
-  together with the pagination as a bar centered below the slides, which sticks to the bottom of the viewport until the
-  end of the carousel is visible. The bullets of the bar are buttons that can be operated by keyboard and have a target
-  size of 24px. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+  together with the pagination as a bar centered below the slides. The bullets of the bar are buttons that can be
+  operated by keyboard and have a target size of 24px.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `compact` prop reduces the height of the controls bar, `rail` prop groups it on a common background
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `sticky` prop makes the controls bar stick to the bottom of the viewport until the end of the carousel is
+  visible ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `slideX` and `pageX` in `intl` label the bullets of the controls bar, e.g. `Go to page %s`
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
-- `Carousel`: a controls bar with `controls-background="frosted"` takes over the `color-scheme` of the slides it floats
-  above, as long as all of them have the same one. Set `--p-carousel-prev-next-color-scheme` to override it.
+- `Carousel`: a `sticky` controls bar with `controls-background="frosted"` takes over the `color-scheme` of the slides
+  it floats above, as long as all of them have the same one. Set `--p-carousel-prev-next-color-scheme` to override it.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+### Changed
+
+- `Carousel`: a bullet of the pagination gets the color of the active bullet on hover
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ### Deprecated
