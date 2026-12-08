@@ -1,0 +1,55 @@
+---
+title: 'Link Tile Product: API'
+description: Detailed API reference for the Link Tile Product component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/link-tile-product/api/
+version: <version>
+---
+
+# Link Tile Product (experimental)
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                  | Attribute        | Description                                                                                                                                 | Type                                                                                                      | Default     |
+| ----------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------- |
+| `aspectRatio` *(breakpoint customizable)* | `aspect-ratio`   | Sets the width-to-height ratio of the tile media area. Supports responsive breakpoint values.                                               | `LinkTileProductAspectRatio`<br>`'3/4' \| '9/16'`<br>`BreakpointCustomizable<LinkTileProductAspectRatio>` | `'3/4'`     |
+| `description`                             | `description`    | Sets an optional short description providing additional product details below the price.                                                    | `string`                                                                                                  | `undefined` |
+| `heading`                                 | `heading`        | Sets the product name displayed prominently at the top of the tile.                                                                         | `string`                                                                                                  | `undefined` |
+| `href`                                    | `href`           | Sets the URL the tile navigates to when clicked. Alternatively, provide a slotted anchor element, which is not rendered when `href` is set. | `string`                                                                                                  | `undefined` |
+| `likeButton`                              | `like-button`    | Shows a like/bookmark button so users can save the product.                                                                                 | `boolean`                                                                                                 | `true`      |
+| `liked`                                   | `liked`          | Reflects whether the product is currently liked — controls the filled state of the like button.                                             | `boolean`                                                                                                 | `false`     |
+| `price`                                   | `price`          | Sets the current retail price of the product, displayed with or without a discount.                                                         | `string`                                                                                                  | `undefined` |
+| `priceOriginal`                           | `price-original` | Sets the original recommended retail price shown with a strikethrough to indicate a discount. Requires `price` to be set.                   | `string`                                                                                                  | `undefined` |
+| `rel`                                     | `rel`            | Sets the `rel` attribute on the link (e.g. `noopener`).                                                                                     | `string`                                                                                                  | `undefined` |
+| `target`                                  | `target`         | Specifies where to open the linked URL (e.g. `_self`, `_blank`).                                                                            | `LinkTileProductTarget`<br>`'_self' \| '_blank' \| '_parent' \| '_top' \| string`                         | `'_self'`   |
+
+## Events
+
+| Event  | Description                                                                                 | Type                                                                                                        |
+| ------ | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `like` | Emitted when the user clicks the like button, with the new liked state in the event detail. | `CustomEvent<LinkTileProductLikeEventDetail>`<br>`type LinkTileProductLikeEventDetail = { liked: boolean }` |
+
+## Slots
+
+| Slot                   | Description                                                                                                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<slot name="anchor">` | Slotted anchor link which can be used instead of the `href` prop. It is not rendered when `href` is set. Ensure the named slot is directly on the anchor element, without nesting. |
+| `<slot name="header">` | Shows special features about the product like novelty or exclusivity. Although you can pass in anything, it is recommended to use the `p-tag` component.                           |
+| `<slot>`               | Default slot for the img or picture tag.                                                                                                                                           |

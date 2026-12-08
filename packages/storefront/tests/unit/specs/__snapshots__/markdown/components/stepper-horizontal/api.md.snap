@@ -1,0 +1,60 @@
+---
+title: 'Stepper Horizontal: API'
+description: Detailed API reference for the Stepper Horizontal component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/stepper-horizontal/api/
+version: <version>
+---
+
+# Stepper Horizontal
+
+**Table of Contents**
+
+- [Stepper Horizontal](#stepper-horizontal)
+- [Stepper Horizontal Item](#stepper-horizontal-item)
+
+## Stepper Horizontal
+
+### Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                           | Attribute | Description                       | Type                                                                                                | Default   |
+| ---------------------------------- | --------- | --------------------------------- | --------------------------------------------------------------------------------------------------- | --------- |
+| `size` *(breakpoint customizable)* | `size`    | The font size of the step labels. | `StepperHorizontalSize`<br>`'small' \| 'medium'`<br>`BreakpointCustomizable<StepperHorizontalSize>` | `'small'` |
+
+### Events
+
+| Event    | Description                          | Type                                                                                                                         |
+| -------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `update` | Emitted when active step is changed. | `CustomEvent<StepperHorizontalUpdateEventDetail>`<br>`type StepperHorizontalUpdateEventDetail = { activeStepIndex: number }` |
+
+### Slots
+
+| Slot     | Description                                            |
+| -------- | ------------------------------------------------------ |
+| `<slot>` | Default slot for the `p-stepper-horizontal-item` tags. |
+
+## Stepper Horizontal Item
+
+### Properties
+
+| Property   | Attribute  | Description                                                                                                                                                                 | Type                                                                                | Default     |
+| ---------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
+| `disabled` | `disabled` | Disables the stepper-horizontal-item. No events will be triggered while disabled state is active.                                                                           | `boolean`                                                                           | `false`     |
+| `state`    | `state`    | The current progression state of the step. Use `current` for the active step, `complete` for finished steps, `warning` for steps with issues. Leave unset for future steps. | `StepperHorizontalItemState`<br>`undefined \| 'current' \| 'complete' \| 'warning'` | `undefined` |
+
+### Slots
+
+| Slot     | Description                   |
+| -------- | ----------------------------- |
+| `<slot>` | Default slot for the content. |

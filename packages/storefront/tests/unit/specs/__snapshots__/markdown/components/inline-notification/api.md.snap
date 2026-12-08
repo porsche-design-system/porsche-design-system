@@ -1,0 +1,41 @@
+---
+title: 'Inline Notification: API'
+description: Detailed API reference for the Inline Notification component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/inline-notification/api/
+version: <version>
+---
+
+# Inline Notification
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+
+## Properties
+
+| Property        | Attribute        | Description                                                                                         | Type                                                                                                                           | Default         |
+| --------------- | ---------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------- |
+| `actionIcon`    | `action-icon`    | Sets the icon displayed inside the action button using a PDS icon name.                             | `InlineNotificationActionIcon`<br>`''` or one of the [294 icon names](https://designsystem.porsche.com/components/icon/api.md) | `'arrow-right'` |
+| `actionLabel`   | `action-label`   | Sets the label text of the optional action button inside the notification.                          | `string`                                                                                                                       | `undefined`     |
+| `actionLoading` | `action-loading` | Disables the action button and shows a spinner to indicate an ongoing operation.                    | `boolean`                                                                                                                      | `false`         |
+| `description`   | `description`    | Sets the supporting description text shown below the heading.                                       | `string`                                                                                                                       | `''`            |
+| `dismissButton` | `dismiss-button` | Shows a dismiss button so the user can manually close the notification.                             | `boolean`                                                                                                                      | `true`          |
+| `heading`       | `heading`        | Sets the heading text displayed at the top of the inline notification.                              | `string`                                                                                                                       | `''`            |
+| `headingTag`    | `heading-tag`    | Sets the HTML heading tag (e.g. h2, h3) to maintain correct document structure.                     | `InlineNotificationHeadingTag`<br>`'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'`                                               | `'h5'`          |
+| `state`         | `state`          | Sets the visual state — controls the icon and color scheme (`info`, `warning`, `error`, `success`). | `InlineNotificationState`<br>`'info' \| 'success' \| 'warning' \| 'error'`                                                     | `'info'`        |
+
+## Events
+
+| Event     | Description                                      | Type                |
+| --------- | ------------------------------------------------ | ------------------- |
+| `dismiss` | Emitted when the user clicks the dismiss button. | `CustomEvent<void>` |
+| `action`  | Emitted when the user clicks the action button.  | `CustomEvent<void>` |
+
+## Slots
+
+| Slot                    | Description                                                                                                           |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `<slot name="heading">` | Defines the heading of the inline notification. Can be used as an alternative to the `heading` prop for rich content. |
+| `<slot>`                | Default slot for the inline notification description content.                                                         |

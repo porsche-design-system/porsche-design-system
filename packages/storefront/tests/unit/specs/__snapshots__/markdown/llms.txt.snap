@@ -43,64 +43,64 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 
 ## Components
 
-- [Accordion](https://designsystem.porsche.com/components/accordion/usage.md): Guidance for using the Accordion component effectively in design and development. Tabs: `usage`.
-- [AI Tag](https://designsystem.porsche.com/components/ai-tag/usage.md): Learn how to properly use the AI Tag component with best practices and guidelines for effective design and user experience. Tabs: `usage`.
-- [Banner](https://designsystem.porsche.com/components/banner/usage.md): Guidance for using the Banner component effectively in design and development. Tabs: `usage`.
-- [Button](https://designsystem.porsche.com/components/button/usage.md): Guidance for using the Button component effectively in design and development. Tabs: `usage`.
-- [Button Pure](https://designsystem.porsche.com/components/button-pure/usage.md): Guidance for using the Button Pure component effectively in design and development. Tabs: `usage`.
-- [Button Tile](https://designsystem.porsche.com/components/button-tile/usage.md): Guidance for using the Button Tile component effectively in design and development. Tabs: `usage`.
-- [Canvas](https://designsystem.porsche.com/components/canvas/usage.md): Guidance for using the Canvas component effectively in design and development. Tabs: `usage`.
-- [Carousel](https://designsystem.porsche.com/components/carousel/usage.md): Guidance for using the Carousel component effectively in design and development. Tabs: `usage`.
-- [Checkbox](https://designsystem.porsche.com/components/checkbox/usage.md): Guidance for using the Checkbox component effectively in design and development. Tabs: `usage`.
-- [Crest](https://designsystem.porsche.com/components/crest/usage.md): Guidance for using the Crest component effectively in design and development. Tabs: `usage`.
-- [Divider](https://designsystem.porsche.com/components/divider/usage.md): Guidance for using the Divider component effectively in design and development. Tabs: `usage`.
-- [Drilldown](https://designsystem.porsche.com/components/drilldown/usage.md): Guidance for using the Drilldown component effectively in design and development. Tabs: `usage`.
-- [Fieldset](https://designsystem.porsche.com/components/fieldset/usage.md): Guidance for using the Fieldset component effectively in design and development. Tabs: `usage`.
-- [Flag](https://designsystem.porsche.com/components/flag/usage.md): Guidance for using the Flag component effectively in design and development. Tabs: `usage`.
-- [Flyout](https://designsystem.porsche.com/components/flyout/usage.md): Guidance for using the Flyout component effectively in design and development. Tabs: `usage`.
-- [Heading](https://designsystem.porsche.com/components/heading/usage.md): Guidance for using the Heading component effectively in design and development. Tabs: `usage`.
-- [Icon](https://designsystem.porsche.com/components/icon/usage.md): Guidance for using the Icon component effectively in design and development, and for creating custom icons. Tabs: `usage`.
-- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/usage.md): Guidance for using the Inline Notification component effectively in design and development. Tabs: `usage`.
-- [Input Date](https://designsystem.porsche.com/components/input-date/usage.md): Guidance for using the Input Date component effectively in design and development. Tabs: `usage`.
-- [Input Email](https://designsystem.porsche.com/components/input-email/usage.md): Guidance for using the Input Email component effectively in design and development. Tabs: `usage`.
-- [Input Month](https://designsystem.porsche.com/components/input-month/usage.md): Guidance for using the Input Month component effectively in design and development. Tabs: `usage`.
-- [Input Number](https://designsystem.porsche.com/components/input-number/usage.md): Guidance for using the Input Number component effectively in design and development. Tabs: `usage`.
-- [Input Password](https://designsystem.porsche.com/components/input-password/usage.md): Guidance for using the Input Password component effectively in design and development. Tabs: `usage`.
-- [Input Search](https://designsystem.porsche.com/components/input-search/usage.md): Guidance for using the Input Search component effectively in design and development. Tabs: `usage`.
-- [Input Tel](https://designsystem.porsche.com/components/input-tel/usage.md): Guidance for using the Input Tel component effectively in design and development. Tabs: `usage`.
-- [Input Text](https://designsystem.porsche.com/components/input-text/usage.md): Guidance for using the Input Text component effectively in design and development. Tabs: `usage`.
-- [Input Time](https://designsystem.porsche.com/components/input-time/usage.md): Guidance for using the Input Time component effectively in design and development. Tabs: `usage`.
-- [Input URL](https://designsystem.porsche.com/components/input-url/usage.md): Guidance for using the Input URL component effectively in design and development. Tabs: `usage`.
-- [Input Week](https://designsystem.porsche.com/components/input-week/usage.md): Guidance for using the Input Week component effectively in design and development. Tabs: `usage`.
-- [Link](https://designsystem.porsche.com/components/link/usage.md): Guidance for using the Link component effectively in design and development. Tabs: `usage`.
-- [Link Pure](https://designsystem.porsche.com/components/link-pure/usage.md): Guidance for using the Link Pure component effectively in design and development. Tabs: `usage`.
-- [Link Tile](https://designsystem.porsche.com/components/link-tile/usage.md): Guidance for using the Link Tile component effectively in design and development. Tabs: `usage`.
-- [Link Tile Product](https://designsystem.porsche.com/components/link-tile-product/usage.md): Guidance for using the Link Tile Product component effectively in design and development. Tabs: `usage`.
-- [Modal](https://designsystem.porsche.com/components/modal/usage.md): Guidance for using the Modal component effectively in design and development. Tabs: `usage`.
-- [Model Signature](https://designsystem.porsche.com/components/model-signature/usage.md): Guidance for using the Model Signature component effectively in design and development. Tabs: `usage`.
-- [Multi Select](https://designsystem.porsche.com/components/multi-select/usage.md): Guidance for using the Multi Select component effectively in design and development. Tabs: `usage`.
-- [Pagination](https://designsystem.porsche.com/components/pagination/usage.md): Guidance for using the Pagination component effectively in design and development. Tabs: `usage`.
-- [Pin Code](https://designsystem.porsche.com/components/pin-code/usage.md): Guidance for using the Pin Code component effectively in design and development. Tabs: `usage`.
-- [Popover](https://designsystem.porsche.com/components/popover/usage.md): Guidance for using the Popover component effectively in design and development. Tabs: `usage`.
-- [Radio Group](https://designsystem.porsche.com/components/radio-group/usage.md): Guidance for using the Radio Group component effectively in design and development. Tabs: `usage`.
-- [Scroller](https://designsystem.porsche.com/components/scroller/usage.md): Guidance for using the Scroller component effectively in design and development. Tabs: `usage`.
-- [Segmented Control](https://designsystem.porsche.com/components/segmented-control/usage.md): Guidance for using the Segmented Control component effectively in design and development. Tabs: `usage`.
-- [Select](https://designsystem.porsche.com/components/select/usage.md): Guidance for using the Select component effectively in design and development. Tabs: `usage`.
-- [Sheet](https://designsystem.porsche.com/components/sheet/usage.md): Guidance for using the Sheet component effectively in design and development. Tabs: `usage`.
-- [Spinner](https://designsystem.porsche.com/components/spinner/usage.md): Guidance for using the Spinner component effectively in design and development. Tabs: `usage`.
-- [Stepper Horizontal](https://designsystem.porsche.com/components/stepper-horizontal/usage.md): Guidance for using the Stepper Horizontal component effectively in design and development. Tabs: `usage`.
-- [Switch](https://designsystem.porsche.com/components/switch/usage.md): Guidance for using the Switch component effectively in design and development. Tabs: `usage`.
-- [Table](https://designsystem.porsche.com/components/table/usage.md): Guidance for using the Table component effectively in design and development. Tabs: `usage`.
-- [Tabs](https://designsystem.porsche.com/components/tabs/usage.md): Guidance for using the Tabs component effectively in design and development. Tabs: `usage`.
-- [Tabs Bar](https://designsystem.porsche.com/components/tabs-bar/usage.md): Guidance for using the Tabs Bar component effectively in design and development. Tabs: `usage`.
-- [Tag](https://designsystem.porsche.com/components/tag/usage.md): Guidance for using the Tag component effectively in design and development. Tabs: `usage`.
-- [Tag Dismissible](https://designsystem.porsche.com/components/tag-dismissible/usage.md): Guidance for using the Tag Dismissible component effectively in design and development. Tabs: `usage`.
-- [Text](https://designsystem.porsche.com/components/text/usage.md): Guidance for using the Text component effectively in design and development. Tabs: `usage`.
-- [Text List](https://designsystem.porsche.com/components/text-list/usage.md): Guidance for using the Text List component effectively in design and development. Tabs: `usage`.
-- [Textarea](https://designsystem.porsche.com/components/textarea/usage.md): Guidance for using the Textarea component effectively in design and development. Tabs: `usage`.
-- [Toast](https://designsystem.porsche.com/components/toast/usage.md): Guidance for using the Toast component effectively in design and development. Tabs: `usage`.
-- [Wordmark](https://designsystem.porsche.com/components/wordmark/usage.md): Guidance for using the Wordmark component effectively in design and development. Tabs: `usage`.
-- [Display](https://designsystem.porsche.com/components/display/usage.md): Guidance for using the Display component effectively in design and development. Tabs: `usage`.
+- [Accordion](https://designsystem.porsche.com/components/accordion/usage.md): Guidance for using the Accordion component effectively in design and development. Tabs: `usage`, `api`.
+- [AI Tag](https://designsystem.porsche.com/components/ai-tag/usage.md): Learn how to properly use the AI Tag component with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Banner](https://designsystem.porsche.com/components/banner/usage.md): Guidance for using the Banner component effectively in design and development. Tabs: `usage`, `api`.
+- [Button](https://designsystem.porsche.com/components/button/usage.md): Guidance for using the Button component effectively in design and development. Tabs: `usage`, `api`.
+- [Button Pure](https://designsystem.porsche.com/components/button-pure/usage.md): Guidance for using the Button Pure component effectively in design and development. Tabs: `usage`, `api`.
+- [Button Tile](https://designsystem.porsche.com/components/button-tile/usage.md): Guidance for using the Button Tile component effectively in design and development. Tabs: `usage`, `api`.
+- [Canvas](https://designsystem.porsche.com/components/canvas/usage.md): Guidance for using the Canvas component effectively in design and development. Tabs: `usage`, `api`.
+- [Carousel](https://designsystem.porsche.com/components/carousel/usage.md): Guidance for using the Carousel component effectively in design and development. Tabs: `usage`, `api`.
+- [Checkbox](https://designsystem.porsche.com/components/checkbox/usage.md): Guidance for using the Checkbox component effectively in design and development. Tabs: `usage`, `api`.
+- [Crest](https://designsystem.porsche.com/components/crest/usage.md): Guidance for using the Crest component effectively in design and development. Tabs: `usage`, `api`.
+- [Divider](https://designsystem.porsche.com/components/divider/usage.md): Guidance for using the Divider component effectively in design and development. Tabs: `usage`, `api`.
+- [Drilldown](https://designsystem.porsche.com/components/drilldown/usage.md): Guidance for using the Drilldown component effectively in design and development. Tabs: `usage`, `api`.
+- [Fieldset](https://designsystem.porsche.com/components/fieldset/usage.md): Guidance for using the Fieldset component effectively in design and development. Tabs: `usage`, `api`.
+- [Flag](https://designsystem.porsche.com/components/flag/usage.md): Guidance for using the Flag component effectively in design and development. Tabs: `usage`, `api`.
+- [Flyout](https://designsystem.porsche.com/components/flyout/usage.md): Guidance for using the Flyout component effectively in design and development. Tabs: `usage`, `api`.
+- [Heading](https://designsystem.porsche.com/components/heading/usage.md): Guidance for using the Heading component effectively in design and development. Tabs: `usage`, `api`.
+- [Icon](https://designsystem.porsche.com/components/icon/usage.md): Guidance for using the Icon component effectively in design and development, and for creating custom icons. Tabs: `usage`, `api`.
+- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/usage.md): Guidance for using the Inline Notification component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Date](https://designsystem.porsche.com/components/input-date/usage.md): Guidance for using the Input Date component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Email](https://designsystem.porsche.com/components/input-email/usage.md): Guidance for using the Input Email component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Month](https://designsystem.porsche.com/components/input-month/usage.md): Guidance for using the Input Month component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Number](https://designsystem.porsche.com/components/input-number/usage.md): Guidance for using the Input Number component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Password](https://designsystem.porsche.com/components/input-password/usage.md): Guidance for using the Input Password component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Search](https://designsystem.porsche.com/components/input-search/usage.md): Guidance for using the Input Search component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Tel](https://designsystem.porsche.com/components/input-tel/usage.md): Guidance for using the Input Tel component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Text](https://designsystem.porsche.com/components/input-text/usage.md): Guidance for using the Input Text component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Time](https://designsystem.porsche.com/components/input-time/usage.md): Guidance for using the Input Time component effectively in design and development. Tabs: `usage`, `api`.
+- [Input URL](https://designsystem.porsche.com/components/input-url/usage.md): Guidance for using the Input URL component effectively in design and development. Tabs: `usage`, `api`.
+- [Input Week](https://designsystem.porsche.com/components/input-week/usage.md): Guidance for using the Input Week component effectively in design and development. Tabs: `usage`, `api`.
+- [Link](https://designsystem.porsche.com/components/link/usage.md): Guidance for using the Link component effectively in design and development. Tabs: `usage`, `api`.
+- [Link Pure](https://designsystem.porsche.com/components/link-pure/usage.md): Guidance for using the Link Pure component effectively in design and development. Tabs: `usage`, `api`.
+- [Link Tile](https://designsystem.porsche.com/components/link-tile/usage.md): Guidance for using the Link Tile component effectively in design and development. Tabs: `usage`, `api`.
+- [Link Tile Product](https://designsystem.porsche.com/components/link-tile-product/usage.md): Guidance for using the Link Tile Product component effectively in design and development. Tabs: `usage`, `api`.
+- [Modal](https://designsystem.porsche.com/components/modal/usage.md): Guidance for using the Modal component effectively in design and development. Tabs: `usage`, `api`.
+- [Model Signature](https://designsystem.porsche.com/components/model-signature/usage.md): Guidance for using the Model Signature component effectively in design and development. Tabs: `usage`, `api`.
+- [Multi Select](https://designsystem.porsche.com/components/multi-select/usage.md): Guidance for using the Multi Select component effectively in design and development. Tabs: `usage`, `api`.
+- [Pagination](https://designsystem.porsche.com/components/pagination/usage.md): Guidance for using the Pagination component effectively in design and development. Tabs: `usage`, `api`.
+- [Pin Code](https://designsystem.porsche.com/components/pin-code/usage.md): Guidance for using the Pin Code component effectively in design and development. Tabs: `usage`, `api`.
+- [Popover](https://designsystem.porsche.com/components/popover/usage.md): Guidance for using the Popover component effectively in design and development. Tabs: `usage`, `api`.
+- [Radio Group](https://designsystem.porsche.com/components/radio-group/usage.md): Guidance for using the Radio Group component effectively in design and development. Tabs: `usage`, `api`.
+- [Scroller](https://designsystem.porsche.com/components/scroller/usage.md): Guidance for using the Scroller component effectively in design and development. Tabs: `usage`, `api`.
+- [Segmented Control](https://designsystem.porsche.com/components/segmented-control/usage.md): Guidance for using the Segmented Control component effectively in design and development. Tabs: `usage`, `api`.
+- [Select](https://designsystem.porsche.com/components/select/usage.md): Guidance for using the Select component effectively in design and development. Tabs: `usage`, `api`.
+- [Sheet](https://designsystem.porsche.com/components/sheet/usage.md): Guidance for using the Sheet component effectively in design and development. Tabs: `usage`, `api`.
+- [Spinner](https://designsystem.porsche.com/components/spinner/usage.md): Guidance for using the Spinner component effectively in design and development. Tabs: `usage`, `api`.
+- [Stepper Horizontal](https://designsystem.porsche.com/components/stepper-horizontal/usage.md): Guidance for using the Stepper Horizontal component effectively in design and development. Tabs: `usage`, `api`.
+- [Switch](https://designsystem.porsche.com/components/switch/usage.md): Guidance for using the Switch component effectively in design and development. Tabs: `usage`, `api`.
+- [Table](https://designsystem.porsche.com/components/table/usage.md): Guidance for using the Table component effectively in design and development. Tabs: `usage`, `api`.
+- [Tabs](https://designsystem.porsche.com/components/tabs/usage.md): Guidance for using the Tabs component effectively in design and development. Tabs: `usage`, `api`.
+- [Tabs Bar](https://designsystem.porsche.com/components/tabs-bar/usage.md): Guidance for using the Tabs Bar component effectively in design and development. Tabs: `usage`, `api`.
+- [Tag](https://designsystem.porsche.com/components/tag/usage.md): Guidance for using the Tag component effectively in design and development. Tabs: `usage`, `api`.
+- [Tag Dismissible](https://designsystem.porsche.com/components/tag-dismissible/usage.md): Guidance for using the Tag Dismissible component effectively in design and development. Tabs: `usage`, `api`.
+- [Text](https://designsystem.porsche.com/components/text/usage.md): Guidance for using the Text component effectively in design and development. Tabs: `usage`, `api`.
+- [Text List](https://designsystem.porsche.com/components/text-list/usage.md): Guidance for using the Text List component effectively in design and development. Tabs: `usage`, `api`.
+- [Textarea](https://designsystem.porsche.com/components/textarea/usage.md): Guidance for using the Textarea component effectively in design and development. Tabs: `usage`, `api`.
+- [Toast](https://designsystem.porsche.com/components/toast/usage.md): Guidance for using the Toast component effectively in design and development. Tabs: `usage`, `api`.
+- [Wordmark](https://designsystem.porsche.com/components/wordmark/usage.md): Guidance for using the Wordmark component effectively in design and development. Tabs: `usage`, `api`.
+- [Display](https://designsystem.porsche.com/components/display/usage.md): Guidance for using the Display component effectively in design and development. Tabs: `usage`, `api`.
 
 ## Stylesheets
 

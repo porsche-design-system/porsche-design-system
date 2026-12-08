@@ -1,0 +1,111 @@
+---
+title: 'Table: API'
+description: Detailed API reference for the Table component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/table/api/
+version: <version>
+---
+
+# Table
+
+**Table of Contents**
+
+- [Table](#table)
+- [Table Head](#table-head)
+- [Table Head Row](#table-head-row)
+- [Table Head Cell](#table-head-cell)
+- [Table Body](#table-body)
+- [Table Row](#table-row)
+- [Table Cell](#table-cell)
+
+## Table
+
+### Properties
+
+| Property                  | Attribute | Description                                                                                                                                                                            | Type                                 | Default     |
+| ------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------- |
+| `caption`                 | `caption` | Sets a screen-reader-only accessible caption that describes the table's content; it is not visible in the browser. Use an element with `slot="caption"` for a visible caption instead. | `string`                             | `undefined` |
+| `compact`                 | `compact` | Reduces the cell padding and spacing for a more condensed table layout in data-dense UIs.                                                                                              | `boolean`                            | `false`     |
+| `layout`                  | `layout`  | Controls the CSS `table-layout` algorithm: `auto` sizes columns to fit their content, `fixed` distributes width equally.                                                               | `TableLayout`<br>`'auto' \| 'fixed'` | `'auto'`    |
+| `sticky` *(experimental)* | `sticky`  | **experimental** Makes the scroll position indicator sticky at the viewport edge while scrolling, indicating overflow in the table.                                                    | `boolean`                            | `false`     |
+
+### Events
+
+| Event    | Description                                                                                                     | Type                                                                                                                                   |
+| -------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `update` | Emitted when the user clicks a sortable column header, carrying the new sort configuration in the event detail. | `CustomEvent<TableUpdateEventDetail>`<br>`type TableUpdateEventDetail = { id: string; active?: boolean; direction?: 'asc' \| 'desc' }` |
+
+### Slots
+
+| Slot                    | Description                                              |
+| ----------------------- | -------------------------------------------------------- |
+| `<slot name="caption">` | Shows a caption that describes the content of the table. |
+| `<slot>`                | Default slot for the table content.                      |
+
+### CSS Variables
+
+| CSS Variable                        | Description                                                                                                                          | Default |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| `--p-table-scroll-indicator-top`    | Defines the distance from the top of the viewport at which the scroll indicator sticks when scrolling down and `sticky` is enabled.  | `0px`   |
+| `--p-table-scroll-indicator-bottom` | Defines the distance from the bottom of the viewport at which the scroll indicator sticks when scrolling up and `sticky` is enabled. | `0px`   |
+
+## Table Head
+
+### Slots
+
+| Slot     | Description                              |
+| -------- | ---------------------------------------- |
+| `<slot>` | Default slot for the table head content. |
+
+## Table Head Row
+
+### Slots
+
+| Slot     | Description                                  |
+| -------- | -------------------------------------------- |
+| `<slot>` | Default slot for the table head row content. |
+
+## Table Head Cell
+
+### Properties
+
+| Property    | Attribute    | Description                                                                                                                  | Type                                                                                                   | Default     |
+| ----------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------- |
+| `hideLabel` | `hide-label` | Hides the visible column label while keeping it accessible to screen readers. Only applies when `sort` is not set.           | `boolean`                                                                                              | `false`     |
+| `multiline` | `multiline`  | Allows the column header text to wrap onto multiple lines instead of being truncated to a single line.                       | `boolean`                                                                                              | `false`     |
+| `sort`      | `sort`       | Configures sorting behavior for this column by providing an `id`, `active` state, and current `direction` (`asc` or `desc`). | `type TableHeadCellSort = { id?: string; active?: boolean; direction?: undefined \| 'asc' \| 'desc' }` | `undefined` |
+
+### Slots
+
+| Slot     | Description                                   |
+| -------- | --------------------------------------------- |
+| `<slot>` | Default slot for the table head cell content. |
+
+## Table Body
+
+### Slots
+
+| Slot     | Description                              |
+| -------- | ---------------------------------------- |
+| `<slot>` | Default slot for the table body content. |
+
+## Table Row
+
+### Slots
+
+| Slot     | Description                             |
+| -------- | --------------------------------------- |
+| `<slot>` | Default slot for the table row content. |
+
+## Table Cell
+
+### Properties
+
+| Property    | Attribute   | Description                                                                                 | Type      | Default |
+| ----------- | ----------- | ------------------------------------------------------------------------------------------- | --------- | ------- |
+| `multiline` | `multiline` | Allows slotted text to wrap onto multiple lines instead of being forced onto a single line. | `boolean` | `false` |
+
+### Slots
+
+| Slot     | Description                              |
+| -------- | ---------------------------------------- |
+| `<slot>` | Default slot for the table cell content. |

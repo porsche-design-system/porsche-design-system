@@ -1,0 +1,31 @@
+---
+title: 'Divider: API'
+description: Detailed API reference for the Divider component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/divider/api/
+version: <version>
+---
+
+# Divider
+
+**Table of Contents**
+
+- [Properties](#properties)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                | Attribute   | Description                                                                                               | Type                                                                                             | Default            |
+| --------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------ |
+| `color`                                 | `color`     | Sets the color of the divider line using PDS contrast tokens.                                             | `DividerColor`<br>`'contrast-lower' \| 'contrast-low' \| 'contrast-medium' \| 'contrast-high'`   | `'contrast-lower'` |
+| `direction` *(breakpoint customizable)* | `direction` | Sets the orientation of the divider to `horizontal` or `vertical`. Supports responsive breakpoint values. | `DividerDirection`<br>`'vertical' \| 'horizontal'`<br>`BreakpointCustomizable<DividerDirection>` | `'horizontal'`     |

@@ -1,0 +1,49 @@
+---
+title: 'Tabs Bar: API'
+description: Detailed API reference for the Tabs Bar component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/tabs-bar/api/
+version: <version>
+---
+
+# Tabs Bar
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                           | Attribute          | Description                                                                                                        | Type                                                                                 | Default     |
+| ---------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ----------- |
+| `activeTabIndex`                   | `active-tab-index` | Sets the zero-based index of the currently active tab. Pass `undefined` to render all tabs in an unselected state. | `number \| undefined`                                                                | `undefined` |
+| `aria`                             | `aria`             | Sets ARIA attributes on the tablist, such as `aria-label` and `aria-description`.                                  | `type TabsBarAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string }` | `undefined` |
+| `background`                       | `background`       | Sets the background color of the tabs bar. Use `frosted` only when placed on top of images, videos, or gradients.  | `TabsBarBackground`<br>`'canvas' \| 'surface' \| 'frosted' \| 'none'`                | `'none'`    |
+| `compact`                          | `compact`          | Reduces the tab height and padding for use in dense layouts where vertical space is limited.                       | `boolean`                                                                            | `undefined` |
+| `size` *(breakpoint customizable)* | `size`             | Sets the font size of the tab labels using the PDS typographic scale. Supports responsive breakpoint values.       | `TabsBarSize`<br>`'small' \| 'medium'`<br>`BreakpointCustomizable<TabsBarSize>`      | `'small'`   |
+| `weight` *(deprecated)*            | `weight`           | **deprecated** Will be removed in the next major release. Has no effect anymore.                                   | `TabsBarWeight`<br>`'regular' \| 'semi-bold'`                                        | `'regular'` |
+
+## Events
+
+| Event    | Description                                                                                          | Type                                                                                                    |
+| -------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `update` | Emitted when the user clicks a different tab, carrying the new `activeTabIndex` in the event detail. | `CustomEvent<TabsBarUpdateEventDetail>`<br>`type TabsBarUpdateEventDetail = { activeTabIndex: number }` |
+
+## Slots
+
+| Slot     | Description                                                               |
+| -------- | ------------------------------------------------------------------------- |
+| `<slot>` | Default slot for the `button` or `a` tags which will be rendered as tabs. |

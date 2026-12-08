@@ -1,0 +1,83 @@
+---
+title: 'Drilldown: API'
+description: Detailed API reference for the Drilldown component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/drilldown/api/
+version: <version>
+---
+
+# Drilldown (experimental)
+
+**Table of Contents**
+
+- [Drilldown](#drilldown)
+- [Drilldown Item](#drilldown-item)
+- [Drilldown Link](#drilldown-link)
+
+## Drilldown
+
+### Properties
+
+| Property           | Attribute           | Description                                                                                             | Type                                                      | Default     |
+| ------------------ | ------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- |
+| `activeIdentifier` | `active-identifier` | Sets which `p-drilldown-item` (by `identifier`) is currently expanded to show its sub-navigation level. | `string \| undefined`                                     | `undefined` |
+| `aria`             | `aria`              | Sets ARIA attributes on the drilldown dialog element for improved screen reader accessibility.          | `type DrilldownAriaAttribute = { 'aria-label'?: string }` | `undefined` |
+| `open`             | `open`              | Controls whether the drilldown navigation panel is visible.                                             | `boolean`                                                 | `false`     |
+
+### Events
+
+| Event     | Description                                                                                                                                                | Type                                                                                                                                      |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `dismiss` | Emitted when the user closes the drilldown via the dismiss button, backdrop click, or Escape key. The event detail identifies which of the three was used. | `CustomEvent<DrilldownDismissEventDetail>`<br>`type DrilldownDismissEventDetail = { reason: 'dismiss-button' \| 'backdrop' \| 'escape' }` |
+| `update`  | Emitted when the active navigation level changes, with the new `activeIdentifier` in the event detail.                                                     | `CustomEvent<DrilldownUpdateEventDetail>`<br>`type DrilldownUpdateEventDetail = { activeIdentifier: string \| undefined }`                |
+
+### Slots
+
+| Slot     | Description                               |
+| -------- | ----------------------------------------- |
+| `<slot>` | Default slot to render p-drilldown items. |
+
+### CSS Variables
+
+| CSS Variable                  | Description                                                                                                       | Default     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------- |
+| `--p-drilldown-grid-template` | Overrides the CSS `grid-template` of the default slot container, allowing custom grid layout for drilldown items. | `auto/auto` |
+| `--p-drilldown-gap`           | Overrides the gap between drilldown items in the default slot container.                                          | `8px`       |
+
+## Drilldown Item
+
+### Properties
+
+| Property     | Attribute    | Description                                                                                                          | Type      | Default     |
+| ------------ | ------------ | -------------------------------------------------------------------------------------------------------------------- | --------- | ----------- |
+| `cascade`    | `cascade`    | Private property set by the component itself.                                                                        | `boolean` | `false`     |
+| `identifier` | `identifier` | Sets the unique identifier matched against the drilldown's `activeIdentifier` to determine if this item is shown.    | `string`  | `undefined` |
+| `label`      | `label`      | Sets the text used for the back button, sticky header, and cascade button that navigates into this navigation level. | `string`  | `undefined` |
+| `primary`    | `primary`    | Private property set by the component itself.                                                                        | `boolean` | `false`     |
+| `secondary`  | `secondary`  | Private property set by the component itself.                                                                        | `boolean` | `false`     |
+
+### Slots
+
+| Slot                   | Description                                                                |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `<slot>`               | Default slot for the main content.                                         |
+| `<slot name="button">` | Shows a custom button to reach a deeper level of the navigation structure. |
+| `<slot name="header">` | Shows a custom header section on mobile view.                              |
+
+## Drilldown Link
+
+### Properties
+
+| Property   | Attribute  | Description                                                                                                       | Type                                                                                                                                          | Default     |
+| ---------- | ---------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `active`   | `active`   | Visually marks the link as the currently active navigation item, e.g. the current page.                           | `boolean`                                                                                                                                     | `false`     |
+| `aria`     | `aria`     | Sets ARIA attributes on the link for improved accessibility. Only applies when `href` is set.                     | `type DrilldownLinkAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string; 'aria-current'?: string; 'aria-haspopup'?: string }` | `undefined` |
+| `download` | `download` | Sets the native `download` attribute to trigger a file download. Only applies when `href` is set.                 | `string`                                                                                                                                      | `undefined` |
+| `href`     | `href`     | When set, the component renders as an anchor navigating to this URL. Otherwise, provide a slotted anchor element. | `string`                                                                                                                                      | `undefined` |
+| `rel`      | `rel`      | Sets the `rel` attribute on the link element (e.g. `noopener`). Only applies when `href` is set.                  | `string`                                                                                                                                      | `undefined` |
+| `target`   | `target`   | Specifies where to open the linked URL (e.g. `_self`, `_blank`). Only applies when `href` is set.                 | `DrilldownLinkTarget`<br>`'_self' \| '_blank' \| '_parent' \| '_top' \| string`                                                               | `'_self'`   |
+
+### Slots
+
+| Slot     | Description                            |
+| -------- | -------------------------------------- |
+| `<slot>` | Default slot to render the link label. |

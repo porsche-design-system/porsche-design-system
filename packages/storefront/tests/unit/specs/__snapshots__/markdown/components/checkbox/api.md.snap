@@ -1,0 +1,69 @@
+---
+title: 'Checkbox: API'
+description: Detailed API reference for the Checkbox component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/checkbox/api/
+version: <version>
+---
+
+# Checkbox
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                | Attribute       | Description                                                                                                                        | Type                                                                                  | Default     |
+| --------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------- |
+| `aria`                                  | `aria`          | Sets additional ARIA attributes on the native checkbox to improve accessibility for screen readers.                                | `type CheckboxAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string }` | `undefined` |
+| `checked`                               | `checked`       | Reflects the checkbox's current checked state and allows setting the initial checked value on load.                                | `boolean`                                                                             | `false`     |
+| `compact`                               | `compact`       | Reduces the checkbox size and spacing for a more compact layout.                                                                   | `boolean`                                                                             | `false`     |
+| `disabled`                              | `disabled`      | Disables the checkbox, preventing all interaction. The value is not submitted with the form.                                       | `boolean`                                                                             | `false`     |
+| `form`                                  | `form`          | Associates the checkbox with a form element by its ID when not directly nested inside it.                                          | `string`                                                                              | `undefined` |
+| `hideLabel` *(breakpoint customizable)* | `hide-label`    | Hides the visible label while keeping it accessible to screen readers. Supports responsive breakpoint values.                      | `boolean`<br>`BreakpointCustomizable<boolean>`                                        | `false`     |
+| `indeterminate`                         | `indeterminate` | Puts the checkbox into an indeterminate state, indicating that a group of child items is only partially selected.                  | `boolean`                                                                             | `false`     |
+| `label`                                 | `label`         | Sets the visible label text displayed next to the checkbox.                                                                        | `string`                                                                              | `''`        |
+| `loading` *(experimental)*              | `loading`       | **experimental** Disables the checkbox and displays a loading spinner to indicate an ongoing operation.                            | `boolean`                                                                             | `false`     |
+| `message`                               | `message`       | Sets the validation feedback message displayed below the checkbox when `state` is `success` or `error`.                            | `string`                                                                              | `''`        |
+| `name`                                  | `name`          | Sets the name submitted with the form data to identify this checkbox's value on the server.                                        | `string`                                                                              | `''`        |
+| `required`                              | `required`      | Marks the checkbox as required — form submission is blocked unless the checkbox is checked.                                        | `boolean`                                                                             | `false`     |
+| `state`                                 | `state`         | Sets the validation state, controlling the visual appearance and style of the feedback message (`none`, `success`, `error`).       | `CheckboxState`<br>`'none' \| 'error' \| 'success'`                                   | `'none'`    |
+| `value`                                 | `value`         | Sets the value submitted with the form data when the checkbox is checked. Unchecked checkboxes are excluded from form submissions. | `string`                                                                              | `'on'`      |
+
+## Events
+
+| Event    | Description                                                      | Type                                                                                 |
+| -------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `change` | Emitted when the user changes the checked state of the checkbox. | `CustomEvent<CheckboxChangeEventDetail>`<br>`type CheckboxChangeEventDetail = Event` |
+| `blur`   | Emitted when the checkbox loses focus.                           | `CustomEvent<CheckboxBlurEventDetail>`<br>`type CheckboxBlurEventDetail = Event`     |
+
+## Slots
+
+| Slot                        | Description                                                                                                                                                |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<slot name="label">`       | Shows a label. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.         |
+| `<slot name="label-after">` | Places additional content after the label text (for content that should not be part of the label, e.g. external links or `p-popover`).                     |
+| `<slot name="message">`     | Shows a state message. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed. |
+
+## CSS Variables
+
+| CSS Variable                    | Description                                                                                                                                                                                              | Default |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `--p-checkbox-border-color`     | 🧪Experimental: Border colors of Checkbox. Should be used to override the default border color in different states (e.g., hover, focus, error), e.g. when the Checkbox is wrapped inside a custom label. |         |
+| `--p-checkbox-background-color` | 🧪Experimental: Background color of Checkbox.                                                                                                                                                            |         |
+| `--p-checkbox-icon-color`       | 🧪Experimental: Checkmark icon color of Checkbox.                                                                                                                                                        |         |

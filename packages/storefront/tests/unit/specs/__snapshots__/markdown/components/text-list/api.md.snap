@@ -1,0 +1,44 @@
+---
+title: 'Text List: API'
+description: Detailed API reference for the Text List component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/text-list/api/
+version: <version>
+---
+
+# Text List
+
+**Table of Contents**
+
+- [Text List](#text-list)
+- [Text List Item](#text-list-item)
+
+## Text List
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+
+### Properties
+
+| Property | Attribute | Description                                                                                                                        | Type                                                              | Default       |
+| -------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------- |
+| `type`   | `type`    | Sets the list type to either `unordered` (bulleted) or `ordered` (numbered), controlling the rendered HTML element (`ul` vs `ol`). | `TextListType`<br>`'unordered' \| 'numbered' \| 'alphabetically'` | `'unordered'` |
+
+### Slots
+
+| Slot     | Description                                                                |
+| -------- | -------------------------------------------------------------------------- |
+| `<slot>` | Default slot for the `p-text-list-item` tags or nested `p-text-list` tags. |
+
+## Text List Item
+
+**Table of Contents**
+
+- [Slots](#slots)
+
+### Slots
+
+| Slot     | Description                   |
+| -------- | ----------------------------- |
+| `<slot>` | Default slot for the content. |

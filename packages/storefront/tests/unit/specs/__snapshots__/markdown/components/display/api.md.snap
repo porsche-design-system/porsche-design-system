@@ -1,0 +1,41 @@
+---
+title: 'Display: API'
+description: Detailed API reference for the Display component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/display/api/
+version: <version>
+---
+
+# Display (deprecated)
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                           | Attribute  | Description                                                                                                              | Type                                                                                                    | Default     |
+| ---------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ----------- |
+| `align`                            | `align`    | Sets the horizontal text alignment (`start`, `center`, `end`, or `inherit`).                                             | `DisplayAlign`<br>`'start' \| 'center' \| 'end' \| 'inherit'`                                           | `'start'`   |
+| `color`                            | `color`    | Sets the text color using PDS color tokens.                                                                              | `DisplayColor`<br>`'primary' \| 'inherit'`                                                              | `'primary'` |
+| `ellipsis`                         | `ellipsis` | Truncates the text with an ellipsis when it overflows the container on a single line.                                    | `boolean`                                                                                               | `false`     |
+| `size` *(breakpoint customizable)* | `size`     | Sets the visual text size. Supports responsive breakpoint values.                                                        | `DisplaySize`<br>`'small' \| 'medium' \| 'large' \| 'inherit'`<br>`BreakpointCustomizable<DisplaySize>` | `'large'`   |
+| `tag`                              | `tag`      | Sets the HTML heading tag (h1–h6) for correct document outline placement. When omitted, the tag is inferred from `size`. | `DisplayTag`<br>`undefined \| 'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'`                             | `undefined` |
+
+## Slots
+
+| Slot     | Description                        |
+| -------- | ---------------------------------- |
+| `<slot>` | Default slot for the display text. |

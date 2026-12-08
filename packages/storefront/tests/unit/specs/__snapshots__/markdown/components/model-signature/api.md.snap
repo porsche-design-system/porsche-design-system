@@ -1,0 +1,39 @@
+---
+title: 'Model Signature: API'
+description: Detailed API reference for the Model Signature component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/model-signature/api/
+version: <version>
+---
+
+# Model Signature
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+| Property        | Attribute        | Description                                                                                                                                    | Type                                                                                                                                                                       | Default     |
+| --------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `color`         | `color`          | Sets the fill color of the signature using PDS color tokens.                                                                                   | `ModelSignatureColor`<br>`'primary' \| 'contrast-low' \| 'contrast-medium' \| 'contrast-high' \| 'inherit'`                                                                | `'primary'` |
+| `fetchPriority` | `fetch-priority` | Sets the browser's fetch priority hint for the signature asset (`auto`, `high`, `low`).                                                        | `ModelSignatureFetchPriority`<br>`'low' \| 'high' \| 'auto'`                                                                                                               | `'auto'`    |
+| `lazy`          | `lazy`           | Defers loading the signature until it enters the viewport to improve initial page performance.                                                 | `boolean`                                                                                                                                                                  | `false`     |
+| `model`         | `model`          | Selects the Porsche model whose typographic signature SVG is displayed.                                                                        | `ModelSignatureModel`<br>`'718' \| '911' \| 'boxster' \| 'cayenne' \| 'cayman' \| 'gt3-rs' \| 'gt3' \| 'gts' \| 'macan' \| 'panamera' \| 'taycan' \| 'turbo-s' \| 'turbo'` | `'911'`     |
+| `safeZone`      | `safe-zone`      | When enabled, adds invisible padding so all model signatures visually align to a consistent baseline.                                          | `boolean`                                                                                                                                                                  | `true`      |
+| `size`          | `size`           | Sets the display size of the signature using predefined PDS sizes. Use `inherit` with a CSS `width` or `height` on the host for custom sizing. | `ModelSignatureSize`<br>`'small' \| 'inherit'`                                                                                                                             | `'small'`   |
+
+## Slots
+
+| Slot     | Description                                                                    |
+| -------- | ------------------------------------------------------------------------------ |
+| `<slot>` | Default slot for an img or video tag when using the model-signature as a mask. |
+
+## CSS Variables
+
+| CSS Variable                 | Description                                                                               | Default |
+| ---------------------------- | ----------------------------------------------------------------------------------------- | ------- |
+| `--p-model-signature-width`  | Overrides the width of the model signature.                                               |         |
+| `--p-model-signature-height` | Overrides the height of the model signature.                                              | `auto`  |
+| `--p-model-signature-color`  | Overrides the fill color of the model signature. Overrides the `color` property when set. |         |

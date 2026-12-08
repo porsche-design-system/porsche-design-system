@@ -1,0 +1,20 @@
+---
+title: 'Crest: API'
+description: Detailed API reference for the Crest component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/crest/api/
+version: <version>
+---
+
+# Crest
+
+**Table of Contents**
+
+- [Properties](#properties)
+
+## Properties
+
+| Property | Attribute | Description                                                                                           | Type                                                                                                                                  | Default     |
+| -------- | --------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `aria`   | `aria`    | Sets ARIA attributes on the anchor element to improve accessibility when the crest is used as a link. | `type CrestAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string; 'aria-current'?: string; 'aria-haspopup'?: string }` | `undefined` |
+| `href`   | `href`    | When set, renders the crest as an anchor element navigating to this URL when clicked.                 | `string`                                                                                                                              | `undefined` |
+| `target` | `target`  | Specifies where to open the linked URL (e.g. `_self`, `_blank`). Only applies when `href` is set.     | `CrestTarget`<br>`'_self' \| '_blank' \| '_parent' \| '_top' \| string`                                                               | `'_self'`   |

@@ -1,0 +1,29 @@
+---
+title: 'Pagination: API'
+description: Detailed API reference for the Pagination component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/pagination/api/
+version: <version>
+---
+
+# Pagination
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+
+## Properties
+
+| Property          | Attribute           | Description                                                                                                            | Type                                                                                                   | Default                                                                         |
+| ----------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `activePage`      | `active-page`       | Sets the one-based index of the currently active page; update this prop to navigate programmatically.                  | `number`                                                                                               | `1`                                                                             |
+| `intl`            | `intl`              | Overrides the default ARIA label strings used for the previous, next, and page number buttons to support localisation. | `type PaginationInternationalization = { root?: string; prev?: string; next?: string; page?: string }` | `{"root":"Pagination","prev":"Previous page","next":"Next page","page":"Page"}` |
+| `itemsPerPage`    | `items-per-page`    | Sets the number of items displayed per page, used together with `totalItemsCount` to compute the page count.           | `number`                                                                                               | `1`                                                                             |
+| `showLastPage`    | `show-last-page`    | Shows or hides the button that jumps directly to the last page of the pagination.                                      | `boolean`                                                                                              | `true`                                                                          |
+| `totalItemsCount` | `total-items-count` | Sets the total number of items in the dataset, used to calculate the number of pages.                                  | `number`                                                                                               | `1`                                                                             |
+
+## Events
+
+| Event    | Description                                                                                                   | Type                                                                                                                      |
+| -------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `update` | Emitted when the user navigates to a different page, carrying the new `activePage` index in the event detail. | `CustomEvent<PaginationUpdateEventDetail>`<br>`type PaginationUpdateEventDetail = { page: number; previousPage: number }` |

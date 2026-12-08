@@ -1,0 +1,81 @@
+---
+title: 'Textarea: API'
+description: Detailed API reference for the Textarea component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/textarea/api/
+version: <version>
+---
+
+# Textarea
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                | Attribute       | Description                                                                                                                                            | Type                                                                                        | Default      |
+| --------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ------------ |
+| `aria`                                  | `aria`          | Sets additional ARIA attributes on the native textarea to improve accessibility for screen readers.                                                    | `type TextareaAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string }`       | `undefined`  |
+| `autoComplete`                          | `auto-complete` | Provides the browser with a hint to enable text autofill suggestions for the textarea (e.g. `autocomplete='on'`).                                      | `string`                                                                                    | `undefined`  |
+| `compact`                               | `compact`       | Reduces the textarea's initial height and padding for use in dense layouts where vertical space is limited.                                            | `boolean`                                                                                   | `false`      |
+| `counter`                               | `counter`       | Shows a live character counter below the textarea indicating how many characters the user has typed relative to `maxLength`.                           | `boolean`                                                                                   | `false`      |
+| `description`                           | `description`   | Sets a supplementary description displayed below the label to give users additional guidance about the textarea.                                       | `string`                                                                                    | `''`         |
+| `disabled`                              | `disabled`      | Prevents user interaction with the textarea and excludes its value from form submissions.                                                              | `boolean`                                                                                   | `false`      |
+| `form`                                  | `form`          | Associates the textarea with a form element by its ID when the textarea is not a direct descendant of that form.                                       | `string`                                                                                    | `undefined`  |
+| `hideLabel` *(breakpoint customizable)* | `hide-label`    | Hides the visible label while keeping it accessible to screen readers. Supports responsive breakpoint values.                                          | `boolean`<br>`BreakpointCustomizable<boolean>`                                              | `false`      |
+| `label`                                 | `label`         | Sets the visible label text displayed above the textarea to identify its purpose.                                                                      | `string`                                                                                    | `''`         |
+| `maxLength`                             | `max-length`    | Sets the maximum number of characters the user is allowed to enter into the textarea.                                                                  | `number`                                                                                    | `undefined`  |
+| `message`                               | `message`       | Sets the validation feedback message displayed below the textarea when `state` is `success` or `error`.                                                | `string`                                                                                    | `''`         |
+| `minLength`                             | `min-length`    | Sets the minimum number of characters required for the textarea's value to pass constraint validation.                                                 | `number`                                                                                    | `undefined`  |
+| `name`                                  | `name`          | Sets the name of the textarea submitted with the form data to identify this field's value on the server.                                               | `string`                                                                                    | `undefined`  |
+| `placeholder`                           | `placeholder`   | Sets placeholder text displayed inside the textarea when it is empty to hint at the expected content format.                                           | `string`                                                                                    | `''`         |
+| `readOnly`                              | `read-only`     | Makes the textarea read-only so users cannot modify the value, while still including it in form submissions.                                           | `boolean`                                                                                   | `false`      |
+| `required`                              | `required`      | Marks the textarea as required so the form cannot be submitted while this field is empty.                                                              | `boolean`                                                                                   | `false`      |
+| `resize`                                | `resize`        | Controls whether and in which direction the user can resize the textarea (`horizontal`, `vertical`, `both`, or `none`).                                | `TextareaResize`<br>`'none' \| 'both' \| 'horizontal' \| 'vertical' \| 'block' \| 'inline'` | `'vertical'` |
+| `rows`                                  | `rows`          | Sets the initial visible height of the textarea in lines of text. Has no effect when the `--p-textarea-field-sizing` CSS variable is set to `content`. | `number`                                                                                    | `7`          |
+| `spellCheck`                            | `spell-check`   | Controls whether the browser's built-in spell-checking and grammar checking is enabled for the textarea content.                                       | `boolean`                                                                                   | `undefined`  |
+| `state`                                 | `state`         | Sets the validation state of the textarea, which controls its visual appearance and feedback message style (`none`, `success`, `error`).               | `TextareaState`<br>`'none' \| 'error' \| 'success'`                                         | `'none'`     |
+| `value`                                 | `value`         | Sets the current multi-line text value of the textarea and reflects any changes made by the user.                                                      | `string \| 'null'`                                                                          | `''`         |
+| `wrap`                                  | `wrap`          | Controls how the submitted text wraps in the form data: `soft` wraps only visually, `hard` inserts line breaks at the textarea width.                  | `TextareaWrap`<br>`'hard' \| 'soft' \| 'off'`                                               | `'soft'`     |
+
+## Events
+
+| Event    | Description                                                                                                                | Type                                                                                    |
+| -------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `change` | Emitted when the textarea loses focus after its value was changed, equivalent to the native `change` event.                | `CustomEvent<TextareaChangeEventDetail>`<br>`type TextareaChangeEventDetail = Event`    |
+| `blur`   | Emitted when the textarea element loses focus, regardless of whether the value changed.                                    | `CustomEvent<TextareaBlurEventDetail>`<br>`type TextareaBlurEventDetail = Event`        |
+| `input`  | Emitted on every keystroke or value change as a direct result of user interaction, equivalent to the native `input` event. | `CustomEvent<TextareaInputEventDetail>`<br>`type TextareaInputEventDetail = InputEvent` |
+
+## Slots
+
+| Slot                        | Description                                                                                                                                                |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<slot name="label">`       | Shows a label. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.         |
+| `<slot name="label-after">` | Places additional content after the label text (for content that should not be part of the label, e.g. external links or `p-popover`).                     |
+| `<slot name="description">` | Shows a description. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.   |
+| `<slot name="message">`     | Shows a state message. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed. |
+
+## CSS Variables
+
+| CSS Variable                | Description                               | Default |
+| --------------------------- | ----------------------------------------- | ------- |
+| `--p-textarea-field-sizing` | Controls CSS `field-sizing` for textarea. | `unset` |
+| `--p-textarea-min-width`    | Minimum width of the textarea.            | `52px`  |
+| `--p-textarea-max-width`    | Maximum width of the textarea.            | `unset` |
+| `--p-textarea-min-height`   | Minimum height of the textarea.           | `unset` |
+| `--p-textarea-max-height`   | Maximum height of the textarea.           | `unset` |

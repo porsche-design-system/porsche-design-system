@@ -1,0 +1,65 @@
+---
+title: 'Accordion: API'
+description: Detailed API reference for the Accordion component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/accordion/api/
+version: <version>
+---
+
+# Accordion
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                       | Attribute      | Description                                                                                                                                                                                                   | Type                                                                                | Default     |
+| ---------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------- |
+| `alignMarker`                                  | `align-marker` | Positions the expand/collapse marker icon at the start or end of the summary section.                                                                                                                         | `AccordionAlignMarker`<br>`'start' \| 'end'`                                        | `'end'`     |
+| `background`                                   | `background`   | Sets the background color of the accordion panel. Use `frosted` only when placed on images, videos, or gradients.                                                                                             | `AccordionBackground`<br>`'canvas' \| 'surface' \| 'frosted' \| 'none'`             | `'none'`    |
+| `compact`                                      | `compact`      | Reduces padding and spacing for a more compact layout, useful in space-constrained interfaces.                                                                                                                | `boolean`                                                                           | `undefined` |
+| `heading` *(deprecated)*                       | `heading`      | **deprecated** Will be removed in the next major release. Use the `summary` slot instead. Sets the heading text within the summary section.                                                                   | `string`                                                                            | `undefined` |
+| `headingTag` *(deprecated)*                    | `heading-tag`  | **deprecated** Will be removed in the next major release. Use the `summary` slot instead. Sets the heading tag for proper semantic structure within the page.                                                 | `AccordionHeadingTag`<br>`'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'`             | `'h2'`      |
+| `indent` *(breakpoint customizable)*           | `indent`       | Indents the slotted content to be vertically aligned with the text of the summary section.                                                                                                                    | `boolean`<br>`BreakpointCustomizable<boolean>`                                      | `false`     |
+| `open`                                         | `open`         | Controls whether the accordion is open or closed.                                                                                                                                                             | `boolean`                                                                           | `undefined` |
+| `size` *(deprecated, breakpoint customizable)* | `size`         | **deprecated** Will be removed in the next major release. Use the `summary` slot instead. Controls the heading size in the summary section (only applies when using the `heading` prop or `heading` slot).    | `AccordionSize`<br>`'small' \| 'medium'`<br>`BreakpointCustomizable<AccordionSize>` | `'small'`   |
+| `sticky` *(experimental)*                      | `sticky`       | **experimental** Makes the summary section sticky at the top while scrolling. Only works with `background="canvas"` or `background="surface"`. Not compatible with `summary-before` or `summary-after` slots. | `boolean`                                                                           | `undefined` |
+
+## Events
+
+| Event    | Description                                                                                              | Type                                                                                               |
+| -------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `update` | Emitted when the user toggles the accordion open or closed, with the new open state in the event detail. | `CustomEvent<AccordionUpdateEventDetail>`<br>`type AccordionUpdateEventDetail = { open: boolean }` |
+
+## Slots
+
+| Slot                                   | Description                                                                                  |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `<slot name="summary">`                | Content for the accordion's summary section. Clicking toggles the accordion open and closed. |
+| `<slot name="summary-before">`         | Content or interactive elements placed before the accordion's summary section.               |
+| `<slot name="summary-after">`          | Content or interactive elements placed after the accordion's summary section.                |
+| `<slot name="heading">` *(deprecated)* | Content for the accordion's heading section. Clicking toggles the accordion open and closed. |
+| `<slot>`                               | Main content displayed when the accordion is expanded.                                       |
+
+## CSS Variables
+
+| CSS Variable                | Description                                                | Default |
+| --------------------------- | ---------------------------------------------------------- | ------- |
+| `--p-accordion-summary-top` | Controls the sticky top position when `sticky` is enabled. | `0px`   |
+| `--p-accordion-px`          | Horizontal padding of the accordion.                       | `16px`  |
+| `--p-accordion-py`          | Vertical padding of the accordion.                         | `16px`  |

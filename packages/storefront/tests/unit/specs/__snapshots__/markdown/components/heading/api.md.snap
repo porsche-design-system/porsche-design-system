@@ -1,0 +1,43 @@
+---
+title: 'Heading: API'
+description: Detailed API reference for the Heading component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/heading/api/
+version: <version>
+---
+
+# Heading
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                           | Attribute  | Description                                                                                                                       | Type                                                                                                                                                                                                                                    | Default     |
+| ---------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `align`                            | `align`    | Sets the horizontal text alignment (`start`, `center`, `end`, or `inherit`).                                                      | `HeadingAlign`<br>`'start' \| 'center' \| 'end' \| 'inherit'`                                                                                                                                                                           | `'start'`   |
+| `color`                            | `color`    | Sets the text color using PDS color tokens.                                                                                       | `HeadingColor`<br>`'primary' \| 'contrast-higher' \| 'contrast-high' \| 'contrast-medium' \| 'inherit'`                                                                                                                                 | `'primary'` |
+| `ellipsis`                         | `ellipsis` | Truncates the text with an ellipsis when it overflows the container on a single line. Cannot be combined with multi-line content. | `boolean`                                                                                                                                                                                                                               | `false`     |
+| `hyphens`                          | `hyphens`  | Controls hyphenation behavior — `auto` lets the browser decide, `manual` only breaks at `&shy;`, `none` disables it entirely.     | `HeadingHyphens`<br>`'none' \| 'manual' \| 'auto' \| 'inherit'`                                                                                                                                                                         | `'none'`    |
+| `size` *(breakpoint customizable)* | `size`     | Sets the visual size of the heading. Use `inherit` to derive size from the parent. Supports responsive breakpoint values.         | `HeadingSize`<br>`'2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl' \| '4xl' \| '5xl' \| 'inherit'`<br>*deprecated:* `'small' \| 'medium' \| 'large' \| 'x-large' \| 'xx-large'`<br>`BreakpointCustomizable<HeadingSize>` | `'2xl'`     |
+| `tag`                              | `tag`      | Sets the HTML heading tag (h1–h6) for correct document outline placement. When omitted, the tag is inferred from `size`.          | `HeadingTag`<br>`undefined \| 'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'`                                                                                                                                                             | `undefined` |
+| `weight`                           | `weight`   | Sets the font weight — `normal`, `semibold`, or `bold`.                                                                           | `HeadingWeight`<br>`'normal' \| 'semibold' \| 'bold'`<br>*deprecated:* `'regular' \| 'semi-bold'`                                                                                                                                       | `'normal'`  |
+
+## Slots
+
+| Slot     | Description                         |
+| -------- | ----------------------------------- |
+| `<slot>` | Default slot to render the heading. |

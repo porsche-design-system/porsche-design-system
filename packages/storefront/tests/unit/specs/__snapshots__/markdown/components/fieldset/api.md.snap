@@ -1,0 +1,39 @@
+---
+title: 'Fieldset: API'
+description: Detailed API reference for the Fieldset component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/fieldset/api/
+version: <version>
+---
+
+# Fieldset
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+| Property    | Attribute    | Description                                                                                             | Type                                                | Default     |
+| ----------- | ------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ----------- |
+| `aria`      | `aria`       | Overrides the ARIA role on the fieldset — use `radiogroup` when grouping radio buttons.                 | `type 'radiogroup' = { role?: string }`             | `undefined` |
+| `label`     | `label`      | Sets the visible legend text displayed above the grouped form controls.                                 | `string`                                            | `''`        |
+| `labelSize` | `label-size` | Sets the font size of the fieldset label (`small`, `medium`, or `large`).                               | `FieldsetLabelSize`<br>`'small' \| 'medium'`        | `'medium'`  |
+| `message`   | `message`    | Sets the validation feedback message displayed below the fieldset when `state` is `success` or `error`. | `string`                                            | `''`        |
+| `required`  | `required`   | Marks all controls within the fieldset as required and adds a required indicator to the label.          | `boolean`                                           | `false`     |
+| `state`     | `state`      | Sets the validation state of the fieldset, controlling the color and style of the feedback message.     | `FieldsetState`<br>`'none' \| 'error' \| 'success'` | `'none'`    |
+
+## Slots
+
+| Slot                    | Description                                                                                                                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<slot name="label">`   | Shows a label. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.         |
+| `<slot>`                | Default slot for the main content.                                                                                                                         |
+| `<slot name="message">` | Shows a state message. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed. |
+
+## CSS Variables
+
+| CSS Variable            | Description                                                                                                                                                                                                                                                                                                            | Default |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `--p-fieldset-label-mb` | Bottom margin of the fieldset label. It is recommended to apply an existing Porsche Design System spacing token, e.g. the CSS declaration `--p-fieldset-label-mb: var(--p-spacing-static-sm)`, the Tailwind CSS arbitrary property `[--p-fieldset-label-mb:var(--spacing-static-sm)]` or the equivalent SCSS/JS token. | `16px`  |
