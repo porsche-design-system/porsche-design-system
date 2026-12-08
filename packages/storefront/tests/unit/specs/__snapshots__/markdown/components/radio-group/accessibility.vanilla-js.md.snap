@@ -1,0 +1,131 @@
+---
+title: 'Radio Group: Accessibility'
+description: Accessibility information and best practices for the Radio Group component
+url: https://designsystem.porsche.com/components/radio-group/accessibility/
+version: <version>
+framework: vanilla-js
+---
+
+# Radio Group
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+| Key / state                                          | Function                                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------------- |
+| `Tab`, `Shift-Tab`                                   | Moves focus to the next (or previous) focusable element.            |
+| `Arrow left`, `Arrow right`, `Down Arrow` `Up Arrow` | Activates and moves focus to the next/prev radio button in a group. |
+
+### ARIA enhancements
+
+#### Internal **ARIA** that is managed by the component:
+
+| ARIA                            | Usage                                                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `aria-labelledby="IDREF"`       | Defines the accessible name.                                                                          |
+| `aria-describedby="IDREF"`      | Defines the accessible description combined with the status message.                                  |
+| `role="status"`, `role="alert"` | When `message` and `state` or `loading` prop change, the status message is announced.                 |
+| `aria-hidden="true"`            | If `required` attribute is set, the visible asterisk indicator is hidden from assistive technologies. |
+| `aria-invalid="true"`           | If `error` state is set.                                                                              |
+| `aria-required="true"`          | Indicates if the element is required.                                                                 |
+
+## Development considerations
+
+### Disabled state
+
+In general, avoid using the `disabled` state. Disabled elements are no longer focusable and may be missed by screen reader users. They can also confuse sighted users if the reason they are disabled is not made clear.
+
+### Common do's and don'ts
+
+- **Do** provide a clear group `label` that describes the choice being made.
+- **Do** use meaningful option labels so each choice is understandable out of context.
+- **Do** use the component state/message API so validation and status changes are announced.
+- **Don't** rely on adjacent text instead of the group `label` prop.
+- **Don't** use `hide-label` without an accessible name.
+
+## Integration examples
+
+### Missing group label
+
+❌ Anti-pattern
+
+```html
+<p-radio-group name="fuel">
+  <p-radio-group-option value="electric" label="Electric"></p-radio-group-option>
+  <p-radio-group-option value="hybrid" label="Hybrid"></p-radio-group-option>
+</p-radio-group>
+```
+
+✅ Recommended
+
+```html
+<p-radio-group label="Powertrain" name="fuel" description="Select your preferred powertrain.">
+  <p-radio-group-option value="electric" label="Electric"></p-radio-group-option>
+  <p-radio-group-option value="hybrid" label="Hybrid"></p-radio-group-option>
+</p-radio-group>
+```
+
+### Hidden label without accessible name
+
+❌ Anti-pattern
+
+```html
+<p-radio-group name="fuel" hide-label="true">
+  <p-radio-group-option value="electric" label="Electric"></p-radio-group-option>
+  <p-radio-group-option value="hybrid" label="Hybrid"></p-radio-group-option>
+</p-radio-group>
+```
+
+✅ Recommended
+
+```html
+<p-radio-group label="Powertrain" name="fuel" hide-label="true">
+  <p-radio-group-option value="electric" label="Electric"></p-radio-group-option>
+  <p-radio-group-option value="hybrid" label="Hybrid"></p-radio-group-option>
+</p-radio-group>
+```
+
+### Validation feedback via state and message API
+
+❌ Anti-pattern
+
+```html
+<p-radio-group label="Powertrain" name="fuel" aria-invalid="true" message="Required">
+  <p-radio-group-option value="electric" label="Electric"></p-radio-group-option>
+  <p-radio-group-option value="hybrid" label="Hybrid"></p-radio-group-option>
+</p-radio-group>
+```
+
+✅ Recommended
+
+```html
+<p-radio-group label="Powertrain" name="fuel" required="true" state="error" message="Select a powertrain to continue.">
+  <p-radio-group-option value="electric" label="Electric"></p-radio-group-option>
+  <p-radio-group-option value="hybrid" label="Hybrid"></p-radio-group-option>
+</p-radio-group>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support                                                                                                  |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Keyboard                        | ✅                                                                                                        |
+| Screen reader (VoiceOver, NVDA) | ⚠️(Note: VoiceOver/NVDA do not announce the number of options correctly when used with Safari or Chrome) |

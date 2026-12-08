@@ -1,0 +1,15 @@
+---
+title: 'Heading: Accessibility'
+description: Accessibility information and best practices for the Heading component
+url: https://designsystem.porsche.com/components/heading/accessibility/
+version: <version>
+---
+
+# Heading: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/heading/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/heading/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/heading/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/heading/accessibility.vue.md)

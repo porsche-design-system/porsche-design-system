@@ -1,0 +1,15 @@
+---
+title: 'Drilldown: Accessibility'
+description: Accessibility information and best practices for the Drilldown component
+url: https://designsystem.porsche.com/components/drilldown/accessibility/
+version: <version>
+---
+
+# Drilldown: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/drilldown/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/drilldown/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/drilldown/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/drilldown/accessibility.vue.md)

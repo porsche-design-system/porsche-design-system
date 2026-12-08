@@ -1,0 +1,15 @@
+---
+title: 'Link Tile: Accessibility'
+description: Accessibility information and best practices for the Link Tile component
+url: https://designsystem.porsche.com/components/link-tile/accessibility/
+version: <version>
+---
+
+# Link Tile: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/link-tile/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/link-tile/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/link-tile/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/link-tile/accessibility.vue.md)

@@ -1,0 +1,15 @@
+---
+title: 'Input Time: Accessibility'
+description: Accessibility information and best practices for the Input Time component
+url: https://designsystem.porsche.com/components/input-time/accessibility/
+version: <version>
+---
+
+# Input Time: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-time/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-time/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-time/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-time/accessibility.vue.md)

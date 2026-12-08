@@ -1,0 +1,15 @@
+---
+title: 'Input Number: Accessibility'
+description: Accessibility information and best practices for the Input Number component
+url: https://designsystem.porsche.com/components/input-number/accessibility/
+version: <version>
+---
+
+# Input Number: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-number/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-number/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-number/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-number/accessibility.vue.md)

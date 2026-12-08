@@ -1,0 +1,88 @@
+---
+title: 'Flag: Accessibility'
+description: Accessibility information and best practices for the Flag component
+url: https://designsystem.porsche.com/components/flag/accessibility/
+version: <version>
+framework: react
+---
+
+# Flag
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### ARIA enhancements
+
+#### External **ARIA** provided by the `aria` property:
+
+| ARIA         | Usage                                                                         |
+| ------------ | ----------------------------------------------------------------------------- |
+| `aria-label` | Defines a string value that labels the element (through the `alt` attribute). |
+
+## Development considerations
+
+### Common do's and don'ts
+
+- **Do** pass a country or region name through the `aria` prop when the flag conveys meaning.
+- **Do** hide decorative flags from assistive technologies when adjacent text already names the country or region.
+- **Don't** leave informative flags without an accessible name.
+
+## Integration examples
+
+### Informative flag without accessible name
+
+❌ Anti-pattern
+
+```tsx
+<PFlag name="germany"></PFlag>
+```
+
+✅ Recommended
+
+```tsx
+<PFlag name="germany" aria={{'aria-label': 'Germany'}}></PFlag>
+```
+
+### Decorative flag with redundant label
+
+❌ Anti-pattern
+
+```tsx
+<PFlag name="germany" aria={{'aria-label': 'Germany'}}></PFlag>
+
+<PText>
+  Germany
+</PText>
+```
+
+✅ Recommended
+
+```tsx
+<PFlag name="germany" ariaHidden={true}></PFlag>
+
+<PText>
+  Germany
+</PText>
+```
+
+## Tests
+
+### Automated
+
+| Technology                                                         | Support |
+| ------------------------------------------------------------------ | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)                                    | ✅       |
+| Text-Zoom (200%)                                                   | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Screen reader (VoiceOver, NVDA) | ✅       |

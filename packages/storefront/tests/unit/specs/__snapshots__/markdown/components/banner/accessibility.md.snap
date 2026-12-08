@@ -1,0 +1,15 @@
+---
+title: 'Banner: Accessibility'
+description: Accessibility information and best practices for the Banner component
+url: https://designsystem.porsche.com/components/banner/accessibility/
+version: <version>
+---
+
+# Banner: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/banner/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/banner/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/banner/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/banner/accessibility.vue.md)

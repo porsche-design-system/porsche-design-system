@@ -1,0 +1,15 @@
+---
+title: 'Input Password: Accessibility'
+description: Accessibility information and best practices for the Input Password component
+url: https://designsystem.porsche.com/components/input-password/accessibility/
+version: <version>
+---
+
+# Input Password: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-password/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-password/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-password/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-password/accessibility.vue.md)

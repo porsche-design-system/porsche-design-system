@@ -1,0 +1,15 @@
+---
+title: 'Switch: Accessibility'
+description: Accessibility information and best practices for the Switch component
+url: https://designsystem.porsche.com/components/switch/accessibility/
+version: <version>
+---
+
+# Switch: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/switch/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/switch/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/switch/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/switch/accessibility.vue.md)

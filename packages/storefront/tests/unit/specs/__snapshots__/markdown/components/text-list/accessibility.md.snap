@@ -1,0 +1,15 @@
+---
+title: 'Text List: Accessibility'
+description: Accessibility information and best practices for the Text List component
+url: https://designsystem.porsche.com/components/text-list/accessibility/
+version: <version>
+---
+
+# Text List: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/text-list/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/text-list/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/text-list/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/text-list/accessibility.vue.md)

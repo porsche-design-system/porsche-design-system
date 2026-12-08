@@ -1,0 +1,87 @@
+---
+title: 'Divider: Accessibility'
+description: Accessibility information and best practices for the Divider component
+url: https://designsystem.porsche.com/components/divider/accessibility/
+version: <version>
+framework: react
+---
+
+# Divider
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+This component does not include any special accessibility features.
+
+## Development considerations
+
+### Structure
+
+A divider is visual separation only. Use headings, landmarks, or section structure to communicate content groups.
+
+### Common do's and don'ts
+
+- **Do** pair dividers with headings or landmarks that describe the sections they separate.
+- **Don't** rely on a divider alone to communicate a new major section.
+
+## Integration examples
+
+### Divider as the only section separator
+
+❌ Anti-pattern
+
+```tsx
+<PText>
+  Delivery details
+</PText>
+
+<PDivider></PDivider>
+
+<PText>
+  Payment details
+</PText>
+```
+
+✅ Recommended
+
+```tsx
+<PHeading tag="h2" size="md">
+  Delivery details
+</PHeading>
+
+<PText>
+  ...
+</PText>
+
+<PDivider></PDivider>
+
+<PHeading tag="h2" size="md">
+  Payment details
+</PHeading>
+
+<PText>
+  ...
+</PText>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Screen reader (VoiceOver, NVDA) | ✅       |

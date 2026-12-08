@@ -1,0 +1,96 @@
+---
+title: 'Fieldset: Accessibility'
+description: Accessibility information and best practices for the Fieldset component
+url: https://designsystem.porsche.com/components/fieldset/accessibility/
+version: <version>
+framework: vanilla-js
+---
+
+# Fieldset
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### ARIA enhancements
+
+#### External **ARIA** provided by the `aria` property:
+
+| ARIA                | Usage                                               |
+| ------------------- | --------------------------------------------------- |
+| `role="radiogroup"` | Changes the default role of `group` to `radiogroup` |
+
+#### Internal **ARIA** that is managed by the component:
+
+| ARIA                       | Usage                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------ |
+| `role="alert"`             | When content is populated or changed in `state="error"`, the component announces it immediately. |
+| `aria-required="true"`     | Indicates if all children of the fieldset group are required.                                    |
+| `aria-invalid="true"`      | If `error` state is set.                                                                         |
+| `aria-describedby="IDREF"` | References the accessible description when `state` message is provided.                          |
+
+## Development considerations
+
+### Common do's and don'ts
+
+- **Do** provide a clear `label` that describes the grouped fields.
+- **Do** use the component state/message API so group validation is announced.
+- **Do** use `aria="{ 'role': 'radiogroup' }"` only when the fieldset contains custom radio controls.
+- **Don't** set `state="error"` without a descriptive `message`.
+
+## Integration examples
+
+### Unlabeled field group
+
+❌ Anti-pattern
+
+```html
+<p-fieldset>
+  <p-input-text name="street" label="Street"></p-input-text>
+  <p-input-text name="city" label="City"></p-input-text>
+</p-fieldset>
+```
+
+✅ Recommended
+
+```html
+<p-fieldset label="Delivery address">
+  <p-input-text name="street" label="Street"></p-input-text>
+  <p-input-text name="city" label="City"></p-input-text>
+</p-fieldset>
+```
+
+### Error state without recovery guidance
+
+❌ Anti-pattern
+
+```html
+<p-fieldset label="Delivery address" state="error" message="Invalid"></p-fieldset>
+```
+
+✅ Recommended
+
+```html
+<p-fieldset label="Delivery address" required="true" state="error" message="Complete all required address fields to continue."></p-fieldset>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Screen reader (VoiceOver, NVDA) | ✅       |

@@ -1,0 +1,15 @@
+---
+title: 'Table: Accessibility'
+description: Accessibility information and best practices for the Table component
+url: https://designsystem.porsche.com/components/table/accessibility/
+version: <version>
+---
+
+# Table: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/table/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/table/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/table/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/table/accessibility.vue.md)

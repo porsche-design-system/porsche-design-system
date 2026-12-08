@@ -1,0 +1,15 @@
+---
+title: 'Link: Accessibility'
+description: Accessibility information and best practices for the Link component
+url: https://designsystem.porsche.com/components/link/accessibility/
+version: <version>
+---
+
+# Link: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/link/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/link/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/link/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/link/accessibility.vue.md)

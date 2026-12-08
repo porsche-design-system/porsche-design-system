@@ -1,0 +1,15 @@
+---
+title: 'Fieldset: Accessibility'
+description: Accessibility information and best practices for the Fieldset component
+url: https://designsystem.porsche.com/components/fieldset/accessibility/
+version: <version>
+---
+
+# Fieldset: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/fieldset/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/fieldset/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/fieldset/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/fieldset/accessibility.vue.md)

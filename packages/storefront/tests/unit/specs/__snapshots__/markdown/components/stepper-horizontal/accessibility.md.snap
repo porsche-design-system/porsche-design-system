@@ -1,0 +1,15 @@
+---
+title: 'Stepper Horizontal: Accessibility'
+description: Accessibility information and best practices for the Stepper Horizontal component
+url: https://designsystem.porsche.com/components/stepper-horizontal/accessibility/
+version: <version>
+---
+
+# Stepper Horizontal: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/stepper-horizontal/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/stepper-horizontal/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/stepper-horizontal/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/stepper-horizontal/accessibility.vue.md)

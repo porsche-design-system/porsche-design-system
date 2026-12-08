@@ -1,0 +1,15 @@
+---
+title: 'Icon: Accessibility'
+description: Accessibility information and best practices for the Icon component
+url: https://designsystem.porsche.com/components/icon/accessibility/
+version: <version>
+---
+
+# Icon: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/icon/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/icon/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/icon/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/icon/accessibility.vue.md)

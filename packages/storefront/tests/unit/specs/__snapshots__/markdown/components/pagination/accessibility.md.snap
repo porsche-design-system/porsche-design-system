@@ -1,0 +1,15 @@
+---
+title: 'Pagination: Accessibility'
+description: Accessibility information and best practices for the Pagination component
+url: https://designsystem.porsche.com/components/pagination/accessibility/
+version: <version>
+---
+
+# Pagination: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/pagination/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/pagination/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/pagination/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/pagination/accessibility.vue.md)

@@ -1,0 +1,15 @@
+---
+title: 'Select: Accessibility'
+description: Accessibility information and best practices for the Select component
+url: https://designsystem.porsche.com/components/select/accessibility/
+version: <version>
+---
+
+# Select: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/select/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/select/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/select/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/select/accessibility.vue.md)

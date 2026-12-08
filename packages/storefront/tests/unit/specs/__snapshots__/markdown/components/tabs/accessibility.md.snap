@@ -1,0 +1,15 @@
+---
+title: 'Tabs: Accessibility'
+description: Accessibility information and best practices for the Tabs component
+url: https://designsystem.porsche.com/components/tabs/accessibility/
+version: <version>
+---
+
+# Tabs: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/tabs/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/tabs/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/tabs/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/tabs/accessibility.vue.md)

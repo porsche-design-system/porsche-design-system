@@ -1,0 +1,146 @@
+---
+title: 'Input URL: Accessibility'
+description: Accessibility information and best practices for the Input URL component
+url: https://designsystem.porsche.com/components/input-url/accessibility/
+version: <version>
+framework: angular
+---
+
+# Input URL
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Limitations](#limitations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+| Key / state        | Function                                                 |
+| ------------------ | -------------------------------------------------------- |
+| `Tab`, `Shift-Tab` | Moves focus to the next (or previous) focusable element. |
+
+### ARIA enhancements
+
+#### External **ARIA** provided by the `aria` property:
+
+Use the `aria` property to pass supported attributes to the **native control inside the shadow DOM**. Prefer a visible `label` for the accessible name. Use `aria-label` when the label is hidden or insufficient, and `aria-description` for extra context that should not replace the name.
+
+| ARIA               | Usage                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `aria-label`       | Defines an accessible name when the visible label is insufficient or hidden; prefer a visible `label` for most cases. |
+| `aria-description` | Provides additional context for assistive technologies without replacing the accessible name.                         |
+
+#### Internal **ARIA** that is managed by the component:
+
+| ARIA                            | Usage                                                                                                 |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `aria-describedby="IDREF"`      | Defines the accessible description combined with the status message.                                  |
+| `role="status"`, `role="alert"` | When `message` and `state` or `loading` prop change, the status message is announced.                 |
+| `aria-hidden="true"`            | If `required` attribute is set, the visible asterisk indicator is hidden from assistive technologies. |
+| `aria-invalid="true"`           | If `error` state is set.                                                                              |
+| `aria-live="polite"`            | If the `maxlength` attribute is present, the counter is announced via ARIA live region.               |
+
+## Development considerations
+
+### Disabled state
+
+In general, avoid using the `disabled` state. Disabled elements are no longer focusable and may be missed by screen reader users. They can also confuse sighted users if the reason they are disabled is not made clear.
+
+### Common do's and don'ts
+
+- **Do** pass extra labelling through the `aria` prop (`aria-label`, `aria-description`).
+- **Do** keep a persistent label and use helper/description text when additional context is required.
+- **Do** use the component state/message API so validation and status changes are announced.
+- **Do** use clear error wording that helps users recover.
+- **Don't** rely on placeholder text as the only label.
+- **Don't** use `hide-label` without an accessible name.
+- **Don't** add native `aria-*` attributes directly on the component host.
+
+## Limitations
+
+Due to the nature of **Web Components** and **shadow DOM**, there are limitations when using some **ARIA** attributes to define relationships between elements across different shadow DOMs or shadow DOM/light DOM combinations.
+
+| ARIA               | Support |
+| ------------------ | ------- |
+| `aria-labelledby`  | 🚫      |
+| `aria-describedby` | 🚫      |
+
+## Integration examples
+
+### ARIA on component host vs aria prop
+
+❌ Anti-pattern
+
+```html
+<p-input-url name="website" label="Website" aria-label="Accessible name" aria-description="Additional context"></p-input-url>
+```
+
+✅ Recommended
+
+```html
+<p-input-url name="website" label="Website" [aria]="{'aria-label': 'Accessible name', 'aria-description': 'Additional context'}"></p-input-url>
+```
+
+### Placeholder used as the only label
+
+❌ Anti-pattern
+
+```html
+<p-input-url name="website" placeholder="https://"></p-input-url>
+```
+
+✅ Recommended
+
+```html
+<p-input-url name="website" label="Website URL" description="Include https:// at the beginning."></p-input-url>
+```
+
+### Hidden label without accessible name
+
+❌ Anti-pattern
+
+```html
+<p-input-url name="website" [hideLabel]="true"></p-input-url>
+```
+
+✅ Recommended
+
+```html
+<p-input-url name="website" [hideLabel]="true" label="Website URL"></p-input-url>
+```
+
+### Validation feedback via state and message API
+
+❌ Anti-pattern
+
+```html
+<p-input-url name="website" label="Website URL" [aria-invalid]="true" message="Invalid"></p-input-url>
+```
+
+✅ Recommended
+
+```html
+<p-input-url name="website" label="Website URL" state="error" message="Enter a valid URL, for example https://www.porsche.com."></p-input-url>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Keyboard                        | ✅       |
+| Screen reader (VoiceOver, NVDA) | ✅       |

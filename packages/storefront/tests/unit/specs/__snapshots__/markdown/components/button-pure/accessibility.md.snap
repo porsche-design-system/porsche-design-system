@@ -1,0 +1,15 @@
+---
+title: 'Button Pure: Accessibility'
+description: Accessibility information and best practices for the Button Pure component
+url: https://designsystem.porsche.com/components/button-pure/accessibility/
+version: <version>
+---
+
+# Button Pure: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/button-pure/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/button-pure/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/button-pure/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/button-pure/accessibility.vue.md)

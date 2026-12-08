@@ -1,0 +1,15 @@
+---
+title: 'Pin Code: Accessibility'
+description: Accessibility information and best practices for the Pin Code component
+url: https://designsystem.porsche.com/components/pin-code/accessibility/
+version: <version>
+---
+
+# Pin Code: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/pin-code/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/pin-code/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/pin-code/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/pin-code/accessibility.vue.md)

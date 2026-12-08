@@ -1,0 +1,15 @@
+---
+title: 'Tag: Accessibility'
+description: Accessibility information and best practices for the Tag component
+url: https://designsystem.porsche.com/components/tag/accessibility/
+version: <version>
+---
+
+# Tag: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/tag/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/tag/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/tag/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/tag/accessibility.vue.md)
