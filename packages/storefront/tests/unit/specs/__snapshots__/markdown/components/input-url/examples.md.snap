@@ -1,0 +1,15 @@
+---
+title: 'Input URL: Examples'
+description: Explore detailed examples and integration guidance for the Input URL component.
+url: https://designsystem.porsche.com/components/input-url/examples/
+version: <version>
+---
+
+# Input URL: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-url/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-url/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/input-url/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-url/examples.vue.md)

@@ -1,0 +1,15 @@
+---
+title: 'Wordmark: Examples'
+description: Discover detailed examples and insights of the Wordmark component.
+url: https://designsystem.porsche.com/components/wordmark/examples/
+version: <version>
+---
+
+# Wordmark: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/wordmark/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/wordmark/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/wordmark/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/wordmark/examples.vue.md)

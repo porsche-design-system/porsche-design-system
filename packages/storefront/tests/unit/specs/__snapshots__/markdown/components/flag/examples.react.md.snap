@@ -1,0 +1,69 @@
+---
+title: 'Flag: Examples'
+description: Discover detailed examples and insights of the Flag component.
+url: https://designsystem.porsche.com/components/flag/examples/
+version: <version>
+framework: react
+---
+
+# Flag
+
+**Table of Contents**
+
+- [Size via Prop](#size-via-prop)
+- [Size via CSS Variable](#size-via-css-variable)
+- [Responsive Size](#responsive-size)
+
+## Size via Prop
+
+The `size` property offers a set of predefined sizes that cover most use cases. To align the flag with surrounding typography, set `size` to `inherit`. The flag's dimensions are then derived from the font-size of a parent element (e.g. a `p-text`). The internal calculation is based on the `ex`-unit relative to the inherited font-size and the global line-height, ensuring the flag stays visually consistent with typographic-scale-based components.
+
+```tsx
+import React from 'react';
+import { PFlag, PText } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PText className="text-[48px]" size="inherit">
+        <PFlag className="me-static-sm" size="inherit" name="de" aria={{'aria-label': 'Flag of Germany'}}></PFlag>
+        Some text
+      </PText>
+    </>
+  )
+}
+```
+
+## Size via CSS Variable
+
+For full control over the flag's dimensions, use the custom CSS variable `--p-flag-size`, which accepts any valid CSS length value. This approach is particularly useful when the flag is placed independently of typographic-scale-based components and a precise, fixed size is required.
+
+```tsx
+import React from 'react';
+import { PFlag } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PFlag className="[--p-flag-size:48px]" name="de" aria={{'aria-label': 'Flag of Germany'}}></PFlag>
+    </>
+  )
+}
+```
+
+## Responsive Size
+
+The `size` property supports `BreakpointCustomizable` values, allowing you to define different sizes for each major breakpoint (`xs`, `s`, `m`, `l`, `xl`). This makes it easy to adapt the flag's appearance responsively without additional CSS.
+
+```tsx
+import React from 'react';
+import { PFlag } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PFlag name="de" size={{'base': 'sm', 'l': '2xl'}} aria={{'aria-label': 'Flag of Germany'}}></PFlag>
+    </>
+  )
+}
+```

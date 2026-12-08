@@ -1,0 +1,54 @@
+---
+title: 'Crest: Examples'
+description: Discover detailed examples and insights of the Crest component.
+url: https://designsystem.porsche.com/components/crest/examples/
+version: <version>
+framework: vanilla-js
+---
+
+# Crest
+
+**Table of Contents**
+
+- [Link](#link)
+- [Custom clickable/focusable area](#custom-clickablefocusable-area)
+
+## Link
+
+The Porsche Crest will be rendered as `<a>`-tag as soon as an `href` is provided.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-crest href="https://porsche.com" aria="{'aria-label': 'Porsche Homepage'}"></p-crest>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+## Custom clickable/focusable area
+
+Sometimes it may be useful to enlarge the clickable/focusable area of the Porsche Crest. Therefore, custom padding can be set on the host element.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-crest href="https://porsche.com" class="p-static-md" aria="{'aria-label': 'Porsche Homepage'}"></p-crest>
+<script>
+
+</script>
+</body>
+</html>
+```

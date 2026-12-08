@@ -1,0 +1,15 @@
+---
+title: 'Table: Examples'
+description: Discover detailed examples and insights of the Table component.
+url: https://designsystem.porsche.com/components/table/examples/
+version: <version>
+---
+
+# Table: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/table/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/table/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/table/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/table/examples.vue.md)

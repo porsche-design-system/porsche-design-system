@@ -1,0 +1,80 @@
+---
+title: 'Link: Examples'
+description: Discover detailed examples and insights of the Link component.
+url: https://designsystem.porsche.com/components/link/examples/
+version: <version>
+framework: vue
+---
+
+# Link
+
+**Table of Contents**
+
+- [Framework routing (anchor nesting)](#framework-routing-anchor-nesting)
+- [Link with specific icon](#link-with-specific-icon)
+- [Cover a card](#cover-a-card)
+
+## Framework routing (anchor nesting)
+
+To support custom anchor tags (e.g. framework specific routing) you can provide them as a **slotted element** of the component.
+
+```vue
+<script setup lang="ts">
+  import { PLink } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PLink>
+    <a href="https://porsche.com">
+      Some label
+    </a>
+  </PLink>
+</template>
+```
+
+## Link with specific icon
+
+If an icon needs to be implemented, just set another predefined icon. Per default, all icons are fetched from the Porsche Design System CDN. Just choose an icon name from the `icon` property. If you need to link to another icon hosted somewhere else, just set the whole icon path to the `iconSource` prop.
+
+```vue
+<script setup lang="ts">
+  import { PLink } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <div class="flex gap-static-sm">
+    <PLink href="https://porsche.com" icon="phone">
+      Some label
+    </PLink>
+    <PLink href="https://porsche.com" iconSource="assets/icon-custom-kaixin.svg" :hideLabel="true">
+      Some label
+    </PLink>
+  </div>
+</template>
+```
+
+## Cover a card
+
+With `cover`, the clickable area of the link stretches over its nearest positioned ancestor, e.g. a card with `position: relative`, so the whole card navigates without a second, hidden link. The ancestor also shows the focus ring of the link; set `--p-link-cover-radius` to its corner radius so the ring follows its corners. Content within the card is covered by the link, so place independent interactive elements above it, e.g. via `position: relative; z-index: 2`.
+
+The [Tile patterns](https://designsystem.porsche.com/patterns/tile.md) show how to build clickable tiles with `cover` for common use cases.
+
+```vue
+<script setup lang="ts">
+  import { PHeading, PLink, PText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <div class="relative isolate flex flex-col items-start gap-static-md max-w-[400px] p-fluid-md rounded-3xl bg-surface [--p-link-cover-radius:var(--radius-3xl)]">
+    <PHeading tag="h3" size="md">
+      Porsche Approved
+    </PHeading>
+    <PText>
+      Pre-owned vehicles that meet the highest standards, with a warranty of up to 24 months.
+    </PText>
+    <PLink href="https://porsche.com" variant="primary" :cover="true">
+      Discover more
+    </PLink>
+  </div>
+</template>
+```

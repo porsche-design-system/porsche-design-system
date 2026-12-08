@@ -1,0 +1,15 @@
+---
+title: 'Link: Examples'
+description: Discover detailed examples and insights of the Link component.
+url: https://designsystem.porsche.com/components/link/examples/
+version: <version>
+---
+
+# Link: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/link/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/link/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/link/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/link/examples.vue.md)

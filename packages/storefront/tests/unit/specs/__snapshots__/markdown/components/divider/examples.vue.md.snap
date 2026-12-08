@@ -1,0 +1,46 @@
+---
+title: 'Divider: Examples'
+description: Discover detailed examples and insights of the Divider component.
+url: https://designsystem.porsche.com/components/divider/examples/
+version: <version>
+framework: vue
+---
+
+# Divider
+
+**Table of Contents**
+
+- [Vertical](#vertical)
+- [Responsive](#responsive)
+
+## Vertical
+
+**Hint:** The component has not an implicit vertical height unless we set a container which provides it or define the height on the component itself.
+
+```vue
+<script setup lang="ts">
+  import { PDivider } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <div class="flex h-[100px]">
+    <PDivider direction="vertical"></PDivider>
+  </div>
+</template>
+```
+
+## Responsive
+
+You can change the divider's direction by using different major breakpoints `xs`, `s`, `m`, `l`, `xl`.
+
+```vue
+<script setup lang="ts">
+  import { PDivider } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <div class="lg:flex lg:h-[150px]">
+    <PDivider :direction="{'base': 'horizontal', 'l': 'vertical'}"></PDivider>
+  </div>
+</template>
+```

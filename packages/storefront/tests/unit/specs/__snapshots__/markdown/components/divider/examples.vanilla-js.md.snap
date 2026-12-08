@@ -1,0 +1,58 @@
+---
+title: 'Divider: Examples'
+description: Discover detailed examples and insights of the Divider component.
+url: https://designsystem.porsche.com/components/divider/examples/
+version: <version>
+framework: vanilla-js
+---
+
+# Divider
+
+**Table of Contents**
+
+- [Vertical](#vertical)
+- [Responsive](#responsive)
+
+## Vertical
+
+**Hint:** The component has not an implicit vertical height unless we set a container which provides it or define the height on the component itself.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<div class="flex h-[100px]">
+  <p-divider direction="vertical"></p-divider>
+</div>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+## Responsive
+
+You can change the divider's direction by using different major breakpoints `xs`, `s`, `m`, `l`, `xl`.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<div class="lg:flex lg:h-[150px]">
+  <p-divider direction="{'base': 'horizontal', 'l': 'vertical'}"></p-divider>
+</div>
+<script>
+
+</script>
+</body>
+</html>
+```

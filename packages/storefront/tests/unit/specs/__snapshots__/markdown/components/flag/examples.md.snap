@@ -1,0 +1,15 @@
+---
+title: 'Flag: Examples'
+description: Discover detailed examples and insights of the Flag component.
+url: https://designsystem.porsche.com/components/flag/examples/
+version: <version>
+---
+
+# Flag: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/flag/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/flag/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/flag/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/flag/examples.vue.md)

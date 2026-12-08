@@ -1,0 +1,15 @@
+---
+title: 'Banner: Examples'
+description: Discover detailed examples and insights of the Banner component.
+url: https://designsystem.porsche.com/components/banner/examples/
+version: <version>
+---
+
+# Banner: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/banner/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/banner/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/banner/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/banner/examples.vue.md)

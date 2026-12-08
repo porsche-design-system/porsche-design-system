@@ -1,0 +1,54 @@
+---
+title: 'Wordmark: Examples'
+description: Discover detailed examples and insights of the Wordmark component.
+url: https://designsystem.porsche.com/components/wordmark/examples/
+version: <version>
+framework: vanilla-js
+---
+
+# Wordmark
+
+**Table of Contents**
+
+- [Size](#size)
+- [Custom clickable/focusable area](#custom-clickablefocusable-area)
+
+## Size
+
+By default, the sizing is fluid, which can be changed to `inherit` a specified value.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-wordmark class="h-[20px]" size="inherit"></p-wordmark>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+## Custom clickable/focusable area
+
+Sometimes it may be useful to enlarge the clickable/focusable area of the `p-wordmark`. Therefore, custom padding can be set on the host element.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-wordmark class="p-static-md" href="https://porsche.com" aria="{'aria-label': 'Porsche Homepage'}"></p-wordmark>
+<script>
+
+</script>
+</body>
+</html>
+```

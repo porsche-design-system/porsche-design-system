@@ -1,0 +1,48 @@
+---
+title: 'Crest: Examples'
+description: Discover detailed examples and insights of the Crest component.
+url: https://designsystem.porsche.com/components/crest/examples/
+version: <version>
+framework: react
+---
+
+# Crest
+
+**Table of Contents**
+
+- [Link](#link)
+- [Custom clickable/focusable area](#custom-clickablefocusable-area)
+
+## Link
+
+The Porsche Crest will be rendered as `<a>`-tag as soon as an `href` is provided.
+
+```tsx
+import React from 'react';
+import { PCrest } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PCrest href="https://porsche.com" aria={{'aria-label': 'Porsche Homepage'}}></PCrest>
+    </>
+  )
+}
+```
+
+## Custom clickable/focusable area
+
+Sometimes it may be useful to enlarge the clickable/focusable area of the Porsche Crest. Therefore, custom padding can be set on the host element.
+
+```tsx
+import React from 'react';
+import { PCrest } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PCrest href="https://porsche.com" className="p-static-md" aria={{'aria-label': 'Porsche Homepage'}}></PCrest>
+    </>
+  )
+}
+```

@@ -49,7 +49,7 @@ const COMPONENTS_WITHOUT_EXAMPLES: TagName[] = [
 ];
 
 /** The tabs of the component pages that are written as Markdown; the others follow (#4142). */
-const COMPONENT_TABS_WITH_MARKDOWN: string[] = ['configurator', 'usage', 'api'];
+const COMPONENT_TABS_WITH_MARKDOWN: string[] = ['configurator', 'examples', 'usage', 'api'];
 
 /** The tabs of every component page, in order. */
 const COMPONENT_TABS = {

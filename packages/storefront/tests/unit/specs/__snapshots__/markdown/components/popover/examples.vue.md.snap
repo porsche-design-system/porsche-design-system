@@ -1,0 +1,28 @@
+---
+title: 'Popover: Examples'
+description: Discover detailed examples and insights of the Popover component.
+url: https://designsystem.porsche.com/components/popover/examples/
+version: <version>
+framework: vue
+---
+
+# Popover
+
+## Slotted button
+
+The `p-popover` component can also be used with a **slotted button** via the `button` slot, allowing you to provide a custom button element.
+
+```vue
+<script setup lang="ts">
+  import { PButton, PPopover } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PPopover>
+    <PButton slot="button">
+      More information
+    </PButton>
+    Some additional content.
+  </PPopover>
+</template>
+```

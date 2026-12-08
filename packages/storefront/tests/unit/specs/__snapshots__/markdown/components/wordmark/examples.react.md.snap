@@ -1,0 +1,48 @@
+---
+title: 'Wordmark: Examples'
+description: Discover detailed examples and insights of the Wordmark component.
+url: https://designsystem.porsche.com/components/wordmark/examples/
+version: <version>
+framework: react
+---
+
+# Wordmark
+
+**Table of Contents**
+
+- [Size](#size)
+- [Custom clickable/focusable area](#custom-clickablefocusable-area)
+
+## Size
+
+By default, the sizing is fluid, which can be changed to `inherit` a specified value.
+
+```tsx
+import React from 'react';
+import { PWordmark } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PWordmark className="h-[20px]" size="inherit"></PWordmark>
+    </>
+  )
+}
+```
+
+## Custom clickable/focusable area
+
+Sometimes it may be useful to enlarge the clickable/focusable area of the `p-wordmark`. Therefore, custom padding can be set on the host element.
+
+```tsx
+import React from 'react';
+import { PWordmark } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PWordmark className="p-static-md" href="https://porsche.com" aria={{'aria-label': 'Porsche Homepage'}}></PWordmark>
+    </>
+  )
+}
+```

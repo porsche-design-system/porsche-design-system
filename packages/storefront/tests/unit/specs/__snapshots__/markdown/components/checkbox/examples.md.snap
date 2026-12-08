@@ -1,0 +1,15 @@
+---
+title: 'Checkbox: Examples'
+description: Discover detailed examples and insights of the Checkbox component.
+url: https://designsystem.porsche.com/components/checkbox/examples/
+version: <version>
+---
+
+# Checkbox: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/checkbox/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/checkbox/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/checkbox/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/checkbox/examples.vue.md)

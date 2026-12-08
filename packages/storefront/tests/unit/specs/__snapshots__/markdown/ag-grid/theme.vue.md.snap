@@ -14,7 +14,7 @@ framework: vue
 - [Default Theme](#default-theme)
 - [Compact Theme](#compact-theme)
 
-We provide a custom theme for the [AG Grid library](https://ag-grid.com) for cases where a more sophisticated table is required beyond the capabilities of our [p-table](https://designsystem.porsche.com/components/table/examples/) component. This theme is aligned with the Porsche Design System's visual language and ensures consistency across your application.
+We provide a custom theme for the [AG Grid library](https://ag-grid.com) for cases where a more sophisticated table is required beyond the capabilities of our [p-table](https://designsystem.porsche.com/components/table/examples.vue.md) component. This theme is aligned with the Porsche Design System's visual language and ensures consistency across your application.
 
 The Porsche Design System AG Grid theme is based on the default AG Grid theme, `ag-theme-quartz`, and is available in both light (default) and dark mode controlled by CSS `color-scheme`.
 

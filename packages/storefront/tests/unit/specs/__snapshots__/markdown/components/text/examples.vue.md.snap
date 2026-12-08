@@ -1,0 +1,69 @@
+---
+title: 'Text: Examples'
+description: Discover detailed examples and insights of the Text component.
+url: https://designsystem.porsche.com/components/text/examples/
+version: <version>
+framework: vue
+---
+
+# Text
+
+**Table of Contents**
+
+- [Static Size](#static-size)
+- [Responsive Size](#responsive-size)
+- [Semantics](#semantics)
+
+## Static Size
+
+There are predefined fluid text sizes for the text component which should cover most use cases. If a specific text size is needed, the size can be set to `inherit` to specify the text size from outside via custom CSS (e.g. `font-size: 3rem`).
+
+```vue
+<script setup lang="ts">
+  import { PText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PText class="text-[3rem]" size="inherit">
+    The quick brown fox jumps over the lazy dog
+  </PText>
+</template>
+```
+
+## Responsive Size
+
+The `size` property accepts a breakpoint object to render different text sizes per viewport. This allows the text to adapt responsively without writing custom CSS.
+
+```vue
+<script setup lang="ts">
+  import { PText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PText :size="{'base': 'sm', 'l': '2xl'}">
+    The quick brown fox jumps over the lazy dog
+  </PText>
+</template>
+```
+
+## Semantics
+
+To provide more contextual HTML semantics you can either pass them with the `tag` property or directly inside a slot.
+
+```vue
+<script setup lang="ts">
+  import { PText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PText tag="blockquote">
+    The quick brown fox jumps over the lazy dog
+  </PText>
+
+  <PText>
+    <blockquote>
+      The quick brown fox jumps over the lazy dog
+    </blockquote>
+  </PText>
+</template>
+```
