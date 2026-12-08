@@ -386,7 +386,7 @@ export class Carousel {
               {!this.controlsBackground && this.hasNavigation && (
                 <PrefixedTagNames.pButtonPure
                   {...btnProps}
-                  icon="arrow-left"
+                  icon="arrow-head-left"
                   ref={(ref: HTMLPButtonPureElement) => (this.btnPrev = ref)}
                   onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
                 />
@@ -394,7 +394,7 @@ export class Carousel {
               {!this.controlsBackground && this.hasNavigation && (
                 <PrefixedTagNames.pButtonPure
                   {...btnProps}
-                  icon="arrow-right"
+                  icon="arrow-head-right"
                   ref={(ref: HTMLPButtonPureElement) => (this.btnNext = ref)}
                   onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
                   onKeyDown={this.onNextKeyDown}
