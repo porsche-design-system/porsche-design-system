@@ -117,7 +117,7 @@ const controlsBulletSize = '24px'; // minimum target size of WCAG 2.2 SC 2.5.8
 const controlsBulletActiveSize = '36px';
 const controlsBulletTransition = `${ref(durationSm)} ${ref(easeInOut)}`;
 
-// background of the rail, or of the buttons and the pagination when there is none
+// background of the buttons and the pagination without a rail, and of the rail unless it is frosted
 const controlsBackgroundMap: Record<CarouselControlsBackground, string> = {
   canvas: ref(colorCanvas),
   surface: ref(colorSurface),
@@ -169,6 +169,8 @@ export const getComponentCss = (
   // height with and without a rail.
   const railInset = isCompact ? `calc(3 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticXs);
   const controlPadding = isCompact ? `calc(6 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticMd);
+  // a frosted rail has the background of the frosted tabs bar and accordion, which is lighter than the one of a button
+  const railBackground = isFrosted ? ref(colorFrosted) : controlsBackgroundMap[controlsBackground];
   const hasLegacyPagination = hasPagination && !controlsBackground;
 
   return getCss({
@@ -343,7 +345,7 @@ export const getComponentCss = (
         colorScheme: ref(cssVariablePrevNextColorScheme, ref(cssVariableControlsColorScheme)),
         ...(hasRail && {
           padding: railInset,
-          background: controlsBackgroundMap[controlsBackground],
+          background: railBackground,
           ...(isFrosted && frostedJssStyle),
           ...forcedColorsMediaQuery({
             outline: '1px solid CanvasText',
