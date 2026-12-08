@@ -82,7 +82,7 @@ describe('MDX to Markdown', () => {
 
   it('fails the build for a component whose Markdown implementation is still to come', async () => {
     await expect(renderFixture('pending')).rejects.toThrow(
-      /Component "ComponentStatus" in MDX \(.*pending\.mdx:5:1\) has no Markdown implementation yet\./
+      /Component "A11yIntegrationExamples" in MDX \(.*pending\.mdx:5:1\) has no Markdown implementation yet\./
     );
   });
 });

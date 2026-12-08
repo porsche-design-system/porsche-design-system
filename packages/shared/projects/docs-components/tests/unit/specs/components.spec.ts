@@ -29,6 +29,7 @@ import { StylesTable } from '../../../src/components/reference/StylesTable';
 import { TailwindUtilitiesTable } from '../../../src/components/reference/TailwindUtilitiesTable';
 import { TailwindVariablesTable } from '../../../src/components/reference/TailwindVariablesTable';
 import { TokensTable } from '../../../src/components/reference/TokensTable';
+import { ComponentStatus } from '../../../src/components/structure/ComponentStatus';
 import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
 import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
@@ -642,5 +643,15 @@ describe('getReactAliases', () => {
         ])
       )
     );
+  });
+});
+
+describe('ComponentStatus', () => {
+  it('joins the heading with the status of a component that is not stable', () => {
+    const heading = (tagName: string) => jsx('h1', { children: ['Name ', jsx(ComponentStatus, { tagName })] });
+
+    expect(renderToMarkdown(heading('p-display'), react)).toBe('# Name (deprecated)\n');
+    expect(renderToMarkdown(heading('p-drilldown'), react)).toBe('# Name (experimental)\n');
+    expect(renderToMarkdown(heading('p-button'), react)).toBe('# Name\n');
   });
 });
