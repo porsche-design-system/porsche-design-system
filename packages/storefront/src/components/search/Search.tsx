@@ -50,14 +50,18 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
     }
   }, [isSearchOpen]);
 
+  // Without its dismiss button p-modal ignores Escape, so the search closes itself from the input, a tab or a row.
+  const onDialogKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Escape' || event.nativeEvent.isComposing) return;
+    // A filled search input would clear its text on the first Escape and close only on the second.
+    event.preventDefault();
+    onDismissSearch();
+  };
+
   const onInputKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.nativeEvent.isComposing) return;
 
-    if (event.key === 'Escape') {
-      // A filled search input would clear its text on the first Escape and close only on the second.
-      event.preventDefault();
-      onDismissSearch();
-    } else if (event.key === 'Enter' && query && status === 'done' && inputRef.current?.value.trim() === query) {
+    if (event.key === 'Enter' && query && status === 'done' && inputRef.current?.value.trim() === query) {
       // Until the search for the typed text has finished, the rows on screen belong to an older text.
       resultsRef.current?.querySelector('a')?.click();
     }
@@ -104,6 +108,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
       // the backdrop close it, and on touch the back arrow at the start of the field does.
       dismissButton={false}
       onDismiss={onDismissSearch}
+      onKeyDown={onDialogKeyDown}
       aria={{ 'aria-label': 'Search' }}
     >
       {/* The dialog keeps one height so the input does not move, and only the results scroll.
