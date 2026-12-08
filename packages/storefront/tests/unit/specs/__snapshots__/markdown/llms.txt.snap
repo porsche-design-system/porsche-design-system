@@ -43,6 +43,7 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 
 ## Components
 
+- [Introduction](https://designsystem.porsche.com/components/introduction.md): An overview of all available and deprecated props, slots and events of the Porsche Design System components.
 - [Accordion](https://designsystem.porsche.com/components/accordion/usage.md): Guidance for using the Accordion component effectively in design and development. Tabs: `usage`, `api`.
 - [AI Tag](https://designsystem.porsche.com/components/ai-tag/usage.md): Learn how to properly use the AI Tag component with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
 - [Banner](https://designsystem.porsche.com/components/banner/usage.md): Guidance for using the Banner component effectively in design and development. Tabs: `usage`, `api`.

@@ -228,7 +228,7 @@ export const sitemap = {
   components: {
     name: 'Components',
     pages: {
-      introduction: { name: 'Introduction' },
+      introduction: { name: 'Introduction', markdown: true },
       ...getComponentPages(),
     },
   },
