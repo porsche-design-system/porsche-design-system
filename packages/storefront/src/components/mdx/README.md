@@ -44,16 +44,16 @@ The Markdown column is the output planned in the design. _Proposed_ marks compon
 
 ### `content/` Building blocks for prose
 
-| Component        | Purpose                                                                          | Markdown                                                                         | Storefront dependencies                       |
-| ---------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------- |
-| `Notification`   | A notice with a heading. `frameworks` shows it only for the frameworks it names. | A blockquote with the heading in bold; with `frameworks`, only in their outputs. | `useStorefrontFramework` (`FrameworkContent`) |
-| `ContentCallout` | A highlighted aside, e.g. a shortcut above the regular instructions.             | _Proposed:_ a blockquote with the title in bold.                                 | –                                             |
-| `ContentTabs`    | Alternative variants of the same step, e.g. installation methods.                | Every tab in order, each under its own heading.                                  | –                                             |
-| `PromptBox`      | A prompt for an AI agent, with a copy button.                                    | The prompt as a code block.                                                      | –                                             |
-| `Code`           | Inline code that doesn't wrap, or a value that isn't selectable.                 | Inline code.                                                                     | –                                             |
-| `DependencyList` | The dependencies a guide is based on, e.g. `react@19`.                           | A list of `name@version`.                                                        | –                                             |
-| `DownloadList`   | Files in `public/` to download.                                                  | A list of links to the files.                                                    | –                                             |
-| `Flag`           | A decorative flag in front of a heading, e.g. the script of a pangram.           | Nothing; the text names what it stands for.                                      | –                                             |
+| Component        | Purpose                                                                          | Markdown                                                                                                  | Storefront dependencies                       |
+| ---------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `Notification`   | A notice with a heading. `frameworks` shows it only for the frameworks it names. | A blockquote with the heading in bold; with `frameworks`, only in their outputs.                          | `useStorefrontFramework` (`FrameworkContent`) |
+| `ContentCallout` | A highlighted aside, e.g. a shortcut above the regular instructions.             | A blockquote with the title in bold.                                                                      | –                                             |
+| `ContentTabs`    | Alternative variants of the same step, e.g. installation methods.                | Every tab in order, each under its label as a heading, one level below the heading of the page before it. | –                                             |
+| `PromptBox`      | A prompt for an AI agent, with a copy button.                                    | The prompt as a code block of plain text.                                                                 | –                                             |
+| `Code`           | Inline code that doesn't wrap, or a value that isn't selectable.                 | Inline code.                                                                                              | –                                             |
+| `DependencyList` | The dependencies a guide is based on, e.g. `react@19`.                           | A list of `name@version`.                                                                                 | –                                             |
+| `DownloadList`   | Files in `public/` to download.                                                  | A list of links to the files.                                                                             | –                                             |
+| `Flag`           | A decorative flag in front of a heading, e.g. the script of a pangram.           | Nothing; the text names what it stands for.                                                               | –                                             |
 
 ### `framework/` Content that follows the selected framework
 

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { getComponentPaths, getReactAliases } from '../../../src/aliases.mjs';
 import { Code } from '../../../src/components/content/Code';
+import { ContentCallout } from '../../../src/components/content/ContentCallout';
+import { ContentTab, ContentTabs } from '../../../src/components/content/ContentTabs';
 import { DependencyList } from '../../../src/components/content/DependencyList';
 import { DownloadList } from '../../../src/components/content/DownloadList';
 import { Flag } from '../../../src/components/content/Flag';
 import { Notification } from '../../../src/components/content/Notification';
+import { PromptBox } from '../../../src/components/content/PromptBox';
 import { Example } from '../../../src/components/examples/Example';
 import type { DocsPageExample } from '../../../src/components/examples/types';
 import { WebsiteViewer } from '../../../src/components/examples/WebsiteViewer';
@@ -505,6 +508,54 @@ describe('FrameworkLink', () => {
     const tree = jsx('p', { children: ['See the ', jsx(FrameworkLink, { href, children: 'guide' }), '.'] });
 
     expect(renderToMarkdown(tree, react)).toBe('See the [guide](/developing/react/getting-started).\n');
+  });
+});
+
+describe('ContentCallout', () => {
+  it('renders a blockquote under its title in bold', () => {
+    const tree = jsx(ContentCallout, {
+      title: 'Install with an AI agent',
+      icon: 'ai-spark',
+      children: [jsx('p', { children: 'Use this prompt:' }), jsx(PromptBox, { children: 'Set up the skills.' })],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe(
+      '> **Install with an AI agent**\n>\n> Use this prompt:\n>\n> ```text\n> Set up the skills.\n> ```\n'
+    );
+  });
+});
+
+describe('PromptBox', () => {
+  it('renders the prompt as a code block of plain text', () => {
+    expect(renderToMarkdown(jsx(PromptBox, { children: 'Set up the skills.\nThen verify them.' }), react)).toBe(
+      '```text\nSet up the skills.\nThen verify them.\n```\n'
+    );
+  });
+});
+
+describe('ContentTabs', () => {
+  const tabs = jsx(ContentTabs, {
+    label: 'Installation method',
+    children: [
+      jsx(ContentTab, { label: 'Bundled binary', children: jsx('p', { children: 'Run the binary.' }) }),
+      jsx(ContentTab, { label: 'Manual symlink', children: jsx('p', { children: 'Create the link.' }) }),
+    ],
+  });
+
+  it('renders every tab in order, each under its label as a heading below the one of the page', () => {
+    const tree = jsx(Fragment, {
+      children: [jsx('h2', { children: 'Link the Skill' }), tabs, jsx('h2', { children: 'Verify' })],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe(
+      '## Link the Skill\n\n### Bundled binary\n\nRun the binary.\n\n### Manual symlink\n\nCreate the link.\n\n## Verify\n'
+    );
+  });
+
+  it('renders the labels as headings of the second level without a heading before them', () => {
+    expect(renderToMarkdown(tabs, react)).toBe(
+      '## Bundled binary\n\nRun the binary.\n\n## Manual symlink\n\nCreate the link.\n'
+    );
   });
 });
 
