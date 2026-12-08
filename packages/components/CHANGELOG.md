@@ -24,6 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `sticky` prop makes the controls bar stick to the bottom of the viewport until the end of the carousel is
   visible ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `controls-layout="edges"` places the previous and next buttons at the start and the end edge of the
+  slides, vertically centered above them, while the pagination stays below the slides
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `slideX` and `pageX` in `intl` label the bullets of the controls bar, e.g. `Go to page %s`
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: a `sticky` controls bar with `controls-background="frosted"` takes over the `color-scheme` of the slides
