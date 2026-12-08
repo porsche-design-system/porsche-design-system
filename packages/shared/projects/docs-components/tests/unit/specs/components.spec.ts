@@ -36,6 +36,7 @@ import { TokensTable } from '../../../src/components/reference/TokensTable';
 import { ComponentStatus } from '../../../src/components/structure/ComponentStatus';
 import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
+import { BrowserSupport } from '../../../src/components/widgets/BrowserSupport';
 import { OpenBugTemplateInStackBlitz } from '../../../src/components/widgets/OpenBugTemplateInStackBlitz';
 import { Pangram } from '../../../src/components/widgets/Pangram';
 import { SkillFacts } from '../../../src/components/widgets/SkillFacts';
@@ -824,6 +825,41 @@ describe('Configurator', () => {
 
     expect(renderToMarkdown(jsx(Configurator, { example, disableDemo: true }), react)).toBe(
       '```tsx\n<PButton>Some label</PButton>\n```\n'
+    );
+  });
+});
+
+describe('BrowserSupport', () => {
+  const support = {
+    chrome: '120',
+    edge: '120',
+    safari: '17.4',
+    firefox: '129',
+    chromeForAndroid: '120',
+    safariForIOS: '17.4',
+  };
+
+  it('renders a table with the version each browser needs', () => {
+    expect(renderToMarkdown(jsx(BrowserSupport, { support }), react)).toBe(
+      [
+        '| Browser            | Version |',
+        '| ------------------ | ------- |',
+        '| Chrome             | >= 120  |',
+        '| Edge               | >= 120  |',
+        '| Safari             | >= 17.4 |',
+        '| Firefox            | >= 129  |',
+        '| Chrome for Android | >= 120  |',
+        '| Safari for iOS     | >= 17.4 |',
+        '',
+      ].join('\n')
+    );
+  });
+
+  it('adds the note of a browser that supports the component only partially', () => {
+    const partial = { ...support, firefox: { version: '129', support: 'partial', message: 'Without the animation.' } };
+
+    expect(renderToMarkdown(jsx(BrowserSupport, { support: partial }), react)).toContain(
+      '| Firefox            | >= 129  | Without the animation. |'
     );
   });
 });
