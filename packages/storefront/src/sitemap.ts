@@ -710,7 +710,7 @@ export const sitemap = {
   'ag-grid': {
     name: 'AG Grid',
     pages: {
-      theme: { name: 'Theme' },
+      theme: { name: 'Theme', markdown: true },
     },
   },
   'must-know': {

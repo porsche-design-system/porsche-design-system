@@ -151,6 +151,10 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Spacing](https://designsystem.porsche.com/vanilla-extract/spacing/examples.md): Learn about the Vanilla Extract spacing styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
 - [Typography](https://designsystem.porsche.com/vanilla-extract/typography/examples.md): Learn about the Vanilla Extract typography styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
 
+## AG Grid
+
+- [Theme](https://designsystem.porsche.com/ag-grid/theme.md): Learn how to use the Porsche Design System theme for AG Grid in light and dark mode. Per framework.
+
 ## Must Know
 
 - [Initialization](https://designsystem.porsche.com/must-know/initialization/introduction.md): Learn how to initialize and set up the Porsche Design System in your app. Tabs: `introduction`, `vanilla-js`, `angular`, `react`, `vue`, `next-js`, `remix`.
