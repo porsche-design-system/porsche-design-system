@@ -36,8 +36,8 @@ export const carouselStory: Story<'p-carousel'> = {
     properties: {
       aria: { 'aria-label': 'Some carousel' },
       width: 'wide', // the largest slides within the preview, whose width is far below the one of the viewport
+      controlsLayout: 'rail',
       controlsBackground: 'frosted',
-      rail: true,
       sticky: true,
       trimSpace: true,
       pagination: true,

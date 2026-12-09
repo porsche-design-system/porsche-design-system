@@ -29,11 +29,11 @@ export const CAROUSEL_ARIA_ATTRIBUTES = ['aria-label'] as const;
 export type CarouselAriaAttribute = (typeof CAROUSEL_ARIA_ATTRIBUTES)[number];
 
 export const CAROUSEL_CONTROLS_BACKGROUNDS = ['canvas', 'surface', 'frosted'] as const;
-/** No value, with which the previous and next buttons are rendered above the slides. */
-export const CAROUSEL_CONTROLS_BACKGROUNDS_DEPRECATED: readonly [undefined] = [undefined];
 export type CarouselControlsBackground = (typeof CAROUSEL_CONTROLS_BACKGROUNDS)[number];
 
-export const CAROUSEL_CONTROLS_LAYOUTS = ['bar', 'edges'] as const;
+/** @deprecated */
+export const CAROUSEL_CONTROLS_LAYOUTS_DEPRECATED = ['header'] as const;
+export const CAROUSEL_CONTROLS_LAYOUTS = ['bar', 'rail', 'edges', ...CAROUSEL_CONTROLS_LAYOUTS_DEPRECATED] as const;
 export type CarouselControlsLayout = (typeof CAROUSEL_CONTROLS_LAYOUTS)[number];
 
 // The offset value used for calculating the number of infinite bullets

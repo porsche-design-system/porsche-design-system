@@ -16,11 +16,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ### Added
 
-- `Carousel`: `controls-background` prop (`canvas`, `surface` or `frosted`) renders the previous and next buttons
-  together with the pagination as a bar centered below the slides. The bullets of the bar are buttons that can be
-  operated by keyboard and have a target size of 24px.
+- `Carousel`: `controls-layout` prop arranges the previous and next buttons and the pagination. `bar` renders them as a
+  bar centered below the slides, `rail` groups that bar on a common background. The bullets of the bar are buttons that
+  can be operated by keyboard and have a target size of 24px.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
-- `Carousel`: `compact` prop reduces the height of the controls bar, `rail` prop groups it on a common background
+- `Carousel`: `controls-background` prop (`canvas`, `surface` or `frosted`) sets the background of the controls
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `compact` prop reduces the height of the controls bar
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `sticky` prop makes the controls bar stick to the bottom of the viewport until the end of the carousel is
   visible ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
@@ -45,8 +47,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Carousel`: `heading`, `heading-size` and `description` props and the `heading` and `description` slots. Render the
   heading and the description above the carousel instead, e.g. with `p-heading` and `p-text`, and label the carousel
   with the `aria` prop. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
-- `Carousel`: the previous and next buttons above the slides, which the carousel renders without `controls-background`.
-  Set `controls-background` to render them as a bar below the slides instead.
+- `Carousel`: `controls-layout="header"`, the default, which renders the previous and next buttons above the slides. Set
+  `controls-layout` to `bar` or `rail` to render them as a bar below the slides instead.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `controls` slot and `align-controls` prop. Render custom controls outside of the carousel instead.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))

@@ -526,7 +526,7 @@ describe('controls bar', () => {
     const renderPaginationSpy = vi.spyOn(carouselUtils, 'renderPagination').mockImplementation(() => {});
     const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
     const component = new Carousel();
-    component.controlsBackground = 'frosted';
+    component.controlsLayout = 'bar';
     component['amountOfPages'] = 3;
     component['paginationEl'] = document.createElement('div');
     component['splide'] = getSplide();
@@ -540,7 +540,7 @@ describe('controls bar', () => {
     vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
     const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
     const component = new Carousel();
-    component.controlsBackground = 'frosted';
+    component.controlsLayout = 'bar';
     component.focusOnCenterSlide = true;
     component['slides'] = Array.from({ length: 4 }, () => document.createElement('div'));
     component['paginationEl'] = document.createElement('div');
@@ -554,7 +554,7 @@ describe('controls bar', () => {
     const renderPaginationSpy = vi.spyOn(carouselUtils, 'renderPagination').mockImplementation(() => {});
     const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
     const component = new Carousel();
-    component.controlsBackground = 'frosted';
+    component.controlsLayout = 'bar';
 
     component['updateAmountOfPages']();
     expect(renderBulletsSpy).not.toHaveBeenCalled();
@@ -567,7 +567,7 @@ describe('controls bar', () => {
     const updatePaginationSpy = vi.spyOn(carouselUtils, 'updatePagination').mockImplementation(() => {});
     const updateBulletsSpy = vi.spyOn(carouselUtils, 'updateBullets').mockImplementation(() => {});
     const component = new Carousel();
-    component.controlsBackground = 'frosted';
+    component.controlsLayout = 'bar';
     component['amountOfPages'] = 2;
     component['splide'] = getSplide();
     component['update'] = { emit: vi.fn() };
@@ -579,10 +579,12 @@ describe('controls bar', () => {
   });
 
   describe('syncPrevNextButtons()', () => {
-    const initComponent = (controlsBackground?: Carousel['controlsBackground']): Carousel => {
+    const initComponent = (controlsLayout?: Carousel['controlsLayout']): Carousel => {
       vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
       const component = new Carousel();
-      component.controlsBackground = controlsBackground;
+      if (controlsLayout) {
+        component.controlsLayout = controlsLayout;
+      }
       component['btnPrev'] = Object.assign(document.createElement('div'), { disabled: true }) as any;
       component['btnNext'] = Object.assign(document.createElement('div'), { disabled: false }) as any;
 
@@ -590,7 +592,7 @@ describe('controls bar', () => {
     };
 
     it('should mark the disabled button, which its hover style depends on', () => {
-      const component = initComponent('surface');
+      const component = initComponent('bar');
 
       component['syncPrevNextButtons']();
       expect(component['btnPrev'].classList.contains('control--disabled')).toBe(true);
@@ -611,7 +613,7 @@ describe('controls bar', () => {
     });
 
     it('should not throw as long as the buttons are not rendered', () => {
-      const component = initComponent('surface');
+      const component = initComponent('bar');
       component['btnPrev'] = undefined;
       component['btnNext'] = undefined;
 
@@ -739,7 +741,7 @@ describe('controls bar', () => {
       vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
       const spy = vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
       const component = initComponent();
-      component.controlsBackground = 'frosted';
+      component.controlsLayout = 'bar';
       component['slideStatusEl'] = document.createElement('div');
       component['splide'] = getSplide();
       component['registerSplideHandlers'](component['splide']);
@@ -755,7 +757,7 @@ describe('controls bar', () => {
       ['frosted', 'edges', 'dark'], // frosted buttons above the slides
       ['frosted', 'bar', ''],
       ['surface', 'edges', ''],
-      [undefined, 'edges', ''],
+      ['frosted', 'header', ''],
     ])(
       'should for controlsBackground: %s and controlsLayout: %s set color scheme "%s" on the prev/next buttons without a floating controls bar',
       (controlsBackground, controlsLayout, expected) => {

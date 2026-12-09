@@ -114,7 +114,6 @@ exports[`should call validateProps() with correct parameters via render for p-ca
   "headingSize": "oneOf",
   "intl": "shape",
   "pagination": "breakpoint",
-  "rail": "boolean",
   "rewind": "boolean",
   "skipLinkTarget": "string",
   "slidesPerPage": "oneOf",

@@ -475,17 +475,18 @@ export namespace Components {
          */
         "aria"?: SelectedAriaAttributes<CarouselAriaAttribute>;
         /**
-          * Reduces the height and padding of the controls. Has no effect unless `controlsBackground` is set.
+          * Reduces the height and padding of the controls. Has no effect when `controlsLayout` is `header`.
           * @default false
          */
         "compact"?: boolean;
         /**
-          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides, which is deprecated and will be removed in the next major release.
+          * Sets the background of the controls. `frosted` is meant for controls on top of images, videos, or gradients: with `sticky` a `frosted` bar takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Has no effect when `controlsLayout` is `header`.
+          * @default 'frosted'
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**
-          * @experimental Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set.
-          * @default 'bar'
+          * Sets the arrangement of the previous and next buttons and the pagination. With `bar` they are rendered as a bar centered below the slides. With `rail` that bar is grouped on a common background. With `edges`, which is experimental, the buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides; the buttons are hidden on viewports smaller than breakpoint `s`. With `header` the buttons are rendered above the slides, which is deprecated and will be removed in the next major release.
+          * @default 'header'
          */
         "controlsLayout"?: CarouselControlsLayout;
         /**
@@ -516,22 +517,17 @@ export namespace Components {
          */
         "intl"?: CarouselInternationalization;
         /**
-          * Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values.
+          * Shows pagination dot indicators below the carousel, or within the controls bar unless `controlsLayout` is `header`. Supports responsive breakpoint values.
           * @default false
          */
         "pagination"?: BreakpointCustomizable<boolean>;
-        /**
-          * Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set, or when `controlsLayout` is `edges`.
-          * @default false
-         */
-        "rail"?: boolean;
         /**
           * Enables infinite looping — navigating past the last slide wraps back to the first, and vice versa.
           * @default false
          */
         "rewind"?: boolean;
         /**
-          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: next to the previous and next buttons above the slides, and with `controlsBackground` above the start of the slides.
+          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: above the start of the slides, and with `controlsLayout="header"` next to the previous and next buttons above the slides.
          */
         "skipLinkTarget"?: string;
         /**
@@ -540,7 +536,7 @@ export namespace Components {
          */
         "slidesPerPage"?: BreakpointCustomizable<CarouselSlidesPerPage>;
         /**
-          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect unless `controlsBackground` is set.
+          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect when `controlsLayout` is `header`.
           * @default false
          */
         "sticky"?: boolean;
@@ -4773,17 +4769,18 @@ declare namespace LocalJSX {
          */
         "aria"?: SelectedAriaAttributes<CarouselAriaAttribute>;
         /**
-          * Reduces the height and padding of the controls. Has no effect unless `controlsBackground` is set.
+          * Reduces the height and padding of the controls. Has no effect when `controlsLayout` is `header`.
           * @default false
          */
         "compact"?: boolean;
         /**
-          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides, which is deprecated and will be removed in the next major release.
+          * Sets the background of the controls. `frosted` is meant for controls on top of images, videos, or gradients: with `sticky` a `frosted` bar takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Has no effect when `controlsLayout` is `header`.
+          * @default 'frosted'
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**
-          * @experimental Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set.
-          * @default 'bar'
+          * Sets the arrangement of the previous and next buttons and the pagination. With `bar` they are rendered as a bar centered below the slides. With `rail` that bar is grouped on a common background. With `edges`, which is experimental, the buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides; the buttons are hidden on viewports smaller than breakpoint `s`. With `header` the buttons are rendered above the slides, which is deprecated and will be removed in the next major release.
+          * @default 'header'
          */
         "controlsLayout"?: CarouselControlsLayout;
         /**
@@ -4818,22 +4815,17 @@ declare namespace LocalJSX {
          */
         "onUpdate"?: (event: PCarouselCustomEvent<CarouselUpdateEventDetail>) => void;
         /**
-          * Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values.
+          * Shows pagination dot indicators below the carousel, or within the controls bar unless `controlsLayout` is `header`. Supports responsive breakpoint values.
           * @default false
          */
         "pagination"?: BreakpointCustomizable<boolean>;
-        /**
-          * Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set, or when `controlsLayout` is `edges`.
-          * @default false
-         */
-        "rail"?: boolean;
         /**
           * Enables infinite looping — navigating past the last slide wraps back to the first, and vice versa.
           * @default false
          */
         "rewind"?: boolean;
         /**
-          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: next to the previous and next buttons above the slides, and with `controlsBackground` above the start of the slides.
+          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: above the start of the slides, and with `controlsLayout="header"` next to the previous and next buttons above the slides.
          */
         "skipLinkTarget"?: string;
         /**
@@ -4842,7 +4834,7 @@ declare namespace LocalJSX {
          */
         "slidesPerPage"?: BreakpointCustomizable<CarouselSlidesPerPage>;
         /**
-          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect unless `controlsBackground` is set.
+          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect when `controlsLayout` is `header`.
           * @default false
          */
         "sticky"?: boolean;
@@ -7912,10 +7904,9 @@ declare namespace LocalJSX {
         "width": CarouselWidth;
         "slidesPerPage": string;
         "pagination": string;
-        "controlsBackground": CarouselControlsBackground;
         "controlsLayout": CarouselControlsLayout;
+        "controlsBackground": CarouselControlsBackground;
         "compact": boolean;
-        "rail": boolean;
         "sticky": boolean;
         "aria": SelectedAriaAttributes<CarouselAriaAttribute>;
         "intl": CarouselInternationalization;

@@ -1,5 +1,5 @@
-With `controlsBackground` the previous and next buttons and the pagination are rendered as a bar below the slides,
-instead of next to the heading. `compact` reduces its height and `rail` groups it on a common background. Without a
+With `controlsLayout="bar"` the previous and next buttons and the pagination are rendered as a bar below the slides,
+instead of next to the heading. `controlsBackground` sets its background and `compact` reduces its height. Without a
 heading, label the carousel through the `aria` property.
 
 With `sticky` the bar sticks to the bottom of the viewport until the end of the carousel is visible, so the controls
@@ -9,10 +9,12 @@ A `frosted` bar that is `sticky` takes over the `color-scheme` of the slides it 
 below it have the same one. A slide without a `color-scheme` of its own follows the page, and so does the bar. Set
 `--p-carousel-prev-next-color-scheme` to override it.
 
+With `controlsLayout="rail"` the bar is grouped on a common background.
+
 With `controlsLayout="edges"`, which is experimental, the previous and next buttons are placed at the start and the end
 edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden
-on viewports smaller than breakpoint `s`, and `rail` has no effect. With `sticky` the buttons stay within the viewport
-as well. A `frosted` button takes over the `color-scheme` of the slide it is above, with and without `sticky`.
+on viewports smaller than breakpoint `s`. With `sticky` the buttons stay within the viewport as well. A `frosted` button
+takes over the `color-scheme` of the slide it is above, with and without `sticky`.
 
 <Notification heading="Attention" headingTag="h3" state="warning">
   The bar reads the `color-scheme` a slide declares, not the brightness of its content. Set `color-scheme` on a slide

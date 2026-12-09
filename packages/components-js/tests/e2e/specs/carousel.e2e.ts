@@ -1453,7 +1453,7 @@ test.describe('focusOnCenterSlide', () => {
 
 test.describe('controls bar', () => {
   test('should render prev/next buttons and pagination within the controls bar below the slides', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
 
     await expect(getControls(page)).toBeVisible();
     await expect(getControlPrev(page)).toHaveAccessibleName('Go to last slide');
@@ -1469,7 +1469,7 @@ test.describe('controls bar', () => {
   });
 
   test('should name prev/next buttons by their content until their aria-label is set', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
     const buttons = page.locator('p-carousel p-button');
 
     await expect(buttons.first()).toHaveText('Previous slide');
@@ -1477,7 +1477,7 @@ test.describe('controls bar', () => {
 
     await setContentWithDesignSystem(
       page,
-      `<p-carousel controls-background="frosted" intl="{ prev: 'Vorherige Slide', next: 'Nächste Slide' }">
+      `<p-carousel controls-layout="bar" controls-background="frosted" intl="{ prev: 'Vorherige Slide', next: 'Nächste Slide' }">
   <div>Slide 1</div>
   <div>Slide 2</div>
 </p-carousel>`
@@ -1487,10 +1487,12 @@ test.describe('controls bar', () => {
     await expect(getControlNext(page)).toHaveAccessibleName('Nächste Slide');
   });
 
-  for (const rail of [false, true]) {
-    test(`should highlight prev/next buttons on hover unless they are disabled for rail=${rail}`, async ({ page }) => {
-      await initCarousel(page, { controlsBackground: 'surface', rewind: false });
-      await setProperty(getHost(page), 'rail', rail);
+  for (const controlsLayout of ['bar', 'rail'] as const) {
+    test(`should highlight prev/next buttons on hover unless they are disabled for controlsLayout=${controlsLayout}`, async ({
+      page,
+    }) => {
+      await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'surface', rewind: false });
+      await setProperty(getHost(page), 'controlsLayout', controlsLayout);
       await waitForStencilLifecycle(page);
       const buttonPrev = getControlPrev(page);
       const buttonNext = getControlNext(page);
@@ -1512,7 +1514,7 @@ test.describe('controls bar', () => {
   }
 
   test('should give a bullet the color of the bullet of the current page on hover', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'surface' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'surface' });
     const bullets = getBullets(page);
     const getColor = (bullet: Locator): Promise<string> =>
       getElementStyle(bullet, 'backgroundColor', { pseudo: '::before' });
@@ -1533,7 +1535,7 @@ test.describe('controls bar', () => {
   });
 
   test('should have the same height with and without rail, with the controls inset by the rail', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
     const host = getHost(page);
     const controls = getControls(page);
     // rounded, since the height of the button derives from the ex unit, which Firefox resolves to a fraction of a pixel
@@ -1549,11 +1551,11 @@ test.describe('controls bar', () => {
     ] as const) {
       // polls for the height that changes, since the styles are applied with the next render
       await setProperty(host, 'compact', compact);
-      await setProperty(host, 'rail', false);
+      await setProperty(host, 'controlsLayout', 'bar');
       await expect.poll(() => getHeight(getControlNext(page))).toBe(height);
       expect(await getHeight(controls)).toBe(height);
 
-      await setProperty(host, 'rail', true);
+      await setProperty(host, 'controlsLayout', 'rail');
       await expect.poll(() => getHeight(getControlNext(page))).toBe(height - 2 * inset);
       expect(await getHeight(controls)).toBe(height);
       // without a padding of its own, so that the buttons are close to it
@@ -1562,7 +1564,7 @@ test.describe('controls bar', () => {
   });
 
   test('should render header for its content only', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted', heading: '' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted', heading: '' });
     const host = getHost(page);
 
     await expect(getHeader(page)).toHaveCount(0);
@@ -1577,13 +1579,13 @@ test.describe('controls bar', () => {
   });
 
   test('should not render controls bar when there is only one page', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted', amountOfSlides: 1 });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted', amountOfSlides: 1 });
 
     await expect(getControls(page)).toHaveCount(0);
   });
 
   test('should render prev/next buttons without pagination within the controls bar', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted', pagination: false });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted', pagination: false });
 
     await expect(getControlPrev(page)).toBeVisible();
     await expect(getControlNext(page)).toBeVisible();
@@ -1591,7 +1593,7 @@ test.describe('controls bar', () => {
   });
 
   test('should move slides on prev/next button clicks', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
     const [slide1, slide2, slide3] = await getSlideElements(page);
 
     await getControlNext(page).click();
@@ -1607,7 +1609,7 @@ test.describe('controls bar', () => {
   });
 
   test('should disable prev/next buttons on first/last slide when rewind=false', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted', rewind: false });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted', rewind: false });
     const [, slide2, slide3] = await getSlideElements(page);
 
     await expect(getControlPrev(page)).toHaveAttribute('aria-disabled', 'true');
@@ -1623,7 +1625,7 @@ test.describe('controls bar', () => {
   });
 
   test('should render bullets as labelled buttons with a minimum target size of 24px', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
     const bullets = getBullets(page);
 
     await expect(page.getByRole('button', { name: 'Go to page 1' })).toHaveAttribute('aria-current', 'true');
@@ -1639,12 +1641,12 @@ test.describe('controls bar', () => {
   });
 
   test('should label bullets by slide when focusOnCenterSlide=true and by intl', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted', focusOnCenterSlide: true });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted', focusOnCenterSlide: true });
     await expect(getBullets(page).first()).toHaveAccessibleName('Go to slide 1');
 
     await setContentWithDesignSystem(
       page,
-      `<p-carousel controls-background="frosted" pagination="true" intl="{ pageX: 'Gehe zu Seite %s' }">
+      `<p-carousel controls-layout="bar" controls-background="frosted" pagination="true" intl="{ pageX: 'Gehe zu Seite %s' }">
   <div>Slide 1</div>
   <div>Slide 2</div>
 </p-carousel>`
@@ -1653,7 +1655,7 @@ test.describe('controls bar', () => {
   });
 
   test('should update bullets on prev/next button clicks', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
     const bullets = getBullets(page);
 
     await expect(bullets.nth(0)).toHaveClass('bullet bullet--active');
@@ -1669,7 +1671,7 @@ test.describe('controls bar', () => {
   });
 
   test('should navigate to slide when bullet is clicked or activated by keyboard', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
     const bullets = getBullets(page);
     const [slide1, slide2, slide3] = await getSlideElements(page);
 
@@ -1686,7 +1688,7 @@ test.describe('controls bar', () => {
   });
 
   test('should only show the bullets around the active one when there are more than 5 pages', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted', amountOfSlides: 8 });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted', amountOfSlides: 8 });
     const bullets = getBullets(page);
     const slides = await getSlideElements(page);
 
@@ -1707,7 +1709,7 @@ test.describe('controls bar', () => {
   });
 
   test('should update bullets when slides are added or removed', async ({ page }) => {
-    await initCarousel(page, { controlsBackground: 'frosted' });
+    await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
     const host = getHost(page);
     const bullets = getBullets(page);
 
@@ -1729,7 +1731,7 @@ test.describe('controls bar', () => {
 
     await expect(getControls(page)).toHaveCount(0);
 
-    await setProperty(host, 'controlsBackground', 'surface');
+    await setProperty(host, 'controlsLayout', 'bar');
     await waitForStencilLifecycle(page);
     await expect(getBullets(page)).toHaveCount(3);
     await expect(page.locator('p-carousel p-button-pure')).toHaveCount(0);
@@ -1737,12 +1739,32 @@ test.describe('controls bar', () => {
     await waitForSlideToBeActive(slide2);
     await expect(getBullets(page).nth(1)).toHaveClass('bullet bullet--active');
 
-    await setProperty(host, 'controlsBackground', undefined);
+    await setProperty(host, 'controlsLayout', 'header');
     await waitForStencilLifecycle(page);
     await expect(getControls(page)).toHaveCount(0);
     await expect(getPagination(page).locator('span')).toHaveCount(3);
     await getButtonNext(page).click();
     await waitForSlideToBeActive(slide3);
+  });
+
+  test('should keep the buttons above the slides with the header layout, whatever the other props of the controls are', async ({
+    page,
+  }) => {
+    await setContentWithDesignSystem(
+      page,
+      `<p-carousel controls-background="surface" compact="true" sticky="true" pagination="true">
+  <div>Slide 1</div>
+  <div>Slide 2</div>
+  <div>Slide 3</div>
+</p-carousel>`
+    );
+
+    await expect(getButtonNext(page)).toBeVisible();
+    await expect(getPagination(page).locator('span')).toHaveCount(3);
+    await expect(page.locator('p-carousel p-button')).toHaveCount(0);
+    await expect(getControls(page)).toHaveCount(0);
+    // neither the area the controls bar sticks within nor the element that marks its end
+    await expect(page.locator('p-carousel .body > *')).toHaveCount(2);
   });
 
   test.describe('sticky', () => {
@@ -1752,7 +1774,7 @@ test.describe('controls bar', () => {
       await setContentWithDesignSystem(
         page,
         `<div style="height: 400px"></div>
-<p-carousel controls-background="frosted" pagination="true" ${attrs}>
+<p-carousel controls-layout="bar" controls-background="frosted" pagination="true" ${attrs}>
   <div style="height: 800px">Slide 1</div>
   <div style="height: 800px">Slide 2</div>
 </p-carousel>
@@ -1811,7 +1833,7 @@ test.describe('controls bar', () => {
     });
 
     test('should have the same position below the slides with and without sticky', async ({ page }) => {
-      await initCarousel(page, { controlsBackground: 'frosted' });
+      await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
       const host = getHost(page);
       const controls = getControls(page);
       const box = await controls.boundingBox();
@@ -1833,7 +1855,7 @@ test.describe('controls bar', () => {
       await page.setViewportSize({ width: 1000, height: 400 });
       await setContentWithDesignSystem(
         page,
-        `<p-carousel ${attrs} sticky="true" rewind="true">
+        `<p-carousel controls-layout="bar" ${attrs} sticky="true" rewind="true">
   ${colorSchemes
     .map((colorScheme, i) => `<div style="height: 800px; color-scheme: ${colorScheme}">Slide ${i + 1}</div>`)
     .join('\n  ')}
@@ -1949,6 +1971,7 @@ test.describe('controls bar', () => {
 
     test('should have correct focus cycle', async ({ page }) => {
       await initCarousel(page, {
+        controlsLayout: 'bar',
         controlsBackground: 'frosted',
         amountOfSlides: 2,
         withFocusableElements: true,
@@ -1988,7 +2011,7 @@ test.describe('controls bar', () => {
     });
 
     test('should skip hidden bullets in focus cycle', async ({ page }) => {
-      await initCarousel(page, { controlsBackground: 'frosted', amountOfSlides: 8 });
+      await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted', amountOfSlides: 8 });
       const bullets = getBullets(page);
 
       await bullets.nth(4).focus();
@@ -1998,7 +2021,7 @@ test.describe('controls bar', () => {
     });
 
     test('should focus the active slide if prev button is clicked and then tabbed backwards', async ({ page }) => {
-      await initCarousel(page, { controlsBackground: 'frosted' });
+      await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
       const host = getHost(page);
       const [, , slide3] = await getSlideElements(page);
 
@@ -2013,6 +2036,7 @@ test.describe('controls bar', () => {
 
     test('should move to the first slide when the focus enters the carousel there', async ({ page }) => {
       await initCarousel(page, {
+        controlsLayout: 'bar',
         controlsBackground: 'frosted',
         withFocusableElements: true,
         activeSlideIndex: 2,
@@ -2034,7 +2058,7 @@ test.describe('controls bar', () => {
 
   test.describe('skip link', () => {
     const getSkipLinkHost = (page: Page) => page.locator('p-carousel .skip-link');
-    const initCarouselWithSkipLink = (page: Page, attrs = 'controls-background="surface"') =>
+    const initCarouselWithSkipLink = (page: Page, attrs = 'controls-layout="bar" controls-background="surface"') =>
       setContentWithDesignSystem(
         page,
         `<a id="link-before" href="#">Link before</a>
@@ -2076,7 +2100,7 @@ test.describe('controls bar', () => {
       expect(await getElementStyle(getSkipLinkHost(page), 'opacity')).toBe('1');
     });
 
-    test('should stay next to the buttons above the slides without controlsBackground', async ({ page }) => {
+    test('should stay next to the buttons above the slides with the header layout', async ({ page }) => {
       await initCarouselWithSkipLink(page, '');
 
       await expect(page.locator('p-carousel .nav > .skip-link')).toHaveCount(1);
@@ -2173,14 +2197,6 @@ test.describe('controls bar', () => {
       expect((await getBox(getEdgeNext(page))).left - slideBox.left).toBe(16);
     });
 
-    test('should have no effect without controlsBackground', async ({ page }) => {
-      await initCarousel(page, { controlsLayout: 'edges' });
-
-      await expect(getButtonNext(page)).toBeVisible();
-      await expect(page.locator('p-carousel p-button')).toHaveCount(0);
-      await expect(getControls(page)).toHaveCount(0);
-    });
-
     test('should hide prev/next buttons on viewports smaller than breakpoint s', async ({ page }) => {
       await page.setViewportSize({ width: 759, height: 600 });
       await initEdgesCarousel(page);
@@ -2201,8 +2217,8 @@ test.describe('controls bar', () => {
       await expect(getControls(page)).toHaveCount(0);
     });
 
-    test('should ignore rail', async ({ page }) => {
-      await initEdgesCarousel(page, 'controls-background="surface" rail="true"');
+    test('should give the pagination and the buttons a background of their own', async ({ page }) => {
+      await initEdgesCarousel(page, 'controls-background="surface"');
       const controls = getControls(page);
       const surface = await getElementStyle(page.locator('p-carousel .pagination'), 'backgroundColor');
 
@@ -2212,7 +2228,7 @@ test.describe('controls bar', () => {
     });
 
     test('should switch between the bar and the edges layout', async ({ page }) => {
-      await initCarousel(page, { controlsBackground: 'surface', rewind: false });
+      await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'surface', rewind: false });
       const host = getHost(page);
       const [, slide2, slide3] = await getSlideElements(page);
 

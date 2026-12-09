@@ -130,8 +130,7 @@ const componentMetaExpectations = (): string[] => {
         expected.push(`prop ${tag} ${name}`);
       }
       for (const value of prop.deprecatedValues ?? []) {
-        // `null` stands for the prop that is not set
-        expected.push(`propValue ${tag} ${name} ${value ?? 'undefined'}`);
+        expected.push(`propValue ${tag} ${name} ${value}`);
       }
     }
     for (const [name, event] of Object.entries(meta.eventsMeta ?? {})) {

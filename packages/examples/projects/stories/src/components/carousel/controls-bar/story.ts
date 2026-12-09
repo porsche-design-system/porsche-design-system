@@ -5,6 +5,7 @@ import type { Story } from '@porsche-design-system/story-generator';
 export const carouselStoryControlsBar: Story<'p-carousel'> = {
   state: {
     properties: {
+      controlsLayout: 'bar',
       controlsBackground: 'frosted',
       sticky: true,
       pagination: true,

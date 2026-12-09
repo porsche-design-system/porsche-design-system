@@ -108,10 +108,9 @@ const propTypes: PropTypes<typeof Carousel> = {
   activeSlideIndex: AllowedTypes.number,
   skipLinkTarget: AllowedTypes.string,
   alignControls: AllowedTypes.oneOf<CarouselAlignControls>(CAROUSEL_ALIGN_CONTROLS),
-  controlsBackground: AllowedTypes.oneOf<CarouselControlsBackground>([undefined, ...CAROUSEL_CONTROLS_BACKGROUNDS]),
   controlsLayout: AllowedTypes.oneOf<CarouselControlsLayout>(CAROUSEL_CONTROLS_LAYOUTS),
+  controlsBackground: AllowedTypes.oneOf<CarouselControlsBackground>(CAROUSEL_CONTROLS_BACKGROUNDS),
   compact: AllowedTypes.boolean,
-  rail: AllowedTypes.boolean,
   sticky: AllowedTypes.boolean,
 };
 
@@ -164,22 +163,19 @@ export class Carousel {
   /** Sets how many slides are visible at once. Use `auto` to control each slide's width via CSS. Supports responsive breakpoint values. */
   @Prop() public slidesPerPage?: BreakpointCustomizable<CarouselSlidesPerPage> = 1;
 
-  /** Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values. */
+  /** Shows pagination dot indicators below the carousel, or within the controls bar unless `controlsLayout` is `header`. Supports responsive breakpoint values. */
   @Prop() public pagination?: BreakpointCustomizable<boolean> = false;
 
-  /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides, which is deprecated and will be removed in the next major release. */
-  @Prop() public controlsBackground?: CarouselControlsBackground;
+  /** Sets the arrangement of the previous and next buttons and the pagination. With `bar` they are rendered as a bar centered below the slides. With `rail` that bar is grouped on a common background. With `edges`, which is experimental, the buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides; the buttons are hidden on viewports smaller than breakpoint `s`. With `header` the buttons are rendered above the slides, which is deprecated and will be removed in the next major release. */
+  @Prop() public controlsLayout?: CarouselControlsLayout = 'header';
 
-  /** @experimental Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set. */
-  @Prop() public controlsLayout?: CarouselControlsLayout = 'bar';
+  /** Sets the background of the controls. `frosted` is meant for controls on top of images, videos, or gradients: with `sticky` a `frosted` bar takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Has no effect when `controlsLayout` is `header`. */
+  @Prop() public controlsBackground?: CarouselControlsBackground = 'frosted';
 
-  /** Reduces the height and padding of the controls. Has no effect unless `controlsBackground` is set. */
+  /** Reduces the height and padding of the controls. Has no effect when `controlsLayout` is `header`. */
   @Prop() public compact?: boolean = false;
 
-  /** Groups the controls bar on a common background. Has no effect unless `controlsBackground` is set, or when `controlsLayout` is `edges`. */
-  @Prop() public rail?: boolean = false;
-
-  /** Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect unless `controlsBackground` is set. */
+  /** Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect when `controlsLayout` is `header`. */
   @Prop() public sticky?: boolean = false;
 
   /** Sets ARIA attributes on the carousel region element for improved accessibility. */
@@ -195,7 +191,7 @@ export class Carousel {
   /** Sets the zero-based index of the currently visible slide. Update this to navigate programmatically. */
   @Prop() public activeSlideIndex?: number = 0;
 
-  /** Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: next to the previous and next buttons above the slides, and with `controlsBackground` above the start of the slides. */
+  /** Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: above the start of the slides, and with `controlsLayout="header"` next to the previous and next buttons above the slides. */
   @Prop() public skipLinkTarget?: string;
 
   /** When enabled, each slide is individually focusable and the carousel navigates one slide at a time instead of one page. */
@@ -342,7 +338,6 @@ export class Carousel {
       this.alignControls,
       this.controlsBackground,
       this.compact,
-      this.rail,
       this.sticky,
       this.controlsLayout
     );
@@ -365,12 +360,13 @@ export class Carousel {
 
     const headingId = 'heading';
     const parsedIntl = parseJSONAttribute(this.intl || {}) as Partial<Record<'prev' | 'next', string>>;
-    const isEdgesLayout = !!this.controlsBackground && this.controlsLayout === 'edges';
+    const isHeaderLayout = this.controlsLayout === 'header';
+    const isEdgesLayout = this.controlsLayout === 'edges';
 
     return (
       <Host>
         {/* with the controls bar the header is rendered for its content only, its key keeps the elements after it in place when it is added or removed */}
-        {(!this.controlsBackground || hasHeadingPropOrSlot || hasDescriptionPropOrSlot || hasControlsSlot) && (
+        {(isHeaderLayout || hasHeadingPropOrSlot || hasDescriptionPropOrSlot || hasControlsSlot) && (
           <div class="header" key="header">
             {hasHeadingPropOrSlot &&
               (this.heading ? (
@@ -385,7 +381,7 @@ export class Carousel {
             {hasDescriptionPropOrSlot && (this.description ? <p>{this.description}</p> : <slot name="description" />)}
             {hasControlsSlot && <slot name="controls" />}
             <div class="nav">
-              {!this.controlsBackground && this.skipLinkTarget && (
+              {isHeaderLayout && this.skipLinkTarget && (
                 <PrefixedTagNames.pLinkPure
                   href={this.skipLinkTarget}
                   icon="arrow-last"
@@ -398,7 +394,7 @@ export class Carousel {
                 </PrefixedTagNames.pLinkPure>
               )}
               {/* Do not render both buttons conditional in an array, this will cause Next.js SSR to throw Warning: Each child in a list should have a unique "key" prop. */}
-              {!this.controlsBackground && this.hasNavigation && (
+              {isHeaderLayout && this.hasNavigation && (
                 <PrefixedTagNames.pButtonPure
                   {...btnProps}
                   icon="arrow-head-left"
@@ -406,7 +402,7 @@ export class Carousel {
                   onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
                 />
               )}
-              {!this.controlsBackground && this.hasNavigation && (
+              {isHeaderLayout && this.hasNavigation && (
                 <PrefixedTagNames.pButtonPure
                   {...btnProps}
                   icon="arrow-head-right"
@@ -422,7 +418,7 @@ export class Carousel {
           {/* the area of the slides, which the skip link and the buttons of the edges layout are placed above */}
           <div class="stage">
             {/* with the controls bar there is no header left for the skip link, it comes right before the slides */}
-            {this.controlsBackground && this.skipLinkTarget && (
+            {!isHeaderLayout && this.skipLinkTarget && (
               <PrefixedTagNames.pLink
                 href={this.skipLinkTarget}
                 icon="arrow-last"
@@ -484,12 +480,13 @@ export class Carousel {
           </div>
 
           {/* marks the end of the slides for the controls bar that takes over their color scheme */}
-          {this.controlsBackground === 'frosted' &&
+          {!isHeaderLayout &&
+            this.controlsBackground === 'frosted' &&
             this.sticky &&
             this.hasNavigation &&
             (!isEdgesLayout || this.parsedPagination) && <div key="sentinel" ref={(ref) => (this.sentinelEl = ref)} />}
           {/* the keys prevent that one is patched into the other, since both render their bullets themselves */}
-          {this.controlsBackground
+          {!isHeaderLayout
             ? this.hasNavigation &&
               (!isEdgesLayout || this.parsedPagination) && (
                 <div class="controls" key="controls" ref={(ref) => (this.controlsEl = ref)}>
@@ -579,7 +576,7 @@ export class Carousel {
 
     splide.on('move', (activeIndex, previousIndex): void => {
       this.syncPrevNextButtons(splide);
-      if (this.controlsBackground) {
+      if (this.controlsLayout !== 'header') {
         updateBullets(this.paginationEl, this.getPageCount(), activeIndex);
       } else {
         updatePagination(this.paginationEl, this.getPageCount(), activeIndex);
@@ -635,7 +632,7 @@ export class Carousel {
 
   private syncPrevNextButtons = (splide: Splide = this.splide): void => {
     updatePrevNextButtons(this.btnPrev, this.btnNext, splide);
-    if (this.controlsBackground) {
+    if (this.controlsLayout !== 'header') {
       // the button does not reflect its disabled state, which its hover style within the controls bar depends on
       for (const btn of [this.btnPrev, this.btnNext]) {
         btn?.classList.toggle(controlDisabledClass, btn.disabled);
@@ -644,7 +641,7 @@ export class Carousel {
   };
 
   private syncPagination = (activeIndex: number): void => {
-    if (!this.controlsBackground) {
+    if (this.controlsLayout === 'header') {
       renderPagination(this.paginationEl, this.getPageCount(), activeIndex, this.splide);
     } else if (this.splide) {
       renderBullets(

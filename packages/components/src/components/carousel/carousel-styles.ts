@@ -71,7 +71,7 @@ export const cssVarPaddingInlineStart = '--p-carousel-ps';
 export const cssVarPaddingInlineEnd = '--p-carousel-pe';
 
 /**
- * @css-variable {"name": "--p-carousel-prev-next-color-scheme", "description": "Color Scheme applied to the navigation (prev/next buttons), and to the whole controls bar when `controlsBackground` is set. It overrides the color scheme a `frosted` controls bar takes over from the slides it floats above."}
+ * @css-variable {"name": "--p-carousel-prev-next-color-scheme", "description": "Color Scheme applied to the navigation (prev/next buttons), and to the whole controls bar unless `controlsLayout` is `header`. It overrides the color scheme a `frosted` controls bar takes over from the slides it floats above."}
  */
 const cssVariablePrevNextColorScheme = '--p-carousel-prev-next-color-scheme';
 /** Color scheme of the slides the controls bar floats above. */
@@ -160,17 +160,18 @@ export const getComponentCss = (
   alignHeader: CarouselAlignHeader,
   hasNavigation: boolean,
   alignControls: CarouselAlignControls,
-  controlsBackground: CarouselControlsBackground | undefined,
+  controlsBackground: CarouselControlsBackground,
   isCompact: boolean,
-  isRail: boolean,
   isSticky: boolean,
   controlsLayout: CarouselControlsLayout
 ): string => {
   const isHeaderAlignCenter = alignHeader === 'center';
   const isFrosted = controlsBackground === 'frosted';
+  // the deprecated layout with the buttons above the slides, which none of the styles of the controls apply to
+  const isHeaderLayout = controlsLayout === 'header';
   // with the edges layout the buttons are placed above the slides, only the pagination is left below them
-  const isEdgesLayout = !!controlsBackground && controlsLayout === 'edges';
-  const hasRail = isRail && !isEdgesLayout; // there is nothing to group but the pagination
+  const isEdgesLayout = controlsLayout === 'edges';
+  const hasRail = controlsLayout === 'rail';
   const edgeInset = ref(isCompact ? spacingStaticSm : spacingStaticMd);
   // As within the tabs bar, the rail has an inset, by which the controls on it are smaller, so that the bar keeps its
   // height with and without a rail.
@@ -178,7 +179,7 @@ export const getComponentCss = (
   const controlPadding = isCompact ? `calc(6 * ${ref(spacingStatic2Xs)})` : ref(spacingStaticMd);
   // a frosted rail has the background of the frosted tabs bar and accordion, which is lighter than the one of a button
   const railBackground = isFrosted ? ref(colorFrosted) : controlsBackgroundMap[controlsBackground];
-  const hasLegacyPagination = hasPagination && !controlsBackground;
+  const hasLegacyPagination = hasPagination && isHeaderLayout;
 
   return getCss({
     '@global': {
@@ -281,7 +282,7 @@ export const getComponentCss = (
         pointerEvents: 'none',
       },
       // without a header the skip link is shown above the start of the slides, on every viewport
-      ...(controlsBackground && {
+      ...(!isHeaderLayout && {
         position: 'absolute',
         zIndex: 1, // the slides come after it and would be painted above it
         top: edgeInset,
@@ -299,16 +300,16 @@ export const getComponentCss = (
     body: {
       display: 'flex',
       flexDirection: 'column',
-      gap: controlsBackground ? '0px' : 'inherit', // the controls bar brings the gap as its margin
+      gap: isHeaderLayout ? 'inherit' : '0px', // the controls bar brings the gap as its margin
       // A sticky bar stays within the body with its margin, which is the gap to the slides. The body starts above the
       // slides by the difference, so that the bar keeps the same distance to their start as the buttons of the edges
       // layout do.
-      ...(controlsBackground &&
+      ...(!isHeaderLayout &&
         isSticky && {
           marginTop: `calc(${edgeInset} - ${ref(spacingFluidMd)})`,
         }),
     },
-    ...(controlsBackground && {
+    ...(!isHeaderLayout && {
       // the area of the slides, which the skip link and the buttons of the edges layout are placed above
       stage: {
         position: 'relative',
@@ -397,7 +398,7 @@ export const getComponentCss = (
         },
       },
     }),
-    ...(controlsBackground && {
+    ...(!isHeaderLayout && {
       controls: {
         // A margin instead of the gap of the body, since a sticky element stays within its containing block with its
         // margin: the bar keeps this distance to the top of the slides as well, while only their start is in the viewport.

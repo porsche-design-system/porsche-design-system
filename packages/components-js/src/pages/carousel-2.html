@@ -36,6 +36,7 @@
 
 <div class="playground" title="should render carousel with controls bar frosted">
   <p-carousel
+    controls-layout="bar"
     controls-background="frosted"
     pagination="true"
     aria="{ 'aria-label': 'Some carousel' }"
@@ -48,7 +49,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar surface">
-  <p-carousel controls-background="surface" pagination="true">
+  <p-carousel controls-layout="bar" controls-background="surface" pagination="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -56,7 +57,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar canvas">
-  <p-carousel controls-background="canvas" pagination="true">
+  <p-carousel controls-layout="bar" controls-background="canvas" pagination="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -64,7 +65,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar frosted and rail">
-  <p-carousel controls-background="frosted" rail="true" pagination="true">
+  <p-carousel controls-layout="rail" controls-background="frosted" pagination="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -72,7 +73,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar surface and rail">
-  <p-carousel controls-background="surface" rail="true" pagination="true">
+  <p-carousel controls-layout="rail" controls-background="surface" pagination="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -80,7 +81,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar canvas and rail">
-  <p-carousel controls-background="canvas" rail="true" pagination="true">
+  <p-carousel controls-layout="rail" controls-background="canvas" pagination="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -88,7 +89,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar compact">
-  <p-carousel controls-background="frosted" compact="true" pagination="true">
+  <p-carousel controls-layout="bar" controls-background="frosted" compact="true" pagination="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -96,7 +97,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar compact and rail">
-  <p-carousel controls-background="surface" compact="true" rail="true" pagination="true">
+  <p-carousel controls-layout="rail" controls-background="surface" compact="true" pagination="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -104,7 +105,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar without pagination">
-  <p-carousel controls-background="frosted">
+  <p-carousel controls-layout="bar" controls-background="frosted">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -112,7 +113,11 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar and breakpoint customizable pagination">
-  <p-carousel controls-background="frosted" pagination="{ base: true, s: false, m: true, l: false, xl: true }">
+  <p-carousel
+    controls-layout="bar"
+    controls-background="frosted"
+    pagination="{ base: true, s: false, m: true, l: false, xl: true }"
+  >
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -121,6 +126,7 @@
 
 <div class="playground" title="should render carousel with controls bar and infinite pagination">
   <p-carousel
+    controls-layout="bar"
     controls-background="frosted"
     pagination="true"
     active-slide-index="4"
@@ -139,7 +145,14 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar, disabled prev button, heading and description">
-  <p-carousel controls-background="frosted" pagination="true" rewind="false" heading="Heading" description="Description">
+  <p-carousel
+    controls-layout="bar"
+    controls-background="frosted"
+    pagination="true"
+    rewind="false"
+    heading="Heading"
+    description="Description"
+  >
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -147,7 +160,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar and enabled prev button">
-  <p-carousel controls-background="frosted" pagination="true" rewind="true">
+  <p-carousel controls-layout="bar" controls-background="frosted" pagination="true" rewind="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -155,7 +168,7 @@
 </div>
 
 <div class="playground" title="should render carousel with controls bar and slides per page">
-  <p-carousel controls-background="surface" pagination="true" slides-per-page="3">
+  <p-carousel controls-layout="bar" controls-background="surface" pagination="true" slides-per-page="3">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -166,7 +179,7 @@
 </div>
 
 <div class="playground" title="should render carousel without controls bar if there is only one page">
-  <p-carousel controls-background="frosted" pagination="true" slides-per-page="3">
+  <p-carousel controls-layout="bar" controls-background="frosted" pagination="true" slides-per-page="3">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -175,8 +188,8 @@
 
 <div class="playground" title="should render carousel with edges layout frosted">
   <p-carousel
-    controls-background="frosted"
     controls-layout="edges"
+    controls-background="frosted"
     pagination="true"
     aria="{ 'aria-label': 'Some carousel' }"
     class="a11ytree-snapshot-test"
@@ -188,7 +201,7 @@
 </div>
 
 <div class="playground" title="should render carousel with edges layout frosted above slides with a color scheme of their own">
-  <p-carousel controls-background="frosted" controls-layout="edges" pagination="true" slides-per-page="2" rewind="true">
+  <p-carousel controls-layout="edges" controls-background="frosted" pagination="true" slides-per-page="2" rewind="true">
     <div style="color-scheme: dark; background: #0e0e12; color: #fff">Dark slide</div>
     <div style="color-scheme: light; background: #eeeff2; color: #000">Light slide</div>
     <div style="color-scheme: dark; background: #0e0e12; color: #fff">Dark slide</div>
@@ -196,15 +209,8 @@
   </p-carousel>
 </div>
 
-<div class="playground" title="should render carousel with edges layout surface, compact and ignored rail">
-  <p-carousel
-    controls-background="surface"
-    controls-layout="edges"
-    compact="true"
-    rail="true"
-    pagination="true"
-    rewind="true"
-  >
+<div class="playground" title="should render carousel with edges layout surface and compact">
+  <p-carousel controls-layout="edges" controls-background="surface" compact="true" pagination="true" rewind="true">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>
@@ -212,7 +218,7 @@
 </div>
 
 <div class="playground" title="should render carousel with edges layout canvas without pagination">
-  <p-carousel controls-background="canvas" controls-layout="edges">
+  <p-carousel controls-layout="edges" controls-background="canvas">
     <div>Slide 1</div>
     <div>Slide 2</div>
     <div>Slide 3</div>

@@ -20,11 +20,9 @@ const VALUES = collectDeprecations()
 const CURRENT_VALUES = new Map<string, string[]>(
   Object.entries(componentMeta).flatMap(([tag, meta]) =>
     Object.entries(meta.propsMeta ?? {}).flatMap(([name, prop]) => {
-      // `null` stands for the prop that is not set
-      const toIdentifier = (value: unknown): string => String(value ?? undefined);
-      const deprecatedValues = new Set((prop.deprecatedValues ?? []).map(toIdentifier));
+      const deprecatedValues = new Set((prop.deprecatedValues ?? []).map(String));
       const currentValues = (Array.isArray(prop.allowedValues) ? prop.allowedValues : [])
-        .map(toIdentifier)
+        .map(String)
         .filter((value) => !deprecatedValues.has(value));
       return [...deprecatedValues].map((value) => [`propValue/${tag}/${name}/${value}`, currentValues] as const);
     })
@@ -60,10 +58,10 @@ describe('deprecated value replacements', () => {
     // Every deprecated value in this release is a renaming, so every one of them has an answer. If a
     // future release removes a value outright, that is a deliberate decision to record here — not a
     // row that quietly goes back to costing the audit a judgement call per run.
-    // Recorded: `controlsBackground` of `p-carousel` that is not set. Which of its values replaces the
+    // Recorded: `header` of `controlsLayout` of `p-carousel`. Which of the other layouts replaces the
     // buttons above the slides is a decision of the project, so none is named.
     expect(VALUES.filter((entry) => !entry.replacement).map((entry) => entry.id)).toStrictEqual([
-      'propValue/p-carousel/controlsBackground/undefined',
+      'propValue/p-carousel/controlsLayout/header',
     ]);
   });
 

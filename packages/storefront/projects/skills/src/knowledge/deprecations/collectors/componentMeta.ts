@@ -18,14 +18,6 @@ import { valueReplacement } from '../valueReplacements';
  * effort. A shape that fails to parse therefore grades every finding built on it one level dearer.
  */
 
-/**
- * The identifier of a deprecated value. `component-meta` records `null` for the prop that is not set, which is
- * deprecated where the default of a prop is, e.g. `controlsBackground` of `p-carousel`.
- */
-const UNSET_VALUE = 'undefined';
-const valueIdentifier = (value: unknown): string =>
-  value === null || value === undefined ? UNSET_VALUE : String(value);
-
 /** The component reference documenting a tag, relative to the skill root. */
 const componentReference = (tag: string): string => `references/components/${tag}/${tag}.md`;
 
@@ -94,14 +86,15 @@ export const collectComponentDeprecations = (): DeprecationSource => {
       // Deprecated *values* survive their prop: `weight` on `p-text` is current, but its `'regular'`
       // and `'semi-bold'` values are not. They are collected even when the prop itself is deprecated,
       // since a project may use both and each has its own remediation.
-      const deprecatedValues = new Set((prop.deprecatedValues ?? []).map(valueIdentifier));
+      const deprecatedValues = new Set((prop.deprecatedValues ?? []).map(String));
       // `component-meta` records which values are deprecated but not what replaced them.
       // `valueReplacement` derives the successor from the remaining allowed values where the
       // deprecation was a renaming.
       const currentValues = (Array.isArray(prop.allowedValues) ? prop.allowedValues : [])
-        .map(valueIdentifier)
+        .map(String)
         .filter((value) => !deprecatedValues.has(value));
       for (const value of deprecatedValues) {
+        const replacement = valueReplacement(value, currentValues) ?? '';
         entries.push(
           entry({
             id: `propValue/${tag}/${name}/${value}`,
@@ -109,9 +102,10 @@ export const collectComponentDeprecations = (): DeprecationSource => {
             owner: tag,
             prop: name,
             identifier: value,
-            // What a prop that is not set stands for is said by its description alone.
-            message: value === UNSET_VALUE ? cleanMessage(prop.description) : '',
-            replacement: valueReplacement(value, currentValues) ?? '',
+            // A value that was not renamed has no successor to derive, e.g. `header` of `controlsLayout` of
+            // `p-carousel`: what to use instead is said by the description of the prop alone.
+            message: replacement ? '' : cleanMessage(prop.description),
+            replacement,
             reference,
           })
         );

@@ -15,6 +15,12 @@ const withDeprecatedValues: PropMeta = {
   allowedValues: ['sm', '2xl', 'small'],
   deprecatedValues: ['small'],
 };
+const withDeprecatedNamedDefault: PropMeta = {
+  type: 'CarouselControlsLayout',
+  defaultValue: 'header',
+  allowedValues: ['bar', 'rail', 'edges', 'header'],
+  deprecatedValues: ['header'],
+};
 const withoutDeprecatedValues: PropMeta = { type: 'HeadingTag', defaultValue: null, allowedValues: ['h1', 'h2'] };
 
 describe('isDeprecatedValue()', () => {
@@ -46,5 +52,7 @@ describe('isOfferedValue()', () => {
   it('should offer a deprecated value that is the default', () => {
     expect(isOfferedValue(withDeprecatedDefault, null)).toBe(true);
     expect(isOfferedValue(withDeprecatedDefault, 'canvas')).toBe(true);
+    expect(isOfferedValue(withDeprecatedNamedDefault, 'header')).toBe(true);
+    expect(isOfferedValue(withDeprecatedNamedDefault, 'bar')).toBe(true);
   });
 });
