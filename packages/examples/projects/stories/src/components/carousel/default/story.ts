@@ -61,7 +61,7 @@ export const carouselStory: Story<'p-carousel'> = {
               },
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Dark slide'] },
-                { tag: 'p-heading', properties: { tag: 'h3', size: 'xl' }, children: ['911 Carrera S'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['911 Carrera S'] },
               ],
             },
           ],
@@ -84,7 +84,7 @@ export const carouselStory: Story<'p-carousel'> = {
               properties: { className: 'flex flex-col items-start gap-static-sm p-fluid-md' },
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Light slide'] },
-                { tag: 'p-heading', properties: { tag: 'h3', size: 'xl' }, children: ['Cayenne'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Cayenne'] },
               ],
             },
           ],
@@ -108,7 +108,7 @@ export const carouselStory: Story<'p-carousel'> = {
               },
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Dark slide'] },
-                { tag: 'p-heading', properties: { tag: 'h3', size: 'xl' }, children: ['718 Boxster GTS'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['718 Boxster GTS'] },
               ],
             },
           ],
@@ -125,7 +125,7 @@ export const carouselStory: Story<'p-carousel'> = {
               properties: { className: 'flex flex-col items-start gap-static-sm p-fluid-md' },
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Color scheme of the page'] },
-                { tag: 'p-heading', properties: { tag: 'h3', size: 'xl' }, children: ['Cayenne'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Cayenne'] },
               ],
             },
           ],
