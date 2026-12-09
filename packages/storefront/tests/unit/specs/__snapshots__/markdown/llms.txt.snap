@@ -161,7 +161,7 @@ How AI agents read this documentation: `llms.txt` and the Markdown of every page
 - [Blur](https://designsystem.porsche.com/tailwindcss/blur/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
 - [Border](https://designsystem.porsche.com/tailwindcss/border/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
 - [Color](https://designsystem.porsche.com/tailwindcss/color/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
-- [Focus](https://designsystem.porsche.com/tailwindcss/focus/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples`, `usage`.
+- [Focus](https://designsystem.porsche.com/tailwindcss/focus/usage.md): Learn how to properly use the focus style with best practices and guidelines for effective design and user experience. Tabs: `usage`.
 - [Gradient](https://designsystem.porsche.com/tailwindcss/gradient/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
 - [Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
 - [Media Query](https://designsystem.porsche.com/tailwindcss/media-query/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
@@ -174,50 +174,50 @@ How AI agents read this documentation: `llms.txt` and the Markdown of every page
 ## SCSS
 
 - [Introduction](https://designsystem.porsche.com/scss/introduction.md): Learn about the foundational SCSS styles of our design language and how to use it.
-- [Blur](https://designsystem.porsche.com/scss/blur/examples.md): Learn about the SCSS styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Border](https://designsystem.porsche.com/scss/border/examples.md): Learn about the SCSS border styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Color](https://designsystem.porsche.com/scss/color/examples.md): Learn about the SCSS styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Focus](https://designsystem.porsche.com/scss/focus/examples.md): Learn about the SCSS styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Gradient](https://designsystem.porsche.com/scss/gradient/examples.md): Learn about the SCSS styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Blur](https://designsystem.porsche.com/scss/blur/usage.md): Learn how to properly use the blur style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Border](https://designsystem.porsche.com/scss/border/usage.md): Learn how to properly use the Border style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Color](https://designsystem.porsche.com/scss/color/usage.md): Learn how to properly use the Color style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/scss/focus/usage.md): Learn how to properly use the focus style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Gradient](https://designsystem.porsche.com/scss/gradient/usage.md): Learn how to properly use the Gradient style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
 - [Grid](https://designsystem.porsche.com/scss/grid/examples.md): Learn about the SCSS grid styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
 - [Media Query](https://designsystem.porsche.com/scss/media-query/examples.md): Learn about the SCSS styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Motion](https://designsystem.porsche.com/scss/motion/examples.md): Learn about the SCSS motion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Shadow](https://designsystem.porsche.com/scss/shadow/examples.md): Learn about the SCSS styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Skeleton](https://designsystem.porsche.com/scss/skeleton/examples.md): Learn about the SCSS skeleton style of our design language and how to use it. Tabs: `examples`, `usage`, `api`.
-- [Spacing](https://designsystem.porsche.com/scss/spacing/examples.md): Learn about the SCSS spacing styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Typography](https://designsystem.porsche.com/scss/typography/examples.md): Learn about the SCSS typography styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/scss/motion/usage.md): Learn how to properly use the motion style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/scss/shadow/usage.md): Learn how to properly use the Shadow style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/scss/skeleton/usage.md): Learn how to properly use the skeleton style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/scss/spacing/usage.md): Learn how to properly use the spacing style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/scss/typography/usage.md): Learn how to properly use the typography style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
 
 ## Emotion
 
 - [Introduction](https://designsystem.porsche.com/emotion/introduction.md): Learn about the foundational Emotion styles of our design language and how to use it.
-- [Blur](https://designsystem.porsche.com/emotion/blur/examples.md): Learn about the Emotion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Border](https://designsystem.porsche.com/emotion/border/examples.md): Learn about the Emotion border styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Color](https://designsystem.porsche.com/emotion/color/examples.md): Learn about the Emotion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Focus](https://designsystem.porsche.com/emotion/focus/examples.md): Learn about the Emotion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Gradient](https://designsystem.porsche.com/emotion/gradient/examples.md): Learn about the Emotion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Blur](https://designsystem.porsche.com/emotion/blur/usage.md): Learn how to properly use the blur style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Border](https://designsystem.porsche.com/emotion/border/usage.md): Learn how to properly use the Border style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Color](https://designsystem.porsche.com/emotion/color/usage.md): Learn how to properly use the Color style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/emotion/focus/usage.md): Learn how to properly use the focus style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Gradient](https://designsystem.porsche.com/emotion/gradient/usage.md): Learn how to properly use the Gradient style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
 - [Grid](https://designsystem.porsche.com/emotion/grid/examples.md): Learn about the Emotion grid styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
 - [Media Query](https://designsystem.porsche.com/emotion/media-query/examples.md): Learn about the Emotion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Motion](https://designsystem.porsche.com/emotion/motion/examples.md): Learn about the Emotion motion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Shadow](https://designsystem.porsche.com/emotion/shadow/examples.md): Learn about the Emotion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Skeleton](https://designsystem.porsche.com/emotion/skeleton/examples.md): Learn about the Emotion skeleton style of our design language and how to use it. Tabs: `examples`, `usage`, `api`.
-- [Spacing](https://designsystem.porsche.com/emotion/spacing/examples.md): Learn about the Emotion spacing styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Typography](https://designsystem.porsche.com/emotion/typography/examples.md): Learn about the Emotion typography styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/emotion/motion/usage.md): Learn how to properly use the motion style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/emotion/shadow/usage.md): Learn how to properly use the Shadow style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/emotion/skeleton/usage.md): Learn how to properly use the skeleton style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/emotion/spacing/usage.md): Learn how to properly use the spacing style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/emotion/typography/usage.md): Learn how to properly use the typography style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
 
 ## Vanilla Extract
 
 - [Introduction](https://designsystem.porsche.com/vanilla-extract/introduction.md): Learn about the foundational Vanilla Extract styles of our design language and how to use it.
-- [Blur](https://designsystem.porsche.com/vanilla-extract/blur/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Border](https://designsystem.porsche.com/vanilla-extract/border/examples.md): Learn about the Vanilla Extract border styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Color](https://designsystem.porsche.com/vanilla-extract/color/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Focus](https://designsystem.porsche.com/vanilla-extract/focus/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Gradient](https://designsystem.porsche.com/vanilla-extract/gradient/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Blur](https://designsystem.porsche.com/vanilla-extract/blur/usage.md): Learn how to properly use the blur style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Border](https://designsystem.porsche.com/vanilla-extract/border/usage.md): Learn how to properly use the Border style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Color](https://designsystem.porsche.com/vanilla-extract/color/usage.md): Learn how to properly use the Color style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/vanilla-extract/focus/usage.md): Learn how to properly use the focus style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Gradient](https://designsystem.porsche.com/vanilla-extract/gradient/usage.md): Learn how to properly use the Gradient style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
 - [Grid](https://designsystem.porsche.com/vanilla-extract/grid/examples.md): Learn about the Vanilla Extract grid styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
 - [Media Query](https://designsystem.porsche.com/vanilla-extract/media-query/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Motion](https://designsystem.porsche.com/vanilla-extract/motion/examples.md): Learn about the Vanilla Extract motion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Shadow](https://designsystem.porsche.com/vanilla-extract/shadow/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Skeleton](https://designsystem.porsche.com/vanilla-extract/skeleton/examples.md): Learn about the Vanilla Extract skeleton style of our design language and how to use it. Tabs: `examples`, `usage`, `api`.
-- [Spacing](https://designsystem.porsche.com/vanilla-extract/spacing/examples.md): Learn about the Vanilla Extract spacing styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
-- [Typography](https://designsystem.porsche.com/vanilla-extract/typography/examples.md): Learn about the Vanilla Extract typography styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/vanilla-extract/motion/usage.md): Learn how to properly use the motion style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/vanilla-extract/shadow/usage.md): Learn how to properly use the Shadow style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/vanilla-extract/skeleton/usage.md): Learn how to properly use the skeleton style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/vanilla-extract/spacing/usage.md): Learn how to properly use the spacing style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/vanilla-extract/typography/usage.md): Learn how to properly use the typography style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
 
 ## AG Grid
 

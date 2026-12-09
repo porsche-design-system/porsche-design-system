@@ -19,18 +19,18 @@ Styles are the foundational layer of our design language. They define the basics
 
 Use these styles only when you need to build a custom component or pattern that is not yet available in the component library, or when working with foundational layout objects such as typography, surfaces, and boxes.
 
-- [Blur](https://designsystem.porsche.com/emotion/blur/examples.md)
-- [Border](https://designsystem.porsche.com/emotion/border/examples.md)
-- [Color](https://designsystem.porsche.com/emotion/color/examples.md)
-- [Focus](https://designsystem.porsche.com/emotion/focus/examples.md)
-- [Gradient](https://designsystem.porsche.com/emotion/gradient/examples.md)
+- [Blur](https://designsystem.porsche.com/emotion/blur/examples/)
+- [Border](https://designsystem.porsche.com/emotion/border/examples/)
+- [Color](https://designsystem.porsche.com/emotion/color/examples/)
+- [Focus](https://designsystem.porsche.com/emotion/focus/examples/)
+- [Gradient](https://designsystem.porsche.com/emotion/gradient/examples/)
 - [Grid](https://designsystem.porsche.com/emotion/grid/examples.md)
 - [Media Query](https://designsystem.porsche.com/emotion/media-query/examples.md)
-- [Motion](https://designsystem.porsche.com/emotion/motion/examples.md)
-- [Shadow](https://designsystem.porsche.com/emotion/shadow/examples.md)
-- [Skeleton](https://designsystem.porsche.com/emotion/skeleton/examples.md)
-- [Spacing](https://designsystem.porsche.com/emotion/spacing/examples.md)
-- [Typography](https://designsystem.porsche.com/emotion/typography/examples.md)
+- [Motion](https://designsystem.porsche.com/emotion/motion/examples/)
+- [Shadow](https://designsystem.porsche.com/emotion/shadow/examples/)
+- [Skeleton](https://designsystem.porsche.com/emotion/skeleton/examples/)
+- [Spacing](https://designsystem.porsche.com/emotion/spacing/examples/)
+- [Typography](https://designsystem.porsche.com/emotion/typography/examples/)
 
 ## Setup
 

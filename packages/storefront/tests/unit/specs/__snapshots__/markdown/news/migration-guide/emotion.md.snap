@@ -117,7 +117,7 @@ Changed import path for Emotion styles.
 
 ### Blur
 
-See [Emotion Blur Examples](https://designsystem.porsche.com/emotion/blur/examples.md) for more details.
+See [Emotion Blur Examples](https://designsystem.porsche.com/emotion/blur/examples/) for more details.
 
 ```diff
 - ...frostedGlassStyle,
@@ -126,7 +126,7 @@ See [Emotion Blur Examples](https://designsystem.porsche.com/emotion/blur/exampl
 
 ### Border
 
-See [Emotion Border Examples](https://designsystem.porsche.com/emotion/border/examples.md) for more details.
+See [Emotion Border Examples](https://designsystem.porsche.com/emotion/border/examples/) for more details.
 
 ```diff
 - borderRadius: borderRadiusMedium,
@@ -143,7 +143,7 @@ See [Emotion Border Examples](https://designsystem.porsche.com/emotion/border/ex
 
 ### Color
 
-New color definitions now leverage the native CSS [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark) function. You can explore implementation samples in the [Emotion Color Examples](https://designsystem.porsche.com/emotion/color/examples.md) or dive deeper into our system architecture in the [Theme Guide](https://designsystem.porsche.com/must-know/theme.md).
+New color definitions now leverage the native CSS [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark) function. You can explore implementation samples in the [Emotion Color Examples](https://designsystem.porsche.com/emotion/color/examples/) or dive deeper into our system architecture in the [Theme Guide](https://designsystem.porsche.com/must-know/theme.md).
 
 ```diff
 - themeLightPrimary
@@ -210,7 +210,7 @@ New color definitions now leverage the native CSS [`light-dark()`](https://devel
 
 ### Focus
 
-See [Emotion Focus Examples](https://designsystem.porsche.com/emotion/focus/examples.md) for more details.
+See [Emotion Focus Examples](https://designsystem.porsche.com/emotion/focus/examples/) for more details.
 
 ```diff
 - ...getFocusStyle(),
@@ -219,7 +219,7 @@ See [Emotion Focus Examples](https://designsystem.porsche.com/emotion/focus/exam
 
 ### Gradient
 
-See [Emotion Gradient Examples](https://designsystem.porsche.com/emotion/gradient/examples.md) for more details.
+See [Emotion Gradient Examples](https://designsystem.porsche.com/emotion/gradient/examples/) for more details.
 
 ```diff
 - ...gradientToBottomStyle,
@@ -234,7 +234,7 @@ See [Emotion Gradient Examples](https://designsystem.porsche.com/emotion/gradien
 
 ### Motion
 
-See [Emotion Motion Examples](https://designsystem.porsche.com/emotion/motion/examples.md) for more details.
+See [Emotion Motion Examples](https://designsystem.porsche.com/emotion/motion/examples/) for more details.
 
 ```diff
 - transitionDuration: motionDurationShort,
@@ -255,7 +255,7 @@ See [Emotion Motion Examples](https://designsystem.porsche.com/emotion/motion/ex
 
 ### Shadow
 
-See [Emotion Shadow Examples](https://designsystem.porsche.com/emotion/shadow/examples.md) for more details.
+See [Emotion Shadow Examples](https://designsystem.porsche.com/emotion/shadow/examples/) for more details.
 
 ```diff
 - ...dropShadowHighStyle,
@@ -268,7 +268,7 @@ See [Emotion Shadow Examples](https://designsystem.porsche.com/emotion/shadow/ex
 
 ### Spacing
 
-See [Emotion Spacing Examples](https://designsystem.porsche.com/emotion/spacing/examples.md) for more details.
+See [Emotion Spacing Examples](https://designsystem.porsche.com/emotion/spacing/examples/) for more details.
 
 ```diff
 - spacingFluidXSmall
@@ -299,7 +299,7 @@ See [Emotion Spacing Examples](https://designsystem.porsche.com/emotion/spacing/
 
 ### Typography
 
-See [Emotion Typography Examples](https://designsystem.porsche.com/emotion/typography/examples.md) for more details.
+See [Emotion Typography Examples](https://designsystem.porsche.com/emotion/typography/examples/) for more details.
 
 ```diff
 - ...displayLargeStyle,

@@ -19,18 +19,18 @@ Styles are the foundational layer of our design language. They define the basics
 
 Use these styles only when you need to build a custom component or pattern that is not yet available in the component library, or when working with foundational layout objects such as typography, surfaces, and boxes.
 
-- [Blur](https://designsystem.porsche.com/scss/blur/examples.md)
-- [Border](https://designsystem.porsche.com/scss/border/examples.md)
-- [Color](https://designsystem.porsche.com/scss/color/examples.md)
-- [Focus](https://designsystem.porsche.com/scss/focus/examples.md)
-- [Gradient](https://designsystem.porsche.com/scss/gradient/examples.md)
+- [Blur](https://designsystem.porsche.com/scss/blur/examples/)
+- [Border](https://designsystem.porsche.com/scss/border/examples/)
+- [Color](https://designsystem.porsche.com/scss/color/examples/)
+- [Focus](https://designsystem.porsche.com/scss/focus/examples/)
+- [Gradient](https://designsystem.porsche.com/scss/gradient/examples/)
 - [Grid](https://designsystem.porsche.com/scss/grid/examples.md)
 - [Media Query](https://designsystem.porsche.com/scss/media-query/examples.md)
-- [Motion](https://designsystem.porsche.com/scss/motion/examples.md)
-- [Shadow](https://designsystem.porsche.com/scss/shadow/examples.md)
-- [Skeleton](https://designsystem.porsche.com/scss/skeleton/examples.md)
-- [Spacing](https://designsystem.porsche.com/scss/spacing/examples.md)
-- [Typography](https://designsystem.porsche.com/scss/typography/examples.md)
+- [Motion](https://designsystem.porsche.com/scss/motion/examples/)
+- [Shadow](https://designsystem.porsche.com/scss/shadow/examples/)
+- [Skeleton](https://designsystem.porsche.com/scss/skeleton/examples/)
+- [Spacing](https://designsystem.porsche.com/scss/spacing/examples/)
+- [Typography](https://designsystem.porsche.com/scss/typography/examples/)
 
 ## Setup
 

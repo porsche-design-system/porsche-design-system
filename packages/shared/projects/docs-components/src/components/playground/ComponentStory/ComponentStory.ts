@@ -10,60 +10,21 @@ export type ComponentStoryProps = {
   showCodeBlock?: boolean;
 };
 
-type StoryNode = ReturnType<Story<HTMLTagOrComponent>['generator']>[number];
-
-/** The text a story shows, element by element, in the order of its markup. */
-const textsOf = (node: StoryNode | { comment: string }): string[] => {
-  if (typeof node === 'string') {
-    return node.trim() ? [node.trim()] : [];
-  }
-  return node && 'children' in node ? (node.children ?? []).flatMap(textsOf) : [];
-};
-
 /**
  * A story, live and with its code for every framework.
  *
  * In Markdown, the story's code for the framework being written, in its initial state and the light color scheme, as
- * one code block. Without `showCodeBlock`, where the Storefront shows the preview alone, the text the preview shows,
- * as a list of inline code under a sentence that says what it is: the previews of the styles label each element with
- * the style it applies, which is no complete code.
+ * one code block. Without `showCodeBlock`, where the Storefront shows the preview alone, nothing: a preview has no
+ * counterpart in Markdown. `backgroundColor` only affects the Storefront.
  *
  * @example
  * ```tsx
  * import { PHeading } from '@porsche-design-system/components-react';
  * …
  * ```
- *
- * @example
- * The preview applies these styles, element by element:
- *
- * - `border-radius: $radius-xs;`
- * - `border-radius: $radius-sm;`
  */
 export const ComponentStory = defineMarkdownComponent<ComponentStoryProps>(
   'ComponentStory',
-  ({ story, showCodeBlock = true }, { framework }) => {
-    if (showCodeBlock) {
-      return [{ type: 'code', lang: CODE_LANGUAGES[framework], value: getStoryMarkup(story)[framework] }];
-    }
-    const texts = story.generator(story.state).flatMap(textsOf);
-    return texts.length === 0
-      ? []
-      : [
-          {
-            type: 'paragraph',
-            children: [{ type: 'text', value: 'The preview applies these styles, element by element:' }],
-          },
-          {
-            type: 'list',
-            ordered: false,
-            spread: false,
-            children: texts.map((text) => ({
-              type: 'listItem',
-              spread: false,
-              children: [{ type: 'paragraph', children: [{ type: 'inlineCode', value: text }] }],
-            })),
-          },
-        ];
-  }
+  ({ story, showCodeBlock = true }, { framework }) =>
+    showCodeBlock ? [{ type: 'code', lang: CODE_LANGUAGES[framework], value: getStoryMarkup(story)[framework] }] : []
 );

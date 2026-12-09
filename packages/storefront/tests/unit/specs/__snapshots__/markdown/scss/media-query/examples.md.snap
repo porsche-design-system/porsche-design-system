@@ -30,9 +30,3 @@ All breakpoints are also available as SCSS Variables:
 - 2xl: `$breakpoint-2xl`
 
 Styles import: `@use '@porsche-design-system/components-{js|angular|react|vue}/scss' as *;`
-
-The preview applies these styles, element by element:
-
-- `Media Query Min:`
-- `Media Query Max:`
-- `Media Query Min Max:`

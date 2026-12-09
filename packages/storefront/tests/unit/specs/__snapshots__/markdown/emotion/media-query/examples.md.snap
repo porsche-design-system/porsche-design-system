@@ -33,9 +33,3 @@ All breakpoints are also available as JS Variables:
 - xxl: `breakpointXXL`
 
 Styles import: `import { getMediaQueryMin, breakpointXs, … } from '@porsche-design-system/components-{js|angular|react|vue}/emotion';`
-
-The preview applies these styles, element by element:
-
-- `Media Query Min:`
-- `Media Query Max:`
-- `Media Query Min Max:`

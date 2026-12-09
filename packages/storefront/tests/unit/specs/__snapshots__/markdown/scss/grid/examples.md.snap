@@ -24,32 +24,6 @@ Styles import: `@use '@porsche-design-system/components-{js|angular|react|vue}/s
 
 `@include pds-grid;` defines a new instance of the Porsche Grid. Although content placement is flexible across any CSS grid column, predefined areas `full`, `wide`, `extended`, `basic` and `narrow` are provided for consistency. Apply the mixin `@include pds-grid;` to your wrapper element and use the SCSS variables to assign the desired area to your content elements.
 
-The preview applies these styles, element by element:
-
-- `@include pds-grid;`
-- `grid-column: $pds-grid-full-column-start / $pds-grid-full-column-end;`
-- `grid-column: $pds-grid-wide-column-start / $pds-grid-wide-column-end;`
-- `grid-column: $pds-grid-extended-column-start / $pds-grid-extended-column-end;`
-- `grid-column: $pds-grid-basic-column-start / $pds-grid-basic-column-end;`
-- `grid-column: $pds-grid-basic-narrow-start / $pds-grid-narrow-column-end;`
-
 ## Division
 
 Predefined areas can inherit the Porsche Grid using CSS subgrid, enabling layout divisions such as `one-half`, `one-third` (`basic` area only) and `two-thirds` (`basic` area only). When page sections share one alignment system, include `pds-grid` once on the page root and make the full-width sections subgrids. This avoids repeating the mixin and keeps all sections aligned; section-level grid instances remain valid for independent grids.
-
-The preview applies these styles, element by element:
-
-- `@include pds-grid;`
-- `grid-column: $pds-grid-extended-column-start / $pds-grid-extended-span-one-half;`
-- `grid-column: $pds-grid-extended-span-one-half / $pds-grid-extended-column-end;`
-- `grid-column: $pds-grid-basic-column-start / $pds-grid-basic-span-one-half;`
-- `grid-column: $pds-grid-basic-span-one-half / $pds-grid-basic-column-end;`
-- `grid-column: $pds-grid-basic-column-start / $pds-grid-basic-span-one-third;`
-- `grid-column: $pds-grid-basic-span-one-third;`
-- `grid-column: $pds-grid-basic-span-one-third / $pds-grid-basic-column-end;`
-- `grid-column: $pds-grid-basic-column-start / $pds-grid-basic-span-two-thirds;`
-- `grid-column: $pds-grid-basic-span-one-third / $pds-grid-basic-column-end;`
-- `grid-column: $pds-grid-basic-column-start / $pds-grid-basic-span-one-third;`
-- `grid-column: $pds-grid-basic-span-two-thirds / $pds-grid-basic-column-end;`
-- `grid-column: $pds-grid-narrow-column-start / $pds-grid-narrow-span-one-half;`
-- `grid-column: $pds-grid-narrow-span-one-half / $pds-grid-narrow-column-end;`

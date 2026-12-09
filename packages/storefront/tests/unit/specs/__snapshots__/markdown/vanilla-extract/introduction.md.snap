@@ -19,18 +19,18 @@ Styles are the foundational layer of our design language. They define the basics
 
 Use these styles only when you need to build a custom component or pattern that is not yet available in the component library, or when working with foundational layout objects such as typography, surfaces, and boxes.
 
-- [Blur](https://designsystem.porsche.com/vanilla-extract/blur/examples.md)
-- [Border](https://designsystem.porsche.com/vanilla-extract/border/examples.md)
-- [Color](https://designsystem.porsche.com/vanilla-extract/color/examples.md)
-- [Focus](https://designsystem.porsche.com/vanilla-extract/focus/examples.md)
-- [Gradient](https://designsystem.porsche.com/vanilla-extract/gradient/examples.md)
+- [Blur](https://designsystem.porsche.com/vanilla-extract/blur/examples/)
+- [Border](https://designsystem.porsche.com/vanilla-extract/border/examples/)
+- [Color](https://designsystem.porsche.com/vanilla-extract/color/examples/)
+- [Focus](https://designsystem.porsche.com/vanilla-extract/focus/examples/)
+- [Gradient](https://designsystem.porsche.com/vanilla-extract/gradient/examples/)
 - [Grid](https://designsystem.porsche.com/vanilla-extract/grid/examples.md)
 - [Media Query](https://designsystem.porsche.com/vanilla-extract/media-query/examples.md)
-- [Motion](https://designsystem.porsche.com/vanilla-extract/motion/examples.md)
-- [Shadow](https://designsystem.porsche.com/vanilla-extract/shadow/examples.md)
-- [Skeleton](https://designsystem.porsche.com/vanilla-extract/skeleton/examples.md)
-- [Spacing](https://designsystem.porsche.com/vanilla-extract/spacing/examples.md)
-- [Typography](https://designsystem.porsche.com/vanilla-extract/typography/examples.md)
+- [Motion](https://designsystem.porsche.com/vanilla-extract/motion/examples/)
+- [Shadow](https://designsystem.porsche.com/vanilla-extract/shadow/examples/)
+- [Skeleton](https://designsystem.porsche.com/vanilla-extract/skeleton/examples/)
+- [Spacing](https://designsystem.porsche.com/vanilla-extract/spacing/examples/)
+- [Typography](https://designsystem.porsche.com/vanilla-extract/typography/examples/)
 
 ## Setup
 

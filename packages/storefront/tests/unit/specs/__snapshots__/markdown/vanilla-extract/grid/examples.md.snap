@@ -24,32 +24,6 @@ Styles import: `import { gridStyle, gridBasicColumnStart, gridBasicSpanOneHalf, 
 
 `gridStyle` defines a new instance of the Porsche Grid. Although content placement is flexible across any CSS grid column, predefined areas `full`, `wide`, `extended`, `basic` and `narrow` are provided for consistency. Apply the JS style `...gridStyle` to your wrapper element and use the JS Variables to assign the desired area to your content elements.
 
-The preview applies these styles, element by element:
-
-- `...gridStyle`
-- ``gridColumn: `${gridFullColumnStart} / ${gridFullColumnEnd}`,``
-- `` gridColumn: `${gridWideColumnStart} / ${gridWideColumnEnd}` ``
-- `` gridColumn: `${gridExtendedColumnStart} / ${gridExtendedColumnEnd}` ``
-- `` gridColumn: `${gridBasicColumnStart} / ${gridBasicColumnEnd}` ``
-- `` gridColumn: `${gridNarrowColumnStart} / ${gridNarrowColumnEnd}` ``
-
 ## Division
 
 Predefined areas can inherit the Porsche Grid using CSS subgrid, enabling layout divisions such as `one-half`, `one-third` (`basic` area only) and `two-thirds` (`basic` area only). When page sections share one alignment system, apply `gridStyle` once to the page root and make the full-width sections subgrids. This avoids repeating `gridStyle` and keeps all sections aligned; section-level grid instances remain valid for independent grids.
-
-The preview applies these styles, element by element:
-
-- `...gridStyle`
-- `` gridColumn: `${gridExtendedColumnStart} / ${gridExtendedSpanOneHalf}` ``
-- `` gridColumn: `${gridExtendedSpanOneHalf} / ${gridExtendedColumnEnd}` ``
-- `` gridColumn: `${gridBasicColumnStart} / ${gridBasicSpanOneHalf}` ``
-- `` gridColumn: `${gridBasicSpanOneHalf} / ${gridBasicColumnEnd}` ``
-- `` gridColumn: `${gridBasicColumnStart} / ${gridBasicSpanOneThird}` ``
-- `` gridColumn: `${gridBasicSpanOneThird}` ``
-- `` gridColumn: `${gridBasicSpanOneThird} / ${gridBasicColumnEnd}` ``
-- `` gridColumn: `${gridBasicColumnStart} / ${gridBasicSpanTwoThirds}` ``
-- `` gridColumn: `${gridBasicSpanOneThird} / ${gridBasicColumnEnd}` ``
-- `` gridColumn: `${gridBasicColumnStart} / ${gridBasicSpanOneThird}` ``
-- `` gridColumn: `${gridBasicSpanTwoThirds} / ${gridBasicColumnEnd}` ``
-- `` gridColumn: `${gridNarrowColumnStart} / ${gridNarrowSpanOneHalf}` ``
-- `` gridColumn: `${gridNarrowSpanOneHalf} / ${gridNarrowColumnEnd}` ``

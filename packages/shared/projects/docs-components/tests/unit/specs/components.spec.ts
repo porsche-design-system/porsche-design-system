@@ -130,28 +130,14 @@ describe('ComponentStory', () => {
     expect(markdown('vue')).toMatch(/^```vue\n/);
   });
 
-  it('renders the text the preview shows without its code block, element by element, under a sentence', () => {
+  it('renders nothing for a preview without its code, which has no counterpart in Markdown', () => {
     const preview = {
       generator: () => [
-        {
-          tag: 'div' as const,
-          children: [
-            { tag: 'p' as const, children: ['border-radius: $radius-xs;'] },
-            { tag: 'p' as const, children: [' ', { tag: 'span' as const, children: ['@include pds-grid;'] }] },
-          ],
-        },
+        { tag: 'div' as const, children: [{ tag: 'p' as const, children: ['border-radius: $radius-xs;'] }] },
       ],
     };
 
-    expect(renderToMarkdown(jsx(ComponentStory, { story: preview, showCodeBlock: false }), react)).toBe(
-      'The preview applies these styles, element by element:\n\n- `border-radius: $radius-xs;`\n- `@include pds-grid;`\n'
-    );
-  });
-
-  it('renders nothing for a preview that shows no text', () => {
-    const boxes = { generator: () => [{ tag: 'div' as const, children: [{ tag: 'div' as const }] }] };
-
-    expect(renderToMarkdown(jsx(ComponentStory, { story: boxes, showCodeBlock: false }), react)).toBe('\n');
+    expect(renderToMarkdown(jsx(ComponentStory, { story: preview, showCodeBlock: false }), react)).toBe('\n');
   });
 });
 
