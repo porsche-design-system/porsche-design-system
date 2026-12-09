@@ -20,7 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   bar centered below the slides, `rail` groups that bar on a common background. The bullets of the bar are buttons that
   can be operated by keyboard and have a target size of 24px.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
-- `Carousel`: `controls-background` prop (`canvas`, `surface` or `frosted`) sets the background of the controls
+- `Carousel`: `controls-background` prop (`canvas`, `surface` or `frosted`) sets the background of the controls when
+  `controls-layout` is `bar`, `rail` or `edges`
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 - `Carousel`: `compact` prop reduces the height of the controls bar
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
@@ -45,15 +46,53 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 ### Deprecated
 
 - `Carousel`: `heading`, `heading-size` and `description` props and the `heading` and `description` slots. Render the
-  heading and the description above the carousel instead, e.g. with `p-heading` and `p-text`, and label the carousel
-  with the `aria` prop. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
-- `Carousel`: `controls-layout="header"`, the default, which renders the previous and next buttons above the slides. Set
-  `controls-layout` to `bar` or `rail` to render them as a bar below the slides instead.
+  heading and the description above the carousel instead, e.g. with `p-heading` (`size="xl"` for
+  `heading-size="x-large"`, `size="2xl"` for `xx-large`) and `p-text`, and label the carousel with the `aria` prop. The
+  carousel no longer aligns them with its slides, so place them in the grid of the page.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+  ```diff
+  - <p-carousel heading="Some heading" description="Some description">…</p-carousel>
+  + <p-heading tag="h2" size="xl">Some heading</p-heading>
+  + <p-text>Some description</p-text>
+  + <p-carousel aria="{ 'aria-label': 'Some heading' }">…</p-carousel>
+  ```
+
+- `Carousel`: `controls-layout="header"`, the default, which renders the previous and next buttons above the slides and
+  will be removed in the next major release. Set `controls-layout` to `bar` or `rail` to render them together with the
+  pagination as a bar below the slides instead.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+  ```diff
+  - <p-carousel pagination="true">…</p-carousel>
+  + <p-carousel controls-layout="bar" pagination="true">…</p-carousel>
+  ```
+
 - `Carousel`: `controls` slot and `align-controls` prop. Render custom controls outside of the carousel instead.
+  Controls that navigate set the `active-slide-index` prop and follow the `update` event.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
-- `Carousel`: `align-header` prop, along with the heading and the description it aligns
+
+  ```diff
+  - <p-carousel align-controls="center">
+  -   <div slot="controls">…</div>
+  -   <div>Slide 1</div>
+  - </p-carousel>
+  + <p-carousel>
+  +   <div>Slide 1</div>
+  + </p-carousel>
+  + <div>…</div>
+  ```
+
+- `Carousel`: `align-header` prop, along with the heading and the description it aligns. Align the heading and the
+  description you render above the carousel instead, e.g. with the `align` prop of `p-heading` and `p-text`.
+  `align-header="center"` also centers slides that do not fill the carousel, for which there is no replacement.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+  ```diff
+  - <p-carousel heading="Some heading" align-header="center">…</p-carousel>
+  + <p-heading tag="h2" size="xl" align="center">Some heading</p-heading>
+  + <p-carousel aria="{ 'aria-label': 'Some heading' }">…</p-carousel>
+  ```
 
 ### Fixed
 
