@@ -18,7 +18,7 @@ export type MarkupOutput = 'snippet' | 'example' | 'project';
 export type StoryMarkupOptions = {
   /** The state to generate the markup for; defaults to the story's own state. */
   state?: StoryState<HTMLTagOrComponent>;
-  /** The color scheme class of the Vanilla JS document. */
+  /** The color scheme class of the Vanilla JS document, which the story is generated for. */
   colorScheme?: ColorScheme;
   output?: MarkupOutput;
 };
@@ -28,7 +28,7 @@ export const getStoryMarkup = (
   story: Story<HTMLTagOrComponent>,
   { state = story.state, colorScheme = 'scheme-light', output = 'example' }: StoryMarkupOptions = {}
 ): Record<Framework, string> => {
-  const configs = story.generator(state);
+  const configs = story.generator(state, { colorScheme });
 
   if (output === 'snippet') {
     return createSnippetMarkup(configs, state) as Record<Framework, string>;

@@ -1,6 +1,7 @@
 'use client';
 
 import * as components from '@porsche-design-system/components-react/ssr';
+import type { ColorScheme } from '@porsche-design-system/shared';
 import { pascalCase } from 'change-case';
 import { createElement, type Dispatch, type ElementType, type ReactNode, type SetStateAction, useState } from 'react';
 import type { ElementConfig, EventConfig, HTMLTagOrComponent } from '../element';
@@ -94,14 +95,22 @@ export type StoryPreviewProps = {
    * `assets/lights.jpg` loads `/docs/assets/lights.jpg`. Ends with a slash. Without it, they stay relative to the page.
    */
   baseUrl?: string;
+  /** The color scheme class of the page the preview is rendered on, for a story whose markup depends on it. */
+  colorScheme?: ColorScheme;
 };
 
 /** Renders a story with the React components of the Porsche Design System. */
-export const StoryPreview = ({ story, state, onStateChange, baseUrl }: StoryPreviewProps) => {
+export const StoryPreview = ({ story, state, onStateChange, baseUrl, colorScheme }: StoryPreviewProps) => {
   const [ownState, setOwnState] = useState<State>(story.state ?? {});
   const isControlled = state !== undefined;
   const currentState = isControlled ? state : ownState;
   const setState: SetState = isControlled ? (onStateChange ?? (() => {})) : setOwnState;
 
-  return <>{story.generator(currentState).map((config, index) => renderElement(config, index, setState, baseUrl))}</>;
+  return (
+    <>
+      {story
+        .generator(currentState, { colorScheme })
+        .map((config, index) => renderElement(config, index, setState, baseUrl))}
+    </>
+  );
 };
