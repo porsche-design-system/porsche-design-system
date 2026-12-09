@@ -52,10 +52,13 @@ const link = (title: string, file: string): string => `[${title}](${url(file)})`
 const meta = (fields: { title: string; description?: string; url: string; framework?: Framework }): string =>
   frontmatter({ ...fields, version: localPorscheDesignSystemVersion });
 
-/** The frontmatter of a page's file, or of its variant for a framework. */
+/**
+ * The frontmatter of a page's file, or of its variant for a framework. Its title is the one of the HTML page, which
+ * names the category, so the files of an agent are told apart: `Introduction - SCSS`, `Border: Usage - Emotion`.
+ */
 const pageMeta = (page: Page, framework?: Framework): string =>
   meta({
-    title: pageTitle(page),
+    title: page.metadata.title ?? pageTitle(page),
     description: page.metadata.description,
     url: htmlLink(baseUrl, page.route),
     framework,
