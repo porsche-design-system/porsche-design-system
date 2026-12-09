@@ -250,6 +250,9 @@ dist/
   changelog, at about 270,000 characters too long for one file: `llms.txt` links its `CHANGELOG.md` on GitHub instead.
   Nor the output of a partial, which the HTML pages show below its usage: it holds hashed file names that change with
   every release, so a project generates it at build time and an agent must not copy it. The Markdown says so.
+- **Explained on a page:** Markdown › Introduction, in the AI group of the navigation, tells people what `llms.txt` and
+  the Markdown are, how their addresses are built and when to use them or the Agent Skills, and links `llms.txt`. A
+  navigation entry that led to the file itself would drop a reader onto raw text.
 - **Served** as `text/markdown; charset=utf-8` and `text/plain; charset=utf-8` (`.github/actions/s3-deploy`), because
   the pages contain non-ASCII characters.
 

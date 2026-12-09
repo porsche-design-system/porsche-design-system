@@ -217,6 +217,13 @@ export const sitemap = {
       'audit-deprecations': { name: 'Audit Deprecations' },
     },
   },
+  markdown: {
+    name: 'Markdown',
+    description: 'How AI agents read this documentation: `llms.txt` and the Markdown of every page.',
+    pages: {
+      introduction: { name: 'Introduction' },
+    },
+  },
   components: {
     name: 'Components',
     pages: {

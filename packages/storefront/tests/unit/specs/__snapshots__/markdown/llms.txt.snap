@@ -41,6 +41,12 @@ Set up the Porsche Design System in a new or existing project, or check an exist
 - [Knowledge](https://designsystem.porsche.com/skills/knowledge.md): Version-exact Porsche Design System guidance for Claude Code, GitHub Copilot, Codex and compatible AI coding tools. Per framework.
 - [Audit Deprecations](https://designsystem.porsche.com/skills/audit-deprecations.md): Audit a project for deprecated Porsche Design System API usage with Claude Code, GitHub Copilot, Codex and compatible AI coding tools. Per framework.
 
+## Markdown
+
+How AI agents read this documentation: `llms.txt` and the Markdown of every page.
+
+- [Introduction](https://designsystem.porsche.com/markdown/introduction.md): Every page of the Porsche Design System documentation is available as Markdown for AI agents, indexed by llms.txt.
+
 ## Components
 
 - [Introduction](https://designsystem.porsche.com/components/introduction.md): An overview of all available and deprecated props, slots and events of the Porsche Design System components.
