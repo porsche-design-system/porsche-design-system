@@ -10,11 +10,51 @@ framework: react
 
 **Table of Contents**
 
+- [Controls bar](#controls-bar)
 - [Slides with flexible widths](#slides-with-flexible-widths)
 - [Jump to slide (activeSlideIndex)](#jump-to-slide-activeslideindex)
 - [Add/remove slides](#addremove-slides)
 - [Centered Slide and Gradient Customization](#centered-slide-and-gradient-customization)
 - [Internationalization (i18n)](#internationalization-i18n)
+
+## Controls bar
+
+With `controlsLayout="bar"` the previous and next buttons and the pagination are rendered as a bar below the slides, instead of next to the heading. `controlsBackground` sets its background and `compact` reduces its height. Without a heading, label the carousel through the `aria` property.
+
+With `sticky` the bar sticks to the bottom of the viewport until the end of the carousel is visible, so the controls stay within reach while a slide is higher than the viewport.
+
+A `frosted` bar that is `sticky` takes over the `color-scheme` of the slides it floats above, as long as all slides below it have the same one. A slide without a `color-scheme` of its own follows the page, and so does the bar. Set `--p-carousel-prev-next-color-scheme` to override it.
+
+With `controlsLayout="rail"` the bar is grouped on a common background.
+
+With `controlsLayout="edges"`, which is experimental, the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. With `sticky` the buttons stay within the viewport as well. A `frosted` button takes over the `color-scheme` of the slide it is above, with and without `sticky`.
+
+> **Attention**
+>
+> The bar reads the `color-scheme` a slide declares, not the brightness of its content. Set `color-scheme` on a slide with a dark or a light image, or use `surface` or `canvas`, which bring their own background.
+
+```tsx
+import React from 'react';
+import { PCarousel } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PCarousel controlsLayout="bar" controlsBackground="frosted" sticky={true} pagination={true} rewind={true} aria={{'aria-label': 'Some carousel'}}>
+        <div className="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-dark">
+          Dark slide
+        </div>
+        <div className="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-light">
+          Light slide
+        </div>
+        <div className="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm">
+          Slide in the color scheme of the page
+        </div>
+      </PCarousel>
+    </>
+  )
+}
+```
 
 ## Slides with flexible widths
 
@@ -31,7 +71,7 @@ import { PCarousel } from '@porsche-design-system/components-react';
 export const Example = () => {
   return (
     <>
-      <PCarousel heading="Some heading" slidesPerPage="auto" trimSpace={true} pagination={true} rewind={true}>
+      <PCarousel aria={{'aria-label': 'Some carousel'}} slidesPerPage="auto" trimSpace={true} pagination={true} rewind={true}>
         <div className="grid place-content-center w-[10vw] h-[150px] bg-surface prose-text-sm">
           10vw
         </div>
@@ -222,6 +262,8 @@ type CarouselInternationalization = {
   last: 'Go to last slide'; // aria-label of prev button when on first slide
   slideLabel: '%s of %s'; // aria-label of each slide as "1 of 6"
   slide: 'slide'; // aria-roledescription of each slide
+  slideX: 'Go to slide %s'; // aria-label of each bullet of the controls bar as "Go to slide 2", with focusOnCenterSlide
+  pageX: 'Go to page %s'; // aria-label of each bullet of the controls bar as "Go to page 2"
 };
 ```
 
@@ -232,7 +274,7 @@ import { PCarousel } from '@porsche-design-system/components-react';
 export const Example = () => {
   return (
     <>
-      <PCarousel heading="Some heading" intl={{'slideLabel': 'Slide %s von %s', 'prev': 'Vorheriger Slide', 'next': 'Nchster Slide', 'first': 'Zum ersten Slide', 'last': 'Zum letzten Slide'}}>
+      <PCarousel aria={{'aria-label': 'Some carousel'}} intl={{'slideLabel': 'Slide %s von %s', 'prev': 'Vorheriger Slide', 'next': 'Nchster Slide', 'first': 'Zum ersten Slide', 'last': 'Zum letzten Slide'}}>
         <div className="grid place-content-center h-[150px] bg-surface prose-text-sm">
           Slide 1
         </div>

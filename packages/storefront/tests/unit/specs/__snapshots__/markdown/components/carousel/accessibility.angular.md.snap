@@ -22,6 +22,9 @@ framework: angular
 | Key / state        | Function                                                                                                                                                          |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Tab`, `Shift-Tab` | - Moves focus to the next (or previous) focusable element.<br>- Supports cycling through all items.<br>- Activates "Skip" link (if set through `skipLinkTarget`). |
+| `Enter`, `Space`   | - Activates the focused prev/next button.<br>- Moves to the page of the focused bullet of the controls bar (unless `controlsLayout` is `header`).                 |
+
+Unless `controlsLayout` is `header`, the controls follow the slides in the tab order: the prev button, the bullets of the pages that are shown, then the next button. With `controlsLayout="edges"` both buttons come before the bullets. `Shift-Tab` on the prev button moves focus to the active slide.
 
 ### ARIA enhancements
 
@@ -35,7 +38,8 @@ framework: angular
 
 | ARIA                              | Usage                                                                                                                                                                       |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `aria-label="STRING"`             | Defines a string value that labels prev/next and carousel items.                                                                                                            |
+| `aria-label="STRING"`             | Defines a string value that labels prev/next, the bullets of the controls bar and carousel items.                                                                           |
+| `aria-current="true"`             | Marks the bullet of the controls bar that belongs to the current page.                                                                                                      |
 | `role="region"`                   | Defines the carousel as a semantic region.                                                                                                                                  |
 | `role="group"`                    | Defines the carousel item as a semantic group.                                                                                                                              |
 | `aria-labelledby="IDREF"`         | References the accessible name.                                                                                                                                             |
@@ -47,7 +51,7 @@ framework: angular
 
 ### Skip Carousel Entries
 
-Through the `skipLinkTarget` property, a skip link for keyboard users can be provided to give the possibility to skip over all carousel entries. The skip link is only visible when it receives focus from the keyboard.
+Through the `skipLinkTarget` property, a skip link for keyboard users can be provided to give the possibility to skip over all carousel entries. The skip link is only visible when it receives focus from the keyboard. It comes right before the slides and is shown above their start, on every viewport. With `controlsLayout="header"` the skip link is shown next to the prev/next buttons above the slides, which are hidden on viewports smaller than breakpoint `s`.
 
 - Use the `skipLinkTarget` property if you have >5 carousel items
 - The target of the skip link should point to the next heading or element right after the carousel
@@ -57,6 +61,9 @@ Through the `skipLinkTarget` property, a skip link for keyboard users can be pro
 - **Do** configure `skip-link-target` for larger carousels or repeated content sections.
 - **Do** ensure the skip target points to the next meaningful section.
 - **Do** provide a descriptive carousel label via the `aria` property.
+- **Do** translate `slideX` and `pageX` of the `intl` property along with the other labels unless `controlsLayout` is `header`, since they name the bullets of the controls bar.
+- **Do** set `color-scheme` on a slide whose content is darker or lighter than the page when using a `frosted` controls bar that is `sticky` or `frosted` buttons with `controlsLayout="edges"`, or use `surface` or `canvas`, so the controls keep their contrast above it.
+- **Don't** place a focusable element where a `sticky` controls bar floats above the slides, since the bar would cover it while it has the focus. The same goes for the start and the end edge of a slide when using `controlsLayout="edges"`, where the prev/next buttons are.
 - **Don't** force keyboard users to tab through every slide control when a skip path is needed.
 - **Don't** use vague labels that do not communicate carousel context.
 
