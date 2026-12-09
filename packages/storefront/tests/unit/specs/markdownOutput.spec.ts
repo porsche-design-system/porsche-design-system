@@ -106,6 +106,20 @@ describe('Storefront Markdown', () => {
     expect(wrong).toEqual([]);
   });
 
+  it('has no snapshot of a file that is no longer written', () => {
+    const snapshotDir = path.resolve(import.meta.dirname, '__snapshots__/markdown');
+    const written = new Set(markdownFiles.map((file) => `${file}.snap`));
+    const orphans = fs
+      .readdirSync(snapshotDir, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.snap'))
+      .map((file) => file.split(path.sep).join('/'))
+      .filter((file) => !written.has(file));
+
+    // A page that is removed, renamed or stops differing per framework leaves its snapshots behind: delete them. A file
+    // without a snapshot fails its own test below.
+    expect(orphans).toEqual([]);
+  });
+
   it('starts every file but llms.txt with frontmatter for the current version', () => {
     const expected = `version: ${localPorscheDesignSystemVersion}\n`;
     const without = markdownFiles.filter(
@@ -119,7 +133,8 @@ describe('Storefront Markdown', () => {
     const codeFiles = markdownFiles.filter((file) => file.startsWith('examples/'));
     const linked = new Set(
       markdownFiles
-        .filter((file) => !file.startsWith('examples/'))
+        // Not `llms.txt`, which links every document a page brings along: a page has to link it.
+        .filter((file) => !file.startsWith('examples/') && file !== 'llms.txt')
         .flatMap((file) =>
           Array.from(read(file).matchAll(/\]\([^)\s]*\/(examples\/[^)\s]+\.md)\)/g), ([, code]) => code)
         )

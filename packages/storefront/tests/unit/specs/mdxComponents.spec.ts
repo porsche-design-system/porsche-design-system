@@ -103,7 +103,7 @@ const storefrontImports = fs
   );
 
 describe('MDX components', () => {
-  it('are imported by MDX from their folder: @/components/mdx/<topic>/<Name>', () => {
+  it('are imported by MDX from the package, by the path of their folder: <topic>/<Name>', () => {
     const invalidImports = componentImports.filter(({ folder }) => !componentFolders.includes(folder));
 
     expect(
@@ -139,7 +139,8 @@ describe('MDX components', () => {
       const names = Array.from(contract.matchAll(/export \{([^}]+)\}/g), ([, list]) => list)
         .flatMap((list) => list.split(','))
         .map((name) => name.trim())
-        .filter((name) => /^[A-Z][a-z]/.test(name));
+        // Components, not types (`type …`) or constants (`ALL_CAPS`); `A11yIntegrationExamples` starts with `A11`.
+        .filter((name) => /^[A-Z][A-Za-z\d]*[a-z]/.test(name));
       const file = path.join(mdxComponentsDir, folder, `${path.basename(folder)}.tsx`);
       const source = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
       return names
