@@ -1,6 +1,27 @@
 'use client';
 
-import type { Story } from '@porsche-design-system/story-generator';
+import type { ElementConfig, HTMLTagOrComponent, Story } from '@porsche-design-system/story-generator';
+
+const imageClassName = 'absolute -z-1 inset-0 size-full object-cover';
+const lightImage: ElementConfig<HTMLTagOrComponent> = {
+  tag: 'img',
+  properties: { className: imageClassName, src: 'assets/porsche-cayenne-light.jpg', alt: 'Porsche Cayenne' },
+};
+const darkImage: ElementConfig<HTMLTagOrComponent> = {
+  tag: 'img',
+  properties: { className: imageClassName, src: 'assets/porsche-cayenne-dark.jpg', alt: 'Porsche Cayenne' },
+};
+// follows the preference of the user, as a page does whose color scheme is `scheme-light-dark`
+const lightDarkImage: ElementConfig<HTMLTagOrComponent> = {
+  tag: 'picture',
+  children: [
+    {
+      tag: 'source',
+      properties: { media: '(prefers-color-scheme: dark)', srcSet: 'assets/porsche-cayenne-dark.jpg' },
+    },
+    lightImage,
+  ],
+};
 
 export const carouselStory: Story<'p-carousel'> = {
   state: {
@@ -15,7 +36,7 @@ export const carouselStory: Story<'p-carousel'> = {
       rewind: true,
     },
   },
-  generator: ({ properties } = {}) => [
+  generator: ({ properties } = {}, { colorScheme } = {}) => [
     {
       tag: 'p-carousel',
       properties,
@@ -92,34 +113,18 @@ export const carouselStory: Story<'p-carousel'> = {
             },
           ],
         },
-        // Follows the preference of the user: `picture` chooses the image by it, and `scheme-light-dark` makes the text
-        // and the controls above the slide follow it too, whatever color scheme the page is set to.
+        // A slide in the color scheme of the page, with the image that fits it: a page with a fixed color scheme needs
+        // one image only, a page that follows the preference of the user lets `picture` choose.
         {
           tag: 'div',
-          properties: { className: 'relative isolate h-[480px] overflow-clip scheme-light-dark' },
+          properties: { className: 'relative isolate h-[480px] overflow-clip' },
           children: [
-            {
-              tag: 'picture',
-              children: [
-                {
-                  tag: 'source',
-                  properties: { media: '(prefers-color-scheme: dark)', srcSet: 'assets/porsche-cayenne-dark.jpg' },
-                },
-                {
-                  tag: 'img',
-                  properties: {
-                    className: 'absolute -z-1 inset-0 size-full object-cover',
-                    src: 'assets/porsche-cayenne-light.jpg',
-                    alt: 'Porsche Cayenne on a road',
-                  },
-                },
-              ],
-            },
+            colorScheme === 'scheme-light' ? lightImage : colorScheme === 'scheme-dark' ? darkImage : lightDarkImage,
             {
               tag: 'div',
               properties: { className: 'flex flex-col items-start gap-static-sm p-fluid-md' },
               children: [
-                { tag: 'p-tag', properties: { compact: true }, children: ['Light dark slide'] },
+                { tag: 'p-tag', properties: { compact: true }, children: ['Color scheme of the page'] },
                 { tag: 'p-heading', properties: { tag: 'h3', size: 'xl' }, children: ['Cayenne'] },
               ],
             },
