@@ -17,13 +17,15 @@ src/
 ├── mdx-options.mjs        # the remark plugins every MDX file is compiled with, by Next and by the Markdown build
 ├── remark-components.mjs  # the rule that MDX imports its components from this package
 └── renderer/
-    ├── jsx-runtime.ts     # describes the element tree, calls nothing
+    ├── jsx-runtime.ts     # describes the element tree, calls nothing (jsx-dev-runtime.ts: its entry for the hook)
     ├── define.ts          # defineMarkdownComponent, the render context
     ├── render.ts          # element tree → hast → mdast → Markdown
+    ├── frontmatter.ts     # the YAML frontmatter of a file
     ├── mdx.ts             # imports and renders one MDX file
     ├── pages.ts           # collects pages and their kinds, checks their links, rewrites them with the output's resolver
     ├── hooks.mjs          # Node hook that compiles .mdx against the Markdown runtime
-    └── register.mjs       # registers the hook, after tsx
+    ├── register.mjs       # registers the hook, after tsx
+    └── index.ts           # what the Markdown build uses (`./markdown`)
 ```
 
 It exports its source; nothing is built. Node runs it with `tsx`.
@@ -83,12 +85,13 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
   a sentence and in an element that only holds text: `<code>/<FrameworkSkill /></code>` is one inline code.
 - **A heading within a component is a `subheading`:** a component can't know the level of the heading it stands under,
   so it writes its headings with `subheading(children)` and the renderer sets their level, one below the heading before
-  them (`ContentTabs`).
+  them (`ContentTabs`, `ComponentApi`, the alternatives of `PartialDocs`). A heading the table of contents of the page
+  names has its level: `## Integration examples`.
 - **Links are checked on the output:** `resolveLinks` fails for a route that doesn't exist, a file the site doesn't
   serve (`SiteOptions.files`), an anchor that isn't a heading of its target where the target has Markdown, and a
   relative path. Routes and files are written from the root; a path with a file extension is a file.
-- **Rendering depends only on the framework** (`MarkdownContext`): no global state, no knowledge of where the Markdown
-  will be read.
+- **Rendering depends only on the framework and the version described** (`MarkdownContext`): no global state, no
+  knowledge of where the Markdown will be read.
 - **Structure belongs to the output, content to the component:** an MDX file is written as it is. A component whose
   content is a file of its own in Markdown brings it along as a document (`attach` of the render context) and links it
   with the URL that returns, never with a path: the code of a pattern or template
@@ -102,5 +105,5 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
 ## Tests
 
 `tests/unit/specs/mdx.spec.ts` renders the fixtures in a Node process of its own with the hook
-(`tests/unit/fixtures/render.ts`), the way the Storefront's Markdown build does. `render.spec.ts` and `outputs.spec.ts`
-test the renderer and the link resolution directly.
+(`tests/unit/fixtures/render.ts`), the way the Storefront's Markdown build does. `render.spec.ts` tests the renderer,
+`pages.spec.ts` the pages, their kinds and the link resolution, `components.spec.ts` every Markdown implementation.

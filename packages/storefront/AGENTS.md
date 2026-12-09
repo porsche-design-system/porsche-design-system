@@ -186,11 +186,12 @@ redirect. `next dev` serves none of it. The design is in
   lists those pages in its last section, `Optional`. A sitemap page whose Markdown is published elsewhere is named in
   `LINKED_PAGES` with its URL, and `llms.txt` links it in its place in the sitemap: the changelog, at about 270,000
   characters, links its `CHANGELOG.md` on GitHub.
-- An MDX file is written as it is. What the Markdown places differently from the HTML is named in one place,
-  `DOCUMENT_FILES` in `src/utils/markdownMap.ts`: the documents pages bring along, by kind, with where each is written.
-  So far that is the code of a pattern or template, next to its built page (`examples/patterns/header/overlay.md`).
-  `llms.txt` links them on the line of their page.
-- Every link in the Markdown is absolute, below the deployment's base path, and a broken one fails the build.
+- An MDX file is written as it is. The documents pages bring along, content a page shows that is a file of its own in
+  Markdown, are placed in one place, `DOCUMENT_FILES` in `src/utils/markdownMap.ts`, by kind, with where each is
+  written. So far that is the code of a pattern or template, next to its built page
+  (`examples/patterns/header/overlay.md`). `llms.txt` links them on the line of their page.
+- Every link in the Markdown but an anchor within the same file is absolute, below the deployment's base path, and a
+  broken one fails the build.
 - `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
   agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters, and
   for one over 50,000 not listed in its `LARGE_FILES` with a reason, because fetch tools truncate or summarize larger
@@ -246,7 +247,7 @@ fails when the meta and the configurator or examples page differ.
 Use the configurator page when the component should expose a playground UI.
 
 ```mdx
-import { Configurator } from '@/components/mdx/playground/Configurator';
+import { Configurator } from '@porsche-design-system/docs-components/playground/Configurator';
 import componentDefault from '@porsche-design-system/examples/components/component/default';
 
 <Configurator example={componentDefault} />
@@ -263,7 +264,8 @@ import componentDefault from '@porsche-design-system/examples/components/compone
 Use the examples page to showcase curated use cases:
 
 ```mdx
-import { Example } from '@/components/mdx/examples/Example';
+import { Example } from '@porsche-design-system/docs-components/examples/Example';
+import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import advanced from '@porsche-design-system/examples/components/component/advanced';
 import customLogic from '@porsche-design-system/examples/components/component/custom-logic';
 

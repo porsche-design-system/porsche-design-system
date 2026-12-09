@@ -15,15 +15,15 @@ renders to Markdown too, see [`docs-components-design.md`](../../../../../docs/d
 - A folder holds the component and the modules only it uses, such as its client part. A module several components of a
   topic use sits next to their folders, e.g. `framework/FrameworkContent.tsx`. `elements/` holds what Markdown syntax
   renders to, which `mdx-components.tsx` takes from `elements/mdxComponents.tsx`. MDX imports neither.
-- Inside this folder, imports are relative. An `@/…` import is a dependency on the Storefront, which the registry has to
-  take along or replace. The tables below name them, and `STOREFRONT_DEPENDENCIES` in the spec lists the allowed ones.
+- Inside this folder, imports are relative. An `@/…` import is a dependency on the Storefront. The tables below name
+  them, and `STOREFRONT_DEPENDENCIES` in the spec lists the allowed ones.
 - `tests/unit/specs/mdxComponents.spec.ts` checks the imports, the folders, this inventory and the Storefront
   dependencies. `tests/unit/specs/mdxPages.spec.ts` checks the pages: no unused imports, no PDS components, Markdown
   instead of HTML, tables of contents and notification heading levels.
 
 ## Inventory
 
-The Markdown column is the output planned in the design. _Proposed_ marks components the design doesn't cover yet.
+The Markdown column is what the Markdown implementation of the component writes.
 
 ### `elements/` What Markdown syntax renders to
 
@@ -63,9 +63,9 @@ Each component resolves its content for every framework on the server and render
 | Component                  | Purpose                                                                                                            | Markdown                                                                                 | Storefront dependencies                          |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------ |
 | `FrameworkTabs`            | Selects the framework for the whole Storefront.                                                                    | Nothing.                                                                                 | `useStorefrontFramework`, `FRAMEWORKS_WITH_NEXT` |
-| `FrameworkCodeBlock`       | Code built per framework, e.g. an install command.                                                                 | The code of the output's framework.                                                      | `resolveFrameworkValues`                         |
-| `FrameworkLink`            | A link whose route depends on the framework.                                                                       | The link of the output's framework.                                                      | `resolveFrameworkValues`, `DocsHref`, `DocsLink` |
-| `FrameworkName`            | The selected framework's name or suffix; `FrameworkPackage` and `FrameworkSkill` its package and skill names.      | The text of the output's framework, which joins the text around it, also in inline code. | `resolveFrameworkValues`                         |
+| `FrameworkCodeBlock`       | Code built per framework, e.g. an install command.                                                                 | The code of the output's framework.                                                      | –                                                |
+| `FrameworkLink`            | A link whose route depends on the framework.                                                                       | The link of the output's framework.                                                      | `DocsHref`, `DocsLink`                           |
+| `FrameworkName`            | The selected framework's name or suffix; `FrameworkPackage` and `FrameworkSkill` its package and skill names.      | The text of the output's framework, which joins the text around it, also in inline code. | –                                                |
 | `FrameworkContent.tsx`     | Renders the content of the selected framework, resolved on the server; Next.js gets React's unless it has its own. | –                                                                                        | `useStorefrontFramework`, `FrameworkWithNext`    |
 | `FrameworkCodePreview.tsx` | The framework tabs and the code they select.                                                                       | –                                                                                        | `useStorefrontFramework`, `FrameworkWithNext`    |
 
@@ -109,8 +109,6 @@ The tables render their entries through `MetaTable.tsx` and their descriptions t
 | `InlineMarkdown.tsx`         | The bold, code and links of descriptions in the meta packages.                                                           | –                                                                                                                                                                 | –                       |
 
 ### `widgets/` Used on one or two pages
-
-Candidates for plain Markdown before they get a Markdown implementation of their own.
 
 | Component                     | Purpose                                       | Markdown                                                                                         | Storefront dependencies |
 | ----------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------- |
