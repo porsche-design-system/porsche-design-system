@@ -53,9 +53,9 @@ type BreakpointCustomizable<T> = {
 
 ### Properties
 
-| Property | Attribute | Description                                                                                                     | Type     | Default     |
-| -------- | --------- | --------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-| `label`  | `label`   | Sets the label text displayed in the tab navigation button that the user clicks to activate this tab's content. | `string` | `undefined` |
+| Property             | Attribute | Description                                                                                                     | Type     | Default     |
+| -------------------- | --------- | --------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| `label` *(required)* | `label`   | Sets the label text displayed in the tab navigation button that the user clicks to activate this tab's content. | `string` | `undefined` |
 
 ### Slots
 

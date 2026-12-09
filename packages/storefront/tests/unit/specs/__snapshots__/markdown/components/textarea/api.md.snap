@@ -42,7 +42,7 @@ type BreakpointCustomizable<T> = {
 | `maxLength`                             | `max-length`    | Sets the maximum number of characters the user is allowed to enter into the textarea.                                                                  | `number`                                                                                    | `undefined`  |
 | `message`                               | `message`       | Sets the validation feedback message displayed below the textarea when `state` is `success` or `error`.                                                | `string`                                                                                    | `''`         |
 | `minLength`                             | `min-length`    | Sets the minimum number of characters required for the textarea's value to pass constraint validation.                                                 | `number`                                                                                    | `undefined`  |
-| `name`                                  | `name`          | Sets the name of the textarea submitted with the form data to identify this field's value on the server.                                               | `string`                                                                                    | `undefined`  |
+| `name` *(required)*                     | `name`          | Sets the name of the textarea submitted with the form data to identify this field's value on the server.                                               | `string`                                                                                    | `undefined`  |
 | `placeholder`                           | `placeholder`   | Sets placeholder text displayed inside the textarea when it is empty to hint at the expected content format.                                           | `string`                                                                                    | `''`         |
 | `readOnly`                              | `read-only`     | Makes the textarea read-only so users cannot modify the value, while still including it in form submissions.                                           | `boolean`                                                                                   | `false`      |
 | `required`                              | `required`      | Marks the textarea as required so the form cannot be submitted while this field is empty.                                                              | `boolean`                                                                                   | `false`      |
@@ -50,7 +50,7 @@ type BreakpointCustomizable<T> = {
 | `rows`                                  | `rows`          | Sets the initial visible height of the textarea in lines of text. Has no effect when the `--p-textarea-field-sizing` CSS variable is set to `content`. | `number`                                                                                    | `7`          |
 | `spellCheck`                            | `spell-check`   | Controls whether the browser's built-in spell-checking and grammar checking is enabled for the textarea content.                                       | `boolean`                                                                                   | `undefined`  |
 | `state`                                 | `state`         | Sets the validation state of the textarea, which controls its visual appearance and feedback message style (`none`, `success`, `error`).               | `TextareaState`<br>`'none' \| 'error' \| 'success'`                                         | `'none'`     |
-| `value`                                 | `value`         | Sets the current multi-line text value of the textarea and reflects any changes made by the user.                                                      | `string \| 'null'`                                                                          | `''`         |
+| `value`                                 | `value`         | Sets the current multi-line text value of the textarea and reflects any changes made by the user.                                                      | `string \| null`                                                                            | `''`         |
 | `wrap`                                  | `wrap`          | Controls how the submitted text wraps in the form data: `soft` wraps only visually, `hard` inserts line breaks at the textarea width.                  | `TextareaWrap`<br>`'hard' \| 'soft' \| 'off'`                                               | `'soft'`     |
 
 ## Events
@@ -63,12 +63,12 @@ type BreakpointCustomizable<T> = {
 
 ## Slots
 
-| Slot                        | Description                                                                                                                                                |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<slot name="label">`       | Shows a label. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.         |
-| `<slot name="label-after">` | Places additional content after the label text (for content that should not be part of the label, e.g. external links or `p-popover`).                     |
-| `<slot name="description">` | Shows a description. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.   |
-| `<slot name="message">`     | Shows a state message. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed. |
+| Slot                        | Description                                                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<slot name="label">`       | Shows a label. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.         |
+| `<slot name="label-after">` | Places additional content after the label text (for content that should not be part of the label, e.g. external links or `p-popover`).                  |
+| `<slot name="description">` | Shows a description. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.   |
+| `<slot name="message">`     | Shows a state message. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed. |
 
 ## CSS Variables
 

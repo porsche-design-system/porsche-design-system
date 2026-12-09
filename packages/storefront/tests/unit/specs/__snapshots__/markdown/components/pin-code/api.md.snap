@@ -41,8 +41,8 @@ type BreakpointCustomizable<T> = {
 | `name`                                  | `name`        | Sets the name of the control submitted with the form data to identify the pin code value on the server.                                  | `string`                                           | `undefined` |
 | `required`                              | `required`    | Marks the pin code as required so the form cannot be submitted until all fields are filled.                                              | `boolean`                                          | `false`     |
 | `state`                                 | `state`       | Sets the validation state of the pin code, which controls its visual appearance and feedback message style (`none`, `success`, `error`). | `PinCodeState`<br>`'none' \| 'error' \| 'success'` | `'none'`    |
-| `type`                                  | `type`        | Controls whether the individual input fields mask their content as password dots (`password`) or show digits (`number`).                 | `PinCodeType`<br>`number \| 'password'`            | `'number'`  |
-| `value`                                 | `value`       | Sets the current concatenated value. Numbers are accepted for programmatic assignment, but user input updates the value as a string.     | `string \| number \| 'null'`                       | `''`        |
+| `type`                                  | `type`        | Controls whether the individual input fields mask their content as password dots (`password`) or show digits (`number`).                 | `PinCodeType`<br>`'number' \| 'password'`          | `'number'`  |
+| `value`                                 | `value`       | Sets the current concatenated value. Numbers are accepted for programmatic assignment, but user input updates the value as a string.     | `string \| number \| null`                         | `''`        |
 
 ## Events
 
@@ -53,9 +53,9 @@ type BreakpointCustomizable<T> = {
 
 ## Slots
 
-| Slot                        | Description                                                                                                                                                |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<slot name="label">`       | Shows a label. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.         |
-| `<slot name="label-after">` | Places additional content after the label text (for content that should not be part of the label, e.g. external links or `p-popover`).                     |
-| `<slot name="description">` | Shows a description. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.   |
-| `<slot name="message">`     | Shows a state message. Only \[phrasing content]\(https\://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed. |
+| Slot                        | Description                                                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<slot name="label">`       | Shows a label. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.         |
+| `<slot name="label-after">` | Places additional content after the label text (for content that should not be part of the label, e.g. external links or `p-popover`).                  |
+| `<slot name="description">` | Shows a description. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed.   |
+| `<slot name="message">`     | Shows a state message. Only [phrasing content](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Content_categories#Phrasing_content) is allowed. |

@@ -47,13 +47,13 @@ version: <version>
 
 ### Properties
 
-| Property     | Attribute    | Description                                                                                                          | Type      | Default     |
-| ------------ | ------------ | -------------------------------------------------------------------------------------------------------------------- | --------- | ----------- |
-| `cascade`    | `cascade`    | Private property set by the component itself.                                                                        | `boolean` | `false`     |
-| `identifier` | `identifier` | Sets the unique identifier matched against the drilldown's `activeIdentifier` to determine if this item is shown.    | `string`  | `undefined` |
-| `label`      | `label`      | Sets the text used for the back button, sticky header, and cascade button that navigates into this navigation level. | `string`  | `undefined` |
-| `primary`    | `primary`    | Private property set by the component itself.                                                                        | `boolean` | `false`     |
-| `secondary`  | `secondary`  | Private property set by the component itself.                                                                        | `boolean` | `false`     |
+| Property                  | Attribute    | Description                                                                                                          | Type      | Default     |
+| ------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------- | --------- | ----------- |
+| `cascade`                 | `cascade`    | Private property set by the component itself.                                                                        | `boolean` | `false`     |
+| `identifier` *(required)* | `identifier` | Sets the unique identifier matched against the drilldown's `activeIdentifier` to determine if this item is shown.    | `string`  | `undefined` |
+| `label`                   | `label`      | Sets the text used for the back button, sticky header, and cascade button that navigates into this navigation level. | `string`  | `undefined` |
+| `primary`                 | `primary`    | Private property set by the component itself.                                                                        | `boolean` | `false`     |
+| `secondary`               | `secondary`  | Private property set by the component itself.                                                                        | `boolean` | `false`     |
 
 ### Slots
 
@@ -74,7 +74,7 @@ version: <version>
 | `download` | `download` | Sets the native `download` attribute to trigger a file download. Only applies when `href` is set.                 | `string`                                                                                                                                      | `undefined` |
 | `href`     | `href`     | When set, the component renders as an anchor navigating to this URL. Otherwise, provide a slotted anchor element. | `string`                                                                                                                                      | `undefined` |
 | `rel`      | `rel`      | Sets the `rel` attribute on the link element (e.g. `noopener`). Only applies when `href` is set.                  | `string`                                                                                                                                      | `undefined` |
-| `target`   | `target`   | Specifies where to open the linked URL (e.g. `_self`, `_blank`). Only applies when `href` is set.                 | `DrilldownLinkTarget`<br>`'_self' \| '_blank' \| '_parent' \| '_top' \| string`                                                               | `'_self'`   |
+| `target`   | `target`   | Specifies where to open the linked URL (e.g. `_self`, `_blank`). Only applies when `href` is set.                 | `DrilldownLinkTarget`<br>`'_self' \| '_blank' \| '_parent' \| '_top' \| 'string'`                                                             | `'_self'`   |
 
 ### Slots
 

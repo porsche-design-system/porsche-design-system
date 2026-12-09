@@ -9,7 +9,7 @@ import { ICON_NAMES } from '@porsche-design-system/icons';
 import type { PhrasingContent, RootContent } from 'mdast';
 import { defineMarkdownComponent, subheading } from '../../../renderer/define';
 import { tableOfContents } from '../../structure/TableOfContents/TableOfContents';
-import { code, metaTable } from '../metaTable';
+import { code, inlineMarkdown, metaTable } from '../metaTable';
 
 export type ComponentApiProps = {
   api: ComponentMeta;
@@ -17,15 +17,21 @@ export type ComponentApiProps = {
   showTableOfContents?: boolean;
 };
 
-type Flags = { isDeprecated?: boolean; isBreakpointCustomizable?: boolean; isExperimental?: boolean };
+type Flags = {
+  isRequired?: boolean;
+  isDeprecated?: boolean;
+  isBreakpointCustomizable?: boolean;
+  isExperimental?: boolean;
+};
 
 const text = (value: string): PhrasingContent => ({ type: 'text', value });
 
 const lineBreak: PhrasingContent = { type: 'html', value: '<br>' };
 
-/** What the Storefront marks with an icon next to a name, in words. */
-const flags = ({ isDeprecated, isBreakpointCustomizable, isExperimental }: Flags): PhrasingContent[] => {
+/** What the Storefront marks with an icon next to a name, in words, and that a prop is required. */
+const flags = ({ isRequired, isDeprecated, isBreakpointCustomizable, isExperimental }: Flags): PhrasingContent[] => {
   const names = [
+    isRequired && 'required',
     isDeprecated && 'deprecated',
     isBreakpointCustomizable && 'breakpoint customizable',
     isExperimental && 'experimental',
@@ -33,29 +39,44 @@ const flags = ({ isDeprecated, isBreakpointCustomizable, isExperimental }: Flags
   return names.length > 0 ? [text(' '), { type: 'emphasis', children: [text(`(${names.join(', ')})`)] }] : [];
 };
 
-/** A description as the component sources write it: names in backticks, and `@deprecated` or `@experimental`. */
+/**
+ * A description as the component sources write it: bold, names in backticks and links as inline Markdown, and
+ * `@deprecated` or `@experimental`.
+ */
 const description = (value = ''): PhrasingContent[] =>
-  value
-    .replace(/\s*\n\s*/g, ' ')
-    .split(/(`[^`]+`|@deprecated|@experimental)/)
-    .filter(Boolean)
-    .map((part): PhrasingContent => {
-      if (part.startsWith('`')) {
-        return { type: 'inlineCode', value: part.slice(1, -1) };
-      }
-      return part.startsWith('@') ? { type: 'strong', children: [text(part.slice(1))] } : text(part);
-    });
+  inlineMarkdown(value).flatMap((node) =>
+    node.type === 'text'
+      ? node.value
+          .split(/(@deprecated|@experimental)/)
+          .filter(Boolean)
+          .map(
+            (part): PhrasingContent =>
+              part.startsWith('@') ? { type: 'strong', children: [text(part.slice(1))] } : text(part)
+          )
+      : [node]
+  );
 
 const kebabCase = (name: string): string => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
 const PRIMITIVE_TYPES = ['string', 'number', 'boolean'];
+
+/** The keywords the component meta lists as the values of a prop whose type is a union of types, not of values. */
+const TYPE_KEYWORDS = new Set([...PRIMITIVE_TYPES, 'null', 'undefined', 'object']);
+
+/**
+ * Whether the values of a prop stand for types: its type is written as a union (`string | number | null`,
+ * `string[] | number[] | null`), or every value is the keyword of a type. The type itself then says what the prop
+ * accepts; `'number'` among the values of `PinCodeType` is a value.
+ */
+const isUnionOfTypes = (type: string, allowed: readonly unknown[]): boolean =>
+  type.includes('|') || allowed.every((value) => typeof value === 'string' && TYPE_KEYWORDS.has(value));
 
 /** A value a prop accepts, as it is written in code. `null` stands for a prop that is not set. */
 const literal = (value: unknown): string => {
   if (value === null) {
     return 'undefined';
   }
-  return typeof value === 'string' && !PRIMITIVE_TYPES.includes(value) ? `'${value}'` : String(value);
+  return typeof value === 'string' ? `'${value}'` : String(value);
 };
 
 const union = (values: readonly unknown[]): PhrasingContent[] => code(values.map(literal).join(' | '));
@@ -68,14 +89,19 @@ const ICON_NAMES_ROUTE = '/components/icon/api';
 /** A union with more values than this is written below its table: one long cell widens every row of a table. */
 const MAX_VALUES_IN_CELL = 30;
 
-/** The long unions of a table, by the name of their type, to be written below it. */
-type LongUnions = Map<string, readonly unknown[]>;
+/** The long unions of a table, to be written below it: the name of their type, and whether these values are deprecated. */
+type LongUnions = { type: string; isDeprecated: boolean; values: readonly unknown[] }[];
 
 /**
  * The values of a union. One that holds every icon name next to others names those and refers to the icon names, about
  * 300 of them, which the API of `p-icon` lists. Another long one is listed below the table.
  */
-const values = (type: string, allowed: readonly unknown[], longUnions: LongUnions): PhrasingContent[] => {
+const values = (
+  type: string,
+  allowed: readonly unknown[],
+  longUnions: LongUnions,
+  isDeprecated = false
+): PhrasingContent[] => {
   const others = allowed.filter((value) => !iconNames.has(value));
   if (others.length > 0 && allowed.length - others.length === iconNames.size) {
     return [
@@ -85,8 +111,8 @@ const values = (type: string, allowed: readonly unknown[], longUnions: LongUnion
     ];
   }
   if (allowed.length > MAX_VALUES_IN_CELL) {
-    longUnions.set(type, allowed);
-    return [text(`one of ${allowed.length} values, listed below the table`)];
+    longUnions.push({ type, isDeprecated, values: allowed });
+    return [text(`${isDeprecated ? '' : 'one of '}${allowed.length} values, listed below the table`)];
   }
   return union(allowed);
 };
@@ -97,19 +123,21 @@ const propType = (
   longUnions: LongUnions
 ): PhrasingContent[] => {
   const lines: PhrasingContent[][] = [];
-  if (Array.isArray(allowedValues)) {
+  if (Array.isArray(allowedValues) && !isUnionOfTypes(type, allowedValues)) {
     const deprecated = allowedValues.filter((value) => deprecatedValues.includes(value as string));
     const recommended = allowedValues.filter((value) => !deprecated.includes(value));
-    if (!type.includes('|') && !PRIMITIVE_TYPES.includes(type)) {
-      lines.push(code(type));
-    }
+    lines.push(code(type));
     if (recommended.length > 0) {
       lines.push(values(type, recommended, longUnions));
     }
     if (deprecated.length > 0) {
-      lines.push([{ type: 'emphasis', children: [text('deprecated:')] }, text(' '), ...union(deprecated)]);
+      lines.push([
+        { type: 'emphasis', children: [text('deprecated:')] },
+        text(' '),
+        ...values(type, deprecated, longUnions, true),
+      ]);
     }
-  } else if (allowedValues && typeof allowedValues === 'object') {
+  } else if (allowedValues && typeof allowedValues === 'object' && !Array.isArray(allowedValues)) {
     const entries = Object.entries(allowedValues as Record<string, unknown>).map(
       ([key, value]) =>
         `${/^[a-z]\w*$/i.test(key) ? key : `'${key}'`}?: ${Array.isArray(value) ? value.map(literal).join(' | ') : value}`
@@ -145,7 +173,7 @@ const section = (title: string, ...content: RootContent[]): RootContent[] => [su
 
 const properties = (propsMeta: NonNullable<ComponentMeta['propsMeta']>): RootContent[] => {
   const props = Object.entries(propsMeta).sort(([a], [b]) => a.localeCompare(b));
-  const longUnions: LongUnions = new Map();
+  const longUnions: LongUnions = [];
   return section(
     'Properties',
     ...(props.some(([, meta]) => meta.isBreakpointCustomizable)
@@ -158,12 +186,12 @@ const properties = (propsMeta: NonNullable<ComponentMeta['propsMeta']>): RootCon
       { label: 'Type', cell: ([, meta]) => propType(meta, longUnions) },
       { label: 'Default', cell: ([, meta]) => defaultValue(meta) },
     ]),
-    ...[...longUnions].map(
-      ([type, allowed]): RootContent => ({
+    ...longUnions.map(
+      ({ type, isDeprecated, values: allowed }): RootContent => ({
         type: 'paragraph',
         children: [
           ...code(type),
-          text(': '),
+          text(isDeprecated ? ' (deprecated): ' : ': '),
           ...allowed.flatMap((value, index) => [...(index > 0 ? [text(', ')] : []), ...code(literal(value))]),
         ],
       })
@@ -214,8 +242,8 @@ const cssVariables = (cssVariablesMeta: NonNullable<ComponentMeta['cssVariablesM
  *
  * In Markdown, a table per section, each under its heading one level below the heading before it, and the table of
  * contents of the sections above them unless `showTableOfContents` is off. A name is followed by what the Storefront
- * marks with an icon, in words: deprecated, breakpoint customizable, experimental. A type names the values it accepts,
- * the deprecated ones apart. A union of more than 30 values is listed below its table, as one long cell widens every
+ * marks with an icon, in words: deprecated, breakpoint customizable, experimental; a required prop is marked as well. A
+ * type names the values it accepts, the deprecated ones apart; a prop whose values are types is written as its type. A union of more than 30 values is listed below its table, as one long cell widens every
  * row; one with every icon name refers to the API of `p-icon`, which lists them.
  *
  * @example

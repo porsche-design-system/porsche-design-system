@@ -699,6 +699,32 @@ describe('ComponentApi', () => {
         defaultValue: 1,
         allowedValues: Array.from({ length: 31 }, (_, index) => index + 1),
       },
+      value: {
+        description: 'The value. Only [phrasing content](https://developer.mozilla.org/phrasing) and **text**.',
+        type: 'string | number | null',
+        defaultValue: null,
+        allowedValues: ['string', 'number', 'null'],
+        isRequired: true,
+      },
+      values: {
+        description: 'The values.',
+        type: 'string[] | null',
+        defaultValue: null,
+        allowedValues: ['array(AllowedTypes.string)', 'null'],
+      },
+      inputType: {
+        description: 'The type.',
+        type: 'InputType',
+        defaultValue: 'number',
+        allowedValues: ['number', 'password'],
+      },
+      locale: {
+        description: 'The locale.',
+        type: 'Locale',
+        defaultValue: 'l1',
+        allowedValues: ['l1', ...Array.from({ length: 31 }, (_, index) => `old${index}`)],
+        deprecatedValues: Array.from({ length: 31 }, (_, index) => `old${index}`),
+      },
     },
     eventsMeta: {
       update: { description: 'Emitted on change.', type: 'UpdateDetail', typeDetail: '{ value: string }' },
@@ -771,6 +797,24 @@ describe('ComponentApi', () => {
     );
     expect(rows('size')[0][3]).toBe('`ButtonSize`<br>one of 31 values, listed below the table');
     expect(markdown).toContain('\n\n`ButtonSize`: `1`, `2`, `3`,');
+  });
+
+  it('writes a prop whose values are types as its type, and a value that reads like a type as a value', () => {
+    expect(rows('value')[0][3]).toBe('`string \\| number \\| null`');
+    expect(rows('values')[0][3]).toBe('`string[] \\| null`');
+    expect(rows('inputType')[0][3]).toBe("`InputType`<br>`'number' \\| 'password'`");
+  });
+
+  it('marks a required prop, and reads the links and bold of a description', () => {
+    expect(rows('value')[0][0]).toBe('`value` *(required)*');
+    expect(rows('value')[0][2]).toBe(
+      'The value. Only [phrasing content](https://developer.mozilla.org/phrasing) and **text**.'
+    );
+  });
+
+  it('lists a long union of deprecated values below the table as well', () => {
+    expect(rows('locale')[0][3]).toBe("`Locale`<br>`'l1'`<br>*deprecated:* 31 values, listed below the table");
+    expect(markdown).toContain("\n\n`Locale` (deprecated): `'old0'`, `'old1'`,");
   });
 
   it('writes events with their type, slots and CSS variables', () => {
