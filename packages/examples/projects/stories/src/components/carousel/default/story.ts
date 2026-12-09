@@ -49,32 +49,7 @@ export const carouselStory: Story<'p-carousel'> = {
       tag: 'p-carousel',
       properties,
       children: [
-        // image tiles: the image covers the slide, a gradient keeps the text above a dark image legible
-        {
-          tag: 'div',
-          properties: { className: 'relative isolate h-[480px] overflow-clip scheme-dark' },
-          children: [
-            {
-              tag: 'img',
-              properties: {
-                className: 'absolute -z-1 inset-0 size-full object-cover',
-                src: 'assets/porsche-911-gt3-tribute-paint.webp',
-                alt: 'Painter working on the blue and red livery of a body part',
-              },
-            },
-            {
-              tag: 'div',
-              properties: {
-                className: 'flex flex-col items-start gap-static-sm px-fluid-md pt-fluid-md pb-fluid-xl bg-fade-to-b',
-              },
-              children: [
-                { tag: 'p-tag', properties: { compact: true }, children: ['Dark slide'] },
-                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Livery'] },
-              ],
-            },
-          ],
-        },
-        // the wall of the light image is bright enough for the text without a gradient
+        // image tiles: the image covers the slide, and the wall of a light image is bright enough for the text
         {
           tag: 'div',
           properties: { className: 'relative isolate h-[480px] overflow-clip scheme-light' },
@@ -97,6 +72,7 @@ export const carouselStory: Story<'p-carousel'> = {
             },
           ],
         },
+        // a gradient keeps the text above a dark image legible
         {
           tag: 'div',
           properties: { className: 'relative isolate h-[480px] overflow-clip scheme-dark' },
@@ -117,6 +93,29 @@ export const carouselStory: Story<'p-carousel'> = {
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Dark slide'] },
                 { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Crest'] },
+              ],
+            },
+          ],
+        },
+        // `object-position` keeps the painter within the slide when it is narrower than the image
+        {
+          tag: 'div',
+          properties: { className: 'relative isolate h-[480px] overflow-clip scheme-light' },
+          children: [
+            {
+              tag: 'img',
+              properties: {
+                className: 'absolute -z-1 inset-0 size-full object-cover object-[75%_center]',
+                src: 'assets/porsche-911-gt3-tribute-paint.webp',
+                alt: 'Painter working on the body parts of a Porsche 911 GT3 in a paint booth',
+              },
+            },
+            {
+              tag: 'div',
+              properties: { className: 'flex flex-col items-start gap-static-sm p-fluid-md' },
+              children: [
+                { tag: 'p-tag', properties: { compact: true }, children: ['Light slide'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Livery'] },
               ],
             },
           ],
