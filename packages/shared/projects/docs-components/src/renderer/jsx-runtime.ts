@@ -24,8 +24,6 @@ export const jsx = (type: ElementType, props: Record<string, unknown>): Markdown
   props,
 });
 
-export const jsxs = jsx;
-
 /** The development runtime the Node hook compiles against, so that errors can point to the line in the MDX file. */
 export const jsxDEV = (
   type: ElementType,

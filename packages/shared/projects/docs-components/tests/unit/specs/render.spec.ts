@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  declareMarkdownComponent,
-  defineMarkdownComponent,
-  MDX_CONTENT,
-  type PageDocument,
-  subheading,
-} from '../../../src/renderer/define';
+import { defineMarkdownComponent, MDX_CONTENT, type PageDocument, subheading } from '../../../src/renderer/define';
 import { Fragment, jsx } from '../../../src/renderer/jsx-runtime';
 import { render, renderToMarkdown } from '../../../src/renderer/render';
 
@@ -61,14 +55,6 @@ describe('renderToMarkdown', () => {
     const PTag = () => null;
 
     expect(() => renderToMarkdown(jsx(PTag, {}), options)).toThrow('Unregistered component "PTag" in MDX');
-  });
-
-  it('fails for a component whose Markdown implementation is still to come', () => {
-    const Pending = declareMarkdownComponent<object>('Pending');
-
-    expect(() => renderToMarkdown(jsx(Pending, {}), options)).toThrow(
-      'Component "Pending" in MDX has no Markdown implementation yet.'
-    );
   });
 
   it('names forwardRef components in the error', () => {

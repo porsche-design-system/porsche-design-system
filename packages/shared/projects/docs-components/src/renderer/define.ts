@@ -74,8 +74,7 @@ const MARKDOWN_COMPONENT = Symbol.for('@porsche-design-system/docs-components/ma
 /** Set by the Node hook on every compiled MDX file, so composed MDX renders instead of failing as unregistered. */
 export const MDX_CONTENT = Symbol.for('@porsche-design-system/docs-components/mdx-content');
 
-/** `render` is missing for a component whose contract is declared, but whose Markdown implementation is still to come. */
-type Definition<P> = { name: string; render?: MarkdownRenderer<P> };
+type Definition<P> = { name: string; render: MarkdownRenderer<P> };
 
 export type MarkdownComponent<P> = ((props: P) => null) & { [MARKDOWN_COMPONENT]: Definition<P> };
 
@@ -87,18 +86,6 @@ export const defineMarkdownComponent = <P>(name: string, render: MarkdownRendere
   const component = (() => null) as unknown as MarkdownComponent<P>;
   Object.defineProperty(component, 'name', { value: name });
   component[MARKDOWN_COMPONENT] = { name, render };
-  return component;
-};
-
-/**
- * Declares the contract of a component whose Markdown implementation is still to come. MDX can import it, and the
- * Storefront renders its React implementation, but rendering it to Markdown fails with its name and line, so a page
- * that uses it cannot be written as Markdown yet.
- */
-export const declareMarkdownComponent = <P>(name: string): MarkdownComponent<P> => {
-  const component = (() => null) as unknown as MarkdownComponent<P>;
-  Object.defineProperty(component, 'name', { value: name });
-  component[MARKDOWN_COMPONENT] = { name };
   return component;
 };
 

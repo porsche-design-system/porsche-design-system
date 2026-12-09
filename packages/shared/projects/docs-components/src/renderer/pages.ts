@@ -308,7 +308,7 @@ const resolveTree = (tree: Root, source: LinkSource, site: Site, resolve: LinkRe
  *
  * @param framework the variant to write; none for the one file of an independent page.
  */
-export const resolveLinks = (page: Page, framework: Framework | undefined, site: Site, resolve: LinkResolver): Root => {
+const resolveLinks = (page: Page, framework: Framework | undefined, site: Site, resolve: LinkResolver): Root => {
   const tree = page.trees[framework ?? page.frameworks[0]];
   if (!tree) {
     throw new Error(`${page.file}: has no ${framework} variant.`);

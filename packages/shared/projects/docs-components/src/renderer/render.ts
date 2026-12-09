@@ -128,10 +128,7 @@ const toHast = (node: unknown, context: MarkdownContext): ElementContent[] => {
     return toHast((type as (props: unknown) => unknown)(props), context);
   }
   const definition = getMarkdownDefinition(type);
-  if (definition && !definition.render) {
-    throw new Error(`Component "${definition.name}" in MDX${position(node)} has no Markdown implementation yet.`);
-  }
-  if (definition?.render) {
+  if (definition) {
     const nodes = definition.render(props, context);
     // Plain text joins the text around it, so that it can stand in an element that only holds text, such as `code`.
     if (nodes.length > 0 && nodes.every((child) => child.type === 'text')) {
@@ -210,7 +207,7 @@ export const render = (element: unknown, options: MarkdownOptions): { tree: Root
   return { tree, documents };
 };
 
-export const renderToMdast = (element: unknown, options: MarkdownOptions): Root => render(element, options).tree;
+const renderToMdast = (element: unknown, options: MarkdownOptions): Root => render(element, options).tree;
 
 export const serializeMarkdown = (tree: Root): string => `${toMarkdown(tree, TO_MARKDOWN_OPTIONS).trim()}\n`;
 
