@@ -41,9 +41,8 @@ as `@porsche-design-system/docs-components/<topic>/<Name>`:
 - **The Storefront** aliases it to its React implementation (`getReactAliases` from `./aliases`, in `next.config.ts` and
   the Storefront's Vitest config), typed against the contract with `ReactComponentOf<typeof <Name>>`.
 
-A contract whose Markdown implementation is still to come is declared with `declareMarkdownComponent<Props>(name)`: MDX
-can use it and the Storefront renders it, but rendering it to Markdown fails with its name and line. Replace it with
-`defineMarkdownComponent` once the component renders to Markdown.
+Every contract has its Markdown implementation: a component that has no counterpart in Markdown writes nothing (`Flag`,
+`Pangram`, `FrameworkTabs`) and says so in its JSDoc.
 
 Values both implementations need, such as the texts of `Pangram`, go into `data.ts` next to the contract, exported as
 `<topic>/<Name>/data`. The React implementation imports only types from `<topic>/<Name>`, because Next aliases that path

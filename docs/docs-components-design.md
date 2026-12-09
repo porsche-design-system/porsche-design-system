@@ -273,11 +273,14 @@ Authors write one form per kind of target. Each output resolves it once every pa
   valid routes are the sitemap's.
 - **Files** used to be written relative (`assets/x.png`) and resolved through the `<base>` of the root layout, which
   React 19's image preloads, emitted before `<base>`, don't respect. Root-relative paths work without it.
-- **One link check, on the output:** the Markdown build fails for a link to a route that doesn't exist, an anchor that
+- **A link check on the output:** the Markdown build fails for a link to a route that doesn't exist, an anchor that
   isn't a heading of its target (both outputs slug headings the GitHub way) or a file that isn't in `public/`. It covers
-  links that components emit too. `tests/unit/specs/links.spec.ts` keeps the authoring rules: route form, trailing
-  slashes, root-relative files, unique headings and tables of contents. Until every page has Markdown, it checks routes,
-  anchors and files as well, and gives them up with the `markdown` flag of the sitemap.
+  links that components emit too.
+- **And one on the source:** `tests/unit/specs/links.spec.ts` checks the MDX before anything is built. It has the
+  authoring rules, route form, trailing slashes, root-relative files, unique headings and tables of contents, and it
+  keeps checking routes, anchors and files: the plan was to give those up once every page has Markdown, but they also
+  cover what the Markdown build never renders, the changelog, generated from `CHANGELOG.md` with the links its entries
+  were written with, and the demo pages below `/-/`, and they fail without a build.
 - **Components emit link nodes with routes,** never finished URLs, so their links are resolved and checked like any
   other.
 
@@ -307,9 +310,11 @@ its own.
 2. **One pull request per area,** with its Markdown implementations and snapshots: Designing, Must Know, News, Help and
    the legal pages; partials, patterns and templates; tokens, stylesheets and the styling solutions; Skills and AG Grid;
    components.
-3. **Every page migrated:** the sitemap's `markdown` flag goes, a test checks every sitemap leaf but the changelog,
-   `links.spec.ts` keeps the authoring rules only, and the `AGENTS.md` files and the component inventory are completed.
-   Before it, the [open decisions](#open-decisions) are settled.
+3. **A review of the whole stack** and its fixes.
+4. **Every page migrated:** the sitemap's `markdown` flag is gone, every page and tab of the sitemap is written but a
+   page whose Markdown is published elsewhere, and a test checks every sitemap leaf but the changelog. No component is
+   left with only a contract, so `declareMarkdownComponent` and its error are gone. `links.spec.ts` stays as it is (see
+   [Links](#links)). The [open decisions](#open-decisions) are settled before the stack is merged.
 
 ## Open decisions
 

@@ -19,7 +19,9 @@ import {
 /**
  * Checks every link written in the Storefront's MDX, pages and fragments alike, before anything is built: routes
  * against the sitemap, anchors against the headings of the page they point to, and files against `public/`.
- * See `parseHref` in `tests/unit/helpers/links.ts` for the kinds of links and how they are written.
+ * See `parseHref` in `tests/unit/helpers/links.ts` for the kinds of links and how they are written. The Markdown build
+ * checks routes, anchors and files once more, on the output of the pages it writes; this covers the MDX it never
+ * renders as well, the generated changelog and the demo pages, and fails without a build.
  */
 
 /** Generated from `packages/components/CHANGELOG.md`, whose released entries keep the links they were written with. */
