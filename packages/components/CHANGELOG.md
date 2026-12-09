@@ -22,6 +22,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Drilldown`, `Flyout`, `Modal`, `Sheet`: `dismiss` was emitted with reason `escape` when the file picker of a slotted
   `<input type="file">` was cancelled
   ([#4923](https://github.com/porsche-design-system/porsche-design-system/pull/4923))
+- `Sheet`: in Safari, a sheet with `swipe-handle` could detach from the bottom edge after a swipe that did not close it:
+  it could be scrolled up by the distance it had been dragged, with the backdrop showing beneath it, until it was closed
+  ([#4942](https://github.com/porsche-design-system/porsche-design-system/pull/4942))
 
 ## [4.12.0-rc.0] - 2026-11-30
 
