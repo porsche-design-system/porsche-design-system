@@ -13,7 +13,7 @@ import {
 /**
  * The Storefront's tree (`src/sitemap.ts`) is the one structure its Markdown derives from: every page and tab is
  * written as Markdown next to its HTML (`scripts/buildMarkdown.ts`, see `docs/docs-components-design.md`), but a page
- * whose Markdown is published elsewhere (`LINKED_PAGES`).
+ * whose Markdown is published elsewhere (`LINKED_PAGES`) and one that opts out in the sitemap (`markdown: false`).
  */
 
 /** Where the pages of the sitemap live: `developing/react/getting-started` → `app/(main)/developing/react/getting-started/`. */
@@ -98,8 +98,12 @@ export const getStorefrontPages = (): {
         continue;
       }
       const leaves = page.tabs
-        ? Object.entries(page.tabs).map(([tabKey, tab]) => ({ tabKey, tab: tab.name }))
-        : [{ tabKey: undefined, tab: undefined }];
+        ? Object.entries(page.tabs).flatMap(([tabKey, tab]) =>
+            tab.markdown === false ? [] : [{ tabKey, tab: tab.name }]
+          )
+        : page.markdown === false
+          ? []
+          : [{ tabKey: undefined, tab: undefined }];
 
       for (const { tabKey, tab } of leaves) {
         const route = toRoute(getPath(categoryKey, pageKey, tabKey));

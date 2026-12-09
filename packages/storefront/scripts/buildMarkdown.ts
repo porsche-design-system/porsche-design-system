@@ -137,7 +137,19 @@ const buildMarkdown = async (): Promise<void> => {
     headingAnchor: getHeadingAnchorId,
   });
 
-  const landingOf = (route: string): Page | undefined => site.pages.get(landingRoutes.get(route) ?? '');
+  /** The tabs of each sitemap page with Markdown, in sitemap order; a page without tabs is its own only entry. */
+  const tabsBySitemapPage = new Map<string, Page[]>();
+  for (const page of pages) {
+    const { route } = page.place.sitemapPage;
+    tabsBySitemapPage.set(route, [...(tabsBySitemapPage.get(route) ?? []), page]);
+  }
+
+  /**
+   * Where a route that redirects leads in Markdown: the page its HTML redirects to, or, where that tab has no Markdown,
+   * the first tab of the page that has.
+   */
+  const landingOf = (route: string): Page | undefined =>
+    site.pages.get(landingRoutes.get(route) ?? '') ?? tabsBySitemapPage.get(route)?.[0];
   const resolve = markdownLinks(baseUrl, landingOf);
 
   for (const page of pages) {
@@ -177,16 +189,9 @@ const buildMarkdown = async (): Promise<void> => {
     );
   }
 
-  /** The tabs of each sitemap page with Markdown, in sitemap order; a page without tabs is its own only entry. */
-  const tabsBySitemapPage = new Map<string, Page[]>();
-  for (const page of pages) {
-    const { route } = page.place.sitemapPage;
-    tabsBySitemapPage.set(route, [...(tabsBySitemapPage.get(route) ?? []), page]);
-  }
-
   /** The HTML of a page with tabs only redirects to its first tab, so it links that tab's Markdown, like a tab does. */
   for (const route of tabsBySitemapPage.keys()) {
-    const landing = landingOf(route);
+    const landing = landingRoutes.has(route) ? landingOf(route) : undefined;
     if (landing) {
       addAlternateLinks(route, [{ href: url(markdownFile(landing)), title: 'Markdown' }]);
     }

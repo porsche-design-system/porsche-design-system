@@ -12,9 +12,10 @@ import { capitalCase } from 'change-case';
 
 /**
  * A tab, like a page without tabs, is written as Markdown next to its HTML and listed in `llms.txt`
- * (`scripts/buildMarkdown.ts`), unless its Markdown is published elsewhere (`LINKED_PAGES` in `utils/markdownPages.ts`).
+ * (`scripts/buildMarkdown.ts`), unless its Markdown is published elsewhere (`LINKED_PAGES` in `utils/markdownPages.ts`)
+ * or it opts out with `markdown: false`, because what it shows has no counterpart in Markdown.
  */
-export type Tab = { name: string };
+export type Tab = { name: string; markdown?: false };
 
 export type Page = {
   name: string;
@@ -25,6 +26,8 @@ export type Page = {
    * for that framework only; every other page gets a variant per framework where its Markdown differs.
    */
   framework?: Framework;
+  /** For a page without tabs, see `Tab`. */
+  markdown?: false;
   tabs?: Record<string, Tab>;
 };
 

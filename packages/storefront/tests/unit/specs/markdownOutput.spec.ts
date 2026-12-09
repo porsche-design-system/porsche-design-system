@@ -57,18 +57,25 @@ const withVersionPlaceholder = (content: string): string =>
     .replaceAll(AUDIT_SOURCE_VERSION, '(PDS <version>)');
 
 describe('Storefront Markdown', () => {
-  it('has a file for every page and tab of the sitemap, but for a page whose Markdown is published elsewhere', () => {
+  it('has a file for every page and tab of the sitemap, but for the changelog and those that opt out', () => {
     const leaves = Object.entries(sitemap as Record<string, Category>).flatMap(([categoryKey, { pages }]) =>
-      Object.entries(pages).flatMap(([pageKey, { tabs }]) =>
-        (tabs
-          ? Object.keys(tabs).map((tabKey) => getPath(categoryKey, pageKey, tabKey))
-          : [getPath(categoryKey, pageKey)]
-        ).map((route) => route.replace(/^\/+|\/+$/g, ''))
+      Object.entries(pages).flatMap(([pageKey, page]) =>
+        (page.tabs
+          ? Object.entries(page.tabs).map(([tabKey, tab]) => ({
+              route: getPath(categoryKey, pageKey, tabKey),
+              optsOut: tab.markdown === false,
+            }))
+          : [{ route: getPath(categoryKey, pageKey), optsOut: page.markdown === false }]
+        ).map(({ route, optsOut }) => ({ route: route.replace(/^\/+|\/+$/g, ''), optsOut }))
       )
     );
+    const written = (route: string): boolean => markdownFiles.includes(`${route}.md`);
 
     expect(leaves.length).toBeGreaterThan(0);
-    expect(leaves.filter((route) => !markdownFiles.includes(`${route}.md`))).toEqual(['news/changelog']);
+    expect(leaves.filter(({ route, optsOut }) => !optsOut && !written(route)).map(({ route }) => route)).toEqual([
+      'news/changelog',
+    ]);
+    expect(leaves.filter(({ route, optsOut }) => optsOut && written(route))).toEqual([]);
     expect(markdownFiles).toEqual(expect.arrayContaining(markdownPages.map(({ route }) => `${route}.md`)));
   });
 
