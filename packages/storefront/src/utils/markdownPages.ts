@@ -11,9 +11,9 @@ import {
 } from '../sitemap';
 
 /**
- * The Storefront's tree (`src/sitemap.ts`) is the one structure its Markdown derives from: a page or tab flagged with
- * `markdown: true` is written as Markdown next to its HTML (`scripts/buildMarkdown.ts`, see
- * `docs/docs-components-design.md`).
+ * The Storefront's tree (`src/sitemap.ts`) is the one structure its Markdown derives from: every page and tab is
+ * written as Markdown next to its HTML (`scripts/buildMarkdown.ts`, see `docs/docs-components-design.md`), but a page
+ * whose Markdown is published elsewhere (`LINKED_PAGES`).
  */
 
 /** Where the pages of the sitemap live: `developing/react/getting-started` → `app/(main)/developing/react/getting-started/`. */
@@ -54,7 +54,7 @@ const LINKED_PAGES: Partial<Record<DocsRoute extends `/${infer R}` ? R : never, 
 };
 
 /**
- * From the sitemap: every route of the Storefront, to check links against, the flagged pages in sitemap order, then the
+ * From the sitemap: every route of the Storefront, to check links against, its pages and tabs in sitemap order, then the
  * optional pages, the pages linked elsewhere, the sitemap pages in their order, and where each route that redirects
  * leads: a category to its first page's first tab, a page with tabs to its first tab.
  */
@@ -94,20 +94,18 @@ export const getStorefrontPages = (): {
         landingRoutes.set(toRoute(getPath(categoryKey, pageKey)), toRoute(getLandingPath(categoryKey, pageKey)));
         routes.push(...Object.keys(page.tabs).map((tabKey) => toRoute(getPath(categoryKey, pageKey, tabKey))));
       }
-      const flagged = page.tabs
-        ? Object.entries(page.tabs).flatMap(([tabKey, tab]) => (tab.markdown ? [{ tabKey, tab: tab.name }] : []))
-        : page.markdown
-          ? [{ tabKey: undefined, tab: undefined }]
-          : [];
-
-      if (linked && flagged.length > 0) {
-        throw new Error(`[storefront] /${pageRoute} is flagged for Markdown in the sitemap but linked elsewhere`);
+      if (linked) {
+        continue;
       }
-      for (const { tabKey, tab } of flagged) {
+      const leaves = page.tabs
+        ? Object.entries(page.tabs).map(([tabKey, tab]) => ({ tabKey, tab: tab.name }))
+        : [{ tabKey: undefined, tab: undefined }];
+
+      for (const { tabKey, tab } of leaves) {
         const route = toRoute(getPath(categoryKey, pageKey, tabKey));
         const file = path.join(PAGES_DIR, route, 'page.mdx');
         if (!fs.existsSync(file)) {
-          throw new Error(`[storefront] /${route} is flagged for Markdown in the sitemap but has no page.mdx`);
+          throw new Error(`[storefront] /${route} of the sitemap has no page.mdx to write as Markdown`);
         }
         markdownPages.push({
           route,

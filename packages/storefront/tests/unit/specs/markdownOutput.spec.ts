@@ -1,12 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { type Category, getPath, sitemap } from '@/sitemap';
 import { getStorefrontPages } from '@/utils/markdownPages';
 import { localPorscheDesignSystemVersion } from '@/utils/porscheDesignSystemVersion';
 
 /**
- * The Markdown `build:markdown` wrote into the export, which `test:unit` builds first: a file for every page flagged in
- * the sitemap, the indexes of their pages, the code of the patterns and templates they show and `llms.txt`. Each file
+ * The Markdown `build:markdown` wrote into the export, which `test:unit` builds first: a file for every page and tab
+ * of the sitemap, the indexes of their pages, the code of the patterns and templates they show and `llms.txt`. Each file
  * is snapshotted as is, so a change to a page or a Markdown implementation shows in the diff as agents read it.
  */
 
@@ -56,12 +57,22 @@ const withVersionPlaceholder = (content: string): string =>
     .replaceAll(AUDIT_SOURCE_VERSION, '(PDS <version>)');
 
 describe('Storefront Markdown', () => {
-  it('has a file for every page flagged in the sitemap', () => {
-    expect(markdownPages.length).toBeGreaterThan(0);
+  it('has a file for every page and tab of the sitemap, but for a page whose Markdown is published elsewhere', () => {
+    const leaves = Object.entries(sitemap as Record<string, Category>).flatMap(([categoryKey, { pages }]) =>
+      Object.entries(pages).flatMap(([pageKey, { tabs }]) =>
+        (tabs
+          ? Object.keys(tabs).map((tabKey) => getPath(categoryKey, pageKey, tabKey))
+          : [getPath(categoryKey, pageKey)]
+        ).map((route) => route.replace(/^\/+|\/+$/g, ''))
+      )
+    );
+
+    expect(leaves.length).toBeGreaterThan(0);
+    expect(leaves.filter((route) => !markdownFiles.includes(`${route}.md`))).toEqual(['news/changelog']);
     expect(markdownFiles).toEqual(expect.arrayContaining(markdownPages.map(({ route }) => `${route}.md`)));
   });
 
-  it('is linked from the HTML of every page flagged in the sitemap', () => {
+  it('is linked from the HTML of every page with Markdown', () => {
     const unlinked = markdownPages.filter(({ route }) => {
       const html = fs.readFileSync(path.join(distDir, route, 'index.html'), 'utf8');
       return (

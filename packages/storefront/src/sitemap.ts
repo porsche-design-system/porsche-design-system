@@ -11,10 +11,10 @@ import { capitalCase } from 'change-case';
  */
 
 /**
- * `markdown`: written as Markdown next to its HTML and listed in `llms.txt` (`scripts/buildMarkdown.ts`). Set once every
- * component the page uses has a Markdown implementation; it goes once every page has one.
+ * A tab, like a page without tabs, is written as Markdown next to its HTML and listed in `llms.txt`
+ * (`scripts/buildMarkdown.ts`), unless its Markdown is published elsewhere (`LINKED_PAGES` in `utils/markdownPages.ts`).
  */
-export type Tab = { name: string; markdown?: boolean };
+export type Tab = { name: string };
 
 export type Page = {
   name: string;
@@ -25,8 +25,6 @@ export type Page = {
    * for that framework only; every other page gets a variant per framework where its Markdown differs.
    */
   framework?: Framework;
-  /** For a page without tabs, see `Tab`. */
-  markdown?: boolean;
   tabs?: Record<string, Tab>;
 };
 
@@ -83,7 +81,7 @@ const getComponentPages = () =>
         const tabs = Object.fromEntries(
           Object.entries(COMPONENT_TABS)
             .filter(([tab]) => tab !== 'examples' || !COMPONENTS_WITHOUT_EXAMPLES.includes(tagName))
-            .map(([tab, name]) => [tab, { name, markdown: true }])
+            .map(([tab, name]) => [tab, { name }])
         );
         return [component, { name: getComponentName(component), tagName, tabs }];
       })
@@ -99,21 +97,21 @@ export const sitemap = {
       'migration-guide': {
         name: 'Migration Guide',
         tabs: {
-          'porsche-design-system': { name: 'Porsche Design System', markdown: true },
-          tailwindcss: { name: 'Tailwind CSS', markdown: true },
-          scss: { name: 'SCSS', markdown: true },
-          emotion: { name: 'Emotion', markdown: true },
-          'vanilla-extract': { name: 'Vanilla Extract', markdown: true },
+          'porsche-design-system': { name: 'Porsche Design System' },
+          tailwindcss: { name: 'Tailwind CSS' },
+          scss: { name: 'SCSS' },
+          emotion: { name: 'Emotion' },
+          'vanilla-extract': { name: 'Vanilla Extract' },
         },
       },
       changelog: { name: 'Changelog' },
-      roadmap: { name: 'Roadmap', markdown: true },
+      roadmap: { name: 'Roadmap' },
     },
   },
   designing: {
     name: 'Designing',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
+      introduction: { name: 'Introduction' },
     },
   },
   developing: {
@@ -121,88 +119,88 @@ export const sitemap = {
     description:
       'Set up the Porsche Design System in a new or existing project, or check an existing setup, with the guide for its framework and build tool.',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
+      introduction: { name: 'Introduction' },
       angular: {
         name: 'Angular',
         framework: 'angular',
         tabs: {
-          'getting-started': { name: 'Getting Started', markdown: true },
-          demo: { name: 'Demo', markdown: true },
-          form: { name: 'Form', markdown: true },
-          testing: { name: 'Testing', markdown: true },
-          advanced: { name: 'Advanced', markdown: true },
-          faq: { name: 'FAQ', markdown: true },
+          'getting-started': { name: 'Getting Started' },
+          demo: { name: 'Demo' },
+          form: { name: 'Form' },
+          testing: { name: 'Testing' },
+          advanced: { name: 'Advanced' },
+          faq: { name: 'FAQ' },
         },
       },
       astro: {
         name: 'Astro',
         framework: 'vanilla-js',
         tabs: {
-          'getting-started': { name: 'Getting Started', markdown: true },
-          demo: { name: 'Demo', markdown: true },
-          faq: { name: 'FAQ', markdown: true },
+          'getting-started': { name: 'Getting Started' },
+          demo: { name: 'Demo' },
+          faq: { name: 'FAQ' },
         },
       },
       'next-js': {
         name: 'Next.js',
         framework: 'react',
         tabs: {
-          'getting-started': { name: 'Getting Started', markdown: true },
-          form: { name: 'Form', markdown: true },
-          demo: { name: 'Demo', markdown: true },
-          testing: { name: 'Testing', markdown: true },
-          advanced: { name: 'Advanced', markdown: true },
-          faq: { name: 'FAQ', markdown: true },
+          'getting-started': { name: 'Getting Started' },
+          form: { name: 'Form' },
+          demo: { name: 'Demo' },
+          testing: { name: 'Testing' },
+          advanced: { name: 'Advanced' },
+          faq: { name: 'FAQ' },
         },
       },
       react: {
         name: 'React',
         framework: 'react',
         tabs: {
-          'getting-started': { name: 'Getting Started', markdown: true },
-          demo: { name: 'Demo', markdown: true },
-          form: { name: 'Form', markdown: true },
-          testing: { name: 'Testing', markdown: true },
-          advanced: { name: 'Advanced', markdown: true },
-          faq: { name: 'FAQ', markdown: true },
+          'getting-started': { name: 'Getting Started' },
+          demo: { name: 'Demo' },
+          form: { name: 'Form' },
+          testing: { name: 'Testing' },
+          advanced: { name: 'Advanced' },
+          faq: { name: 'FAQ' },
         },
       },
       'react-router': {
         name: 'React Router',
         framework: 'react',
         tabs: {
-          'getting-started': { name: 'Getting Started', markdown: true },
-          demo: { name: 'Demo', markdown: true },
-          form: { name: 'Form', markdown: true },
-          advanced: { name: 'Advanced', markdown: true },
-          faq: { name: 'FAQ', markdown: true },
+          'getting-started': { name: 'Getting Started' },
+          demo: { name: 'Demo' },
+          form: { name: 'Form' },
+          advanced: { name: 'Advanced' },
+          faq: { name: 'FAQ' },
         },
       },
-      remix: { name: 'Remix', markdown: true },
+      remix: { name: 'Remix' },
       'vanilla-js': {
         name: 'Vanilla JS',
         framework: 'vanilla-js',
         tabs: {
-          'getting-started': { name: 'Getting Started', markdown: true },
-          demo: { name: 'Demo', markdown: true },
-          form: { name: 'Form', markdown: true },
-          advanced: { name: 'Advanced', markdown: true },
-          faq: { name: 'FAQ', markdown: true },
+          'getting-started': { name: 'Getting Started' },
+          demo: { name: 'Demo' },
+          form: { name: 'Form' },
+          advanced: { name: 'Advanced' },
+          faq: { name: 'FAQ' },
         },
       },
       vue: {
         name: 'Vue',
         framework: 'vue',
         tabs: {
-          'getting-started': { name: 'Getting Started', markdown: true },
-          demo: { name: 'Demo', markdown: true },
-          form: { name: 'Form', markdown: true },
-          testing: { name: 'Testing', markdown: true },
-          advanced: { name: 'Advanced', markdown: true },
-          faq: { name: 'FAQ', markdown: true },
+          'getting-started': { name: 'Getting Started' },
+          demo: { name: 'Demo' },
+          form: { name: 'Form' },
+          testing: { name: 'Testing' },
+          advanced: { name: 'Advanced' },
+          faq: { name: 'FAQ' },
         },
       },
-      'components-ready': { name: 'Components Ready', markdown: true },
+      'components-ready': { name: 'Components Ready' },
     },
   },
   skills: {
@@ -211,68 +209,68 @@ export const sitemap = {
       introduction: {
         name: 'Introduction',
         tabs: {
-          general: { name: 'General', markdown: true },
-          installation: { name: 'Installation', markdown: true },
+          general: { name: 'General' },
+          installation: { name: 'Installation' },
         },
       },
-      knowledge: { name: 'Knowledge', markdown: true },
-      'audit-deprecations': { name: 'Audit Deprecations', markdown: true },
+      knowledge: { name: 'Knowledge' },
+      'audit-deprecations': { name: 'Audit Deprecations' },
     },
   },
   components: {
     name: 'Components',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
+      introduction: { name: 'Introduction' },
       ...getComponentPages(),
     },
   },
   stylesheets: {
     name: 'Stylesheets',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
+      introduction: { name: 'Introduction' },
       'css-variables': {
         name: 'CSS Variables',
         tabs: {
-          introduction: { name: 'Introduction', markdown: true },
-          api: { name: 'API', markdown: true },
+          introduction: { name: 'Introduction' },
+          api: { name: 'API' },
         },
       },
       'color-scheme': {
         name: 'Color Scheme',
         tabs: {
-          introduction: { name: 'Introduction', markdown: true },
-          api: { name: 'API', markdown: true },
+          introduction: { name: 'Introduction' },
+          api: { name: 'API' },
         },
       },
-      'font-face': { name: 'Font Face', markdown: true },
-      normalize: { name: 'Normalize', markdown: true },
+      'font-face': { name: 'Font Face' },
+      normalize: { name: 'Normalize' },
     },
   },
   partials: {
     name: 'Partials',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
-      'component-chunk-links': { name: 'Component Chunk Links', markdown: true },
-      'font-links': { name: 'Font Links', markdown: true },
-      'icon-links': { name: 'Icon Links', markdown: true },
-      'loader-script': { name: 'Loader Script', markdown: true },
-      'meta-tags-and-icon-links': { name: 'Meta Tags And Icon Links', markdown: true },
+      introduction: { name: 'Introduction' },
+      'component-chunk-links': { name: 'Component Chunk Links' },
+      'font-links': { name: 'Font Links' },
+      'icon-links': { name: 'Icon Links' },
+      'loader-script': { name: 'Loader Script' },
+      'meta-tags-and-icon-links': { name: 'Meta Tags And Icon Links' },
     },
   },
   patterns: {
     name: 'Patterns',
     pages: {
-      header: { name: 'Header', markdown: true },
-      footer: { name: 'Footer', markdown: true },
-      tile: { name: 'Tile', markdown: true },
-      popover: { name: 'Popover', markdown: true },
-      feedback: { name: 'Feedback', markdown: true },
-      forms: { name: 'Forms', markdown: true },
+      header: { name: 'Header' },
+      footer: { name: 'Footer' },
+      tile: { name: 'Tile' },
+      popover: { name: 'Popover' },
+      feedback: { name: 'Feedback' },
+      forms: { name: 'Forms' },
       notifications: {
         name: 'Notifications',
         tabs: {
-          introduction: { name: 'Introduction', markdown: true },
-          'decision-tree': { name: 'Decision Tree', markdown: true },
+          introduction: { name: 'Introduction' },
+          'decision-tree': { name: 'Decision Tree' },
         },
       },
     },
@@ -280,123 +278,123 @@ export const sitemap = {
   templates: {
     name: 'Templates',
     pages: {
-      'landing-page': { name: 'Landing Page', markdown: true },
-      'admin-panel': { name: 'Admin Panel', markdown: true },
-      'personalized-mailing': { name: 'Personalized Mailing', markdown: true },
+      'landing-page': { name: 'Landing Page' },
+      'admin-panel': { name: 'Admin Panel' },
+      'personalized-mailing': { name: 'Personalized Mailing' },
     },
   },
   tokens: {
     name: 'Tokens',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
-      blur: { name: 'Blur', markdown: true },
-      border: { name: 'Border', markdown: true },
-      breakpoint: { name: 'Breakpoint', markdown: true },
-      color: { name: 'Color', markdown: true },
-      font: { name: 'Font', markdown: true },
-      gradient: { name: 'Gradient', markdown: true },
-      motion: { name: 'Motion', markdown: true },
-      shadow: { name: 'Shadow', markdown: true },
-      spacing: { name: 'Spacing', markdown: true },
+      introduction: { name: 'Introduction' },
+      blur: { name: 'Blur' },
+      border: { name: 'Border' },
+      breakpoint: { name: 'Breakpoint' },
+      color: { name: 'Color' },
+      font: { name: 'Font' },
+      gradient: { name: 'Gradient' },
+      motion: { name: 'Motion' },
+      shadow: { name: 'Shadow' },
+      spacing: { name: 'Spacing' },
     },
   },
   tailwindcss: {
     name: 'Tailwind CSS',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
+      introduction: { name: 'Introduction' },
       blur: {
         name: 'Blur',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       border: {
         name: 'Border',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       color: {
         name: 'Color',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
         },
       },
       gradient: {
         name: 'Gradient',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       grid: {
         name: 'Grid',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       'media-query': {
         name: 'Media Query',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       motion: {
         name: 'Motion',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       shadow: {
         name: 'Shadow',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       skeleton: {
         name: 'Skeleton',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       spacing: {
         name: 'Spacing',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       typography: {
         name: 'Typography',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
     },
@@ -404,101 +402,101 @@ export const sitemap = {
   scss: {
     name: 'SCSS',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
+      introduction: { name: 'Introduction' },
       blur: {
         name: 'Blur',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       border: {
         name: 'Border',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       color: {
         name: 'Color',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       gradient: {
         name: 'Gradient',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       grid: {
         name: 'Grid',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       'media-query': {
         name: 'Media Query',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       motion: {
         name: 'Motion',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       shadow: {
         name: 'Shadow',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       skeleton: {
         name: 'Skeleton',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       spacing: {
         name: 'Spacing',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       typography: {
         name: 'Typography',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
     },
@@ -506,101 +504,101 @@ export const sitemap = {
   emotion: {
     name: 'Emotion',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
+      introduction: { name: 'Introduction' },
       blur: {
         name: 'Blur',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       border: {
         name: 'Border',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       color: {
         name: 'Color',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       gradient: {
         name: 'Gradient',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       grid: {
         name: 'Grid',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       'media-query': {
         name: 'Media Query',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       motion: {
         name: 'Motion',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       shadow: {
         name: 'Shadow',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       skeleton: {
         name: 'Skeleton',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       spacing: {
         name: 'Spacing',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       typography: {
         name: 'Typography',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
     },
@@ -608,101 +606,101 @@ export const sitemap = {
   'vanilla-extract': {
     name: 'Vanilla Extract',
     pages: {
-      introduction: { name: 'Introduction', markdown: true },
+      introduction: { name: 'Introduction' },
       blur: {
         name: 'Blur',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       border: {
         name: 'Border',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       color: {
         name: 'Color',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       gradient: {
         name: 'Gradient',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       grid: {
         name: 'Grid',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       'media-query': {
         name: 'Media Query',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       motion: {
         name: 'Motion',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       shadow: {
         name: 'Shadow',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       skeleton: {
         name: 'Skeleton',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       spacing: {
         name: 'Spacing',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
       typography: {
         name: 'Typography',
         tabs: {
-          examples: { name: 'Examples', markdown: true },
-          usage: { name: 'Usage', markdown: true },
-          api: { name: 'API', markdown: true },
+          examples: { name: 'Examples' },
+          usage: { name: 'Usage' },
+          api: { name: 'API' },
         },
       },
     },
@@ -710,7 +708,7 @@ export const sitemap = {
   'ag-grid': {
     name: 'AG Grid',
     pages: {
-      theme: { name: 'Theme', markdown: true },
+      theme: { name: 'Theme' },
     },
   },
   'must-know': {
@@ -719,54 +717,54 @@ export const sitemap = {
       initialization: {
         name: 'Initialization',
         tabs: {
-          introduction: { name: 'Introduction', markdown: true },
-          'vanilla-js': { name: 'Vanilla JS', markdown: true },
-          angular: { name: 'Angular', markdown: true },
-          react: { name: 'React', markdown: true },
-          vue: { name: 'Vue', markdown: true },
-          'next-js': { name: 'Next JS', markdown: true },
-          remix: { name: 'Remix', markdown: true },
+          introduction: { name: 'Introduction' },
+          'vanilla-js': { name: 'Vanilla JS' },
+          angular: { name: 'Angular' },
+          react: { name: 'React' },
+          vue: { name: 'Vue' },
+          'next-js': { name: 'Next JS' },
+          remix: { name: 'Remix' },
         },
       },
-      theme: { name: 'Theme', markdown: true },
-      typography: { name: 'Typography', markdown: true },
+      theme: { name: 'Theme' },
+      typography: { name: 'Typography' },
       performance: {
         name: 'Performance',
         tabs: {
-          cdn: { name: 'CDN', markdown: true },
-          'loading-behaviour': { name: 'Loading Behaviour', markdown: true },
+          cdn: { name: 'CDN' },
+          'loading-behaviour': { name: 'Loading Behaviour' },
         },
       },
       accessibility: {
         name: 'Accessibility',
         tabs: {
-          introduction: { name: 'Introduction', markdown: true },
-          'dos-and-donts': { name: "Do's and Don'ts", markdown: true },
-          'ai-agent-context': { name: 'AI Agent Context', markdown: true },
-          'ai-accessibility-audit': { name: 'AI Accessibility Audit', markdown: true },
-          statement: { name: 'Statement', markdown: true },
+          introduction: { name: 'Introduction' },
+          'dos-and-donts': { name: "Do's and Don'ts" },
+          'ai-agent-context': { name: 'AI Agent Context' },
+          'ai-accessibility-audit': { name: 'AI Accessibility Audit' },
+          statement: { name: 'Statement' },
         },
       },
       security: {
         name: 'Security',
         tabs: {
-          vulnerabilities: { name: 'Vulnerabilities', markdown: true },
-          'content-security-policy': { name: 'Content Security Policy', markdown: true },
+          vulnerabilities: { name: 'Vulnerabilities' },
+          'content-security-policy': { name: 'Content Security Policy' },
         },
       },
-      'browser-compatibility': { name: 'Browser Compatibility', markdown: true },
-      versioning: { name: 'Versioning', markdown: true },
-      'definition-of-done': { name: 'Definition of Done', markdown: true },
+      'browser-compatibility': { name: 'Browser Compatibility' },
+      versioning: { name: 'Versioning' },
+      'definition-of-done': { name: 'Definition of Done' },
     },
   },
   help: {
     name: 'Help',
     pages: {
-      support: { name: 'Support', markdown: true },
-      faq: { name: 'FAQ', markdown: true },
-      'feature-request': { name: 'Feature Request', markdown: true },
-      'bug-report': { name: 'Bug Report', markdown: true },
-      contribution: { name: 'Contribution', markdown: true },
+      support: { name: 'Support' },
+      faq: { name: 'FAQ' },
+      'feature-request': { name: 'Feature Request' },
+      'bug-report': { name: 'Bug Report' },
+      contribution: { name: 'Contribution' },
     },
   },
 } satisfies Record<string, Category>;
