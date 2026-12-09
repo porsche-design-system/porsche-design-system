@@ -480,7 +480,7 @@ export namespace Components {
          */
         "compact"?: boolean;
         /**
-          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides.
+          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides, which is deprecated and will be removed in the next major release.
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**
@@ -4778,7 +4778,7 @@ declare namespace LocalJSX {
          */
         "compact"?: boolean;
         /**
-          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides.
+          * Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides, which is deprecated and will be removed in the next major release.
          */
         "controlsBackground"?: CarouselControlsBackground;
         /**

@@ -167,7 +167,7 @@ export class Carousel {
   /** Shows pagination dot indicators below the carousel, or within the controls bar when `controlsBackground` is set. Supports responsive breakpoint values. */
   @Prop() public pagination?: BreakpointCustomizable<boolean> = false;
 
-  /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides. */
+  /** Renders the previous and next buttons, together with the pagination, as a bar centered below the slides and sets its background. Use `frosted` only when the bar is placed on top of images, videos, or gradients: with `sticky` it takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Without a value the buttons are rendered above the slides, which is deprecated and will be removed in the next major release. */
   @Prop() public controlsBackground?: CarouselControlsBackground;
 
   /** @experimental Sets the arrangement of the controls. With `edges` the previous and next buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides. The buttons are hidden on viewports smaller than breakpoint `s`. Has no effect unless `controlsBackground` is set. */
