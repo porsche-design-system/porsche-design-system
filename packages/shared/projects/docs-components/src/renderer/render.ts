@@ -182,11 +182,30 @@ const resolveSubheadings = (tree: Root): void => {
   });
 };
 
+/**
+ * What a line break of the HTML is in Markdown. In a table cell, which is one line, it stays a `<br>`: a list a cell
+ * writes with line breaks keeps its items apart. A paragraph that holds nothing but line breaks is spacing of the page
+ * and goes.
+ */
+const resolveLineBreaks = (tree: Root): void => {
+  visit(tree, 'tableCell', (cell) => {
+    cell.children = cell.children.map((child) => (child.type === 'break' ? { type: 'html', value: '<br>' } : child));
+  });
+  visit(tree, 'paragraph', (paragraph, index, parent) => {
+    if (parent && index !== undefined && paragraph.children.every((child) => child.type === 'break')) {
+      parent.children.splice(index, 1);
+      return index;
+    }
+    return undefined;
+  });
+};
+
 /** Renders an element tree, with the documents its components bring along. */
 export const render = (element: unknown, options: MarkdownOptions): { tree: Root; documents: PageDocument[] } => {
   const documents: PageDocument[] = [];
   const tree: Root = { type: 'root', children: createContext(options, documents).renderChildren(element) };
   resolveSubheadings(tree);
+  resolveLineBreaks(tree);
   return { tree, documents };
 };
 

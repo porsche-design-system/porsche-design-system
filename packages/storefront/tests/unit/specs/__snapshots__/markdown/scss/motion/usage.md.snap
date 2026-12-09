@@ -30,8 +30,8 @@ When objects move within a limited area, shorter durations are needed, compared 
 
 Effects are the key for turning components from static to interactive and keeping UI elements alive.
 
-| SCSS variable         | Ease                       | Usage                                                                                                                                                       |
-| --------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$easing-ease-in-out` | cubic-bezier(.25,.1,.25,1) | Buttons (hover and active states). Tabs or segments switching. Basic fade-in and fade-out animations.                                                       |
-| `$easing-in`          | cubic-bezier(0,0,.2,1)     | Elements like Banners/Toasts or Modals that appear quickly and then ease into view. Elements like Flyouts that slide in from off-screen and then slow down. |
-| `$easing-out`         | cubic-bezier(.4,0,.5,1)    | Closing animations for Modals or Flyouts. Elements sliding out of view fast.                                                                                |
+| SCSS variable         | Ease                       | Usage                                                                                                                                                          |
+| --------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$easing-ease-in-out` | cubic-bezier(.25,.1,.25,1) | Buttons (hover and active states).<br>Tabs or segments switching.<br>Basic fade-in and fade-out animations.                                                    |
+| `$easing-in`          | cubic-bezier(0,0,.2,1)     | Elements like Banners/Toasts or Modals that appear quickly and then ease into view.<br>Elements like Flyouts that slide in from off-screen and then slow down. |
+| `$easing-out`         | cubic-bezier(.4,0,.5,1)    | Closing animations for Modals or Flyouts.<br>Elements sliding out of view fast.                                                                                |

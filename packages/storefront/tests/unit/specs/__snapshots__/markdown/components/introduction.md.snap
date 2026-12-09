@@ -9,8 +9,6 @@ version: <version>
 
 Following page shows an overview of all available and deprecated props, slots and events of the Porsche Design System components.
 
-
-
 - [`p-accordion`](https://designsystem.porsche.com/components/accordion/api.md)
   - Properties: `open`, `alignMarker`, `background`, `compact`, `indent`, `size` (deprecated), `heading` (deprecated), `headingTag` (deprecated), `sticky` (experimental)
   - Events: `update`

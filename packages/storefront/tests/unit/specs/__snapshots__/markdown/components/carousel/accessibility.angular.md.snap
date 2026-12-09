@@ -19,9 +19,9 @@ framework: angular
 
 ### Keyboard
 
-| Key / state        | Function                                                                                                                                                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab`, `Shift-Tab` | - Moves focus to the next (or previous) focusable element. - Supports cycling through all items. - Activates "Skip" link (if set through `skipLinkTarget`). |
+| Key / state        | Function                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`, `Shift-Tab` | - Moves focus to the next (or previous) focusable element.<br>- Supports cycling through all items.<br>- Activates "Skip" link (if set through `skipLinkTarget`). |
 
 ### ARIA enhancements
 

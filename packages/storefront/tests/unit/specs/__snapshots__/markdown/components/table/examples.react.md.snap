@@ -191,8 +191,6 @@ Upon clicking a sortable `p-table-head-cell` element, the `p-table` emits an `up
 >
 > The `sortingChange` event has been deprecated and will be removed with the next major release.
 >
->
->
 > Please use the `update` event instead.
 
 ```tsx

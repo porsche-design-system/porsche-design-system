@@ -16,11 +16,7 @@ It is a controlled component. This grants flexible control over the flyout's beh
 >
 > This component sets `overflow: hidden` on the body when opened in order to prevent background scrolling.
 >
->
->
 > This doesn't work completely reliable under iOS but is the most stable solution.
->
->
 >
 > Feel free to address this issue in an Open Source PR, if you can provide a better solution. See the [current implementation of the scroll lock](https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/src/utils/setScrollLock.ts).
 

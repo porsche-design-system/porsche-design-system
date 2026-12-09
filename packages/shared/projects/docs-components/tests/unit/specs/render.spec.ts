@@ -153,3 +153,35 @@ describe('a component that renders text', () => {
     expect(renderToMarkdown(tree, options)).toBe('Install `components-react` for react.\n');
   });
 });
+
+describe('line breaks', () => {
+  it('stay in a table cell, which is one line', () => {
+    const cell = (children: unknown) => jsx('td', { children });
+    const tree = jsx('table', {
+      children: [
+        jsx('thead', {
+          children: jsx('tr', { children: [jsx('th', { children: 'Key' }), jsx('th', { children: 'Function' })] }),
+        }),
+        jsx('tbody', {
+          children: jsx('tr', {
+            children: [cell('Tab'), cell(['- Moves focus.', jsx('br', {}), '- Activates the tab.'])],
+          }),
+        }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, options)).toContain('| Tab | - Moves focus.<br>- Activates the tab. |');
+  });
+
+  it('go where a paragraph holds nothing else, which is spacing of the page', () => {
+    const tree = jsx(Fragment, {
+      children: [
+        jsx('p', { children: 'Before' }),
+        jsx('p', { children: [jsx('br', {}), jsx('br', {})] }),
+        jsx('p', { children: 'After' }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, options)).toBe('Before\n\nAfter\n');
+  });
+});
