@@ -14,7 +14,7 @@ describe('default story of the carousel', () => {
   ])('should render the one image of a page with the fixed color scheme %s', (colorScheme, image) => {
     const markup = getStoryMarkup(story, { colorScheme })['vanilla-js'];
 
-    expect(markup).toContain(`src="assets/porsche-cayenne-${image}.jpg"`);
+    expect(markup).toContain(`src="assets/porsche-911-gt3-tribute-rear-${image}.webp"`);
     expect(markup).not.toContain('<picture>');
     expect(markup).not.toContain('prefers-color-scheme');
   });
@@ -23,11 +23,11 @@ describe('default story of the carousel', () => {
     const markup = getStoryMarkup(story, { colorScheme: 'scheme-light-dark' });
 
     expect(markup['vanilla-js']).toContain(
-      '<source media="(prefers-color-scheme: dark)" srcset="assets/porsche-cayenne-dark.jpg" />'
+      '<source media="(prefers-color-scheme: dark)" srcset="assets/porsche-911-gt3-tribute-rear-dark.webp" />'
     );
-    expect(markup['vanilla-js']).toContain('src="assets/porsche-cayenne-light.jpg"');
+    expect(markup['vanilla-js']).toContain('src="assets/porsche-911-gt3-tribute-rear-light.webp"');
     expect(markup.react).toContain(
-      '<source media="(prefers-color-scheme: dark)" srcSet="assets/porsche-cayenne-dark.jpg" />'
+      '<source media="(prefers-color-scheme: dark)" srcSet="assets/porsche-911-gt3-tribute-rear-dark.webp" />'
     );
   });
 

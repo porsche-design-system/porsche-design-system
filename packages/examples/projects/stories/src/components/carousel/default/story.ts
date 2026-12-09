@@ -5,11 +5,19 @@ import type { ElementConfig, HTMLTagOrComponent, Story } from '@porsche-design-s
 const imageClassName = 'absolute -z-1 inset-0 size-full object-cover';
 const lightImage: ElementConfig<HTMLTagOrComponent> = {
   tag: 'img',
-  properties: { className: imageClassName, src: 'assets/porsche-cayenne-light.jpg', alt: 'Porsche Cayenne' },
+  properties: {
+    className: imageClassName,
+    src: 'assets/porsche-911-gt3-tribute-rear-light.webp',
+    alt: 'Gloved hands fitting a part to the rear of a white Porsche 911 GT3',
+  },
 };
 const darkImage: ElementConfig<HTMLTagOrComponent> = {
   tag: 'img',
-  properties: { className: imageClassName, src: 'assets/porsche-cayenne-dark.jpg', alt: 'Porsche Cayenne' },
+  properties: {
+    className: imageClassName,
+    src: 'assets/porsche-911-gt3-tribute-rear-dark.webp',
+    alt: 'Rear wing and light strip of a Porsche 911 GT3 in the dark',
+  },
 };
 // follows the preference of the user, as a page does whose color scheme is `scheme-light-dark`
 const lightDarkImage: ElementConfig<HTMLTagOrComponent> = {
@@ -17,7 +25,7 @@ const lightDarkImage: ElementConfig<HTMLTagOrComponent> = {
   children: [
     {
       tag: 'source',
-      properties: { media: '(prefers-color-scheme: dark)', srcSet: 'assets/porsche-cayenne-dark.jpg' },
+      properties: { media: '(prefers-color-scheme: dark)', srcSet: 'assets/porsche-911-gt3-tribute-rear-dark.webp' },
     },
     lightImage,
   ],
@@ -50,8 +58,8 @@ export const carouselStory: Story<'p-carousel'> = {
               tag: 'img',
               properties: {
                 className: 'absolute -z-1 inset-0 size-full object-cover',
-                src: 'assets/porsche-992-carrera-s.jpg',
-                alt: 'Porsche 911 Carrera S in a driveway',
+                src: 'assets/porsche-911-gt3-tribute-paint.webp',
+                alt: 'Painter working on the blue and red livery of a body part',
               },
             },
             {
@@ -61,12 +69,12 @@ export const carouselStory: Story<'p-carousel'> = {
               },
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Dark slide'] },
-                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['911 Carrera S'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Livery'] },
               ],
             },
           ],
         },
-        // the sky of the light image is bright enough for the text without a gradient
+        // the wall of the light image is bright enough for the text without a gradient
         {
           tag: 'div',
           properties: { className: 'relative isolate h-[480px] overflow-clip scheme-light' },
@@ -75,8 +83,8 @@ export const carouselStory: Story<'p-carousel'> = {
               tag: 'img',
               properties: {
                 className: 'absolute -z-1 inset-0 size-full object-cover',
-                src: 'assets/porsche-cayenne-ice.jpg',
-                alt: 'Porsche Cayenne on an ice field',
+                src: 'assets/porsche-911-gt3-tribute-front.webp',
+                alt: 'Porsche 911 GT3 with a white, blue and red livery in a studio',
               },
             },
             {
@@ -84,7 +92,7 @@ export const carouselStory: Story<'p-carousel'> = {
               properties: { className: 'flex flex-col items-start gap-static-sm p-fluid-md' },
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Light slide'] },
-                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Cayenne'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['911 GT3'] },
               ],
             },
           ],
@@ -97,8 +105,8 @@ export const carouselStory: Story<'p-carousel'> = {
               tag: 'img',
               properties: {
                 className: 'absolute -z-1 inset-0 size-full object-cover',
-                src: 'assets/porsche-718-gts.jpg',
-                alt: 'Porsche 718 Boxster GTS on a cliff by the sea',
+                src: 'assets/porsche-911-gt3-tribute-crest.webp',
+                alt: 'Gloved hands placing the Porsche crest on the bonnet',
               },
             },
             {
@@ -108,7 +116,7 @@ export const carouselStory: Story<'p-carousel'> = {
               },
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Dark slide'] },
-                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['718 Boxster GTS'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Crest'] },
               ],
             },
           ],
@@ -125,7 +133,7 @@ export const carouselStory: Story<'p-carousel'> = {
               properties: { className: 'flex flex-col items-start gap-static-sm p-fluid-md' },
               children: [
                 { tag: 'p-tag', properties: { compact: true }, children: ['Color scheme of the page'] },
-                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Cayenne'] },
+                { tag: 'p-heading', properties: { tag: 'h2', size: 'xl' }, children: ['Rear'] },
               ],
             },
           ],
