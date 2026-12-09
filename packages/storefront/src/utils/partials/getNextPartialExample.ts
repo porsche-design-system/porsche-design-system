@@ -1,21 +1,45 @@
-import type { Partials } from '@/models/partials';
+import type { PartialParam, Partials } from '@/models/partials';
+import { formatPartialCall } from '@/utils/partials/formatPartialParams';
 
-export const getNextPartialExample = (name: Partials) => {
-  return nextExamples[name];
+const partialImportPath = '@porsche-design-system/components-react/partials';
+
+/** What a root layout needs of each partial: the loader script as an element, everything else as data. */
+const FORMATS: Record<Partials, 'js' | 'jsx'> = {
+  getComponentChunkLinks: 'js',
+  getFontLinks: 'js',
+  getIconLinks: 'js',
+  getLoaderScript: 'jsx',
+  getMetaTagsAndIconLinks: 'js',
 };
 
-const nextExamples: {
-  [partial in Partials]: string;
-} = {
-  getMetaTagsAndIconLinks: `/* ./app/layout.tsx */
-import type { Metadata, Viewport } from "next";
-import { getMetaTagsAndIconLinks } from '@porsche-design-system/components-react/partials';
+/** The call of the partial in a root layout, with the format it needs there in front of its options. */
+export const getNextPartialCall = (name: Partials, params: PartialParam[]) =>
+  formatPartialCall(name, [{ key: 'format', value: FORMATS[name] }, ...params]);
 
-const { themeColor, appleWebApp, icons, manifest } = getMetaTagsAndIconLinks({
-  appTitle: 'TITLE_OF_YOUR_APP',
-  format: 'js',
-  /* cdn: 'cn' // Alternative: force using China CDN */
-});
+const lines: Record<Partials, (call: string) => string> = {
+  getMetaTagsAndIconLinks: (call) => `const { themeColor, appleWebApp, icons, manifest } = ${call};`,
+  getComponentChunkLinks: (call) => `${call}.forEach(({ href, options }) => preload(href, options));`,
+  getFontLinks: (call) => `${call}.forEach(({ href, options }) => preload(href, options));`,
+  getIconLinks: (call) => `${call}.forEach(({ href }) => prefetchDNS(href));`,
+  getLoaderScript: (call) => `{${call}}`,
+};
+
+/** The line of the root layout that calls the partial, the one line of the usage that changes with its options. */
+export const getNextPartialLine = (name: Partials, params: PartialParam[]) =>
+  lines[name](getNextPartialCall(name, params));
+
+const layout = `export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {`;
+
+const usages: Record<Partials, (line: string) => string> = {
+  getMetaTagsAndIconLinks: (line) => `/* ./app/layout.tsx */
+import type { Metadata, Viewport } from "next";
+import { getMetaTagsAndIconLinks } from '${partialImportPath}';
+
+${line}
 
 export const viewport: Viewport = {
   themeColor,
@@ -27,85 +51,50 @@ export const metadata: Metadata = {
   /* Next.js currently automatically sets crossorigin="use-credentials" on the manifest link which causes cors problems */
   /* manifest */
 };`,
-  getComponentChunkLinks: `/* ./app/layout.tsx */
+  getComponentChunkLinks: (line) => `/* ./app/layout.tsx */
 import React from 'react';
 import { preload } from 'react-dom';
-import { getComponentChunkLinks } from '@porsche-design-system/components-react/partials';
+import { getComponentChunkLinks } from '${partialImportPath}';
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+${layout}
+  ${line}
 
-getComponentChunkLinks({ format: 'js', components: ['button', 'marque'] }).forEach(
-    ({ href, options }) => preload(href, options)
-);
-
-/* Alternative: force using China CDN */
-getComponentChunkLinks({ format: 'js', components: ['button', 'marque'], cdn: 'cn' }).forEach(
-    ({ href, options }) => preload(href, options)
-);
-
-/* root layout... */
-`,
-  getFontLinks: `/* ./app/layout.tsx */
+  /* root layout... */
+}`,
+  getFontLinks: (line) => `/* ./app/layout.tsx */
 import React from 'react';
 import { preload } from 'react-dom';
-import { getFontLinks } from '@porsche-design-system/components-react/partials';
+import { getFontLinks } from '${partialImportPath}';
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+${layout}
+  ${line}
 
-getFontLinks({ format: 'js' }).forEach(
-    ({ href, options }) => preload(href, options)
-);
-
-/* Alternative: force using China CDN */
-getFontLinks({ format: 'js', cdn: 'cn' }).forEach(
-    ({ href, options }) => preload(href, options)
-);
-
-/* root layout... */`,
-  getIconLinks: `/* ./app/layout.tsx */
+  /* root layout... */
+}`,
+  getIconLinks: (line) => `/* ./app/layout.tsx */
 import React from 'react';
 import { prefetchDNS } from 'react-dom';
-import { getIconLinks } from '@porsche-design-system/components-react/partials';
+import { getIconLinks } from '${partialImportPath}';
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+${layout}
+  ${line}
 
-getIconLinks({ format: 'js', icons: ['arrow-head-right', 'plus'] }).forEach(({ href }) => prefetchDNS(href));
-
-/* Alternative: force using China CDN */
-getIconLinks({ format: 'js', icons: ['arrow-head-right', 'plus'], cdn: 'cn' }).forEach(({ href }) => prefetchDNS(href));
-
-/* root layout... */`,
-  getLoaderScript: `/* ./app/layout.tsx */
+  /* root layout... */
+}`,
+  getLoaderScript: (line) => `/* ./app/layout.tsx */
 import React from 'react';
-import { preload } from 'react-dom';
-import { getLoaderScript } from '@porsche-design-system/components-react/partials';
+import { getLoaderScript } from '${partialImportPath}';
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+${layout}
   return (
     <>
       {children}
-      {getLoaderScript({ format: 'jsx' })}
-      <!-- Alternative: With custom prefix -->
-      {getLoaderScript({ format: 'jsx', prefix: 'custom-prefix' })}
-      <!-- Alternative: With multiple custom prefixes -->
-      {getLoaderScript({ format: 'jsx', prefix: ['', 'custom-prefix', 'another-prefix'] })}
+      ${line}
     </>
   );
-}\`,`,
+}`,
 };
+
+/** The usage of a partial in the root layout of a Next.js app, a module that parses as TSX. */
+export const getNextPartialExample = (name: Partials, params: PartialParam[]) =>
+  usages[name](getNextPartialLine(name, params));

@@ -1,25 +1,20 @@
 'use client';
 
 import { PTabs, PTabsItem } from '@porsche-design-system/components-react/ssr';
+import type {
+  ContentTab as ContentTabContract,
+  ContentTabs as ContentTabsContract,
+} from '@porsche-design-system/docs-components/content/ContentTabs';
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
+import type { ReactComponentOf } from '@/models/docsComponents';
 
-type ContentTabProps = {
-  // Label of the tab, rendered in the tab bar.
-  label: string;
-  children?: ReactNode;
-};
+type ContentTabProps = { label: string; children?: ReactNode };
 
-/** Single panel of a `ContentTabs` group. Only meaningful as a direct child of `ContentTabs`. */
-export const ContentTab = ({ children }: ContentTabProps) => <>{children}</>;
+/** Renders its children; `ContentTabs` reads its label. */
+export const ContentTab: ReactComponentOf<typeof ContentTabContract> = ({ children }) => <>{children}</>;
 
-type ContentTabsProps = {
-  // Accessible name of the tab bar; a page can contain several independent tab groups.
-  label: string;
-  children?: ReactNode;
-};
-
-/** Tab group for MDX content, switching between alternative variants of the same documentation step. */
-export const ContentTabs = ({ label, children }: ContentTabsProps) => {
+/** Tabs, one per `ContentTab`. */
+export const ContentTabs: ReactComponentOf<typeof ContentTabsContract> = ({ label, children }) => {
   const tabs = Children.toArray(children).filter(
     (child): child is ReactElement<ContentTabProps> =>
       isValidElement<ContentTabProps>(child) && typeof child.props.label === 'string'

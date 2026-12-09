@@ -1,0 +1,70 @@
+---
+title: 'Fieldset: Examples - Components'
+description: Discover detailed examples and insights of the Fieldset component.
+url: https://designsystem.porsche.com/components/fieldset/examples/
+version: <version>
+framework: vue
+---
+
+# Fieldset
+
+**Table of Contents**
+
+- [Slotted label](#slotted-label)
+- [Slotted message](#slotted-message)
+- [Required](#required)
+
+## Slotted label
+
+```vue
+<script setup lang="ts">
+  import { PFieldset, PInputText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PFieldset>
+    <span slot="label">
+      Some legend label
+    </span>
+    <PInputText label="Some label" name="some-name"></PInputText>
+  </PFieldset>
+</template>
+```
+
+## Slotted message
+
+```vue
+<script setup lang="ts">
+  import { PFieldset, PInputText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PFieldset label="Some legend label" state="error">
+    <PInputText label="Some label" name="some-name"></PInputText>
+    <span slot="message">
+      Some error message
+    </span>
+  </PFieldset>
+</template>
+```
+
+## Required
+
+Setting `required="true"` on `p-fieldset` only renders the asterisk on the legend and sets `aria-required` on the underlying `<fieldset>` element. To avoid duplicate asterisks, PDS form components whose direct parent is a required `p-fieldset` automatically suppress their own asterisk, so the legend acts as the single visual required indicator for the whole group.
+
+This is purely a visual convention. Native HTML has no `required` attribute on `<fieldset>` at all, and `p-fieldset` is not a form-associated element, so it has **no** effect on native form constraint validation and does **not** propagate the required state to its children.
+
+To make the form actually enforce a value (e.g. block implicit submission via Enter or a submit button), you must still set `required="true"` on **each individual form control** inside the fieldset.
+
+```vue
+<script setup lang="ts">
+  import { PFieldset, PInputText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PFieldset label="Some legend label" :required="true">
+    <PInputText label="Some label" name="some-name-1" :required="true"></PInputText>
+    <PInputText label="Some label" name="some-name-2" :required="true" class="mt-fluid-sm"></PInputText>
+  </PFieldset>
+</template>
+```

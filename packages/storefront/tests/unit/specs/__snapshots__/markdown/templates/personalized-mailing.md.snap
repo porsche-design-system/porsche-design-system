@@ -1,0 +1,31 @@
+---
+title: Personalized Mailing - Templates
+description: Learn how to design a personal follow-up page for a configured Porsche, linked from a mailing.
+url: https://designsystem.porsche.com/templates/personalized-mailing/
+version: <version>
+---
+
+# Personalized Mailing
+
+**Table of Contents**
+
+- [Video](#video)
+- [No Video](#no-video)
+
+This template was built on request: a team asked us for it, and we created it for their use case. If your team needs a template for a page of its own, get in touch with us via [Support](https://designsystem.porsche.com/help/support.md) – we are happy to build one for you as well.
+
+## Video
+
+A personal follow-up page for a configured vehicle, linked from a mailing. It recaps the configuration, recommends further options and hands over to a personal sales advisor. It opens on a full-bleed video of the vehicle, which insets into a rounded card while it scrolls away, and greets the customer by name.
+
+- Live: [Personalized mailing: Video](https://designsystem.porsche.com/examples/templates/personalized-mailing/video/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/templates/personalized-mailing/video.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-carousel`](https://designsystem.porsche.com/components/carousel/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-link-tile`](https://designsystem.porsche.com/components/link-tile/configurator.md), [`p-modal`](https://designsystem.porsche.com/components/modal/configurator.md), [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/configurator.md), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/configurator.md), [`p-tag`](https://designsystem.porsche.com/components/tag/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-textarea`](https://designsystem.porsche.com/components/textarea/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
+
+## No Video
+
+A personal follow-up page for a configured vehicle, linked from a mailing. It recaps the configuration, recommends further options and hands over to a personal sales advisor. It opens on a giant title the configured vehicle is pulled up into – for a lighter page, or when no footage is available.
+
+- Live: [Personalized mailing: No video](https://designsystem.porsche.com/examples/templates/personalized-mailing/no-video/index.html)
+- Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/templates/personalized-mailing/no-video.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-carousel`](https://designsystem.porsche.com/components/carousel/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-link-tile`](https://designsystem.porsche.com/components/link-tile/configurator.md), [`p-modal`](https://designsystem.porsche.com/components/modal/configurator.md), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/configurator.md), [`p-tag`](https://designsystem.porsche.com/components/tag/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-textarea`](https://designsystem.porsche.com/components/textarea/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)

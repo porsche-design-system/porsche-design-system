@@ -1,0 +1,54 @@
+---
+title: 'Wordmark: Examples - Components'
+description: Discover detailed examples and insights of the Wordmark component.
+url: https://designsystem.porsche.com/components/wordmark/examples/
+version: <version>
+framework: angular
+---
+
+# Wordmark
+
+**Table of Contents**
+
+- [Size](#size)
+- [Custom clickable/focusable area](#custom-clickablefocusable-area)
+
+## Size
+
+By default, the sizing is fluid, which can be changed to `inherit` a specified value.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-wordmark class="h-[20px]" size="inherit"></p-wordmark>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```
+
+## Custom clickable/focusable area
+
+Sometimes it may be useful to enlarge the clickable/focusable area of the `p-wordmark`. Therefore, custom padding can be set on the host element.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-wordmark class="p-static-md" href="https://porsche.com" [aria]="{'aria-label': 'Porsche Homepage'}"></p-wordmark>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```

@@ -1,0 +1,60 @@
+---
+title: 'Button: API - Components'
+description: Detailed API reference for the Button component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/button/api/
+version: <version>
+---
+
+# Button
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                | Attribute     | Description                                                                                                                                                              | Type                                                                                                                                                             | Default     |
+| --------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `aria`                                  | `aria`        | Sets ARIA attributes on the button to improve accessibility for screen readers.                                                                                          | `type ButtonAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string; 'aria-expanded'?: string; 'aria-pressed'?: string; 'aria-haspopup'?: string }` | `undefined` |
+| `compact` *(breakpoint customizable)*   | `compact`     | Reduces the button's height and padding for denser layouts. Supports responsive breakpoint values.                                                                       | `boolean`<br>`BreakpointCustomizable<boolean>`                                                                                                                   | `false`     |
+| `disabled`                              | `disabled`    | Disables the button, preventing all interaction and blocking events.                                                                                                     | `boolean`                                                                                                                                                        | `false`     |
+| `form`                                  | `form`        | Associates the button with a form element by its ID, so it can submit or reset that form even when placed outside of it.                                                 | `string`                                                                                                                                                         | `undefined` |
+| `hideLabel` *(breakpoint customizable)* | `hide-label`  | Hides the visible label while keeping it accessible to screen readers. Supports responsive breakpoint values.                                                            | `boolean`<br>`BreakpointCustomizable<boolean>`                                                                                                                   | `false`     |
+| `icon`                                  | `icon`        | Sets the icon displayed inside the button. Use `none` to show no icon.                                                                                                   | `ButtonIcon`<br>`'none'` or one of the [294 icon names](https://designsystem.porsche.com/components/icon/api.md)                                                 | `'none'`    |
+| `iconSource`                            | `icon-source` | Sets a path to a custom SVG icon, used instead of the built-in icon set.                                                                                                 | `string`                                                                                                                                                         | `undefined` |
+| `loading`                               | `loading`     | Disables the button and replaces its content with a loading spinner to indicate an ongoing operation.                                                                    | `boolean`                                                                                                                                                        | `false`     |
+| `name`                                  | `name`        | Sets the name submitted with the form data when this button triggers form submission.                                                                                    | `string`                                                                                                                                                         | `undefined` |
+| `type`                                  | `type`        | Sets the button's HTML type — `submit` sends the form, `reset` clears it, `button` performs no default action.                                                           | `ButtonType`<br>`'button' \| 'submit' \| 'reset'`                                                                                                                | `'submit'`  |
+| `value`                                 | `value`       | Sets the value submitted with the form data when this button triggers form submission, paired with `name`.                                                               | `string`                                                                                                                                                         | `undefined` |
+| `variant`                               | `variant`     | Sets the visual style variant of the button (`primary`, `secondary` or `destructive`). Use `destructive` for actions with irreversible consequences, e.g. deleting data. | `ButtonVariant`<br>`'primary' \| 'secondary' \| 'destructive'`                                                                                                   | `'primary'` |
+
+## Slots
+
+| Slot     | Description                        |
+| -------- | ---------------------------------- |
+| `<slot>` | Default slot for the button label. |
+
+## CSS Variables
+
+| CSS Variable        | Description                                                                                                                                                                                | Default |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| `--p-button-bg`     | Overrides the background color of the button in every state, including hover. You are responsible for ensuring sufficient contrast and brand compliance.                                   |         |
+| `--p-button-fg`     | Overrides the foreground color (label, icon and loading spinner) of the button in every state, including hover. You are responsible for ensuring sufficient contrast and brand compliance. |         |
+| `--p-button-px`     | Horizontal padding of the button.                                                                                                                                                          |         |
+| `--p-button-py`     | Vertical padding of the button.                                                                                                                                                            |         |
+| `--p-button-gap`    | Gap between the button's content (label and icon).                                                                                                                                         |         |
+| `--p-button-radius` | Radius of the button                                                                                                                                                                       |         |

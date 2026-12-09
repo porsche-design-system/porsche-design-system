@@ -20,8 +20,8 @@ import { getBasePath } from '../src/utils/getBasePath';
  *   `NEXT_PUBLIC_PDS_ENV=development`, as the test builds already do and `npm run dev` does for its `prebuild`.
  */
 
-const sourceDir = path.resolve(__dirname, '../../examples/projects/pages/dist-site');
-const targetDir = path.resolve(__dirname, '../public/examples');
+const sourceDir = path.resolve(import.meta.dirname, '../../examples/projects/pages/dist-site');
+const targetDir = path.resolve(import.meta.dirname, '../public/examples');
 
 const listFiles = (dir: string): string[] =>
   fs

@@ -1,0 +1,78 @@
+---
+title: 'Text List: Accessibility - Components'
+description: Accessibility information and best practices for the Text List component
+url: https://designsystem.porsche.com/components/text-list/accessibility/
+version: <version>
+framework: vue
+---
+
+# Text List
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+This component does not include any special accessibility features.
+
+## Development considerations
+
+### List semantics
+
+Choose the list `type` based on whether item order matters to understanding the content.
+
+### Common do's and don'ts
+
+- **Do** use `type="unordered"` for related items without required sequence.
+- **Do** use `type="numbered"` or `type="alphabetically"` when step order or ranking matters.
+- **Don't** use a numbered list for items that are not sequential.
+
+## Integration examples
+
+### Numbered list for non-sequential items
+
+❌ Anti-pattern
+
+```html
+<PTextList type="numbered">
+  <PTextListItem>
+    Sport Chrono Package
+  </PTextListItem>
+  <PTextListItem>
+    BOSE Surround Sound
+  </PTextListItem>
+</PTextList>
+```
+
+✅ Recommended
+
+```html
+<PTextList type="unordered">
+  <PTextListItem>
+    Sport Chrono Package
+  </PTextListItem>
+  <PTextListItem>
+    BOSE Surround Sound
+  </PTextListItem>
+</PTextList>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Screen reader (VoiceOver, NVDA) | ✅       |

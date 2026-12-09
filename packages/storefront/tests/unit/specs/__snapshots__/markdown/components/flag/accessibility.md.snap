@@ -1,0 +1,15 @@
+---
+title: 'Flag: Accessibility - Components'
+description: Accessibility information and best practices for the Flag component
+url: https://designsystem.porsche.com/components/flag/accessibility/
+version: <version>
+---
+
+# Flag: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/flag/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/flag/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/flag/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/flag/accessibility.vue.md)

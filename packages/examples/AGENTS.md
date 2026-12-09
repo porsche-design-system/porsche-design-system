@@ -92,10 +92,10 @@ their data as a bundle, `dist/examples.js`, and the module of every example as g
 (`generated/examples/<id>.ts`, which the Storefront compiles as well); `build:examples:projects` writes both.
 
 **Descriptions are MDX** (`example.mdx`), next to the example they describe, and the Storefront compiles them like its
-own pages. They import nothing from the Storefront; the one component they use, `Notification`, comes from the
-Storefront's `mdx-components.tsx`. The Storefront's MDX tests (`links.spec.ts`, `mdxPages.spec.ts`) cover them. A
-story's module starts with `'use client'`, because the Storefront hands the story, functions included, to its client
-components.
+own pages. They import nothing from the Storefront; a component they use, such as `Notification`, comes from
+`@porsche-design-system/docs-components` like on any page. The Storefront's MDX tests (`links.spec.ts`,
+`mdxPages.spec.ts`) cover them. A story's module starts with `'use client'`, because the Storefront hands the story,
+functions included, to its client components.
 
 ## Commands
 

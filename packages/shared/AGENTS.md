@@ -19,6 +19,7 @@ packages/shared/
 ├── src/utils/             # Framework conversion, rewriteCdnUrlsForDev and misc helpers
 ├── tests/                 # Unit tests
 └── projects/              # Shared packages of their own, each an npm workspace
+    ├── docs-components/   # @porsche-design-system/docs-components, MDX to Markdown
     ├── story-generator/   # @porsche-design-system/story-generator
     └── testing/           # @porsche-design-system/testing, the test helpers
 ```
@@ -29,6 +30,10 @@ packages/shared/
 typecheck and tests. This package's own typecheck and unit tests leave them out; its `typecheck` and `test:unit` scripts
 run those of `testing` after their own.
 
+- [`projects/docs-components`](projects/docs-components/), `@porsche-design-system/docs-components`: renders MDX to
+  Markdown for the Storefront's `.md` pages, see
+  [`projects/docs-components/AGENTS.md`](projects/docs-components/AGENTS.md). Its tests run with
+  `npm run test:unit:docs-components`.
 - [`projects/story-generator`](projects/story-generator/), `@porsche-design-system/story-generator`: the story types,
   the markup of a story for every framework (`getStoryMarkup`, `wrapCode`), the payloads of the accessibility examples
   (`resolveExamplePayload`) and a story's live React rendering (`StoryPreview`, the `/react` subpath). The stories of
@@ -50,6 +55,7 @@ npm run build:shared
 # Run unit tests
 npm run test:unit:shared
 npm run test:unit:story-generator
+npm run test:unit:docs-components
 ```
 
 ## Generated Files

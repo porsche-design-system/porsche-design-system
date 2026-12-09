@@ -1,0 +1,65 @@
+import { PromptBox } from '@porsche-design-system/docs-components/content/PromptBox';
+import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
+
+export const metadata = {
+  title: 'Introduction - Markdown',
+  description:
+    'Every page of the Porsche Design System documentation is available as Markdown for AI agents, indexed by llms.txt.',
+};
+
+# Markdown for AI Agents
+
+<TableOfContents
+  headings={[
+    'llms.txt',
+    'A Markdown File for Every Page',
+    'Framework Variants',
+    'How to Use It',
+    'Markdown or Agent Skills',
+  ]}
+/>
+
+AI coding agents work better with plain Markdown than with a rendered web page. Every page of this documentation is
+therefore also available as Markdown, and [llms.txt](/llms.txt) lists them all.
+
+## llms.txt
+
+[llms.txt](/llms.txt) is where an agent starts. It follows the [llms.txt proposal](https://llmstxt.org): a section for
+each category of this documentation, and a line for each page with its description and a link to its Markdown. It also
+explains how the addresses below are built, so an agent can go straight to the page it needs.
+
+## A Markdown File for Every Page
+
+The Markdown of a page has the address of the page, ending in `.md` instead of the trailing slash:
+
+| Page                                 | Markdown                               |
+| ------------------------------------ | -------------------------------------- |
+| `/developing/react/getting-started/` | `/developing/react/getting-started.md` |
+| `/components/button/usage/`          | `/components/button/usage.md`          |
+| `/tokens/color/`                     | `/tokens/color.md`                     |
+
+Each file starts with its `title` and `description`, the `url` of its page and the `version` of the Porsche Design
+System it describes. Every page links its Markdown and `llms.txt` in its HTML, so an agent that is given the address of
+a page finds both. The changelog is the one exception: `llms.txt` links its `CHANGELOG.md` on GitHub.
+
+## Framework Variants
+
+A page whose content differs per framework, such as the examples of a component, has a file for each framework:
+`/components/button/examples.react.md`, and the same for `vanilla-js`, `angular` and `vue`. The address without a
+framework, `/components/button/examples.md`, lists them, and `llms.txt` marks these pages as _per framework_.
+
+## How to Use It
+
+Give your agent the address of `llms.txt`, or of the Markdown of the page you need, as part of your prompt:
+
+<PromptBox>{`Read https://designsystem.porsche.com/v4/llms.txt and set up the Porsche Design System in this React project. Follow its getting-started guide for React.`}</PromptBox>
+
+The `llms.txt` and the Markdown below an address such as `/v4/` describe that version of the Porsche Design System, so
+what an agent reads matches the version in the address.
+
+## Markdown or Agent Skills
+
+Both are written from the same source as this documentation. Use the [Agent Skills](/skills/introduction/general) in a
+project that has the Porsche Design System installed: they ship with the npm package, match the installed version
+exactly and work offline. Use the Markdown where nothing is installed yet, for example to set up a project, or with
+tools that read the web.

@@ -1,0 +1,15 @@
+---
+title: 'Accessibility: Statement - Must Know'
+description: An accessibility statement is a powerful declaration of commitment. Here we provide a template for an accessibility statement.
+url: https://designsystem.porsche.com/must-know/accessibility/statement/
+version: <version>
+---
+
+# Accessibility: Statement
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/must-know/accessibility/statement.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/must-know/accessibility/statement.angular.md)
+- [React](https://designsystem.porsche.com/must-know/accessibility/statement.react.md)
+- [Vue](https://designsystem.porsche.com/must-know/accessibility/statement.vue.md)

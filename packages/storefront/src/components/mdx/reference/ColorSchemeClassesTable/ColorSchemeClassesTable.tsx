@@ -1,13 +1,11 @@
+import type { ColorSchemeClassesTable as ColorSchemeClassesTableContract } from '@porsche-design-system/docs-components/reference/ColorSchemeClassesTable';
 import type { ColorSchemeClassMeta } from '@porsche-design-system/stylesheets/meta';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';
 import { MetaTable } from '../MetaTable';
 
-type ColorSchemeClassesTableProps = {
-  classes: ColorSchemeClassMeta[];
-};
-
-export const ColorSchemeClassesTable = ({ classes }: ColorSchemeClassesTableProps) => (
+export const ColorSchemeClassesTable: ReactComponentOf<typeof ColorSchemeClassesTableContract> = ({ classes }) => (
   <MetaTable
     caption="List of color-scheme utility classes with their usage and descriptions."
     items={classes}

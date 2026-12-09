@@ -1,0 +1,52 @@
+---
+title: 'Button Tile: API - Components'
+description: Detailed API reference for the Button Tile component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/button-tile/api/
+version: <version>
+---
+
+# Button Tile
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                  | Attribute      | Description                                                                                                    | Type                                                                                                                                                                 | Default       |
+| ----------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `align`                                   | `align`        | Controls the vertical placement of the description and button — `top` or `bottom`.                             | `ButtonTileAlign`<br>`'top' \| 'bottom'`                                                                                                                             | `'bottom'`    |
+| `aria`                                    | `aria`         | Sets ARIA attributes on the tile's action button to improve accessibility for screen readers.                  | `type ButtonTileAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string; 'aria-expanded'?: string; 'aria-pressed'?: string; 'aria-haspopup'?: string }` | `undefined`   |
+| `aspectRatio` *(breakpoint customizable)* | `aspect-ratio` | Sets the width-to-height ratio of the tile media area. Supports responsive breakpoint values.                  | `ButtonTileAspectRatio`<br>`'1/1' \| '4/3' \| '3/4' \| '16/9' \| '9/16' \| 'auto'`<br>`BreakpointCustomizable<ButtonTileAspectRatio>`                                | `'4/3'`       |
+| `compact` *(breakpoint customizable)*     | `compact`      | Renders only the icon button without the full label. Supports responsive breakpoint values.                    | `boolean`<br>`BreakpointCustomizable<boolean>`                                                                                                                       | `false`       |
+| `description` *(required)*                | `description`  | Sets the description text displayed in the tile's content area.                                                | `string`                                                                                                                                                             | `undefined`   |
+| `disabled`                                | `disabled`     | Disables the tile, preventing button interaction.                                                              | `boolean`                                                                                                                                                            | `false`       |
+| `gradient`                                | `gradient`     | Shows a gradient overlay over the media slot to improve text legibility on bright images or videos.            | `boolean`                                                                                                                                                            | `false`       |
+| `icon`                                    | `icon`         | Sets the icon displayed in the tile's action button. Use `none` to show no icon.                               | `ButtonTileIcon`<br>`'none'` or one of the [294 icon names](https://designsystem.porsche.com/components/icon/api.md)                                                 | `'none'`      |
+| `iconSource`                              | `icon-source`  | Sets a path to a custom SVG icon for the action button, used instead of the built-in icon set.                 | `string`                                                                                                                                                             | `undefined`   |
+| `label` *(required)*                      | `label`        | Sets the accessible label text of the action button rendered inside the tile.                                  | `string`                                                                                                                                                             | `undefined`   |
+| `loading`                                 | `loading`      | Disables the tile and shows a loading spinner to indicate an ongoing operation.                                | `boolean`                                                                                                                                                            | `false`       |
+| `size` *(breakpoint customizable)*        | `size`         | Sets the font size of the description text in the tile content area. Supports responsive breakpoint values.    | `ButtonTileSize`<br>`'medium' \| 'large' \| 'inherit'`<br>`BreakpointCustomizable<ButtonTileSize>`                                                                   | `'medium'`    |
+| `type`                                    | `type`         | Sets the button's HTML type — `submit` sends the form, `reset` clears it, `button` performs no default action. | `ButtonTileType`<br>`'button' \| 'submit' \| 'reset'`                                                                                                                | `'submit'`    |
+| `weight` *(breakpoint customizable)*      | `weight`       | Sets the font weight of the description text in the tile content area. Supports responsive breakpoint values.  | `ButtonTileWeight`<br>`'regular' \| 'semi-bold'`<br>`BreakpointCustomizable<ButtonTileWeight>`                                                                       | `'semi-bold'` |
+
+## Slots
+
+| Slot                   | Description                                      |
+| ---------------------- | ------------------------------------------------ |
+| `<slot name="header">` | Renders a header section above the content area. |
+| `<slot>`               | Default slot for the img or picture tag.         |
+| `<slot name="footer">` | Renders a footer section below the description.  |

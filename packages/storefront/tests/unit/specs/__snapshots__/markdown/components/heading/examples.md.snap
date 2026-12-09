@@ -1,0 +1,15 @@
+---
+title: 'Heading: Examples - Components'
+description: Discover detailed examples and insights of the Heading component.
+url: https://designsystem.porsche.com/components/heading/examples/
+version: <version>
+---
+
+# Heading: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/heading/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/heading/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/heading/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/heading/examples.vue.md)

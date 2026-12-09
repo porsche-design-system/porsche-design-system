@@ -6,6 +6,8 @@ import {
   getWrapperPackageName,
   isFramework,
 } from '../../../src/models/framework';
+import { getFrameworkRenderContext, resolveFrameworkValues } from '../../../src/models/frameworkRenderContext';
+import { getSkillName, SKILL_IDS } from '../../../src/models/skill';
 
 describe('isFramework()', () => {
   it.each(FRAMEWORKS)('should accept %s', (framework) => {
@@ -31,6 +33,41 @@ describe('framework vocabulary', () => {
       ['angular', 'Angular', 'angular', '@porsche-design-system/components-angular'],
       ['react', 'React', 'react', '@porsche-design-system/components-react'],
       ['vue', 'Vue', 'vue', '@porsche-design-system/components-vue'],
+    ]);
+  });
+});
+
+describe('getFrameworkRenderContext()', () => {
+  it('should resolve the Vanilla JS package and skill suffix to js', () => {
+    const context = getFrameworkRenderContext('vanilla-js');
+
+    expect(context).toMatchObject({
+      framework: 'vanilla-js',
+      frameworkName: 'Vanilla JS',
+      frameworkSuffix: 'js',
+      componentPackageName: '@porsche-design-system/components-js',
+      componentPackageWindowsPath: '@porsche-design-system\\components-js',
+    });
+    expect(context.getSkillName('knowledge')).toBe('pds-knowledge-js');
+  });
+});
+
+describe('resolveFrameworkValues()', () => {
+  it('should resolve a value for every framework', () => {
+    expect(resolveFrameworkValues(({ componentPackageName }) => componentPackageName)).toEqual({
+      'vanilla-js': '@porsche-design-system/components-js',
+      angular: '@porsche-design-system/components-angular',
+      react: '@porsche-design-system/components-react',
+      vue: '@porsche-design-system/components-vue',
+    });
+  });
+});
+
+describe('getSkillName()', () => {
+  it('should name a skill after its id and the framework suffix', () => {
+    expect(SKILL_IDS.map((skill) => getSkillName(skill, 'react'))).toEqual([
+      'pds-knowledge-react',
+      'pds-audit-deprecations-react',
     ]);
   });
 });

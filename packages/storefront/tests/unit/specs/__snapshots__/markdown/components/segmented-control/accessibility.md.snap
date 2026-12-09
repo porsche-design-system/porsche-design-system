@@ -1,0 +1,15 @@
+---
+title: 'Segmented Control: Accessibility - Components'
+description: Accessibility information and best practices for the Segmented Control component
+url: https://designsystem.porsche.com/components/segmented-control/accessibility/
+version: <version>
+---
+
+# Segmented Control: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/segmented-control/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/segmented-control/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/segmented-control/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/segmented-control/accessibility.vue.md)

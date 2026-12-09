@@ -1,0 +1,17 @@
+---
+title: 'Gradient: API - Tailwind CSS'
+description: Detailed API reference for the Gradient style.
+url: https://designsystem.porsche.com/tailwindcss/gradient/api/
+version: <version>
+---
+
+# Gradient
+
+## Classes
+
+| Tailwind @utility CSS class | Description                                 |
+| --------------------------- | ------------------------------------------- |
+| `.bg-fade-to-t`             | Applies a fade gradient towards the top.    |
+| `.bg-fade-to-r`             | Applies a fade gradient towards the right.  |
+| `.bg-fade-to-b`             | Applies a fade gradient towards the bottom. |
+| `.bg-fade-to-l`             | Applies a fade gradient towards the left.   |

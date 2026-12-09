@@ -1,0 +1,15 @@
+---
+title: 'Wordmark: Accessibility - Components'
+description: Accessibility information and best practices for the Wordmark component
+url: https://designsystem.porsche.com/components/wordmark/accessibility/
+version: <version>
+---
+
+# Wordmark: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/wordmark/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/wordmark/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/wordmark/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/wordmark/accessibility.vue.md)

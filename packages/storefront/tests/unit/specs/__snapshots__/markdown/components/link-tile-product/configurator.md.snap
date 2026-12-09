@@ -1,0 +1,15 @@
+---
+title: 'Link Tile Product: Configurator - Components'
+description: Learn how to use the Porsche Design System's Link Tile Product component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/link-tile-product/configurator/
+version: <version>
+---
+
+# Link Tile Product: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/link-tile-product/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/link-tile-product/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/link-tile-product/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/link-tile-product/configurator.vue.md)

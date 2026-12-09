@@ -1,15 +1,15 @@
+import type { StylesTable as StylesTableContract } from '@porsche-design-system/docs-components/reference/StylesTable';
 import type { EmotionBranch, EmotionNode } from '@porsche-design-system/emotion/meta';
 import type { VanillaExtractBranch, VanillaExtractNode } from '@porsche-design-system/vanilla-extract/meta';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';
 import { MetaTable, type MetaTableColumn } from '../MetaTable';
 
 // StylesTable renders the emotion and vanilla-extract catalogs, whose meta types are identical; reuse
-// the exported leaf/branch types instead of re-declaring the shape. The prop is a record of branches
-// (not the `*Meta` root) because pages pass sub-trees and ad-hoc groups, e.g. `emotionMeta.color.background`.
+// the exported leaf/branch types instead of re-declaring the shape.
 type MetaEntry = EmotionNode | VanillaExtractNode;
 type MetaBranch = EmotionBranch | VanillaExtractBranch;
-type Meta = Record<string, MetaBranch>;
 
 // A leaf carries a `name`; records/arrays only group. Recursively collect the leaves in source order
 // so the table renders both the flat domains and the nested grid tree uniformly.
@@ -20,13 +20,6 @@ const flattenEntries = (node: MetaBranch): MetaEntry[] =>
 // A leaf's displayable payload lives under `value` (token) or `styles` (utility).
 const payloadOf = (entry: MetaEntry): unknown => ('value' in entry ? entry.value : entry.styles);
 
-type StylesTableProps = {
-  meta: Meta;
-  columnLabel?: string;
-  showColorSwatch?: boolean;
-  showValue?: boolean;
-};
-
 // Functions carry no displayable value; strings/numbers render verbatim, everything else as JSON
 const renderValue = (payload: unknown) => {
   if (typeof payload === 'function') {
@@ -36,7 +29,12 @@ const renderValue = (payload: unknown) => {
   return <Code variant="value">{text}</Code>;
 };
 
-export const StylesTable = ({ meta, columnLabel = 'JS', showColorSwatch, showValue }: StylesTableProps) => {
+export const StylesTable: ReactComponentOf<typeof StylesTableContract> = ({
+  meta,
+  columnLabel = 'JS',
+  showColorSwatch,
+  showValue,
+}) => {
   const items = flattenEntries(meta);
   const hasValues = showValue ?? items.some((entry) => typeof payloadOf(entry) !== 'function');
   const columns: MetaTableColumn<MetaEntry>[] = [

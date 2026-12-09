@@ -1,0 +1,32 @@
+---
+title: 'Link Pure: Configurator - Components'
+description: Learn how to use the Porsche Design System's Link Pure component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/link-pure/configurator/
+version: <version>
+framework: react
+---
+
+# Link Pure
+
+The `p-link-pure` component is essential for performing changes in **page routes**. A Link Pure can be used with or without a label, but it's recommended to keep the **label visible** for better **usability** whenever possible. When used without a label, it is mandatory for **accessibility** to provide a descriptive label text for screen readers.
+
+In case you want the user to execute an action, you should select the [Button](https://designsystem.porsche.com/components/button/configurator.react.md) or [Button Pure](https://designsystem.porsche.com/components/button-pure/configurator.react.md) component instead.
+
+You can use native `click`, `focus`, `focusin`, `blur` and `focusout` events on the `p-link-pure`.
+
+```tsx
+import React from 'react';
+import { PLinkPure } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PLinkPure href="https://porsche.com">
+        Some label
+      </PLinkPure>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/link-pure/api.md).

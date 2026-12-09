@@ -1,4 +1,6 @@
 import createMDX from '@next/mdx';
+import { getReactAliases } from '@porsche-design-system/docs-components/aliases';
+import { remarkPlugins } from '@porsche-design-system/docs-components/mdx-options';
 import type { NextConfig } from 'next';
 import { getBasePath } from '@/utils/getBasePath';
 
@@ -8,11 +10,14 @@ const nextConfig: NextConfig = {
   basePath: basePath ? `/${basePath}` : '',
   output: 'export',
   turbopack: {
+    // MDX imports its components from `@porsche-design-system/docs-components`, which exports their Markdown
+    // implementations; the Storefront renders its React implementations, in the folder of the same path.
+    resolveAlias: getReactAliases('./src/components/mdx'),
     rules: {
       // The live previews of the framework examples write their media from the root; this inserts the base path.
       '*.tsx': {
         condition: { path: /framework\/generated\/previews\// },
-        loaders: [{ loader: require.resolve('./scripts/previewAssetsLoader.js'), options: { basePath } }],
+        loaders: [{ loader: require.resolve('./scripts/previewAssetsLoader.cjs'), options: { basePath } }],
       },
     },
   },
@@ -47,10 +52,10 @@ const nextConfig: NextConfig = {
   },
 };
 
+// Shared with the Markdown build of `@porsche-design-system/docs-components`, so both outputs parse a page the same way.
 const withMDX = createMDX({
-  // Add markdown plugins here, as desired
   options: {
-    remarkPlugins: ['remark-gfm'],
+    remarkPlugins,
   },
 });
 

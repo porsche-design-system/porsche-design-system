@@ -1,4 +1,4 @@
-import type { PartialParam } from '@/models/partials';
+import type { PartialParam, Partials } from '@/models/partials';
 
 /**
  * Formats an array of `PartialParam` objects into a string representation.
@@ -35,3 +35,7 @@ export const formatPartialParams = (params: PartialParam[]): string => {
     })
     .join(', ')} }`;
 };
+
+/** The call of a partial with its options, as code: `getFontLinks({ cdn: 'cn' })`. */
+export const formatPartialCall = (name: Partials, params: PartialParam[]): string =>
+  `${name}(${formatPartialParams(params)})`;

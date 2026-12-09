@@ -1,0 +1,60 @@
+---
+title: 'Link: API - Components'
+description: Detailed API reference for the Link component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/link/api/
+version: <version>
+---
+
+# Link
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                | Attribute     | Description                                                                                                                                                                                                                                                                                                                          | Type                                                                                                                                 | Default     |
+| --------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| `aria`                                  | `aria`        | Sets ARIA attributes on the link element to improve accessibility for screen readers.                                                                                                                                                                                                                                                | `type LinkAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string; 'aria-current'?: string; 'aria-haspopup'?: string }` | `undefined` |
+| `compact` *(breakpoint customizable)*   | `compact`     | Reduces the link's padding and height for denser layouts. Supports responsive breakpoint values.                                                                                                                                                                                                                                     | `boolean`<br>`BreakpointCustomizable<boolean>`                                                                                       | `false`     |
+| `cover`                                 | `cover`       | Stretches the clickable area of the link over its nearest positioned ancestor, e.g. a card, which also renders the focus ring around it. Its corners follow `--p-link-cover-radius`. Content within that area is covered, so independent interactive elements have to be placed above it, e.g. via `position: relative; z-index: 2`. | `boolean`                                                                                                                            | `false`     |
+| `download`                              | `download`    | Sets the native `download` attribute to trigger a file download. Only applies when `href` is set.                                                                                                                                                                                                                                    | `string`                                                                                                                             | `undefined` |
+| `hideLabel` *(breakpoint customizable)* | `hide-label`  | Hides the visible label while keeping it accessible to screen readers. Supports responsive breakpoint values.                                                                                                                                                                                                                        | `boolean`<br>`BreakpointCustomizable<boolean>`                                                                                       | `false`     |
+| `href`                                  | `href`        | When set, the component renders as an anchor navigating to this URL. Otherwise, provide a slotted anchor element, but not both. Without either, it renders as plain text.                                                                                                                                                            | `string`                                                                                                                             | `undefined` |
+| `icon`                                  | `icon`        | Sets the icon displayed next to the link label. Use `none` to show no icon.                                                                                                                                                                                                                                                          | `LinkIcon`<br>`'none'` or one of the [294 icon names](https://designsystem.porsche.com/components/icon/api.md)                       | `'none'`    |
+| `iconSource`                            | `icon-source` | Sets a path to a custom SVG icon, used instead of the built-in icon set.                                                                                                                                                                                                                                                             | `string`                                                                                                                             | `undefined` |
+| `rel`                                   | `rel`         | Sets the `rel` attribute on the link (e.g. `noopener`). Only applies when `href` is set.                                                                                                                                                                                                                                             | `string`                                                                                                                             | `undefined` |
+| `target`                                | `target`      | Specifies where to open the linked URL (e.g. `_self`, `_blank`). Only applies when `href` is set.                                                                                                                                                                                                                                    | `LinkTarget`<br>`'_self' \| '_blank' \| '_parent' \| '_top' \| 'string'`                                                             | `'_self'`   |
+| `variant`                               | `variant`     | Sets the visual style variant of the link (`primary` or `secondary`).                                                                                                                                                                                                                                                                | `LinkVariant`<br>`'primary' \| 'secondary'`                                                                                          | `'primary'` |
+
+## Slots
+
+| Slot     | Description                                                                                                                                          |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<slot>` | Default slot to render the link label. This slot can be used to slot an anchor tag instead of using the `href` prop, but not in combination with it. |
+
+## CSS Variables
+
+| CSS Variable            | Description                                                                                                                                                             | Default |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `--p-link-bg`           | Overrides the background color of the link in every state, including hover. You are responsible for ensuring sufficient contrast and brand compliance.                  |         |
+| `--p-link-fg`           | Overrides the foreground color (label and icon) of the link in every state, including hover. You are responsible for ensuring sufficient contrast and brand compliance. |         |
+| `--p-link-px`           | Horizontal padding of the link.                                                                                                                                         |         |
+| `--p-link-py`           | Vertical padding of the link.                                                                                                                                           |         |
+| `--p-link-gap`          | Gap between the link's content (label and icon).                                                                                                                        |         |
+| `--p-link-radius`       | Radius of the link                                                                                                                                                      |         |
+| `--p-link-cover-radius` | Corner radius of the clickable area and its focus ring when `cover` is set, e.g. the radius of the card the link covers.                                                | `0`     |

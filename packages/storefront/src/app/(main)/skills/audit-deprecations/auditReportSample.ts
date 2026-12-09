@@ -1,5 +1,4 @@
-import type { Framework } from '@porsche-design-system/shared';
-import type { FrameworkRenderContext } from '@/models/framework';
+import type { Framework, FrameworkRenderContext } from '@porsche-design-system/shared';
 import { localPorscheDesignSystemVersion } from '@/utils/porscheDesignSystemVersion';
 
 /** Illustrative run directory, matching the filesystem-safe UTC timestamp the skill writes. */

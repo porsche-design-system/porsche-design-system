@@ -1,0 +1,30 @@
+---
+title: 'Border: API - Tailwind CSS'
+description: Detailed API reference for the Border style.
+url: https://designsystem.porsche.com/tailwindcss/border/api/
+version: <version>
+---
+
+# Border
+
+## Variables
+
+### Radius
+
+| Tailwind CSS variable | Tailwind CSS class | Description                                  | Value                  |
+| --------------------- | ------------------ | -------------------------------------------- | ---------------------- |
+| `--radius-xs`         | `.rounded-xs`      | Applies a **x-small** `border-radius`.       | `2px`                  |
+| `--radius-sm`         | `.rounded-sm`      | Applies a **small** `border-radius`.         | `4px`                  |
+| `--radius-md`         | `.rounded-md`      | Applies a **medium** `border-radius`.        | `6px`                  |
+| `--radius-lg`         | `.rounded-lg`      | Applies a **large** `border-radius`.         | `8px`                  |
+| `--radius-xl`         | `.rounded-xl`      | Applies a **x-large** `border-radius`.       | `12px`                 |
+| `--radius-2xl`        | `.rounded-2xl`     | Applies a **2x-large** `border-radius`.      | `16px`                 |
+| `--radius-3xl`        | `.rounded-3xl`     | Applies a **3x-large** `border-radius`.      | `24px`                 |
+| `--radius-4xl`        | `.rounded-4xl`     | Applies a **4x-large** `border-radius`.      | `32px`                 |
+| `--radius-full`       | `.rounded-full`    | Applies a **fully** rounded `border-radius`. | `calc(infinity * 1px)` |
+
+### Border Width
+
+| Tailwind CSS variable    | Tailwind CSS class | Description                                                            | Value |
+| ------------------------ | ------------------ | ---------------------------------------------------------------------- | ----- |
+| `--default-border-width` |                    | Default border width applied globally via the Tailwind `@theme` block. | `1px` |

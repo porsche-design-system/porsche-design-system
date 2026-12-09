@@ -1,0 +1,40 @@
+---
+title: 'Gradient: Examples - Tailwind CSS'
+description: Learn about the Tailwind theme of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/gradient/examples/
+version: <version>
+framework: angular
+---
+
+# Gradient
+
+The Porsche Design System Tailwind theme includes the custom `@utility` CSS classes `.bg-fade-to-*`, which apply directional faded gradients as `background-image`.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <div class="grid gap-fluid-md prose-text-sm text-center text-white">
+        <div class="bg-fade-to-t rounded-lg p-fluid-md">
+          .bg-fade-to-t
+        </div>
+        <div class="bg-fade-to-r rounded-lg p-fluid-md">
+          .bg-fade-to-r
+        </div>
+        <div class="bg-fade-to-b rounded-lg p-fluid-md">
+          .bg-fade-to-b
+        </div>
+        <div class="bg-fade-to-l rounded-lg p-fluid-md">
+          .bg-fade-to-l
+        </div>
+      </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```

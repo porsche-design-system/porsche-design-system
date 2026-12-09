@@ -1,11 +1,9 @@
 import { componentMeta } from '@porsche-design-system/component-meta';
-import type { TagName } from '@porsche-design-system/shared';
+import type { ComponentStatus as ComponentStatusContract } from '@porsche-design-system/docs-components/structure/ComponentStatus';
+import type { ReactComponentOf } from '@/models/docsComponents';
 
-type ComponentStatusProps = {
-  tagName: TagName;
-};
-
-export const ComponentStatus = ({ tagName }: ComponentStatusProps) => {
+/** An emoji with a tooltip. */
+export const ComponentStatus: ReactComponentOf<typeof ComponentStatusContract> = ({ tagName }) => {
   const meta = componentMeta[tagName];
   return (
     <>

@@ -3,7 +3,7 @@ import * as path from 'node:path';
 import { describe, expect, test } from 'vitest';
 
 const getSitemap = (): string[] => {
-  const sitemapPath = path.resolve(__dirname, '../../e2e/fixtures/sitemap.json');
+  const sitemapPath = path.resolve(import.meta.dirname, '../../e2e/fixtures/sitemap.json');
   const sitemapData = fs.readFileSync(sitemapPath, 'utf8');
   return JSON.parse(sitemapData);
 };

@@ -1,7 +1,7 @@
 'use client';
 
-import { StorefrontTextZoomContext } from '@/components/providers/StorefrontTextZoomProvider';
 import { useContext } from 'react';
+import { StorefrontTextZoomContext } from '@/components/providers/StorefrontTextZoomProvider';
 
 export const useTextZoom = () => {
   const context = useContext(StorefrontTextZoomContext);

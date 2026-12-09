@@ -1,7 +1,8 @@
-import { ComponentStatus } from '@/components/mdx/structure/ComponentStatus';
-import { TableOfContents } from '@/components/mdx/structure/TableOfContents';
-import { A11yIntegrationExamples } from '@/components/mdx/examples/A11yIntegrationExamples';
+import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
+import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
+import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
 import { headingMeta } from '@/app/(main)/components/heading/heading.meta';
+import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
   title: 'Heading: Accessibility - Components',
@@ -14,6 +15,6 @@ export const metadata = {
 
 <headingMeta.accessibility.overview />
 
-<A11yIntegrationExamples examples={headingMeta.accessibility.examples} />
+<A11yIntegrationExamples examples={getAccessibilityExamples(headingMeta.accessibility.examples)} />
 
 <headingMeta.accessibility.tests />

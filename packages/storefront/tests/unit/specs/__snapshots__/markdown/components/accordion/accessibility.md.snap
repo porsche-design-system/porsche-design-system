@@ -1,0 +1,15 @@
+---
+title: 'Accordion: Accessibility - Components'
+description: Accessibility information and best practices for the Accordion component
+url: https://designsystem.porsche.com/components/accordion/accessibility/
+version: <version>
+---
+
+# Accordion: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/accordion/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/accordion/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/accordion/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/accordion/accessibility.vue.md)

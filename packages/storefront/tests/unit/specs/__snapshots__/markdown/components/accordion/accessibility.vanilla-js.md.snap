@@ -1,0 +1,116 @@
+---
+title: 'Accordion: Accessibility - Components'
+description: Accessibility information and best practices for the Accordion component
+url: https://designsystem.porsche.com/components/accordion/accessibility/
+version: <version>
+framework: vanilla-js
+---
+
+# Accordion
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+| Key / state        | Function                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------- |
+| `Tab`, `Shift-Tab` | Moves focus to the next (or previous) focusable element.                           |
+| `Enter/Space`      | When focus is on the accordion trigger, the associated panel expands or collapses. |
+
+## Development considerations
+
+### Heading hierarchy
+
+The accordion summary should be a heading element (e.g.,`p-heading` or `<h1>` to `<h6>`,) to ensure proper semantic structure and correct heading hierarchy.
+
+### Common do's and don'ts
+
+- **Do** use the `summary` slot with a heading element such as `p-heading` or native `h1`–`h6`.
+- **Do** keep heading levels sequential across multiple accordions on a page.
+- **Don't** use plain text in the summary without a semantic heading.
+
+## Integration examples
+
+### Accordion summary without semantic heading
+
+❌ Anti-pattern
+
+```html
+<p-accordion>
+  <span slot="summary">
+    Delivery options
+  </span>
+  <p-text>
+    Content about delivery.
+  </p-text>
+</p-accordion>
+```
+
+✅ Recommended
+
+```html
+<p-accordion>
+  <p-heading slot="summary" tag="h2" size="sm">
+    Delivery options
+  </p-heading>
+  <p-text>
+    Content about delivery.
+  </p-text>
+</p-accordion>
+```
+
+### Skipped heading level
+
+❌ Anti-pattern
+
+```html
+<p-heading tag="h1">
+  Configure your Porsche
+</p-heading>
+
+<p-accordion>
+  <p-heading slot="summary" tag="h4" size="sm">
+    Delivery options
+  </p-heading>
+  ...
+</p-accordion>
+```
+
+✅ Recommended
+
+```html
+<p-heading tag="h1">
+  Configure your Porsche
+</p-heading>
+
+<p-accordion>
+  <p-heading slot="summary" tag="h2" size="sm">
+    Delivery options
+  </p-heading>
+  ...
+</p-accordion>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Keyboard                        | ✅       |
+| Screen reader (VoiceOver, NVDA) | ✅       |

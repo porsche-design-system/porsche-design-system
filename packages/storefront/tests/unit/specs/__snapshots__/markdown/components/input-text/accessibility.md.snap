@@ -1,0 +1,15 @@
+---
+title: 'Input Text: Accessibility - Components'
+description: Accessibility information and best practices for the Input Text component
+url: https://designsystem.porsche.com/components/input-text/accessibility/
+version: <version>
+---
+
+# Input Text: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-text/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-text/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-text/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-text/accessibility.vue.md)

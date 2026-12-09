@@ -1,0 +1,203 @@
+---
+title: 'React: Getting Started - Developing'
+description: Start developing in React with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/react/getting-started/
+version: <version>
+framework: react
+---
+
+# React
+
+**Table of Contents**
+
+- [Quick start](#quick-start)
+- [Integration](#integration)
+
+## Quick start
+
+To build a [React](https://react.dev/learn/creating-a-react-app#start-from-scratch) application using the Porsche Design System, follow these steps. This guide is based on the following dependencies:
+
+- `vite@8`
+- `react@19`
+- `tailwindcss@4`
+- `@porsche-design-system/components-react@4`
+
+```bash
+# Create a new application by executing:
+npm create vite@latest my-app -- --template react-ts
+```
+
+You're all set! Start building your own application now.
+
+## Integration
+
+### Step 1
+
+Install the Porsche Design System within your project directory.
+
+```bash
+npm install @porsche-design-system/components-react
+```
+
+### Step 2
+
+Wrap your app with the `<PorscheDesignSystemProvider />`.
+
+```diff
+// src/main.tsx
+
++ import { PorscheDesignSystemProvider } from '@porsche-design-system/components-react';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
++   <PorscheDesignSystemProvider>
+      <App />
++   </PorscheDesignSystemProvider>
+  </StrictMode>
+);
+```
+
+### Step 3
+
+Add the PDS [Stylesheet](https://designsystem.porsche.com/stylesheets/introduction.md) to your main CSS file — this single import covers all required and recommended global styles (for websites primarily targeting users in China, use the `/cn` import instead, see [China CDN](https://designsystem.porsche.com/must-know/performance/cdn.md#china-cdn)).
+
+```diff
+/* src/index.css */
++ @import '@porsche-design-system/components-react';
+```
+
+Disable the `lightningcss` polyfill for the `light-dark()` CSS function since it's broken. [Learn more](https://designsystem.porsche.com/stylesheets/color-scheme/introduction.md#lightning-css-bug)
+
+```diff
+// vite.config.ts
+
++ import { Features } from 'lightningcss';
+
+export default defineConfig({
++ css: {
++   transformer: 'lightningcss',
++   // disables light-dark() polyfill of lightningcss which is broken https://github.com/porsche-design-system/porsche-design-system/issues/4257
++   lightningcss: {
++     exclude: Features.LightDark,
++   },
++ },
+});
+```
+
+To prevent FOUC, hide elements until they are either registered ([`:defined`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:defined)) or fully rendered by Stencil ([`.hydrated`](https://stenciljs.com/docs/config#hydratedflag)). If you run into issues with the `:defined` pseudo-class, scope the style to specific tags instead (e.g., `:is(p-button, p-accordion, …):not(:defined)`). See [Initialization](https://designsystem.porsche.com/must-know/initialization/vanilla-js.md#preparation) for more details.
+
+```diff
+/* src/index.css */
+@import '@porsche-design-system/components-react';
+
++ :not(:defined) {
++   visibility: hidden;
++ }
+```
+
+### Step 4 (recommended)
+
+To improve your web application's loading performance, integrate [Partials](https://designsystem.porsche.com/partials/introduction.md) from the Porsche Design System into the `<head>` section of your HTML to preload fonts, icons, and component chunks.
+
+```diff
+// vite.config.ts
+
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
++ import {
++   getComponentChunkLinks,
++   getFontLinks,
++   getIconLinks,
++   getMetaTagsAndIconLinks,
++ } from '@porsche-design-system/components-react/partials';
+
++ const transformIndexHtmlPlugin = () => {
++   return {
++     name: 'html-transform',
++     transformIndexHtml(html: string) {
++       const headPartials = [
++         // preloads fonts
++         getFontLinks(),
++         // preloads icons
++         getIconLinks(),
++         // preloads components
++         getComponentChunkLinks(),
++         // injects favicon, apple touch icons, android touch icons, etc.
++         getMetaTagsAndIconLinks({ appTitle: 'Porsche' }),
++       ].join('');
++
++       return html.replace(/<\/head>/, `${headPartials}$&`);
++     },
++   };
++ };
+
+export default defineConfig({
++ plugins: [react(), transformIndexHtmlPlugin()],
+});
+```
+
+### Step 5 (recommended)
+
+Setting up [Tailwind CSS](https://tailwindcss.com) with the Porsche Design System [Tailwind CSS Theme](https://designsystem.porsche.com/tailwindcss/introduction.md) allows you to use a utility-first CSS framework that guarantees **seamless styling consistency** with Porsche's design principles.
+
+Install Tailwind CSS within your project directory.
+
+```bash
+npm install tailwindcss @tailwindcss/vite
+```
+
+Configure the Vite Tailwind CSS plugin.
+
+```diff
+// vite.config.ts
+
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
++ import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
++ plugins: [react(), transformIndexHtmlPlugin(), tailwindcss()],
+});
+```
+
+Import Tailwind CSS and the Porsche Design System Tailwind CSS Theme.
+
+```diff
+/* src/index.css */
+@import '@porsche-design-system/components-react';
+
++ @import 'tailwindcss';
++ @import '@porsche-design-system/components-react/tailwindcss';
+```
+
+### Step 6
+
+Add a Porsche Design System component (e.g., `<PWordmark />`) with some Tailwind CSS styles. Then, run `npm run dev` and verify that the component and styles display correctly.
+
+```tsx
+// src/App.tsx
+
+import { PWordmark } from '@porsche-design-system/components-react';
+
+export default function Home() {
+  return (
+    <>
+      <div className="grid justify-items-center gap-fluid-md m-static-lg p-fluid-lg bg-surface rounded-lg">
+        <PWordmark />
+        <h1 className="prose-heading-4xl">Porsche Design System</h1>
+      </div>
+      <div className="…">…</div>
+    </>
+  );
+}
+```
+
+### Step 7 (recommended)
+
+Give your AI coding agent the knowledge of the Porsche Design System version you installed: link the [Agent Skills](https://designsystem.porsche.com/skills/introduction/installation.react.md) bundled with the package into the skills directory your agent reads, `.agents/skills` for Codex and GitHub Copilot or `.claude/skills` for Claude Code.
+
+```bash
+npx pds-skill --package @porsche-design-system/components-react --location .agents/skills
+```
+
+Agents without skills can read this documentation as Markdown: every page is available at its URL with `.md` instead of the trailing slash, and [`llms.txt`](https://designsystem.porsche.com/llms.txt) lists them all.

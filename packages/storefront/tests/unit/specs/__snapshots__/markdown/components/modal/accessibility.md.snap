@@ -1,0 +1,15 @@
+---
+title: 'Modal: Accessibility - Components'
+description: Accessibility information and best practices for the Modal component
+url: https://designsystem.porsche.com/components/modal/accessibility/
+version: <version>
+---
+
+# Modal: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/modal/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/modal/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/modal/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/modal/accessibility.vue.md)

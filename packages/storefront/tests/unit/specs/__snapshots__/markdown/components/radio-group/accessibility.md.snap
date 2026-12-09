@@ -1,0 +1,15 @@
+---
+title: 'Radio Group: Accessibility - Components'
+description: Accessibility information and best practices for the Radio Group component
+url: https://designsystem.porsche.com/components/radio-group/accessibility/
+version: <version>
+---
+
+# Radio Group: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/radio-group/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/radio-group/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/radio-group/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/radio-group/accessibility.vue.md)
