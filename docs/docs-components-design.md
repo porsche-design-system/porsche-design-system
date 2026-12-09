@@ -246,10 +246,12 @@ dist/
   which works offline and at the installed version. Its layout is decided in the skills' pull request, with agent evals
   comparing it with today's skill, which keeps each example in a file of its own. Should they show that separate example
   files matter, the build can place examples in files of their own without changing a page.
-- **Not written:** the home page and the pages that only redirect; `llms.txt` is the entry point for agents. Nor the
-  changelog, at about 270,000 characters too long for one file: `llms.txt` links its `CHANGELOG.md` on GitHub instead.
-  Nor the output of a partial, which the HTML pages show below its usage: it holds hashed file names that change with
-  every release, so a project generates it at build time and an agent must not copy it. The Markdown says so.
+- **Not written:** the home page and the pages that only redirect; `llms.txt` is the entry point for agents. Nor a page
+  or tab that opts out in the sitemap with `markdown: false`, because what it shows has no counterpart in Markdown: the
+  Examples tabs of the styling solutions that hold nothing but previews. Nor the changelog, at about 270,000 characters
+  too long for one file: `llms.txt` links its `CHANGELOG.md` on GitHub instead. Nor the output of a partial, which the
+  HTML pages show below its usage: it holds hashed file names that change with every release, so a project generates it
+  at build time and an agent must not copy it. The Markdown says so.
 - **Explained on a page:** Markdown › Introduction, in the AI group of the navigation, tells people what `llms.txt` and
   the Markdown are, how their addresses are built and when to use them or the Agent Skills, and links `llms.txt`. A
   navigation entry that led to the file itself would drop a reader onto raw text.
@@ -321,11 +323,16 @@ its own.
 
 ## Open decisions
 
-To settle before the stack is merged:
+Three points were collected while the stack was built and gone through before its merge. What was decided:
 
-1. [Where the Markdown differs in structure from the HTML](#where-the-markdown-differs-in-structure-from-the-html)
-2. [What the Markdown writes for a preview without its code](#what-the-markdown-writes-for-a-preview-without-its-code)
-3. [How a page is split per framework](#how-a-page-is-split-per-framework)
+1. [Where the Markdown differs in structure from the HTML](#where-the-markdown-differs-in-structure-from-the-html):
+   stays as it is, and is taken up again with the refactoring of the knowledge skills, which need another structure of
+   the same content anyway.
+2. [What the Markdown writes for a preview without its code](#what-the-markdown-writes-for-a-preview-without-its-code):
+   nothing, and a tab that holds nothing but previews is not written.
+3. [How a page is split per framework](#how-a-page-is-split-per-framework): stays derived.
+
+Each section keeps what was considered.
 
 ### Where the Markdown differs in structure from the HTML
 
@@ -342,7 +349,12 @@ The last one was decided with a single case, in the pull request of partials, pa
 the content along as a document of a kind and links it by its identity; the map of the output places every kind, checked
 by the types. Content stays with the component, structure with the output.
 
-**Why it is open:** one case is not enough to tell whether this carries every structural difference. The areas that
+**Decided:** documents and the map stay as they are, with their one kind. Whether the output rather than the component
+decides that content is a file of its own (question 2), and whether the differences get one definition per output
+(question 3), is decided with the refactoring of the knowledge skills: the skill is the second output, and its layout
+shows what the mechanism has to carry.
+
+**Why it was open:** one case is not enough to tell whether this carries every structural difference. The areas that
 followed brought the cases below, and the skills will bring more. Collect them here as they come up, then decide once
 for all of them.
 
@@ -373,12 +385,14 @@ rather than in structure, but ask the same question, what an output writes in th
   framework, so the sentence asked for a choice that is made. Removed from the pages, in the HTML too, where the
   selector shows the frameworks to choose from.
 
-**An option raised with these cases:** wrappers that say in the MDX what one output leaves out, `StorefrontOnly` and
-`MarkdownOnly`. They are explicit where the page is written and need no change to a component. Against them: differences
-are then defined in the pages as well, not in one place per output; nothing keeps the two outputs from growing apart
-sentence by sentence; and a component inside `StorefrontOnly` still needs a Markdown implementation, as every contract
-does. Not introduced so far: a component without a counterpart in Markdown writes nothing (`Flag`, `Pangram`,
-`StylesheetViewer`) and holds the text that only makes sense with it. To weigh with the decision.
+**Text that only makes sense on the Storefront** is wrapped in `StorefrontOnly` in the MDX, which writes nothing in
+Markdown: "Try copying and pasting `1234` into any of the inputs in the example below", "(see first row in example)",
+"The samples below use canonical pangrams". Such sentences had been handled in three ways before, moved into a
+component, removed from the page or left as they were; one wrapper is less code and one rule. It is for text around a
+component: a component without a counterpart in Markdown writes nothing itself (`Flag`, `Pangram`, `StylesheetViewer`).
+The knowledge skill drops the wrapper with its content as well, as it drops every component it does not know. A
+counterpart for text that only the Markdown has, `MarkdownOnly`, comes with its first use: the Storefront's test of the
+components fails for one no MDX uses.
 
 **Options considered** for content in a file of its own:
 
@@ -394,13 +408,19 @@ needed the choice yet.
 
 ### What the Markdown writes for a preview without its code
 
-**What is there:** the Examples tabs of SCSS, Emotion and vanilla-extract show previews built with Tailwind CSS classes,
-so the HTML hides their code (`ComponentStory` with `showCodeBlock={false}`): 54 previews on 36 tabs, and one on a
-Tailwind CSS tab. Each element of most previews is labelled with the style it applies, `border-radius: $radius-xs;`, so
-the Markdown writes that text as a list, under the sentence "The preview applies these styles, element by element:". A
-preview without text writes nothing.
+**Decided:** a preview without its code writes nothing, and a tab that holds nothing but previews opts out of Markdown
+in the sitemap (`markdown: false`): the Examples tabs of SCSS, Emotion and vanilla-extract but those of Grid and Media
+Query, which also explain the grid and the mixins, and the Examples tab of the focus style of Tailwind CSS, 31 tabs.
+`llms.txt` names the Usage and API tabs of these pages, and a link to such a page leads to its first tab with Markdown.
+The tabs are written again once their examples have code (#4931).
 
-**Why it is open:** the list is a stopgap, and it is the content of these 36 tabs.
+**What was there:** the Examples tabs of SCSS, Emotion and vanilla-extract show previews built with Tailwind CSS
+classes, so the HTML hides their code (`ComponentStory` with `showCodeBlock={false}`): 54 previews on 36 tabs, and one
+on a Tailwind CSS tab. Each element of most previews is labelled with the style it applies,
+`border-radius: $radius-xs;`, so the Markdown wrote that text as a list, under the sentence "The preview applies these
+styles, element by element:".
+
+**Why it was open:** the list was a stopgap, and it was the content of these 36 tabs.
 
 - It is no complete code: elements without a label are missing, such as the areas that make the halves and thirds of the
   grid, so an example can't be rebuilt from it.
@@ -408,7 +428,7 @@ preview without text writes nothing.
   `Media Query Min:`, `Media Query Max:` and `Media Query Min Max:` as styles.
 - Without the picture, a list of declarations says little more than the API tab does.
 
-**Options:**
+**Options considered:**
 
 | Option                                               | For                                                                    | Against                                                                                |
 | ---------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -422,7 +442,10 @@ of a preview once the examples show their code.
 
 ### How a page is split per framework
 
-To look at more closely, rather than a decision with options yet.
+**Decided:** it stays derived. A page that stops differing per framework leaves snapshots of files that are no longer
+written, which fail the Storefront's tests, and one that starts to differ needs new ones, so the kind of a page cannot
+change unnoticed. It is looked at again should the framework become part of the address of the Storefront, or every page
+differ per framework, neither of which is decided.
 
 **What is there** (see [Frameworks](#frameworks)): nothing declares that a page differs per framework. Every page
 without a `framework` on its sitemap page is rendered for each of the four frameworks, and the results are compared
@@ -433,7 +456,7 @@ written for a framework to the variant of that framework, and one from a page th
 the index (`markdownLinks`). The comparison runs before the links are resolved, so a page does not differ per framework
 because it links one that does.
 
-**Why to look at it:**
+**What was looked at:**
 
 - It is a difference in structure, one HTML page and five files, that the table of the
   [first decision](#where-the-markdown-differs-in-structure-from-the-html) does not name: it is derived, where the
@@ -443,7 +466,7 @@ because it links one that does.
 - A link to a heading passes when any variant of its target has that heading, not the variant the link leads to.
 - The skills hold one framework each, so they need neither the split nor the index.
 
-**Options to weigh:** keep it derived, with a test that lists the pages that differ per framework, so a change of kind
+**Options considered:** keep it derived, with a test that lists the pages that differ per framework, so a change of kind
 is a change to that list; or declare it in the sitemap and fail when the comparison disagrees.
 
 ## Later

@@ -162,6 +162,9 @@ its dependencies on the Storefront.
 - A new component gets its contract in the package and a folder in its topic here with a module of the same name, an
   `index.ts` and a row in the inventory. `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront
   dependency is added on purpose.
+- Wrap text that only makes sense on the Storefront, because it speaks about what a reader sees there ("see the example
+  below", "try it in the preview"), in `<StorefrontOnly>`: the Markdown leaves it out. It is for text, a sentence or a
+  part of one; a component without a counterpart in Markdown writes nothing itself.
 - Write Markdown wherever it can express something: links, inline code, bold. Use an MDX component instead of a PDS
   component or raw HTML, e.g. `DependencyList` instead of a row of `PTag`s. `tests/unit/specs/mdxPages.spec.ts` checks
   this, unused imports, tables of contents (from two `##` sections) and notification heading levels.
@@ -182,6 +185,8 @@ serves none of it. The design is in [`docs/docs-components-design.md`](../../doc
   `@porsche-design-system/docs-components`; the build fails for one without, naming it and its line.
 - The framework guides name their framework on their sitemap page (`framework: 'react'`) and get one file for it. Other
   pages get a file per framework where their Markdown differs.
+- A page or tab whose content has no counterpart in Markdown opts out in the sitemap with `markdown: false`, e.g. an
+  Examples tab that holds nothing but previews. `llms.txt` then leaves it out, and links to it lead to its HTML page.
 - A page outside the sitemap gets Markdown by its entry in `OPTIONAL_PAGES` (`src/utils/markdownPages.ts`); `llms.txt`
   lists those pages in its last section, `Optional`. A sitemap page whose Markdown is published elsewhere is named in
   `LINKED_PAGES` with its URL, and `llms.txt` links it in its place in the sitemap: the changelog, at about 270,000
