@@ -47,4 +47,4 @@ Additional skills are planned and will be added here as they become available.
 | Knowledge          | `pds-knowledge-angular`          | [Knowledge Skill](https://designsystem.porsche.com/skills/knowledge.angular.md)                   |
 | Audit Deprecations | `pds-audit-deprecations-angular` | [Audit Deprecations Skill](https://designsystem.porsche.com/skills/audit-deprecations.angular.md) |
 
-Every skill is bundled in the `skills` directory of the selected framework's package, `@porsche-design-system/components-angular`.
+Every skill is bundled in the `skills` directory of the package of your framework, `@porsche-design-system/components-angular`.

@@ -47,4 +47,4 @@ Additional skills are planned and will be added here as they become available.
 | Knowledge          | `pds-knowledge-react`          | [Knowledge Skill](https://designsystem.porsche.com/skills/knowledge.react.md)                   |
 | Audit Deprecations | `pds-audit-deprecations-react` | [Audit Deprecations Skill](https://designsystem.porsche.com/skills/audit-deprecations.react.md) |
 
-Every skill is bundled in the `skills` directory of the selected framework's package, `@porsche-design-system/components-react`.
+Every skill is bundled in the `skills` directory of the package of your framework, `@porsche-design-system/components-react`.

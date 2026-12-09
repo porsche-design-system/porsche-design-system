@@ -47,4 +47,4 @@ Additional skills are planned and will be added here as they become available.
 | Knowledge          | `pds-knowledge-js`          | [Knowledge Skill](https://designsystem.porsche.com/skills/knowledge.vanilla-js.md)                   |
 | Audit Deprecations | `pds-audit-deprecations-js` | [Audit Deprecations Skill](https://designsystem.porsche.com/skills/audit-deprecations.vanilla-js.md) |
 
-Every skill is bundled in the `skills` directory of the selected framework's package, `@porsche-design-system/components-js`.
+Every skill is bundled in the `skills` directory of the package of your framework, `@porsche-design-system/components-js`.
