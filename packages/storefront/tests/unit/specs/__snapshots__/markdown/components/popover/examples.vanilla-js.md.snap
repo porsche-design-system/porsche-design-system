@@ -1,0 +1,34 @@
+---
+title: 'Popover: Examples - Components'
+description: Discover detailed examples and insights of the Popover component.
+url: https://designsystem.porsche.com/components/popover/examples/
+version: <version>
+framework: vanilla-js
+---
+
+# Popover
+
+## Slotted button
+
+The `p-popover` component can also be used with a **slotted button** via the `button` slot, allowing you to provide a custom button element.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-popover>
+  <p-button slot="button">
+    More information
+  </p-button>
+  Some additional content.
+</p-popover>
+<script>
+
+</script>
+</body>
+</html>
+```

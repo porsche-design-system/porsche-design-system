@@ -1,0 +1,12 @@
+---
+title: 'Focus: Usage - Vanilla Extract'
+description: Learn how to properly use the focus style with best practices and guidelines for effective design and user experience.
+url: https://designsystem.porsche.com/vanilla-extract/focus/usage/
+version: <version>
+---
+
+# Focus
+
+## Usage
+
+The `:focus` state helps you to navigate through all interactive elements via tab on keyboard. It is only visible when using the keyboard but not with the mouse.

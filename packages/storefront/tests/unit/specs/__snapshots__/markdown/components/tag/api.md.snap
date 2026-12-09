@@ -1,0 +1,28 @@
+---
+title: 'Tag: API - Components'
+description: Detailed API reference for the Tag component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/tag/api/
+version: <version>
+---
+
+# Tag
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+
+## Properties
+
+| Property     | Attribute     | Description                                                                                                                         | Type                                                                                                                                                                     | Default       |
+| ------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `compact`    | `compact`     | Reduces the tag's padding and height for use in dense layouts where vertical space is limited.                                      | `boolean`                                                                                                                                                                | `false`       |
+| `icon`       | `icon`        | Sets the icon displayed inside the tag alongside the label. Use `none` to render the tag without an icon.                           | `TagIcon`<br>`'none'` or one of the [294 icon names](https://designsystem.porsche.com/components/icon/api.md)                                                            | `'none'`      |
+| `iconSource` | `icon-source` | Sets a URL to a custom SVG icon, overriding the built-in icon set when a brand-specific icon is needed.                             | `string`                                                                                                                                                                 | `undefined`   |
+| `variant`    | `variant`     | Sets the visual style of the tag, which controls its background and text colors (e.g. `primary`, `secondary`, `notification-info`). | `TagVariant`<br>`'primary' \| 'secondary' \| 'info' \| 'info-frosted' \| 'warning' \| 'warning-frosted' \| 'success' \| 'success-frosted' \| 'error' \| 'error-frosted'` | `'secondary'` |
+
+## Slots
+
+| Slot     | Description                       |
+| -------- | --------------------------------- |
+| `<slot>` | Default slot for the tag content. |

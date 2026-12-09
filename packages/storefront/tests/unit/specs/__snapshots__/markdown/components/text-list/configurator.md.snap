@@ -1,0 +1,15 @@
+---
+title: 'Text List: Configurator - Components'
+description: Learn how to use the Porsche Design System's Text List component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/text-list/configurator/
+version: <version>
+---
+
+# Text List: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/text-list/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/text-list/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/text-list/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/text-list/configurator.vue.md)

@@ -14,8 +14,8 @@ const blacklistedUrls: string[] = [
   '/mailto:.external@porsche.de',
   'http://www.porsche.com/softwareinfo',
 ];
-const sitemapFixturePath = path.resolve(__dirname, '../fixtures/sitemap.json');
-const sitemapResultPath = path.resolve(__dirname, '../results/sitemap.json');
+const sitemapFixturePath = path.resolve(import.meta.dirname, '../fixtures/sitemap.json');
+const sitemapResultPath = path.resolve(import.meta.dirname, '../results/sitemap.json');
 
 function removeDuplicates(array: string[] = []) {
   return [...new Set(array)];

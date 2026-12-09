@@ -1,0 +1,27 @@
+---
+title: 'Button: Configurator - Components'
+description: Learn how to use the Porsche Design System's Button component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/button/configurator/
+version: <version>
+framework: vue
+---
+
+# Button
+
+The `p-button` component is essential for performing form or **interaction** events. For an optimal user guidance and dedicated pursuit of business or sales goals, different types of Buttons (**Primary** and **Secondary**) are available for usage. A Button can be used with or without a label but it's recommended to keep the **label visible** for better **usability** whenever possible. When used without a label, it is mandatory for **accessibility** to provide a descriptive label text for screen readers. Whenever you want to provide navigational elements, stick to the [Link](https://designsystem.porsche.com/components/link/configurator.vue.md) component instead.
+
+You can use native `click`, `focus`, `focusin`, `blur` and `focusout` events on the `p-button`.
+
+```vue
+<script setup lang="ts">
+  import { PButton } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PButton>
+    Some label
+  </PButton>
+</template>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/button/api.md).

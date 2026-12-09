@@ -1,0 +1,362 @@
+---
+title: Theme - AG Grid
+description: Learn how to use the Porsche Design System theme for AG Grid in light and dark mode.
+url: https://designsystem.porsche.com/ag-grid/theme/
+version: <version>
+framework: react
+---
+
+# Theme
+
+**Table of Contents**
+
+- [Usage](#usage)
+- [Default Theme](#default-theme)
+- [Compact Theme](#compact-theme)
+
+We provide a custom theme for the [AG Grid library](https://ag-grid.com) for cases where a more sophisticated table is required beyond the capabilities of our [p-table](https://designsystem.porsche.com/components/table/examples.react.md) component. This theme is aligned with the Porsche Design System's visual language and ensures consistency across your application.
+
+The Porsche Design System AG Grid theme is based on the default AG Grid theme, `ag-theme-quartz`, and is available in both light (default) and dark mode controlled by CSS `color-scheme`.
+
+We provide two theme variants:
+
+- **`pdsTheme`** – the default theme with regular spacing and icon sizes.
+- **`pdsThemeCompact`** – a denser variant with reduced spacing, smaller icons, and compact form controls for information-rich grids.
+
+For more information on AG Grid's base themes, you can refer to the official [AG Grid Themes documentation](https://ag-grid.com/javascript-data-grid/themes).
+
+## Usage
+
+#### 1. Import the Theme
+
+First, import the Porsche Design System AG Grid theme into your application. Use `pdsTheme` for the default variant or `pdsThemeCompact` for the compact variant:
+
+```js
+import { pdsTheme, pdsThemeCompact } from '@porsche-design-system/components-{js|angular|react|vue}/ag-grid';
+```
+
+#### 2. Apply the Theme
+
+You can apply the theme using one of the following methods:
+
+1. Global Grid Options (Applies to all grid instances)
+
+Use [global grid options](https://ag-grid.com/javascript-data-grid/grid-interface/#global-grid-options) to set the theme globally:
+
+```js
+import { provideGlobalGridOptions } from 'ag-grid-community';
+
+provideGlobalGridOptions({ theme: pdsTheme });
+```
+
+2. Individual Grid Options (Overrides global options):
+
+Set the theme for a specific grid instance:
+
+```js
+const gridOptions = { theme: pdsTheme };
+```
+
+3. Component Prop Assignment
+
+Pass the theme directly as a prop:
+
+```tsx
+<AgGridReact theme={pdsTheme} />
+```
+
+#### 3. Change the Theme Mode
+
+By default, the Porsche Design System AG Grid theme uses a light color scheme. You can control the color scheme by setting CSS `color-scheme: light;`, `color-scheme: dark;` or `color-scheme: light dark;` on any parent element of the grid, such as the `<html>` or `<body>` tag.
+
+**Available Modes:**
+
+- Light Mode (default) → Set `color-scheme: light;` (optionally).
+- Dark Mode → Set `color-scheme: dark;`.
+- Auto Dark Mode → Set `color-scheme: light dark;`.
+
+```html
+<body style="color-scheme: light;"></body>
+```
+
+## Default Theme
+
+The default `pdsTheme` with regular spacing and icon sizes.
+
+```tsx
+import React from 'react';
+import { pdsTheme } from '@porsche-design-system/components-react/ag-grid';
+import { AllCommunityModule, type ColDef, ModuleRegistry } from 'ag-grid-community';
+import { AgGridReact } from 'ag-grid-react';
+
+ModuleRegistry.registerModules([AllCommunityModule]);
+
+type Row = {
+  model: string;
+  date: string;
+  interest: string;
+  vin: string;
+  purchaseIntention: string;
+  status: string;
+  comment: string;
+  leadId: string;
+};
+
+type ColumnDefs = Row & {
+  active: boolean;
+};
+
+const data: Row[] = [
+  {
+    model: '718',
+    date: '23.06.2021',
+    interest: 'New Car',
+    vin: '1FM5K7F84FGB16304',
+    purchaseIntention: '08/2021',
+    status: 'Won',
+    comment: '-',
+    leadId: '0000824402',
+  },
+  {
+    model: 'Panamera',
+    date: '19.06.2021',
+    interest: 'New Car',
+    vin: '2GCEC13T141374801',
+    purchaseIntention: '11/2021',
+    status: 'Lost',
+    comment: 'Some multiline text and a column with a min width.',
+    leadId: '0000824409',
+  },
+  {
+    model: '911',
+    date: '19.05.2021',
+    interest: 'Used Car',
+    vin: '5GAKVCKD8EJ335750',
+    purchaseIntention: '09/2021',
+    status: 'Won',
+    comment: '-',
+    leadId: '0000824408',
+  },
+  {
+    model: 'Macan',
+    date: '10.05.2021',
+    interest: 'Used Car',
+    vin: '1FMPU17L83LC09302',
+    purchaseIntention: '07/2021',
+    status: 'Lost',
+    comment: '-',
+    leadId: '0000824407',
+  },
+  {
+    model: 'Taycan',
+    date: '03.05.2021',
+    interest: 'New Car',
+    vin: 'JN1BY1AR3BM375187',
+    purchaseIntention: '05/2021',
+    status: 'Won',
+    comment: '-',
+    leadId: '0000824406',
+  },
+];
+
+export const Example = () => {
+  const rowData = data.map((row, index) => ({ active: Boolean(index % 2) /* odd rows */, ...row }));
+
+  const columnDefs: ColDef<ColumnDefs>[] = [
+    {
+      field: 'active',
+      width: 170,
+    },
+    {
+      field: 'model',
+      editable: false,
+    },
+    {
+      field: 'date',
+      editable: false,
+    },
+    {
+      field: 'interest',
+      editable: false,
+    },
+    {
+      field: 'vin',
+      width: 250,
+      editable: false,
+    },
+    {
+      field: 'purchaseIntention',
+      editable: false,
+    },
+    {
+      field: 'status',
+      editable: false,
+    },
+    {
+      field: 'comment',
+      filter: false,
+      width: 500,
+    },
+  ];
+
+  // Configurations applied to all columns
+  const defaultColDef = {
+    filter: true,
+    editable: true,
+  };
+
+  return (
+    <div>
+      <AgGridReact
+        rowData={rowData}
+        columnDefs={columnDefs}
+        defaultColDef={defaultColDef}
+        pagination={true}
+        domLayout="autoHeight"
+        theme={pdsTheme}
+      />
+    </div>
+  );
+};
+```
+
+## Compact Theme
+
+The `pdsThemeCompact` variant, with reduced spacing and smaller icons for information-rich grids.
+
+```tsx
+import React from 'react';
+import { pdsThemeCompact } from '@porsche-design-system/components-react/ag-grid';
+import { AllCommunityModule, type ColDef, ModuleRegistry } from 'ag-grid-community';
+import { AgGridReact } from 'ag-grid-react';
+
+ModuleRegistry.registerModules([AllCommunityModule]);
+
+type Row = {
+  model: string;
+  date: string;
+  interest: string;
+  vin: string;
+  purchaseIntention: string;
+  status: string;
+  comment: string;
+  leadId: string;
+};
+
+type ColumnDefs = Row & {
+  active: boolean;
+};
+
+const data: Row[] = [
+  {
+    model: '718',
+    date: '23.06.2021',
+    interest: 'New Car',
+    vin: '1FM5K7F84FGB16304',
+    purchaseIntention: '08/2021',
+    status: 'Won',
+    comment: '-',
+    leadId: '0000824402',
+  },
+  {
+    model: 'Panamera',
+    date: '19.06.2021',
+    interest: 'New Car',
+    vin: '2GCEC13T141374801',
+    purchaseIntention: '11/2021',
+    status: 'Lost',
+    comment: 'Some multiline text and a column with a min width.',
+    leadId: '0000824409',
+  },
+  {
+    model: '911',
+    date: '19.05.2021',
+    interest: 'Used Car',
+    vin: '5GAKVCKD8EJ335750',
+    purchaseIntention: '09/2021',
+    status: 'Won',
+    comment: '-',
+    leadId: '0000824408',
+  },
+  {
+    model: 'Macan',
+    date: '10.05.2021',
+    interest: 'Used Car',
+    vin: '1FMPU17L83LC09302',
+    purchaseIntention: '07/2021',
+    status: 'Lost',
+    comment: '-',
+    leadId: '0000824407',
+  },
+  {
+    model: 'Taycan',
+    date: '03.05.2021',
+    interest: 'New Car',
+    vin: 'JN1BY1AR3BM375187',
+    purchaseIntention: '05/2021',
+    status: 'Won',
+    comment: '-',
+    leadId: '0000824406',
+  },
+];
+
+export const Example = () => {
+  const rowData = data.map((row, index) => ({ active: Boolean(index % 2) /* odd rows */, ...row }));
+
+  const columnDefs: ColDef<ColumnDefs>[] = [
+    {
+      field: 'active',
+      width: 170,
+    },
+    {
+      field: 'model',
+      editable: false,
+    },
+    {
+      field: 'date',
+      editable: false,
+    },
+    {
+      field: 'interest',
+      editable: false,
+    },
+    {
+      field: 'vin',
+      width: 250,
+      editable: false,
+    },
+    {
+      field: 'purchaseIntention',
+      editable: false,
+    },
+    {
+      field: 'status',
+      editable: false,
+    },
+    {
+      field: 'comment',
+      filter: false,
+      width: 500,
+    },
+  ];
+
+  // Configurations applied to all columns
+  const defaultColDef = {
+    filter: true,
+    editable: true,
+  };
+
+  return (
+    <div>
+      <AgGridReact
+        rowData={rowData}
+        columnDefs={columnDefs}
+        defaultColDef={defaultColDef}
+        pagination={true}
+        domLayout="autoHeight"
+        theme={pdsThemeCompact}
+      />
+    </div>
+  );
+};
+```

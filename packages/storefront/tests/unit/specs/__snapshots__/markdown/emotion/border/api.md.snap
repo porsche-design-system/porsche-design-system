@@ -1,0 +1,24 @@
+---
+title: 'Border: API - Emotion'
+description: Detailed API reference for the Border style.
+url: https://designsystem.porsche.com/emotion/border/api/
+version: <version>
+---
+
+# Border
+
+## JS
+
+### Radius
+
+| JS           | Description                                                                                                                                                                                                           | Value                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `radiusXs`   | Holds a **x-small** `border-radius`.                                                                                                                                                                                  | `2px`                  |
+| `radiusSm`   | Holds a **small** `border-radius`.                                                                                                                                                                                    | `4px`                  |
+| `radiusMd`   | Holds a **medium** `border-radius`. Used for `p-checkbox` in **compact mode**.                                                                                                                                        | `6px`                  |
+| `radiusLg`   | Holds a **large** `border-radius`. Used for interactive controls in **compact mode** (e.g. `p-tabs-bar`, `p-input-*`, `p-textarea`, `p-select`, `p-button`, `p-link`,…).                                              | `8px`                  |
+| `radiusXl`   | Holds a **x-large** `border-radius`. Used for interactive controls (e.g. `p-tabs-bar`, `p-input-*`, `p-textarea`, `p-select`, `p-button`, `p-link`,…). Defines the primary visual appearance alongside **radius3Xl**. | `12px`                 |
+| `radius2Xl`  | Holds a **2x-large** `border-radius`. Used for notification components (e.g. `p-banner`, `p-inline-notification`, `p-toast`,…).                                                                                       | `16px`                 |
+| `radius3Xl`  | Holds a **3x-large** `border-radius`. Used for card-like containers or dialogs (e.g. `p-link-tile`, `p-modal`, `p-flyout`, `p-sheet`,…). Defines the primary visual appearance alongside **radiusXl**.                | `24px`                 |
+| `radius4Xl`  | Holds a **4x-large** `border-radius`.                                                                                                                                                                                 | `32px`                 |
+| `radiusFull` | Holds a **fully** rounded `border-radius`. Used for pill shapes (e.g. `p-tag`, `p-switch`,…). Recommended only for standalone indicators.                                                                             | `calc(infinity * 1px)` |

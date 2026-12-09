@@ -1,30 +1,23 @@
-import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
-import { formatPartialParams } from '@/utils/partials/formatPartialParams';
 import { camelCase } from 'change-case';
+import type { PartialLocation, PartialParam, Partials } from '@/models/partials';
+import { formatPartialCall } from '@/utils/partials/formatPartialParams';
 
-export const getVuePartialExample = (name: Partials, location: PartialLocation, partialCalls: PartialCall[]) => {
-  const partialImportPath = '@porsche-design-system/components-vue/partials';
-  const partialRequirePath = `require('${partialImportPath}').${name}`;
-  const glue = '\n  ';
+const partialImportPath = '@porsche-design-system/components-vue/partials';
 
-  const vuePartials = partialCalls
-    .map(({ params, comment }) => {
-      return [
-        comment && `        // ${comment}`,
-        `        ${camelCase(name.replace('get', ''))}: ${partialRequirePath}(${formatPartialParams(params)}),`,
-      ]
-        .filter(Boolean)
-        .join(glue);
-    })
-    .join('\n\n  ');
+const getDataKey = (name: Partials) => camelCase(name.replace('get', ''));
 
-  return `<!-- prerequisite -->
+/** The entry of the injected data that calls the partial, the one line of the usage that changes with its options. */
+export const getVuePartialLine = (name: Partials, params: PartialParam[]) =>
+  `${getDataKey(name)}: require('${partialImportPath}').${formatPartialCall(name, params)},`;
+
+export const getVuePartialExample = (name: Partials, location: PartialLocation, params: PartialParam[]) =>
+  `<!-- prerequisite -->
 <!-- docs: https://github.com/vbenjs/vite-plugin-html -->
 npm install --save-dev vite-plugin-html
 
 <!-- index.html -->
 <${location}>
-  <%- ${camelCase(name.replace('get', ''))} %>
+  <%- ${getDataKey(name)} %>
 </${location}>
 
 <!-- vite.config.ts -->
@@ -38,10 +31,9 @@ export default defineConfig({
     createHtmlPlugin({
       inject: {
         data: {
-  ${vuePartials}
+          ${getVuePartialLine(name, params)}
         },
       },
     }),
   ],
 })`;
-};

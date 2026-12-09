@@ -1,0 +1,81 @@
+---
+title: Icon Links - Partials
+description: Learn how to prefetch icons for the Porsche Design System in your app.
+url: https://designsystem.porsche.com/partials/icon-links/
+version: <version>
+framework: react
+---
+
+# Icon Links
+
+**Table of Contents**
+
+- [Supported options](#supported-options)
+- [Examples](#examples)
+
+**Function name:** `getIconLinks()`
+
+Porsche Design System icons are loaded dynamically from a CDN as soon as they are used for the first time. This results in a waterfall like loading behaviour where your application is bootstrapped first, then loads the Porsche Design System Core and when any icon is rendered the corresponding icon is loaded afterwards. This can be optimized by prefetching used icons in parallel while the application is being bootstrapped. Keep in mind that prefetching is not yet supported on Safari and Safari on iOS, so you will not see a performance benefit there. [Current prefetch status on CanIUse](https://caniuse.com/link-rel-prefetch)
+
+Therefore, we provide a ready to use partial in all `@porsche-design-system/components-{js|angular|react|vue}` packages which needs to be injected into the `<head>` of your `index.html`.
+
+## Supported options
+
+Each entry is an [`IconName`](https://designsystem.porsche.com/components/icon/configurator.react.md) — one of the Porsche Design System icon names (see the icon component for the complete list).
+
+| Option   | Description                                                                                                                                                                           | Type                      | Default           |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------- |
+| `icons`  | All icons listed in the array are loaded from the CDN.                                                                                                                                | `IconName[]`              | `['arrow-right']` |
+| `cdn`    | Decides from which CDN the resources are loaded.                                                                                                                                      | `'auto' \| 'cn'`          | `'auto'`          |
+| `format` | Defines the output format of the partial. By default, it returns a html string, with `jsx` it returns valid jsx elements. When using the `js` option a javascript object is returned. | `'html' \| 'jsx' \| 'js'` | `'html'`          |
+
+When using `jsx` in the `format` option, it is necessary to have `react/jsx-runtime` as a dependency in the project included.
+
+## Examples
+
+Project integration differs based on the project setup. The following showcases the most common ways.
+
+**Note:** Make sure to preload only icons which are really needed initially!
+
+```html
+<head>
+  <%= require('@porsche-design-system/components-react/partials').getIconLinks({ icons: ['arrow-head-right', 'plus'] }) %>
+</head>
+```
+
+With Next.js:
+
+```tsx
+/* ./app/layout.tsx */
+import React from 'react';
+import { prefetchDNS } from 'react-dom';
+import { getIconLinks } from '@porsche-design-system/components-react/partials';
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  getIconLinks({ format: 'js', icons: ['arrow-head-right', 'plus'] }).forEach(({ href }) => prefetchDNS(href));
+
+  /* root layout... */
+}
+```
+
+The output of `getIconLinks()` contains hashed file names, which change with every release: generate it at build time, as shown, and never copy it into your code.
+
+### Alternatives
+
+The same usage with other options: the call that changes, and the line of the usage that holds it.
+
+Force using China CDN: `getIconLinks({ icons: ['arrow-head-right', 'plus'], cdn: 'cn' })`
+
+```html
+<%= require('@porsche-design-system/components-react/partials').getIconLinks({ icons: ['arrow-head-right', 'plus'], cdn: 'cn' }) %>
+```
+
+With Next.js: `getIconLinks({ format: 'js', icons: ['arrow-head-right', 'plus'], cdn: 'cn' })`
+
+```tsx
+getIconLinks({ format: 'js', icons: ['arrow-head-right', 'plus'], cdn: 'cn' }).forEach(({ href }) => prefetchDNS(href));
+```

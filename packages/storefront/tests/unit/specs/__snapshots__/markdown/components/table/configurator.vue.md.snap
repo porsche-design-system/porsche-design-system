@@ -1,0 +1,132 @@
+---
+title: 'Table: Configurator - Components'
+description: Learn how to use the Porsche Design System's Table component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/table/configurator/
+version: <version>
+framework: vue
+---
+
+# Table
+
+The `p-table` component displays tabular data and offers column-wise sorting options. It combines a consistent appearance together with great accessibility while not having restrictions regarding its content. Therefore, it can be used for plain text but also rich content like images, form elements and buttons.
+
+It is a controlled component. This means it does not contain any internal state, and you got full control over its behavior.
+
+```vue
+<script setup lang="ts">
+  import { PTable, PTableBody, PTableCell, PTableHead, PTableHeadCell, PTableHeadRow, PTableRow } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PTable caption="Some caption">
+    <PTableHead>
+      <PTableHeadRow>
+        <PTableHeadCell>
+          Model
+        </PTableHeadCell>
+        <PTableHeadCell>
+          Date
+        </PTableHeadCell>
+        <PTableHeadCell>
+          Purchase Intention
+        </PTableHeadCell>
+        <PTableHeadCell>
+          Status
+        </PTableHeadCell>
+        <PTableHeadCell>
+          Lead ID
+        </PTableHeadCell>
+      </PTableHeadRow>
+    </PTableHead>
+    <PTableBody>
+      <PTableRow>
+        <PTableCell>
+          718 Cayman
+        </PTableCell>
+        <PTableCell>
+          23.06.2021
+        </PTableCell>
+        <PTableCell>
+          New Car
+        </PTableCell>
+        <PTableCell>
+          Won
+        </PTableCell>
+        <PTableCell>
+          0000824402
+        </PTableCell>
+      </PTableRow>
+      <PTableRow>
+        <PTableCell>
+          Panamera 4S
+        </PTableCell>
+        <PTableCell>
+          19.06.2021
+        </PTableCell>
+        <PTableCell>
+          New Car
+        </PTableCell>
+        <PTableCell>
+          Lost
+        </PTableCell>
+        <PTableCell>
+          0000824409
+        </PTableCell>
+      </PTableRow>
+      <PTableRow>
+        <PTableCell>
+          911 Carrera S
+        </PTableCell>
+        <PTableCell>
+          19.05.2021
+        </PTableCell>
+        <PTableCell>
+          Used Car
+        </PTableCell>
+        <PTableCell>
+          Won
+        </PTableCell>
+        <PTableCell>
+          0000824408
+        </PTableCell>
+      </PTableRow>
+      <PTableRow>
+        <PTableCell>
+          Macan Turbo
+        </PTableCell>
+        <PTableCell>
+          10.05.2021
+        </PTableCell>
+        <PTableCell>
+          Used Car
+        </PTableCell>
+        <PTableCell>
+          Lost
+        </PTableCell>
+        <PTableCell>
+          0000824407
+        </PTableCell>
+      </PTableRow>
+      <PTableRow>
+        <PTableCell>
+          Taycan
+        </PTableCell>
+        <PTableCell>
+          03.05.2021
+        </PTableCell>
+        <PTableCell>
+          New Car
+        </PTableCell>
+        <PTableCell>
+          Won
+        </PTableCell>
+        <PTableCell>
+          0000824406
+        </PTableCell>
+      </PTableRow>
+    </PTableBody>
+  </PTable>
+</template>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/table/api.md).

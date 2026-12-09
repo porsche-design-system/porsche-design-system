@@ -1,12 +1,13 @@
 'use client';
 
 import { PButton } from '@porsche-design-system/components-react/ssr';
+import type { BackgroundColor } from '@porsche-design-system/docs-components/examples/Example';
 import type { FrameworkMarkup } from '@porsche-design-system/shared';
 import type { PropsWithChildren } from 'react';
 import { withBasePath } from '@/utils/getBasePath';
 import { FrameworkCodePreview } from '../framework/FrameworkCodePreview';
 
-export type BackgroundColor = 'base' | 'surface';
+export type { BackgroundColor };
 
 type PlaygroundProps = {
   frameworkMarkup: FrameworkMarkup;

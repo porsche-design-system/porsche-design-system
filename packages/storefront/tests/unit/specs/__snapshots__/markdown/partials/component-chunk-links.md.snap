@@ -1,0 +1,15 @@
+---
+title: Component Chunk Links - Partials
+description: Learn how to optimize the loading behaviour of Porsche Design System components in your app.
+url: https://designsystem.porsche.com/partials/component-chunk-links/
+version: <version>
+---
+
+# Component Chunk Links
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/partials/component-chunk-links.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/partials/component-chunk-links.angular.md)
+- [React](https://designsystem.porsche.com/partials/component-chunk-links.react.md)
+- [Vue](https://designsystem.porsche.com/partials/component-chunk-links.vue.md)

@@ -1,0 +1,190 @@
+---
+title: 'Tabs: Examples - Components'
+description: Discover detailed examples and insights of the Tabs component.
+url: https://designsystem.porsche.com/components/tabs/examples/
+version: <version>
+framework: vue
+---
+
+# Tabs
+
+**Table of Contents**
+
+- [Gradient color](#gradient-color)
+- [Active Tab](#active-tab)
+- [Labelling](#labelling)
+
+## Gradient color
+
+If the amount of tabs exceeds the viewport, the component renders arrow-buttons to help with horizontal scrolling. The background and gradient has to align to your chosen background.
+
+```vue
+<script setup lang="ts">
+  import { PTabs, PTabsItem, PText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PTabs :aria="{'aria-label': 'Some label for the tablist', 'aria-description': 'Some description for the tablist'}">
+    <PTabsItem label="Tab 1">
+      <PText>
+        Tab Content 1
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 2">
+      <PText>
+        Tab Content 2
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 3">
+      <PText>
+        Tab Content 3
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 4">
+      <PText>
+        Tab Content 4
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 5">
+      <PText>
+        Tab Content 5
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 6">
+      <PText>
+        Tab Content 6
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 7">
+      <PText>
+        Tab Content 7
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 8">
+      <PText>
+        Tab Content 8
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 9">
+      <PText>
+        Tab Content 9
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 10">
+      <PText>
+        Tab Content 10
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 11">
+      <PText>
+        Tab Content 11
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 12">
+      <PText>
+        Tab Content 12
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 13">
+      <PText>
+        Tab Content 13
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 14">
+      <PText>
+        Tab Content 14
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 15">
+      <PText>
+        Tab Content 15
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 16">
+      <PText>
+        Tab Content 16
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 17">
+      <PText>
+        Tab Content 17
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 18">
+      <PText>
+        Tab Content 18
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 19">
+      <PText>
+        Tab Content 19
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab 20">
+      <PText>
+        Tab Content 20
+      </PText>
+    </PTabsItem>
+  </PTabs>
+</template>
+```
+
+## Active Tab
+
+You may need to change the initial active tab. To do so, set the `active-tab-index` attribute of `p-tabs`. Make sure to update the `activeTabIndex` when adding or removing elements.
+
+```vue
+<script setup lang="ts">
+  import { PTabs, PTabsItem, PText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PTabs :activeTabIndex="1" :aria="{'aria-label': 'Some label for the tablist', 'aria-description': 'Some description for the tablist'}">
+    <PTabsItem label="Tab One">
+      <PText>
+        Tab Content One
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab Two">
+      <PText>
+        Tab Content Two
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab Three">
+      <PText>
+        Tab Content Three
+      </PText>
+    </PTabsItem>
+  </PTabs>
+</template>
+```
+
+## Labelling
+
+Use the `aria` property to provide an accessible name and optional description for the tablist. This is especially helpful when multiple tab groups appear on the same page or when the tab labels alone do not convey enough context for assistive technologies.
+
+```vue
+<script setup lang="ts">
+  import { PTabs, PTabsItem, PText } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PTabs :aria="{'aria-label': 'Some label for the tablist', 'aria-description': 'Some description for the tablist'}">
+    <PTabsItem label="Tab One">
+      <PText>
+        Tab Content One
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab Two">
+      <PText>
+        Tab Content Two
+      </PText>
+    </PTabsItem>
+    <PTabsItem label="Tab Three">
+      <PText>
+        Tab Content Three
+      </PText>
+    </PTabsItem>
+  </PTabs>
+</template>
+```

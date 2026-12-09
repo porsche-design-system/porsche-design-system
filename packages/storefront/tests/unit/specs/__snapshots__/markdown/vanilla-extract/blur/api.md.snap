@@ -1,0 +1,14 @@
+---
+title: 'Blur: API - Vanilla Extract'
+description: Detailed API reference for the Blur style.
+url: https://designsystem.porsche.com/vanilla-extract/blur/api/
+version: <version>
+---
+
+# Blur
+
+## JS
+
+| JS            | Description                                                                              | Value        |
+| ------------- | ---------------------------------------------------------------------------------------- | ------------ |
+| `blurFrosted` | Holds a blur value for a **frosted** effect when combined with a semi-transparent color. | `blur(32px)` |

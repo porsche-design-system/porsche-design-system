@@ -1,0 +1,45 @@
+---
+title: 'Input Password: Usage - Components'
+description: Guidance for using the Input Password component effectively in design and development.
+url: https://designsystem.porsche.com/components/input-password/usage/
+version: <version>
+---
+
+# Input Password
+
+**Table of Contents**
+
+- [Usage](#usage)
+- [Related Components](#related-components)
+
+## Usage
+
+The following section provides guidance for designers and developers on how to use this component in different situations.
+
+### Do:
+
+- Use when a text input of the user is required or optional.
+- Use for password input.
+- Use without a label only when the context is clear.
+- Use for validation and error of input.
+- Use asterisk for required fields.
+
+### Don't:
+
+- Don't use labels with more than two words whenever possible (keep it short and descriptive).
+- Don't use instructional or description text for the label.
+
+---
+
+## Related Components
+
+- [Input Date](https://designsystem.porsche.com/components/input-date/configurator.md)
+- [Input Email](https://designsystem.porsche.com/components/input-email/configurator.md)
+- [Input Month](https://designsystem.porsche.com/components/input-month/configurator.md)
+- [Input Number](https://designsystem.porsche.com/components/input-number/configurator.md)
+- [Input Search](https://designsystem.porsche.com/components/input-search/configurator.md)
+- [Input Tel](https://designsystem.porsche.com/components/input-tel/configurator.md)
+- [Input Text](https://designsystem.porsche.com/components/input-text/configurator.md)
+- [Input Time](https://designsystem.porsche.com/components/input-time/configurator.md)
+- [Input URL](https://designsystem.porsche.com/components/input-url/configurator.md)
+- [Input Week](https://designsystem.porsche.com/components/input-week/configurator.md)

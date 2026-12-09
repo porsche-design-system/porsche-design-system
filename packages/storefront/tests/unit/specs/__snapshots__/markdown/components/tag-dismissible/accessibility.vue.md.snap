@@ -1,0 +1,103 @@
+---
+title: 'Tag Dismissible: Accessibility - Components'
+description: Accessibility information and best practices for the Tag Dismissible component
+url: https://designsystem.porsche.com/components/tag-dismissible/accessibility/
+version: <version>
+framework: vue
+---
+
+# Tag Dismissible
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+| Key / state        | Function                                                 |
+| ------------------ | -------------------------------------------------------- |
+| `Tab`, `Shift-Tab` | Moves focus to the next (or previous) focusable element. |
+| `Enter`, `Space`   | Removes the element.                                     |
+
+### ARIA enhancements
+
+#### External **ARIA** provided by the `aria` property:
+
+| ARIA         | Usage                                                       |
+| ------------ | ----------------------------------------------------------- |
+| `aria-label` | Defines a string value that labels the interactive element. |
+
+#### Internal **ARIA** that is managed by the component:
+
+| ARIA                 | Usage                                                   |
+| -------------------- | ------------------------------------------------------- |
+| `aria-hidden="true"` | The "close" icon is hidden from assistive technologies. |
+
+## Development considerations
+
+### Focus handling
+
+Ensure that when a `p-tag-dismissible` is removed, the focus is set to the previous or next `p-tag-dismissible` or to another focusable element. This prevents losing the focus order.
+
+### Common do's and don'ts
+
+- **Do** provide a visible `label` that describes the tag content.
+- **Do** pass dismiss-button ARIA through the `aria` prop when the default action text is insufficient.
+- **Do** move focus to a sensible target after removing a tag.
+- **Don't** add native `aria-*` attributes directly on the component host.
+
+## Integration examples
+
+### Dismiss button ARIA on host vs aria prop
+
+❌ Anti-pattern
+
+```html
+<PTagDismissible label="Sport Chrono" aria-label="Remove Sport Chrono filter"></PTagDismissible>
+```
+
+✅ Recommended
+
+```html
+<PTagDismissible label="Sport Chrono" :aria="{'aria-label': 'Remove Sport Chrono filter'}"></PTagDismissible>
+```
+
+### Tag without descriptive label
+
+❌ Anti-pattern
+
+```html
+<PTagDismissible>
+  <PIcon name="watch-sport-chrono"></PIcon>
+</PTagDismissible>
+```
+
+✅ Recommended
+
+```html
+<PTagDismissible label="Sport Chrono Package">
+  <PIcon name="watch-sport-chrono"></PIcon>
+</PTagDismissible>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Keyboard                        | ✅       |
+| Screen reader (VoiceOver, NVDA) | ✅       |

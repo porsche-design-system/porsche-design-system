@@ -1,0 +1,16 @@
+---
+title: 'Media Query: Usage - Vanilla Extract'
+description: Learn how to properly use the Media Query style with best practices and guidelines for effective design and user experience.
+url: https://designsystem.porsche.com/vanilla-extract/media-query/usage/
+version: <version>
+---
+
+# Media Query
+
+## Usage
+
+### Do:
+
+- Use breakpoints as building blocks of responsive design to control layout adaptation at specific viewport or device sizes.
+- Follow a mobile-first approach, starting with the breakpoint base and layering on styles for larger devices.
+- Test the application on different breakpoints to ensure that it works on all devices.

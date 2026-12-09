@@ -1,0 +1,64 @@
+---
+title: 'Heading: Examples - Components'
+description: Discover detailed examples and insights of the Heading component.
+url: https://designsystem.porsche.com/components/heading/examples/
+version: <version>
+framework: angular
+---
+
+# Heading
+
+**Table of Contents**
+
+- [Semantics](#semantics)
+- [Color](#color)
+
+## Semantics
+
+To provide more contextual HTML semantics you can either pass them with the `tag` property or directly inside a slot.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-heading tag="h3">
+        The quick brown fox jumps over the lazy dog
+      </p-heading>
+
+      <p-heading>
+        <h3>
+          The quick brown fox jumps over the lazy dog
+        </h3>
+      </p-heading>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```
+
+## Color
+
+Predefined theme-based colors are available, but `inherit` can also be used to define a custom color.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-heading tag="h3" color="inherit" class="text-[deeppink]">
+        The quick brown fox jumps over the lazy dog
+      </p-heading>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```

@@ -1,0 +1,15 @@
+---
+title: Font Links - Partials
+description: Learn how to optimize font loading in your app using the Porsche Design System.
+url: https://designsystem.porsche.com/partials/font-links/
+version: <version>
+---
+
+# Font Links
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/partials/font-links.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/partials/font-links.angular.md)
+- [React](https://designsystem.porsche.com/partials/font-links.react.md)
+- [Vue](https://designsystem.porsche.com/partials/font-links.vue.md)

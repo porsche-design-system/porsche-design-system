@@ -1,0 +1,33 @@
+---
+title: 'Shadow: Examples - Tailwind CSS'
+description: Learn about the Tailwind theme of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/shadow/examples/
+version: <version>
+framework: react
+---
+
+# Shadow
+
+The Porsche Design System Tailwind theme customizes the Tailwind variable `--shadow-*`, which affect multiple Tailwind classes including `.shadow-*` and others.
+
+```tsx
+import React from 'react';
+
+export const Example = () => {
+  return (
+    <>
+      <div className="grid gap-fluid-md prose-text-sm">
+        <div className="shadow-sm rounded-lg p-fluid-sm">
+          .shadow-sm
+        </div>
+        <div className="shadow-md rounded-lg p-fluid-sm">
+          .shadow-md
+        </div>
+        <div className="shadow-lg rounded-lg p-fluid-sm">
+          .shadow-lg
+        </div>
+      </div>
+    </>
+  )
+}
+```

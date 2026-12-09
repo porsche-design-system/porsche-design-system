@@ -2,6 +2,7 @@
   "name": "@porsche-design-system/examples-framework",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "license": "UNLICENSED",
   "scope": "@porsche-design-system",
   "sideEffects": false,
@@ -12,6 +13,7 @@
     },
     "./examples/*": {
       "types": "./generated/examples/*.ts",
+      "markdown": "./generated/markdown/*.ts",
       "default": "./generated/examples/*.ts"
     }
   },
@@ -28,6 +30,7 @@
     "test:unit": "npm run typecheck:tests && vitest run"
   },
   "dependencies": {
+    "@porsche-design-system/docs-components": "0.0.0",
     "change-case": "^5.4.4"
   },
   "devDependencies": {

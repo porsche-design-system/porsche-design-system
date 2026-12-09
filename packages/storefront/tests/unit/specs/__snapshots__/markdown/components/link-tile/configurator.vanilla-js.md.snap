@@ -1,0 +1,45 @@
+---
+title: 'Link Tile: Configurator - Components'
+description: Learn how to use the Porsche Design System's Link Tile component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/link-tile/configurator/
+version: <version>
+framework: vanilla-js
+---
+
+# Link Tile
+
+The `p-link-tile` is a navigational component that displays a provided image to tease content and navigate to further information within one container. In case you want the user to execute an action, you should select the [Button Tile](https://designsystem.porsche.com/components/button-tile/configurator.vanilla-js.md) component instead.
+
+**Note:** The component does not take care of processing and aligning the image.
+
+An `<img/>`, `<picture/>` or `<video/>` tag has to be provided as default slot.
+
+Additionally, the properties `href`, `description` and `label` are required. The `description` property is used as a teaser with a more detailed description of the link and where it leads to.
+
+The `label` property is used to describe the anchor.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-link-tile href="https://porsche.com" label="Some label" description="Some Description" gradient="true">
+  <p-tag slot="header" color="background-frosted" compact="true">
+    Some tag
+  </p-tag>
+  <img src="assets/lights.jpg" alt="Some image description" />
+  <p-text slot="footer">
+    Some footer text
+  </p-text>
+</p-link-tile>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/link-tile/api.md).

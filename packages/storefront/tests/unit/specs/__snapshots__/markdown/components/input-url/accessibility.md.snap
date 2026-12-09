@@ -1,0 +1,15 @@
+---
+title: 'Input URL: Accessibility - Components'
+description: Accessibility information and best practices for the Input URL component
+url: https://designsystem.porsche.com/components/input-url/accessibility/
+version: <version>
+---
+
+# Input URL: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-url/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-url/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-url/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-url/accessibility.vue.md)

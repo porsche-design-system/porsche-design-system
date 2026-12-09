@@ -1,5 +1,5 @@
 import { componentMeta } from '@porsche-design-system/component-meta';
-import type { TagName, TagNameWithChunk } from '@porsche-design-system/shared';
+import type { Framework, TagName, TagNameWithChunk } from '@porsche-design-system/shared';
 import { capitalCase } from 'change-case';
 
 /**
@@ -10,17 +10,31 @@ import { capitalCase } from 'change-case';
  * The keys are the segments of the paths: `sitemap.news.pages.changelog` is `/news/changelog` (see `getPath`).
  */
 
-export type Tab = { name: string };
+/**
+ * A tab, like a page without tabs, is written as Markdown next to its HTML and listed in `llms.txt`
+ * (`scripts/buildMarkdown.ts`), unless its Markdown is published elsewhere (`LINKED_PAGES` in `utils/markdownPages.ts`)
+ * or it opts out with `markdown: false`, because what it shows has no counterpart in Markdown.
+ */
+export type Tab = { name: string; markdown?: false };
 
 export type Page = {
   name: string;
   /** The component the page documents */
   tagName?: TagName;
+  /**
+   * The framework the page and its tabs are written for, e.g. `react` for the React Router guide. Its Markdown is written
+   * for that framework only; every other page gets a variant per framework where its Markdown differs.
+   */
+  framework?: Framework;
+  /** For a page without tabs, see `Tab`. */
+  markdown?: false;
   tabs?: Record<string, Tab>;
 };
 
 export type Category = {
   name: string;
+  /** What the category is for, heading its section in `llms.txt`. */
+  description?: string;
   pages: Record<string, Page>;
 };
 
@@ -105,10 +119,13 @@ export const sitemap = {
   },
   developing: {
     name: 'Developing',
+    description:
+      'Set up the Porsche Design System in a new or existing project, or check an existing setup, with the guide for its framework and build tool.',
     pages: {
       introduction: { name: 'Introduction' },
       angular: {
         name: 'Angular',
+        framework: 'angular',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -120,6 +137,7 @@ export const sitemap = {
       },
       astro: {
         name: 'Astro',
+        framework: 'vanilla-js',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -128,6 +146,7 @@ export const sitemap = {
       },
       'next-js': {
         name: 'Next.js',
+        framework: 'react',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           form: { name: 'Form' },
@@ -139,6 +158,7 @@ export const sitemap = {
       },
       react: {
         name: 'React',
+        framework: 'react',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -150,6 +170,7 @@ export const sitemap = {
       },
       'react-router': {
         name: 'React Router',
+        framework: 'react',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -161,6 +182,7 @@ export const sitemap = {
       remix: { name: 'Remix' },
       'vanilla-js': {
         name: 'Vanilla JS',
+        framework: 'vanilla-js',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -171,6 +193,7 @@ export const sitemap = {
       },
       vue: {
         name: 'Vue',
+        framework: 'vue',
         tabs: {
           'getting-started': { name: 'Getting Started' },
           demo: { name: 'Demo' },
@@ -195,6 +218,13 @@ export const sitemap = {
       },
       knowledge: { name: 'Knowledge' },
       'audit-deprecations': { name: 'Audit Deprecations' },
+    },
+  },
+  markdown: {
+    name: 'Markdown',
+    description: 'How AI agents read this documentation: `llms.txt` and the Markdown of every page.',
+    pages: {
+      introduction: { name: 'Introduction' },
     },
   },
   components: {
@@ -309,7 +339,7 @@ export const sitemap = {
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
         },
       },
@@ -386,7 +416,7 @@ export const sitemap = {
       blur: {
         name: 'Blur',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -394,7 +424,7 @@ export const sitemap = {
       border: {
         name: 'Border',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -402,7 +432,7 @@ export const sitemap = {
       color: {
         name: 'Color',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -410,7 +440,7 @@ export const sitemap = {
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -418,7 +448,7 @@ export const sitemap = {
       gradient: {
         name: 'Gradient',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -442,7 +472,7 @@ export const sitemap = {
       motion: {
         name: 'Motion',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -450,7 +480,7 @@ export const sitemap = {
       shadow: {
         name: 'Shadow',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -458,7 +488,7 @@ export const sitemap = {
       skeleton: {
         name: 'Skeleton',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -466,7 +496,7 @@ export const sitemap = {
       spacing: {
         name: 'Spacing',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -474,7 +504,7 @@ export const sitemap = {
       typography: {
         name: 'Typography',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -488,7 +518,7 @@ export const sitemap = {
       blur: {
         name: 'Blur',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -496,7 +526,7 @@ export const sitemap = {
       border: {
         name: 'Border',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -504,7 +534,7 @@ export const sitemap = {
       color: {
         name: 'Color',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -512,7 +542,7 @@ export const sitemap = {
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -520,7 +550,7 @@ export const sitemap = {
       gradient: {
         name: 'Gradient',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -544,7 +574,7 @@ export const sitemap = {
       motion: {
         name: 'Motion',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -552,7 +582,7 @@ export const sitemap = {
       shadow: {
         name: 'Shadow',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -560,7 +590,7 @@ export const sitemap = {
       skeleton: {
         name: 'Skeleton',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -568,7 +598,7 @@ export const sitemap = {
       spacing: {
         name: 'Spacing',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -576,7 +606,7 @@ export const sitemap = {
       typography: {
         name: 'Typography',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -590,7 +620,7 @@ export const sitemap = {
       blur: {
         name: 'Blur',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -598,7 +628,7 @@ export const sitemap = {
       border: {
         name: 'Border',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -606,7 +636,7 @@ export const sitemap = {
       color: {
         name: 'Color',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -614,7 +644,7 @@ export const sitemap = {
       focus: {
         name: 'Focus',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -622,7 +652,7 @@ export const sitemap = {
       gradient: {
         name: 'Gradient',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -646,7 +676,7 @@ export const sitemap = {
       motion: {
         name: 'Motion',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -654,7 +684,7 @@ export const sitemap = {
       shadow: {
         name: 'Shadow',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -662,7 +692,7 @@ export const sitemap = {
       skeleton: {
         name: 'Skeleton',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -670,7 +700,7 @@ export const sitemap = {
       spacing: {
         name: 'Spacing',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },
@@ -678,7 +708,7 @@ export const sitemap = {
       typography: {
         name: 'Typography',
         tabs: {
-          examples: { name: 'Examples' },
+          examples: { name: 'Examples', markdown: false },
           usage: { name: 'Usage' },
           api: { name: 'API' },
         },

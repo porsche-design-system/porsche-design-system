@@ -1,0 +1,33 @@
+---
+title: 'Input URL: Configurator - Components'
+description: Learn how to use the Porsche Design System's Input URL component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/input-url/configurator/
+version: <version>
+framework: angular
+---
+
+# Input URL
+
+The `p-input-url` component provides a user-friendly, accessible interface for entering valid website URLs. It leverages native HTML5 URL validation and ensures appropriate keyboard behavior on mobile devices. It includes `start` and `end` slots to flexibly incorporate icons, buttons, or other elements within the input field.
+
+A `label` tells the user what information a form field is asking for. The `p-input-url` component can be used with or without a label, but it is recommended to keep the label visible whenever possible for better accessibility. When used without a label, a descriptive label text for screen readers is required.
+
+A `placeholder` is optional, but recommended when example content or hints should be shown to give the user visual cues for completing the form.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-input-url label="Some label" name="some-name" [indicator]="true"></p-input-url>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/input-url/api.md).
