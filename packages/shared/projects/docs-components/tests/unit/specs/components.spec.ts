@@ -35,6 +35,7 @@ import { TailwindUtilitiesTable } from '../../../src/components/reference/Tailwi
 import { TailwindVariablesTable } from '../../../src/components/reference/TailwindVariablesTable';
 import { TokensTable } from '../../../src/components/reference/TokensTable';
 import { ComponentStatus } from '../../../src/components/structure/ComponentStatus';
+import { StorefrontOnly } from '../../../src/components/structure/StorefrontOnly';
 import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents';
 import { BrowserSupport } from '../../../src/components/widgets/BrowserSupport';
@@ -936,5 +937,20 @@ describe('A11yIntegrationExamples', () => {
 
   it('renders nothing without examples', () => {
     expect(renderToMarkdown(jsx(A11yIntegrationExamples, { examples: [] }), react)).toBe('\n');
+  });
+});
+
+describe('StorefrontOnly', () => {
+  it('leaves out what only the Storefront shows, a sentence or a part of one', () => {
+    const tree = jsx(Fragment, {
+      children: [
+        jsx('p', {
+          children: ['The tile grows with its content', jsx(StorefrontOnly, { children: ' (see first row in example)' }), '.'],
+        }),
+        jsx(StorefrontOnly, { children: jsx('p', { children: 'Try pasting `1234` into the example below.' }) }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe('The tile grows with its content.\n');
   });
 });

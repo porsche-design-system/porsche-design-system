@@ -36,11 +36,12 @@ The Markdown column is what the Markdown implementation of the component writes.
 
 ### `structure/` Page structure
 
-| Component           | Purpose                                                                           | Markdown                                                                                                   | Storefront dependencies          |
-| ------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `TableOfContents`   | Links to the `##` sections of a page, and to the `SubsectionHeading`s below them. | A list of links to the anchors, under a bold label.                                                        | `DocsLink`, `getHeadingAnchorId` |
-| `SubsectionHeading` | A `###` heading with an anchor, for a table of contents to link to.               | `###`.                                                                                                     | –                                |
-| `ComponentStatus`   | Marks a deprecated or experimental component next to its heading.                 | The status in brackets, which joins the heading: `# Display (deprecated)`. Nothing for a stable component. | –                                |
+| Component           | Purpose                                                                                         | Markdown                                                                                                   | Storefront dependencies          |
+| ------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `TableOfContents`   | Links to the `##` sections of a page, and to the `SubsectionHeading`s below them.               | A list of links to the anchors, under a bold label.                                                        | `DocsLink`, `getHeadingAnchorId` |
+| `SubsectionHeading` | A `###` heading with an anchor, for a table of contents to link to.                             | `###`.                                                                                                     | –                                |
+| `ComponentStatus`   | Marks a deprecated or experimental component next to its heading.                               | The status in brackets, which joins the heading: `# Display (deprecated)`. Nothing for a stable component. | –                                |
+| `StorefrontOnly`    | Text that only makes sense on the Storefront, because it speaks about what a reader sees there. | Nothing.                                                                                                   | –                                |
 
 ### `content/` Building blocks for prose
 

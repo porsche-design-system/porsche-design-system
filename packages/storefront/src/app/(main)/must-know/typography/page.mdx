@@ -1,4 +1,5 @@
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
+import { StorefrontOnly } from '@porsche-design-system/docs-components/structure/StorefrontOnly';
 import { Pangram } from '@porsche-design-system/docs-components/widgets/Pangram';
 import { Notification } from '@porsche-design-system/docs-components/content/Notification';
 import { Flag } from '@porsche-design-system/docs-components/content/Flag';
@@ -18,8 +19,12 @@ For scripts not included in Porsche Next — primarily **CJK** (Chinese, Japanes
 high-quality **system fallback fonts** that ship with each operating system. This keeps page weight low and rendering
 fast, while still respecting native typographic conventions for each script.
 
+<StorefrontOnly>
+
 The samples below use canonical **pangrams** — short texts that exercise the full character set of a script — to make
 font coverage and rendering quality easy to compare across browsers and platforms.
+
+</StorefrontOnly>
 
 > **Why no custom CJK font?** A complete Chinese font weighs **5–10 MB per weight**. Loading it on every page would add
 > 15–30 MB of font data, severely impacting Core Web Vitals (LCP, FCP) and mobile data usage. System fonts like
