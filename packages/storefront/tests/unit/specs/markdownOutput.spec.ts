@@ -73,6 +73,39 @@ describe('Storefront Markdown', () => {
     expect(unlinked.map(({ route }) => route)).toEqual([]);
   });
 
+  it('links every variant from the HTML of a page that differs per framework', () => {
+    const switchable = markdownPages.filter(({ route }) => markdownFiles.includes(`${route}.react.md`));
+    const incomplete = switchable.filter(({ route }) => {
+      const html = fs.readFileSync(path.join(distDir, route, 'index.html'), 'utf8');
+      const alternates = html.match(/<link rel="alternate" type="text\/markdown" href="[^"]*"/g) ?? [];
+      return (
+        alternates.length !== 5 ||
+        ['', '.vanilla-js', '.angular', '.react', '.vue'].some(
+          (variant) => !alternates.some((alternate) => alternate.endsWith(`/${route}${variant}.md"`))
+        )
+      );
+    });
+
+    expect(switchable.length).toBeGreaterThan(0);
+    expect(incomplete.map(({ route }) => route)).toEqual([]);
+  });
+
+  it('links llms.txt once from the HTML of every page, with or without Markdown', () => {
+    const routes = [
+      '',
+      'news/changelog',
+      'components',
+      'components/button',
+      ...markdownPages.map(({ route }) => route),
+    ];
+    const wrong = routes.filter((route) => {
+      const html = fs.readFileSync(path.join(distDir, route, 'index.html'), 'utf8');
+      return (html.match(/<link rel="describedby" href="[^"]*\/llms\.txt"/g) ?? []).length !== 1;
+    });
+
+    expect(wrong).toEqual([]);
+  });
+
   it('starts every file but llms.txt with frontmatter for the current version', () => {
     const expected = `version: ${localPorscheDesignSystemVersion}\n`;
     const without = markdownFiles.filter(

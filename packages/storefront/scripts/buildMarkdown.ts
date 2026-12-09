@@ -102,15 +102,19 @@ const paths = (example: Page, exampleCode?: string): string[] => [
 
 const HTML_MARKDOWN_LINKS = /<link rel="alternate" type="text\/markdown"[^>]*>|<link rel="describedby"[^>]*>/g;
 
+/** The routes whose HTML links its Markdown. */
+const routesWithAlternates = new Set<string>();
+
 /**
  * Links the Markdown of a route and `llms.txt`, which describes it, from its HTML page, so an agent that fetches the
- * HTML finds both.
+ * HTML finds both. A page without Markdown links `llms.txt` alone.
  */
 const addAlternateLinks = (route: string, alternates: { href: string; title: string }[]): void => {
   const file = path.join(outDir, route, 'index.html');
   if (!fs.existsSync(file)) {
     throw new Error(`[storefront] the HTML of /${route} is missing in "dist"`);
   }
+  routesWithAlternates.add(route);
   const links = [
     ...alternates.map(
       ({ href, title }) => `<link rel="alternate" type="text/markdown" href="${href}" title="${title}"/>`
@@ -185,6 +189,16 @@ const buildMarkdown = async (): Promise<void> => {
     const landing = landingOf(route);
     if (landing) {
       addAlternateLinks(route, [{ href: url(markdownFile(landing)), title: 'Markdown' }]);
+    }
+  }
+
+  /**
+   * Every other page links `llms.txt` alone: the home page, which is where an agent given the address of the Storefront
+   * starts, the categories and pages that only redirect, and a page whose Markdown is published elsewhere.
+   */
+  for (const route of new Set(['', ...routes])) {
+    if (!routesWithAlternates.has(route) && fs.existsSync(path.join(outDir, route, 'index.html'))) {
+      addAlternateLinks(route, []);
     }
   }
 
