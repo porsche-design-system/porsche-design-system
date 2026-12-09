@@ -334,7 +334,7 @@ describe('PartialDocs', () => {
     'The output of `getFontLinks()` contains hashed file names, which change with every release: generate it at build ' +
     'time, as shown, and never copy it into your code.\n';
   const alternatives =
-    '\n### Alternatives\n\n' +
+    '\n## Alternatives\n\n' +
     'The same usage with other options: the call that changes, and the line of the usage that holds it.\n\n';
 
   it('renders the usage for the framework, then the call and the line each alternative changes, without the output', () => {
@@ -539,6 +539,12 @@ describe('FrameworkLink', () => {
     const tree = jsx('p', { children: ['See the ', jsx(FrameworkLink, { href, children: 'guide' }), '.'] });
 
     expect(renderToMarkdown(tree, react)).toBe('See the [guide](/developing/react/getting-started).\n');
+  });
+
+  it('keeps a sentence together that is not in a paragraph of its own, as in a notification', () => {
+    const tree = jsx(Notification, { children: ['See the ', jsx(FrameworkLink, { href, children: 'guide' }), '.'] });
+
+    expect(renderToMarkdown(tree, react)).toBe('> See the [guide](/developing/react/getting-started).\n');
   });
 });
 

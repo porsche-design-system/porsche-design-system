@@ -1,6 +1,6 @@
 import type { Framework } from '@porsche-design-system/shared/models';
 import type { RootContent } from 'mdast';
-import { defineMarkdownComponent } from '../../../renderer/define';
+import { defineMarkdownComponent, subheading } from '../../../renderer/define';
 import type { DocsAccessibilityExample } from '../types';
 
 export type A11yIntegrationExamplesProps = {
@@ -53,7 +53,7 @@ export const A11yIntegrationExamples = defineMarkdownComponent<A11yIntegrationEx
     return [
       { type: 'heading', depth: 2, children: [{ type: 'text', value: 'Integration examples' }] },
       ...examples.flatMap(({ title, antiPattern, recommended }): RootContent[] => [
-        { type: 'heading', depth: 3, children: [{ type: 'text', value: title }] },
+        subheading([{ type: 'text', value: title }]),
         ...snippet('❌ Anti-pattern', antiPattern[framework]),
         ...snippet('✅ Recommended', recommended[framework]),
       ]),

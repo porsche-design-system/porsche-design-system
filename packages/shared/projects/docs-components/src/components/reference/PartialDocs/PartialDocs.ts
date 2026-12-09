@@ -1,7 +1,7 @@
 import type { PartialName } from '@porsche-design-system/shared';
 import type { Framework } from '@porsche-design-system/shared/models';
 import type { Code, Paragraph, RootContent } from 'mdast';
-import { defineMarkdownComponent } from '../../../renderer/define';
+import { defineMarkdownComponent, subheading } from '../../../renderer/define';
 import { PARTIAL_LINE_LANGUAGES } from './data';
 
 export type PartialParam = {
@@ -110,11 +110,7 @@ export const PartialDocs = defineMarkdownComponent<PartialDocsProps>(
       ...(alternatives.length === 0
         ? []
         : [
-            {
-              type: 'heading' as const,
-              depth: 3 as const,
-              children: [{ type: 'text' as const, value: 'Alternatives' }],
-            },
+            subheading([{ type: 'text', value: 'Alternatives' }]),
             text('The same usage with other options: the call that changes, and the line of the usage that holds it.'),
             ...alternatives.flatMap((alternative) =>
               keys.flatMap((key): RootContent[] => [

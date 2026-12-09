@@ -35,10 +35,10 @@ const text = (value: string): PhrasingContent[] => [{ type: 'text', value }];
  * where a browser supports the component only partially, which the Storefront shows in a popover.
  *
  * @example
- * | Browser | Version  | Note |
- * | ------- | -------- | ---- |
- * | Chrome  | >= 120   |      |
- * | Safari  | >= 17.4  |      |
+ * | Browser | Version |
+ * | ------- | ------- |
+ * | Chrome  | >= 120  |
+ * | Safari  | >= 17.4 |
  */
 export const BrowserSupport = defineMarkdownComponent<BrowserSupportProps>('BrowserSupport', ({ support }) => {
   const rows = Object.entries(BROWSERS).map(([key, browser]) => ({
