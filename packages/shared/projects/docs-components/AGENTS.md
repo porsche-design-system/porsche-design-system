@@ -1,8 +1,8 @@
 # AGENTS.md — Docs Components
 
 > This file provides context for AI coding assistants working in `packages/shared/projects/docs-components/`. See the
-> root [`AGENTS.md`](../../../../AGENTS.md) for project-wide guidance and
-> [`docs/docs-components-design.md`](../../../../docs/docs-components-design.md) for the design.
+> root [`AGENTS.md`](../../../../AGENTS.md) for project-wide guidance, and "Markdown for agents" in
+> [`packages/storefront/AGENTS.md`](../../../storefront/AGENTS.md) for the output the Storefront builds with it.
 
 ## Overview
 
@@ -101,6 +101,11 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
   to it; a new kind is added to that type, so the map of every output has to name it.
 - **Pages written for one framework** get it from their source (`PageSource.framework`, set from the sitemap), never
   from an export of the MDX file.
+- **Whether a page differs per framework is derived, not declared:** `collectPages` renders every other page for each
+  framework and compares the results, before the links are resolved. The same, and it is one file; different anywhere,
+  and it is a file per framework with an index of them. One `<FrameworkSkill />` is enough.
+- **Long content stays out of tables:** a table is padded to its widest cell, so one long cell widens every row.
+  `ComponentApi` lists a union of more than 30 values below its table, and `ComponentOverview` is a list.
 - **The hook only compiles `.mdx`** and relies on Node's `module.register`, which sees `import` only. Code that imports
   MDX must therefore be an ES module (`"type": "module"`).
 

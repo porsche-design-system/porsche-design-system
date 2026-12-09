@@ -18,8 +18,7 @@ import { localPorscheDesignSystemVersion } from '../src/utils/porscheDesignSyste
 import { getStorefrontUrl } from '../src/utils/storefrontUrl';
 
 /**
- * Writes the Storefront's Markdown into the static export, next to its HTML, so agents can read the Storefront
- * (`docs/docs-components-design.md`):
+ * Writes the Storefront's Markdown into the static export, next to its HTML, so agents can read the Storefront:
  *
  * - a file per tab, at its route, with a file per framework where the tab differs per framework;
  * - a file per document a page brings along, such as the code of a pattern or template, where the map places it

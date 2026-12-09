@@ -25,7 +25,7 @@ const read = (file: string): string => fs.readFileSync(path.join(distDir, file),
 
 /**
  * Fetch tools pass Markdown under 100,000 characters on as it is and truncate it above; between 50,000 and 100,000
- * some route it through a summarizing model first (`docs/docs-components-design.md`, Output). A file may exceed
+ * some route it through a summarizing model first (https://agentdocsspec.com/spec/web/page-size/). A file may exceed
  * 50,000 characters only when it is listed here with its reason.
  */
 const SIZE_LIMIT = 100_000;

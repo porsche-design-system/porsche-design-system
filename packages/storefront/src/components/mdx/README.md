@@ -2,7 +2,7 @@
 
 Every component MDX imports, grouped by how pages use them, one folder each, with its React implementation. Each gets a
 contract and a Markdown implementation in `@porsche-design-system/docs-components`, at the same path, so every page
-renders to Markdown too, see [`docs-components-design.md`](../../../../../docs/docs-components-design.md).
+renders to Markdown too, see [`docs-components/AGENTS.md`](../../../../shared/projects/docs-components/AGENTS.md).
 
 ## Rules
 

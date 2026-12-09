@@ -12,8 +12,8 @@ import {
 
 /**
  * The Storefront's tree (`src/sitemap.ts`) is the one structure its Markdown derives from: every page and tab is
- * written as Markdown next to its HTML (`scripts/buildMarkdown.ts`, see `docs/docs-components-design.md`), but a page
- * whose Markdown is published elsewhere (`LINKED_PAGES`) and one that opts out in the sitemap (`markdown: false`).
+ * written as Markdown next to its HTML (`scripts/buildMarkdown.ts`), but a page whose Markdown is published elsewhere
+ * (`LINKED_PAGES`) and one that opts out in the sitemap (`markdown: false`).
  */
 
 /** Where the pages of the sitemap live: `developing/react/getting-started` → `app/(main)/developing/react/getting-started/`. */

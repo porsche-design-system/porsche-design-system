@@ -178,13 +178,15 @@ Every page and tab of `src/sitemap.ts` is also written as Markdown, next to its 
 differs per framework, each with YAML frontmatter, `llms.txt`, which lists the sitemap pages with their tabs, and a
 `<link rel="alternate" type="text/markdown">` and a `<link rel="describedby">` to `llms.txt` into the HTML of each page.
 Routes that only redirect, such as a page with tabs, get no file; links to them lead where they redirect. `next dev`
-serves none of it. The design is in [`docs/docs-components-design.md`](../../docs/docs-components-design.md).
+serves none of it. How a page is rendered is in
+[`packages/shared/projects/docs-components/AGENTS.md`](../shared/projects/docs-components/AGENTS.md).
 
 - A new page or tab needs nothing but its sitemap entry and its `page.mdx`; the build fails for a sitemap entry without
   one. Every component MDX uses needs a contract with a Markdown implementation in
   `@porsche-design-system/docs-components`; the build fails for one without, naming it and its line.
 - The framework guides name their framework on their sitemap page (`framework: 'react'`) and get one file for it. Other
-  pages get a file per framework where their Markdown differs.
+  pages get a file per framework where their Markdown differs, `<route>.<framework>.md`, and `<route>.md` is then the
+  index of them. Nothing declares that: a page that starts or stops differing shows in the snapshots.
 - A page or tab whose content has no counterpart in Markdown opts out in the sitemap with `markdown: false`, e.g. an
   Examples tab that holds nothing but previews. `llms.txt` then leaves it out, and links to it lead to its HTML page.
 - A page outside the sitemap gets Markdown by its entry in `OPTIONAL_PAGES` (`src/utils/markdownPages.ts`); `llms.txt`
