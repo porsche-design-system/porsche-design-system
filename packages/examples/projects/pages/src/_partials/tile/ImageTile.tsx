@@ -1,13 +1,27 @@
 import { Comment } from '../Comment.tsx';
 import { tileComments } from './blocks/comments.ts';
 import { GradientMedia } from './blocks/GradientMedia.tsx';
-import { joinClasses, type TileHeadingTag, type TileImageSource, type TileProps } from './blocks/shared.ts';
+import {
+  getPaddingClasses,
+  joinClasses,
+  type TileHeadingTag,
+  type TileImageSource,
+  type TilePadding,
+  type TileProps,
+} from './blocks/shared.ts';
 import { ZoomImage } from './blocks/ZoomImage.tsx';
 
 type ImageTileProps = TileProps & {
   /** What the tile leads to, which names the tile and its link. */
   heading: string;
   tag?: TileHeadingTag;
+  /** The size of the heading – the tile is designed with `xl`, a page showing several of them may take one smaller. */
+  size?: 'lg' | 'xl';
+  /**
+   * The distance of the link and the heading to the edges of the tile: `md` as the tile is designed, `lg` for a large
+   * tile – or one per breakpoint, since the ratio of the tile is set per breakpoint as well.
+   */
+  padding?: TilePadding;
   href: string;
   image: TileImageSource & { alt: string };
 };
@@ -19,6 +33,8 @@ export const ImageTile = ({
   aspect = 'aspect-square',
   heading,
   tag = 'h2',
+  size = 'xl',
+  padding = 'md',
   href,
   image,
 }: ImageTileProps) => (
@@ -39,7 +55,7 @@ export const ImageTile = ({
       </GradientMedia>
       <Comment>{tileComments.coverLink}</Comment>
       <p-link
-        class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+        class={joinClasses('col-start-1 row-start-1 self-start justify-self-end', getPaddingClasses(padding, 'topEnd'))}
         variant="secondary"
         icon="arrow-up-right"
         hide-label="true"
@@ -48,8 +64,8 @@ export const ImageTile = ({
       >
         <a href={href}>{heading}</a>
       </p-link>
-      <div class="col-start-1 row-start-2 p-fluid-md">
-        <p-heading tag={tag} size="xl">
+      <div class={joinClasses('col-start-1 row-start-2', getPaddingClasses(padding, 'box'))}>
+        <p-heading tag={tag} size={size}>
           {heading}
         </p-heading>
       </div>
