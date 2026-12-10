@@ -169,19 +169,21 @@ const fanCards = [
   { position: 'z-2 delay-[calc(var(--transition-duration-sm)*2)]' },
 ];
 
-type Service = { heading: string; text: string; link: string; image: TileImage };
+type Service = { name: string; heading: string; text: string; link: string; image: TileImage };
 
 const services: Service[] = [
   {
+    name: 'Porsche Financial Services',
     heading: 'A matter of perspective.',
     text: 'Do some dreams seem far away? Individual instalments for your Targa – calculated transparently, without detours.',
-    link: 'Porsche Financial Services',
+    link: 'Calculate instalments',
     image: { src: '/examples/media/pm-practical-finance.webp', width: 2048, height: 1365 },
   },
   {
+    name: 'Porsche Insurance',
     heading: 'What if?',
     text: 'You enjoy the here and now while we take care of everything around your insurance.',
-    link: 'Porsche Insurance',
+    link: 'Request an offer',
     image: { src: '/examples/media/pm-practical-insurance.webp', width: 2048, height: 1365 },
   },
 ];
@@ -579,13 +581,20 @@ export const PersonalizedMailing = ({ meta, variant }: PersonalizedMailingProps)
           rewind={true}
           aria="{ 'aria-label': 'Recommended options' }"
         >
-          {/* Each option is a call to action tile of the tile patterns. */}
+          {/* Each option is a call to action tile of the tile patterns, as high as the highest of them. It is upright
+              and becomes square where it is wide, since it would be higher than the window otherwise: from `xs` to
+              `sm`, where a single slide is shown, and from `lg` on. It takes the padding of the pattern from `md` on
+              only, where it is large enough for it. */}
           {options.map(({ heading, text, image }) => (
             <CallToActionTile
               key={image.src}
+              aspect="aspect-3/4 xs:max-sm:aspect-square lg:aspect-square"
               heading={heading}
               tag="h3"
               text={text}
+              tagLabel="Popular"
+              padding={{ base: 'md', md: 'lg' }}
+              stretch
               link={{ label: 'To the configurator', href: '#' }}
               image={image}
             />
@@ -696,13 +705,19 @@ export const PersonalizedMailing = ({ meta, variant }: PersonalizedMailingProps)
         </p-heading>
 
         <div class="col-basic grid grid-cols-1 gap-fluid-md md:grid-cols-2">
-          {/* Each service is a call to action tile of the tile patterns, revealed by a wrapper of its own. */}
-          {services.map(({ heading, text, link, image }, index) => (
+          {/* Each service is a call to action tile of the tile patterns, revealed by a wrapper of its own. It is square
+              in the single column and upright once there are two, so it takes less padding than the pattern. Its tag
+              names the service, in the light scheme, since the photos are bright at the top. */}
+          {services.map(({ name, heading, text, link, image }, index) => (
             <div key={image.src} class={reveal} data-reveal style={delay(index)}>
               <CallToActionTile
+                aspect="aspect-square md:aspect-3/4"
                 heading={heading}
                 tag="h3"
                 text={text}
+                tagLabel={name}
+                tagScheme="light"
+                padding="md"
                 link={{ label: link, href: '#' }}
                 image={image}
               />
