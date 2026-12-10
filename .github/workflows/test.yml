@@ -439,6 +439,18 @@ jobs:
       - name: 'Restore'
         uses: ./.github/actions/restore
       - run: npm run test:unit:story-generator
+  docs-components:
+    name: 'Docs Components'
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ inputs.image }}
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/install
+      - name: 'Restore'
+        uses: ./.github/actions/restore
+      - run: npm run test:unit:docs-components
   storefront-unit:
     name: 'Storefront Unit'
     runs-on: ubuntu-latest

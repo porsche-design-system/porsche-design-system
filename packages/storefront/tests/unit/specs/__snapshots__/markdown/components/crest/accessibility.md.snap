@@ -1,0 +1,15 @@
+---
+title: 'Crest: Accessibility - Components'
+description: Accessibility information and best practices for the Crest component
+url: https://designsystem.porsche.com/components/crest/accessibility/
+version: <version>
+---
+
+# Crest: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/crest/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/crest/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/crest/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/crest/accessibility.vue.md)

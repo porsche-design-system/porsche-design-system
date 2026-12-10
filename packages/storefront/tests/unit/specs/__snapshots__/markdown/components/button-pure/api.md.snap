@@ -1,0 +1,62 @@
+---
+title: 'Button Pure: API - Components'
+description: Detailed API reference for the Button Pure component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/button-pure/api/
+version: <version>
+---
+
+# Button Pure
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                 | Attribute     | Description                                                                                                                            | Type                                                                                                                                                                                                                                                       | Default         |
+| ---------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `active`                                 | `active`      | Visually marks the button as the currently active or selected item, useful for navigation and toggle patterns.                         | `boolean`                                                                                                                                                                                                                                                  | `false`         |
+| `alignLabel` *(breakpoint customizable)* | `align-label` | Sets the label position relative to the icon — `start` places it before, `end` places it after. Supports responsive breakpoint values. | `ButtonPureAlignLabel`<br>`'start' \| 'end'`<br>`BreakpointCustomizable<ButtonPureAlignLabel>`                                                                                                                                                             | `'end'`         |
+| `aria`                                   | `aria`        | Sets ARIA attributes on the button to improve accessibility for screen readers.                                                        | `type ButtonPureAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string; 'aria-expanded'?: string; 'aria-pressed'?: string; 'aria-haspopup'?: string }`                                                                                       | `undefined`     |
+| `color`                                  | `color`       | Sets the foreground color of the button's icon and label text.                                                                         | `ButtonPureColor`<br>`'primary' \| 'contrast-higher' \| 'contrast-high' \| 'contrast-medium' \| 'inherit'`                                                                                                                                                 | `'primary'`     |
+| `disabled`                               | `disabled`    | Disables the button, preventing all interaction and blocking events.                                                                   | `boolean`                                                                                                                                                                                                                                                  | `false`         |
+| `form`                                   | `form`        | Associates the button with a form element by its ID, so it can submit or reset that form even when placed outside of it.               | `string`                                                                                                                                                                                                                                                   | `undefined`     |
+| `hideLabel` *(breakpoint customizable)*  | `hide-label`  | Hides the visible label while keeping it accessible to screen readers. Supports responsive breakpoint values.                          | `boolean`<br>`BreakpointCustomizable<boolean>`                                                                                                                                                                                                             | `false`         |
+| `icon`                                   | `icon`        | Sets the icon displayed next to the label.                                                                                             | `ButtonPureIcon`<br>`''` or one of the [294 icon names](https://designsystem.porsche.com/components/icon/api.md)                                                                                                                                           | `'arrow-right'` |
+| `iconSource`                             | `icon-source` | Sets a path to a custom SVG icon, used instead of the built-in icon set.                                                               | `string`                                                                                                                                                                                                                                                   | `undefined`     |
+| `loading`                                | `loading`     | Disables the button and replaces its icon with a loading spinner to indicate an ongoing operation.                                     | `boolean`                                                                                                                                                                                                                                                  | `false`         |
+| `name`                                   | `name`        | Sets the name submitted with the form data when this button triggers form submission.                                                  | `string`                                                                                                                                                                                                                                                   | `undefined`     |
+| `size` *(breakpoint customizable)*       | `size`        | Sets the font size of the button label. Supports responsive breakpoint values.                                                         | `ButtonPureSize`<br>`'2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl' \| '4xl' \| '5xl' \| 'inherit'`<br>*deprecated:* `'xx-small' \| 'x-small' \| 'small' \| 'medium' \| 'large' \| 'x-large'`<br>`BreakpointCustomizable<ButtonPureSize>` | `'sm'`          |
+| `stretch` *(breakpoint customizable)*    | `stretch`     | Expands the space between icon and label to fill the full container width. Supports responsive breakpoint values.                      | `boolean`<br>`BreakpointCustomizable<boolean>`                                                                                                                                                                                                             | `false`         |
+| `type`                                   | `type`        | Sets the button's HTML type — `submit` sends the form, `reset` clears it, `button` performs no default action.                         | `ButtonPureType`<br>`'button' \| 'submit' \| 'reset'`                                                                                                                                                                                                      | `'submit'`      |
+| `underline`                              | `underline`   | Adds a text underline to the label to reinforce the button's link-like appearance.                                                     | `boolean`                                                                                                                                                                                                                                                  | `false`         |
+| `value`                                  | `value`       | Sets the value submitted with the form data when this button triggers form submission, paired with `name`.                             | `string`                                                                                                                                                                                                                                                   | `undefined`     |
+
+## Slots
+
+| Slot     | Description                        |
+| -------- | ---------------------------------- |
+| `<slot>` | Default slot for the button label. |
+
+## CSS Variables
+
+| CSS Variable                    | Description                                                                  | Default |
+| ------------------------------- | ---------------------------------------------------------------------------- | ------- |
+| `--p-button-pure-px`            | Horizontal padding of the button. Enlarges the clickable and focusable area. | `0px`   |
+| `--p-button-pure-py`            | Vertical padding of the button. Enlarges the clickable and focusable area.   | `0px`   |
+| `--p-button-pure-hover-inset-x` | Horizontal inset of the hover, active and focus indicator.                   | `-4px`  |
+| `--p-button-pure-hover-inset-y` | Vertical inset of the hover, active and focus indicator.                     | `-2px`  |

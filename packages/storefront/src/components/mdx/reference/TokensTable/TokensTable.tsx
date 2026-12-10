@@ -1,14 +1,11 @@
+import type { TokensTable as TokensTableContract } from '@porsche-design-system/docs-components/reference/TokensTable';
 import type { TokenMeta } from '@porsche-design-system/tokens-meta';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';
 import { MetaTable } from '../MetaTable';
 
-type TokensTableProps = {
-  meta: Record<string, TokenMeta>;
-  showColorSwatch?: boolean;
-};
-
-export const TokensTable = ({ meta, showColorSwatch }: TokensTableProps) => (
+export const TokensTable: ReactComponentOf<typeof TokensTableContract> = ({ meta, showColorSwatch }) => (
   <MetaTable
     caption="List of design tokens with their descriptions and values."
     items={Object.values(meta)}

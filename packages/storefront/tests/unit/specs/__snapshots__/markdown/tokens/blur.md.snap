@@ -1,0 +1,14 @@
+---
+title: Blur - Tokens
+description: Detailed API reference for the blur tokens.
+url: https://designsystem.porsche.com/tokens/blur/
+version: <version>
+---
+
+# Blur
+
+## Tokens
+
+| Token         | Description                            | Value        |
+| ------------- | -------------------------------------- | ------------ |
+| `blurFrosted` | Holds a **frosted** blur effect value. | `blur(32px)` |

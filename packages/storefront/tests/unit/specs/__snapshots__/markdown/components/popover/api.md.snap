@@ -1,0 +1,53 @@
+---
+title: 'Popover: API - Components'
+description: Detailed API reference for the Popover component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/popover/api/
+version: <version>
+---
+
+# Popover
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+| Property      | Attribute     | Description                                                                                                                                                                                                                               | Type                                                           | Default     |
+| ------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------- |
+| `aria`        | `aria`        | Sets ARIA attributes on the popover panel to improve accessibility for screen readers.                                                                                                                                                    | `type PopoverAriaAttribute = { 'aria-label'?: string }`        | `undefined` |
+| `arrow`       | `arrow`       | Shows the arrow that points at the trigger. When `false`, the panel keeps a small gap and is not offset by the arrow thickness.                                                                                                           | `boolean`                                                      | `true`      |
+| `compact`     | `compact`     | Reduces padding and spacing for a more compact layout, useful in space-constrained interfaces.                                                                                                                                            | `boolean`                                                      | `undefined` |
+| `description` | `description` | Sets the text content displayed inside the popover panel when it is open, providing contextual help or information. Takes precedence over the default slot when both are provided.                                                        | `string`                                                       | `undefined` |
+| `direction`   | `direction`   | Sets the preferred direction for the popover to open relative to its trigger button. Falls back to the direction with the most available viewport space.                                                                                  | `PopoverDirection`<br>`'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`  |
+| `open`        | `open`        | Controls whether the popover is visible. When set (controlled mode), visibility follows this prop and the consumer owns the open state via a slotted `button`. When omitted (uncontrolled mode), the component manages visibility itself. | `boolean`                                                      | `undefined` |
+
+## Events
+
+| Event     | Description                                                                                                                                                                                                                        | Type                                                                                                                                  |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `dismiss` | Emitted in controlled mode when the user requests to close the popover via the Escape key, an outside click, or when keyboard focus leaves the popover (Tab / Shift+Tab). The event detail identifies which of the three was used. | `CustomEvent<PopoverDismissEventDetail>`<br>`type PopoverDismissEventDetail = { reason: 'outside-click' \| 'focus-out' \| 'escape' }` |
+
+## Slots
+
+| Slot                   | Description                                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------------------------- |
+| `<slot>`               | Default slot for the popover content. Ignored when the `description` prop is set, which takes precedence. |
+| `<slot name="button">` | Renders a custom trigger button. When used, the default info button is replaced.                          |
+
+## CSS Variables
+
+| CSS Variable         | Description                                                                                                                                                                                                                                                                                            | Default                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
+| `--p-popover-w`      | Width of the popover.                                                                                                                                                                                                                                                                                  | `max-content`                    |
+| `--p-popover-h`      | Height of the popover.                                                                                                                                                                                                                                                                                 | `auto`                           |
+| `--p-popover-min-w`  | Min width of the popover.                                                                                                                                                                                                                                                                              | `0px`                            |
+| `--p-popover-min-h`  | Min height of the popover.                                                                                                                                                                                                                                                                             | `auto`                           |
+| `--p-popover-max-w`  | Max width of the popover.                                                                                                                                                                                                                                                                              | `min(calc(100dvw - 16px), 48ch)` |
+| `--p-popover-max-h`  | Max height of the popover.                                                                                                                                                                                                                                                                             | `calc(100dvh - 16px)`            |
+| `--p-popover-px`     | Horizontal padding of the popover. It is recommended to apply an existing Porsche Design System spacing token, e.g. the CSS declaration `--p-popover-px: var(--p-spacing-static-md)`, the Tailwind CSS arbitrary property `[--p-popover-px:var(--spacing-static-md)]` or the equivalent SCSS/JS token. | `16px`                           |
+| `--p-popover-py`     | Vertical padding of the popover. It is recommended to apply an existing Porsche Design System spacing token, e.g. the CSS declaration `--p-popover-py: var(--p-spacing-static-sm)`, the Tailwind CSS arbitrary property `[--p-popover-py:var(--spacing-static-sm)]` or the equivalent SCSS/JS token.   | `16px`                           |
+| `--p-popover-radius` | Border radius of the popover. It is recommended to apply an existing Porsche Design System border-radius token, e.g. the CSS declaration `--p-popover-radius: var(--p-radius-lg)`, the Tailwind CSS arbitrary property `[--p-popover-radius:var(--radius-lg)]` or the equivalent SCSS/JS token.        | `12px`                           |

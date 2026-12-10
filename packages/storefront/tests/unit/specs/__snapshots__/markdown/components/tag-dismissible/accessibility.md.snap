@@ -1,0 +1,15 @@
+---
+title: 'Tag Dismissible: Accessibility - Components'
+description: Accessibility information and best practices for the Tag Dismissible component
+url: https://designsystem.porsche.com/components/tag-dismissible/accessibility/
+version: <version>
+---
+
+# Tag Dismissible: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/tag-dismissible/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/tag-dismissible/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/tag-dismissible/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/tag-dismissible/accessibility.vue.md)

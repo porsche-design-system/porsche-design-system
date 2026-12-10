@@ -1,0 +1,15 @@
+---
+title: 'Drilldown: Examples - Components'
+description: Discover detailed examples and insights of the Drilldown component.
+url: https://designsystem.porsche.com/components/drilldown/examples/
+version: <version>
+---
+
+# Drilldown: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/drilldown/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/drilldown/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/drilldown/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/drilldown/examples.vue.md)

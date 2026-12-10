@@ -1,0 +1,37 @@
+---
+title: 'Button Pure: Configurator - Components'
+description: Learn how to use the Porsche Design System's Button Pure component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/button-pure/configurator/
+version: <version>
+framework: vanilla-js
+---
+
+# Button Pure
+
+The `p-button-pure` component is essential to perform events for **interactions**. A Button can be used with or without a label, but it's recommended to keep the **label visible** for better **usability** whenever possible. When used without a label, it is mandatory for **accessibility** to provide a descriptive label text for screen readers.
+
+Whenever you want to provide navigational elements, stick to the [Link](https://designsystem.porsche.com/components/link/configurator.vanilla-js.md) or [Link Pure](https://designsystem.porsche.com/components/link-pure/configurator.vanilla-js.md) component instead.
+
+Similarly to the `p-button`, the `p-button-pure` can be used as a submit button within a form for which a `name` and `value` prop can be passed. See the [Button Form Example](https://designsystem.porsche.com/components/button/examples.vanilla-js.md#form) for more information.
+
+You can use native `click`, `focus`, `focusin`, `blur` and `focusout` events on the `p-button-pure`.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-button-pure>
+  Some label
+</p-button-pure>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/button-pure/api.md).

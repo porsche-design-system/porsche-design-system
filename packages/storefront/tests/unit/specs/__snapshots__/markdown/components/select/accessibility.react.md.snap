@@ -1,0 +1,257 @@
+---
+title: 'Select: Accessibility - Components'
+description: Accessibility information and best practices for the Select component
+url: https://designsystem.porsche.com/components/select/accessibility/
+version: <version>
+framework: react
+---
+
+# Select
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+#### Combobox
+
+| Key / state                     | Function                                                                                                                               |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `Down Arrow` `Up Arrow` `Space` | - Opens the listbox if it is not already displayed without moving focus or changing selection.<br>- DOM focus remains on the combobox. |
+| `Space`                         | Closes the listbox if it is displayed.                                                                                                 |
+
+#### Listbox
+
+| Key / state             | Function                                        |
+| ----------------------- | ----------------------------------------------- |
+| `Down Arrow` `Up Arrow` | Moves visual focus to the next/previous option. |
+| `Home` `End`            | Moves visual focus to the first/last option.    |
+| `ESC`                   | Closes listbox                                  |
+| `Enter`, `Space`        | Selects an option                               |
+
+### ARIA enhancements
+
+#### External **ARIA** provided by the `aria` property:
+
+Use the `aria` property to pass supported attributes to the **native control inside the shadow DOM**. Prefer a visible `label` for the accessible name. Use `aria-label` when the label is hidden or missing, and `aria-description` for extra context that should not replace the name. Do not use `aria-label` to replace a different visible label (WCAG 2.5.3).
+
+| ARIA               | Usage                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `aria-label`       | Defines an accessible name when the visible label is insufficient or hidden; prefer a visible `label` for most cases. |
+| `aria-description` | Provides additional context for assistive technologies without replacing the accessible name.                         |
+
+#### Internal **ARIA** that is managed by the component:
+
+| ARIA                            | Usage                                                                                        |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
+| `aria-labelledby="IDREF"`       | On the listbox: references the field label as the accessible name.                           |
+| `aria-describedby="IDREF"`      | References the accessible description and status messages of the combobox.                   |
+| `aria-label="STRING"`           | On options without a value: fallback accessible name (`Empty value`).                        |
+| `role="status"`, `role="alert"` | When `message` and `state` prop change, the status message is announced.                     |
+| `aria-expanded="BOOLEAN"`       | Indicates that the listbox element is displayed/hidden.                                      |
+| `aria-controls="IDREF"`         | Identifies the element that serves as the listbox.                                           |
+| `aria-hidden="true"`            | If `required` attribute is set, the visible indicator is hidden from assistive technologies. |
+| `aria-haspopup="listbox"`       | Indicates that the combobox will open a listbox.                                             |
+| `aria-required="true"`          | Indicates if the element is required.                                                        |
+
+## Development considerations
+
+### Disabled state
+
+In general, avoid using the `disabled` state. Disabled elements are no longer focusable and may be missed by screen reader users. They can also confuse sighted users if the reason they are disabled is not made clear.
+
+### Common do's and don'ts
+
+- **Do** pass extra labelling through the `aria` prop (`aria-label`, `aria-description`).
+- **Do** provide a clear, persistent label for what the selection controls.
+- **Do** use meaningful option text so choices are understandable out of context.
+- **Do** use the component state/message API so validation and status changes are announced.
+- **Do** use clear error wording that helps users recover.
+- **Don't** use a prompt option or adjacent text as a substitute for a field label.
+- **Don't** use very short or ambiguous option labels when context is important.
+- **Don't** use `hide-label` without an accessible name.
+- **Don't** add native `aria-*` attributes directly on the component host.
+
+## Integration examples
+
+### ARIA on component host vs aria prop
+
+❌ Anti-pattern
+
+```tsx
+<PSelect name="model" label="Porsche model" aria-label="Accessible name" aria-description="Additional context">
+  <PSelectOption value="option-a">
+    Option A
+  </PSelectOption>
+</PSelect>
+```
+
+✅ Recommended
+
+```tsx
+<PSelect name="model" label="Porsche model" aria={{'aria-label': 'Accessible name', 'aria-description': 'Additional context'}}>
+  <PSelectOption value="option-a">
+    Option A
+  </PSelectOption>
+</PSelect>
+```
+
+### Prompt option used instead of a label
+
+❌ Anti-pattern
+
+```tsx
+<PSelect name="model">
+  <PSelectOption value="">
+    Select a model
+  </PSelectOption>
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+  <PSelectOption value="carrera-s">
+    911 Carrera S
+  </PSelectOption>
+</PSelect>
+```
+
+✅ Recommended
+
+```tsx
+<PSelect label="Porsche model" name="model" description="Choose the model for your configuration.">
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+  <PSelectOption value="carrera-s">
+    911 Carrera S
+  </PSelectOption>
+</PSelect>
+```
+
+### Ambiguous option labels without field context
+
+❌ Anti-pattern
+
+```tsx
+<PSelect label="Model" name="model">
+  <PSelectOption value="base">
+    Base
+  </PSelectOption>
+  <PSelectOption value="s">
+    S
+  </PSelectOption>
+</PSelect>
+```
+
+✅ Recommended
+
+```tsx
+<PSelect label="Porsche 911 trim" name="model" description="Select the trim level for your configuration.">
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+  <PSelectOption value="carrera-s">
+    911 Carrera S
+  </PSelectOption>
+</PSelect>
+```
+
+### Hidden label without accessible name
+
+❌ Anti-pattern
+
+```tsx
+<PSelect name="model" hideLabel={true}>
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+</PSelect>
+```
+
+✅ Recommended
+
+```tsx
+<PSelect label="Porsche model" name="model" hideLabel={true}>
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+</PSelect>
+```
+
+### Validation feedback via state and message API
+
+❌ Anti-pattern
+
+```tsx
+<PSelect label="Porsche model" name="model" aria-invalid={true} message="Required">
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+  <PSelectOption value="carrera-s">
+    911 Carrera S
+  </PSelectOption>
+</PSelect>
+```
+
+✅ Recommended
+
+```tsx
+<PSelect label="Porsche model" name="model" state="error" message="Select a model to continue with your configuration.">
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+  <PSelectOption value="carrera-s">
+    911 Carrera S
+  </PSelectOption>
+</PSelect>
+```
+
+### Error state without recovery guidance
+
+❌ Anti-pattern
+
+```tsx
+<PSelect label="Porsche model" name="model" state="error" message="Invalid">
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+  <PSelectOption value="carrera-s">
+    911 Carrera S
+  </PSelectOption>
+</PSelect>
+```
+
+✅ Recommended
+
+```tsx
+<PSelect label="Porsche model" name="model" required={true} state="error" message="Select a Porsche model. This field is required to continue.">
+  <PSelectOption value="carrera">
+    911 Carrera
+  </PSelectOption>
+  <PSelectOption value="carrera-s">
+    911 Carrera S
+  </PSelectOption>
+</PSelect>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support                                                                                                               |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Keyboard                        | ✅                                                                                                                     |
+| Screen reader (VoiceOver, NVDA) | ✅ (Note: Though Safari supports `ariaActiveDescendantElement` the active `option` doesn't get announced in VoiceOver) |

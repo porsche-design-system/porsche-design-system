@@ -1,0 +1,21 @@
+---
+title: 'Wordmark: API - Components'
+description: Detailed API reference for the Wordmark component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/wordmark/api/
+version: <version>
+---
+
+# Wordmark
+
+**Table of Contents**
+
+- [Properties](#properties)
+
+## Properties
+
+| Property | Attribute | Description                                                                                              | Type                                                                                                                                     | Default     |
+| -------- | --------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `aria`   | `aria`    | Sets ARIA attributes on the anchor element to improve accessibility when the wordmark is used as a link. | `type WordmarkAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string; 'aria-current'?: string; 'aria-haspopup'?: string }` | `undefined` |
+| `href`   | `href`    | When set, wraps the wordmark in an anchor element that navigates to the given URL on click.              | `string`                                                                                                                                 | `undefined` |
+| `size`   | `size`    | Sets the display size of the Porsche wordmark SVG using predefined PDS size tokens.                      | `WordmarkSize`<br>`'small' \| 'inherit'`                                                                                                 | `'small'`   |
+| `target` | `target`  | Specifies where to open the linked URL when `href` is set (e.g. `_self`, `_blank`).                      | `WordmarkTarget`<br>`'_self' \| '_blank' \| '_parent' \| '_top' \| 'string'`                                                             | `'_self'`   |

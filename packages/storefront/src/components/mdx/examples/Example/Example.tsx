@@ -1,5 +1,7 @@
+import type { Example as ExampleContract } from '@porsche-design-system/docs-components/examples/Example';
 import type { ExampleModule } from '@porsche-design-system/examples/module';
 import { Fragment, type ReactNode } from 'react';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { getExampleMediaPath, getExampleUrl, toDeployedExample } from '@/utils/examples';
 import { getBasePath } from '@/utils/getBasePath';
 import { P } from '../../elements/Typography';
@@ -20,23 +22,14 @@ const Blocks = ({ blocks }: { blocks: ReactNode[] }) =>
     </Fragment>
   ));
 
-type ExampleProps = {
-  /** The example, imported by its id: `import form from '@porsche-design-system/examples/components/button/form'`. */
-  example: ExampleModule;
-  /** The background of a story's or framework example's preview. */
-  backgroundColor?: BackgroundColor;
-};
+/** The example module with its stories or preview, where the contract only needs its data. */
+type ExampleProps = { example: ExampleModule; backgroundColor?: BackgroundColor };
 
 /**
- * An example of `@porsche-design-system/examples`: its description and its preview – a story or a framework example
- * with its code, a pattern or template framed with its project. Accessibility examples are rendered by
- * `A11yIntegrationExamples`. A server component: the page imports the examples it shows, so it loads their stories and
- * previews only, and this hands a client component the one example it renders.
- *
- * The page writes the heading, usually `## {example.title}`, so the table of contents, the anchors and the Markdown of
- * the page read it like any other heading.
+ * A server component: the page imports the examples it shows, so it loads their stories and previews only, and this
+ * hands a client component the one example it renders.
  */
-export const Example = ({ example, backgroundColor }: ExampleProps) => {
+export const Example: ReactComponentOf<typeof ExampleContract, ExampleProps> = ({ example, backgroundColor }) => {
   switch (example.kind) {
     case 'story': {
       const { Description, story } = example;

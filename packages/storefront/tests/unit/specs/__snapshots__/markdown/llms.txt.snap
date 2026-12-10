@@ -1,0 +1,251 @@
+# Porsche Design System
+
+> Design tokens, web components and framework wrappers for building Porsche web applications.
+
+Each entry below links a page, or its first tab and names its tabs. The Markdown follows the routes of the HTML pages:
+
+- `<route>.md`: a page, or one of its tabs as `<page>/<tab>.md`, e.g. https://designsystem.porsche.com/news/migration-guide/porsche-design-system.md for https://designsystem.porsche.com/news/migration-guide/porsche-design-system/.
+- `<route>.<framework>.md`: a page or tab marked *per framework* below, which differs per framework, for `vanilla-js`, `angular`, `react`, `vue`; its `<route>.md` lists them.
+- `examples/<id>.md`: the code of a pattern or template, which the page that shows it links, e.g. https://designsystem.porsche.com/examples/patterns/header/overlay.md.
+
+Every file starts with YAML frontmatter: its `title` and `description`, the `url` of its HTML page, the `version` of the Porsche Design System it describes and, for a page written for one framework, its `framework`. Pages with two or more sections start with a table of contents.
+
+## News
+
+- [Migration Guide](https://designsystem.porsche.com/news/migration-guide/porsche-design-system.md): Learn how to migrate from Porsche Design System v3 to v4. Tabs: `porsche-design-system`, `tailwindcss`, `scss`, `emotion`, `vanilla-extract`.
+- [Changelog](https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/CHANGELOG.md): What every release added, changed, fixed, deprecated and removed, newest first: the `CHANGELOG.md` on GitHub.
+- [Roadmap](https://designsystem.porsche.com/news/roadmap.md): The roadmap for the Porsche Design System represents the chronological prioritization of the milestones and the backlog of enhancements we are working on.
+
+## Designing
+
+- [Introduction](https://designsystem.porsche.com/designing/introduction.md): Start designing in Figma with the Porsche Design System.
+
+## Developing
+
+Set up the Porsche Design System in a new or existing project, or check an existing setup, with the guide for its framework and build tool.
+
+- [Introduction](https://designsystem.porsche.com/developing/introduction.md): The Porsche Design System is available for Vanilla JS, Angular, React, Next JS, Remix and Vue.
+- [Angular](https://designsystem.porsche.com/developing/angular/getting-started.md): Start developing in Angular with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
+- [Astro](https://designsystem.porsche.com/developing/astro/getting-started.md): Start developing in Astro with the Porsche Design System. Tabs: `getting-started`, `demo`, `faq`.
+- [Next.js](https://designsystem.porsche.com/developing/next-js/getting-started.md): Start developing in Next.js with the Porsche Design System. Tabs: `getting-started`, `form`, `demo`, `testing`, `advanced`, `faq`.
+- [React](https://designsystem.porsche.com/developing/react/getting-started.md): Start developing in React with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
+- [React Router](https://designsystem.porsche.com/developing/react-router/getting-started.md): Start developing in React Router with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `advanced`, `faq`.
+- [Remix](https://designsystem.porsche.com/developing/remix.md): Start developing in Remix with the Porsche Design System.
+- [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md): Start developing in Vanilla JS with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `advanced`, `faq`.
+- [Vue](https://designsystem.porsche.com/developing/vue/getting-started.md): Start developing in Vue with the Porsche Design System. Tabs: `getting-started`, `demo`, `form`, `testing`, `advanced`, `faq`.
+- [Components Ready](https://designsystem.porsche.com/developing/components-ready.md): Find out when Porsche Design Systems components are fully initialized with `componentsReady()`.
+
+## Skills
+
+- [Introduction](https://designsystem.porsche.com/skills/introduction/general.md): Learn how the Porsche Design System Agent Skills work and which skills are available for AI coding tools. Tabs: `general` (per framework), `installation` (per framework).
+- [Knowledge](https://designsystem.porsche.com/skills/knowledge.md): Version-exact Porsche Design System guidance for Claude Code, GitHub Copilot, Codex and compatible AI coding tools. Per framework.
+- [Audit Deprecations](https://designsystem.porsche.com/skills/audit-deprecations.md): Audit a project for deprecated Porsche Design System API usage with Claude Code, GitHub Copilot, Codex and compatible AI coding tools. Per framework.
+
+## Markdown
+
+How AI agents read this documentation: `llms.txt` and the Markdown of every page.
+
+- [Introduction](https://designsystem.porsche.com/markdown/introduction.md): Every page of the Porsche Design System documentation is available as Markdown for AI agents, indexed by llms.txt.
+
+## Components
+
+- [Introduction](https://designsystem.porsche.com/components/introduction.md): An overview of all available and deprecated props, slots and events of the Porsche Design System components.
+- [Accordion](https://designsystem.porsche.com/components/accordion/configurator.md): Learn how to use the Porsche Design System's Accordion component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [AI Tag](https://designsystem.porsche.com/components/ai-tag/configurator.md): Learn how to use the Porsche Design System's AI Tag component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility`, `api`.
+- [Banner](https://designsystem.porsche.com/components/banner/configurator.md): Learn how to use the Porsche Design System's Banner component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Button](https://designsystem.porsche.com/components/button/configurator.md): Learn how to use the Porsche Design System's Button component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Button Pure](https://designsystem.porsche.com/components/button-pure/configurator.md): Learn how to use the Porsche Design System's Button Pure component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Button Tile](https://designsystem.porsche.com/components/button-tile/configurator.md): Learn how to use the Porsche Design System's Button Tile component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Canvas](https://designsystem.porsche.com/components/canvas/configurator.md): Learn how to use the Porsche Design System's Canvas component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `usage`, `accessibility`, `api`.
+- [Carousel](https://designsystem.porsche.com/components/carousel/configurator.md): Learn how to use the Porsche Design System's Carousel component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Checkbox](https://designsystem.porsche.com/components/checkbox/configurator.md): Learn how to use the Porsche Design System's Checkbox component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Crest](https://designsystem.porsche.com/components/crest/configurator.md): Learn how to use the Porsche Design System's Crest component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Divider](https://designsystem.porsche.com/components/divider/configurator.md): Learn how to use the Porsche Design System's Divider component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Drilldown](https://designsystem.porsche.com/components/drilldown/configurator.md): Learn how to use the Porsche Design System's Drilldown component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Fieldset](https://designsystem.porsche.com/components/fieldset/configurator.md): Learn how to use the Porsche Design System's Fieldset component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Flag](https://designsystem.porsche.com/components/flag/configurator.md): Learn how to use the Porsche Design System's Flag component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Flyout](https://designsystem.porsche.com/components/flyout/configurator.md): Learn how to use the Porsche Design System's Flyout component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Heading](https://designsystem.porsche.com/components/heading/configurator.md): Learn how to use the Porsche Design System's Heading component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Icon](https://designsystem.porsche.com/components/icon/configurator.md): Learn how to use the Porsche Design System's Icon component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Inline Notification](https://designsystem.porsche.com/components/inline-notification/configurator.md): Learn how to use the Porsche Design System's Inline Notification component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Date](https://designsystem.porsche.com/components/input-date/configurator.md): Learn how to use the Porsche Design System's Input Date component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Email](https://designsystem.porsche.com/components/input-email/configurator.md): Learn how to use the Porsche Design System's Input Email component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Month](https://designsystem.porsche.com/components/input-month/configurator.md): Learn how to use the Porsche Design System's Input Month component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Number](https://designsystem.porsche.com/components/input-number/configurator.md): Learn how to use the Porsche Design System's Input Number component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Password](https://designsystem.porsche.com/components/input-password/configurator.md): Learn how to use the Porsche Design System's Input Password component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Search](https://designsystem.porsche.com/components/input-search/configurator.md): Learn how to use the Porsche Design System's Input Search component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Tel](https://designsystem.porsche.com/components/input-tel/configurator.md): Learn how to use the Porsche Design System's Input Tel component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Text](https://designsystem.porsche.com/components/input-text/configurator.md): Learn how to use the Porsche Design System's Input Text component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Time](https://designsystem.porsche.com/components/input-time/configurator.md): Learn how to use the Porsche Design System's Input Time component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input URL](https://designsystem.porsche.com/components/input-url/configurator.md): Learn how to use the Porsche Design System's Input URL component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Input Week](https://designsystem.porsche.com/components/input-week/configurator.md): Learn how to use the Porsche Design System's Input Week component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Link](https://designsystem.porsche.com/components/link/configurator.md): Learn how to use the Porsche Design System's Link component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Link Pure](https://designsystem.porsche.com/components/link-pure/configurator.md): Learn how to use the Porsche Design System's Link Pure component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Link Tile](https://designsystem.porsche.com/components/link-tile/configurator.md): Learn how to use the Porsche Design System's Link Tile component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Link Tile Product](https://designsystem.porsche.com/components/link-tile-product/configurator.md): Learn how to use the Porsche Design System's Link Tile Product component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility`, `api`.
+- [Modal](https://designsystem.porsche.com/components/modal/configurator.md): Learn how to use the Porsche Design System's Modal component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Model Signature](https://designsystem.porsche.com/components/model-signature/configurator.md): Learn how to use the Porsche Design System's Model Signature component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility`, `api`.
+- [Multi Select](https://designsystem.porsche.com/components/multi-select/configurator.md): Learn how to use the Porsche Design System's Multi Select component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Pagination](https://designsystem.porsche.com/components/pagination/configurator.md): Learn how to use the Porsche Design System's Pagination component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Pin Code](https://designsystem.porsche.com/components/pin-code/configurator.md): Learn how to use the Porsche Design System's Pin Code component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Popover](https://designsystem.porsche.com/components/popover/configurator.md): Learn how to use the Porsche Design System's Popover component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Radio Group](https://designsystem.porsche.com/components/radio-group/configurator.md): Learn how to use the Porsche Design System's Radio Group component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Scroller](https://designsystem.porsche.com/components/scroller/configurator.md): Learn how to use the Porsche Design System's Scroller component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Segmented Control](https://designsystem.porsche.com/components/segmented-control/configurator.md): Learn how to use the Porsche Design System's Segmented Control component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Select](https://designsystem.porsche.com/components/select/configurator.md): Learn how to use the Porsche Design System's Select component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Sheet](https://designsystem.porsche.com/components/sheet/configurator.md): Learn how to use the Porsche Design System's Sheet component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Spinner](https://designsystem.porsche.com/components/spinner/configurator.md): Learn how to use the Porsche Design System's Spinner component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Stepper Horizontal](https://designsystem.porsche.com/components/stepper-horizontal/configurator.md): Learn how to use the Porsche Design System's Stepper Horizontal component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Switch](https://designsystem.porsche.com/components/switch/configurator.md): Learn how to use the Porsche Design System's Switch component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Table](https://designsystem.porsche.com/components/table/configurator.md): Learn how to use the Porsche Design System's Table component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Tabs](https://designsystem.porsche.com/components/tabs/configurator.md): Learn how to use the Porsche Design System's Tabs component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Tabs Bar](https://designsystem.porsche.com/components/tabs-bar/configurator.md): Learn how to use the Porsche Design System's Tabs Bar component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Tag](https://designsystem.porsche.com/components/tag/configurator.md): Learn how to use the Porsche Design System's Tag component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Tag Dismissible](https://designsystem.porsche.com/components/tag-dismissible/configurator.md): Learn how to use the Porsche Design System's Tag Dismissible component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Text](https://designsystem.porsche.com/components/text/configurator.md): Learn how to use the Porsche Design System's Text component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Text List](https://designsystem.porsche.com/components/text-list/configurator.md): Learn how to use the Porsche Design System's Text List component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Textarea](https://designsystem.porsche.com/components/textarea/configurator.md): Learn how to use the Porsche Design System's Textarea component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Toast](https://designsystem.porsche.com/components/toast/configurator.md): Learn how to use the Porsche Design System's Toast component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `usage`, `accessibility`, `api`.
+- [Wordmark](https://designsystem.porsche.com/components/wordmark/configurator.md): Learn how to use the Porsche Design System's Wordmark component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
+- [Display](https://designsystem.porsche.com/components/display/configurator.md): Learn how to use the Porsche Design System's Display component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility`, `api`.
+
+## Stylesheets
+
+- [Introduction](https://designsystem.porsche.com/stylesheets/introduction.md): Learn how to set up and use global styles in the Porsche Design System.
+- [CSS Variables](https://designsystem.porsche.com/stylesheets/css-variables/introduction.md): Learn about the global CSS variables and how to use them. Tabs: `introduction`, `api`.
+- [Color Scheme](https://designsystem.porsche.com/stylesheets/color-scheme/introduction.md): Learn about the global color-scheme / light-dark() polyfill and how to use it. Tabs: `introduction`, `api`.
+- [Font Face](https://designsystem.porsche.com/stylesheets/font-face.md): Learn how to include Porsche Next font-face definitions in your project.
+- [Normalize](https://designsystem.porsche.com/stylesheets/normalize.md): Learn how to include CSS reset and base typography styles in your project.
+
+## Partials
+
+- [Introduction](https://designsystem.porsche.com/partials/introduction.md): Learn how to use partials to improve the loading and bootstrapping experience of the Porsche Design System.
+- [Component Chunk Links](https://designsystem.porsche.com/partials/component-chunk-links.md): Learn how to optimize the loading behaviour of Porsche Design System components in your app. Per framework.
+- [Font Links](https://designsystem.porsche.com/partials/font-links.md): Learn how to optimize font loading in your app using the Porsche Design System. Per framework.
+- [Icon Links](https://designsystem.porsche.com/partials/icon-links.md): Learn how to prefetch icons for the Porsche Design System in your app. Per framework.
+- [Loader Script](https://designsystem.porsche.com/partials/loader-script.md): Learn how to integrate the Porsche Design System loader script into your app. Per framework.
+- [Meta Tags And Icon Links](https://designsystem.porsche.com/partials/meta-tags-and-icon-links.md): Learn how to use the Meta Tags And Icon Links partial in the Porsche Design System. Per framework.
+
+## Patterns
+
+- [Header](https://designsystem.porsche.com/patterns/header.md): Learn how to design a user-centric header for Porsche web applications. Code: [Header: Overlay](https://designsystem.porsche.com/examples/patterns/header/overlay.md), [Header: Stacked](https://designsystem.porsche.com/examples/patterns/header/stacked.md).
+- [Footer](https://designsystem.porsche.com/patterns/footer.md): Learn how to design a user-centric footer for Porsche web applications. Code: [Footer: Extended](https://designsystem.porsche.com/examples/patterns/footer/extended.md), [Footer: Simple](https://designsystem.porsche.com/examples/patterns/footer/simple.md).
+- [Tile](https://designsystem.porsche.com/patterns/tile.md): Learn how to build navigation tiles and content tiles for Porsche web applications with HTML and Tailwind CSS. Code: [Tile: Image](https://designsystem.porsche.com/examples/patterns/tile/image.md), [Tile: Video](https://designsystem.porsche.com/examples/patterns/tile/video.md), [Tile: Call to Action](https://designsystem.porsche.com/examples/patterns/tile/call-to-action.md), [Tile: Model Teaser](https://designsystem.porsche.com/examples/patterns/tile/model-teaser.md), [Tile: Category](https://designsystem.porsche.com/examples/patterns/tile/category.md), [Tile: Model Navigation](https://designsystem.porsche.com/examples/patterns/tile/model-navigation.md), [Tile: Model Selection](https://designsystem.porsche.com/examples/patterns/tile/model-selection.md), [Tile: Product](https://designsystem.porsche.com/examples/patterns/tile/product.md), [Tile: Equipment](https://designsystem.porsche.com/examples/patterns/tile/equipment.md), [Tile: Equipment Stacked](https://designsystem.porsche.com/examples/patterns/tile/equipment-stacked.md), [Tile: Disclosure](https://designsystem.porsche.com/examples/patterns/tile/disclosure.md), [Tile: Vehicle Listing](https://designsystem.porsche.com/examples/patterns/tile/vehicle-listing.md).
+- [Popover](https://designsystem.porsche.com/patterns/popover.md): Learn how to use a popover to guide users to their local market directly from the header. Code: [Popover: Local market switch](https://designsystem.porsche.com/examples/patterns/popover/local-market-switch.md), [Popover: Priority navigation](https://designsystem.porsche.com/examples/patterns/popover/priority-navigation.md), [Popover: Feature tour](https://designsystem.porsche.com/examples/patterns/popover/feature-tour.md).
+- [Feedback](https://designsystem.porsche.com/patterns/feedback.md): Learn how to implement accessible feedback patterns that let users rate their satisfaction on a five-point scale and add an optional comment, either inline or within a dialog. Code: [Feedback: Inline](https://designsystem.porsche.com/examples/patterns/feedback/inline.md), [Feedback: Dialog](https://designsystem.porsche.com/examples/patterns/feedback/dialog.md).
+- [Forms](https://designsystem.porsche.com/patterns/forms.md): Discover code examples available for designing user-centric forms for Porsche web applications. Code: [Contact form](https://designsystem.porsche.com/examples/patterns/forms/contact.md), [Personal details form](https://designsystem.porsche.com/examples/patterns/forms/personal-details.md), [Booking form](https://designsystem.porsche.com/examples/patterns/forms/booking.md), [Search: Combobox option list](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-option-list.md), [Search: Combobox link list](https://designsystem.porsche.com/examples/patterns/forms/search-combobox-link-list.md).
+- [Notifications](https://designsystem.porsche.com/patterns/notifications/introduction.md): Learn more about the different notification components in the Porsche Design System. Tabs: `introduction`, `decision-tree`.
+
+## Templates
+
+- [Landing Page](https://designsystem.porsche.com/templates/landing-page.md): Learn how to design a user-centric landing page for Porsche web applications. Code: [Landing page](https://designsystem.porsche.com/examples/templates/landing-page.md).
+- [Admin Panel](https://designsystem.porsche.com/templates/admin-panel.md): Learn how to design a user-centric admin panel for Porsche web applications. Code: [Admin panel](https://designsystem.porsche.com/examples/templates/admin-panel.md).
+- [Personalized Mailing](https://designsystem.porsche.com/templates/personalized-mailing.md): Learn how to design a personal follow-up page for a configured Porsche, linked from a mailing. Code: [Personalized mailing: Video](https://designsystem.porsche.com/examples/templates/personalized-mailing/video.md), [Personalized mailing: No video](https://designsystem.porsche.com/examples/templates/personalized-mailing/no-video.md).
+
+## Tokens
+
+- [Introduction](https://designsystem.porsche.com/tokens/introduction.md): Learn about the tokens and how to use them.
+- [Blur](https://designsystem.porsche.com/tokens/blur.md): Detailed API reference for the blur tokens.
+- [Border](https://designsystem.porsche.com/tokens/border.md): Detailed API reference for the border tokens.
+- [Breakpoint](https://designsystem.porsche.com/tokens/breakpoint.md): Detailed API reference for the breakpoint tokens.
+- [Color](https://designsystem.porsche.com/tokens/color.md): Detailed API reference for the Color tokens.
+- [Font](https://designsystem.porsche.com/tokens/font.md): Detailed API reference for the font tokens.
+- [Gradient](https://designsystem.porsche.com/tokens/gradient.md): Detailed API reference for the gradient tokens.
+- [Motion](https://designsystem.porsche.com/tokens/motion.md): Detailed API reference for the motion tokens.
+- [Shadow](https://designsystem.porsche.com/tokens/shadow.md): Detailed API reference for the shadow tokens.
+- [Spacing](https://designsystem.porsche.com/tokens/spacing.md): Detailed API reference for the spacing tokens.
+
+## Tailwind CSS
+
+- [Introduction](https://designsystem.porsche.com/tailwindcss/introduction.md): Learn about the Tailwind theme of our design language and how to use it.
+- [Blur](https://designsystem.porsche.com/tailwindcss/blur/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Border](https://designsystem.porsche.com/tailwindcss/border/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Color](https://designsystem.porsche.com/tailwindcss/color/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/tailwindcss/focus/usage.md): Learn how to properly use the focus style with best practices and guidelines for effective design and user experience. Tabs: `usage`.
+- [Gradient](https://designsystem.porsche.com/tailwindcss/gradient/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Media Query](https://designsystem.porsche.com/tailwindcss/media-query/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/tailwindcss/motion/examples.md): Learn about the Tailwind motion of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/tailwindcss/shadow/examples.md): Learn about the Tailwind theme of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/tailwindcss/skeleton/examples.md): Learn about the Tailwind skeleton of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/tailwindcss/spacing/examples.md): Learn about the Tailwind spacing of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/tailwindcss/typography/examples.md): Learn about the Tailwind typography of our design language and how to use it. Tabs: `examples` (per framework), `usage`, `api`.
+
+## SCSS
+
+- [Introduction](https://designsystem.porsche.com/scss/introduction.md): Learn about the foundational SCSS styles of our design language and how to use it.
+- [Blur](https://designsystem.porsche.com/scss/blur/usage.md): Learn how to properly use the blur style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Border](https://designsystem.porsche.com/scss/border/usage.md): Learn how to properly use the Border style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Color](https://designsystem.porsche.com/scss/color/usage.md): Learn how to properly use the Color style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/scss/focus/usage.md): Learn how to properly use the focus style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Gradient](https://designsystem.porsche.com/scss/gradient/usage.md): Learn how to properly use the Gradient style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Grid](https://designsystem.porsche.com/scss/grid/examples.md): Learn about the SCSS grid styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Media Query](https://designsystem.porsche.com/scss/media-query/examples.md): Learn about the SCSS styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/scss/motion/usage.md): Learn how to properly use the motion style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/scss/shadow/usage.md): Learn how to properly use the Shadow style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/scss/skeleton/usage.md): Learn how to properly use the skeleton style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/scss/spacing/usage.md): Learn how to properly use the spacing style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/scss/typography/usage.md): Learn how to properly use the typography style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+
+## Emotion
+
+- [Introduction](https://designsystem.porsche.com/emotion/introduction.md): Learn about the foundational Emotion styles of our design language and how to use it.
+- [Blur](https://designsystem.porsche.com/emotion/blur/usage.md): Learn how to properly use the blur style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Border](https://designsystem.porsche.com/emotion/border/usage.md): Learn how to properly use the Border style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Color](https://designsystem.porsche.com/emotion/color/usage.md): Learn how to properly use the Color style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/emotion/focus/usage.md): Learn how to properly use the focus style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Gradient](https://designsystem.porsche.com/emotion/gradient/usage.md): Learn how to properly use the Gradient style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Grid](https://designsystem.porsche.com/emotion/grid/examples.md): Learn about the Emotion grid styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Media Query](https://designsystem.porsche.com/emotion/media-query/examples.md): Learn about the Emotion styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/emotion/motion/usage.md): Learn how to properly use the motion style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/emotion/shadow/usage.md): Learn how to properly use the Shadow style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/emotion/skeleton/usage.md): Learn how to properly use the skeleton style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/emotion/spacing/usage.md): Learn how to properly use the spacing style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/emotion/typography/usage.md): Learn how to properly use the typography style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+
+## Vanilla Extract
+
+- [Introduction](https://designsystem.porsche.com/vanilla-extract/introduction.md): Learn about the foundational Vanilla Extract styles of our design language and how to use it.
+- [Blur](https://designsystem.porsche.com/vanilla-extract/blur/usage.md): Learn how to properly use the blur style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Border](https://designsystem.porsche.com/vanilla-extract/border/usage.md): Learn how to properly use the Border style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Color](https://designsystem.porsche.com/vanilla-extract/color/usage.md): Learn how to properly use the Color style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Focus](https://designsystem.porsche.com/vanilla-extract/focus/usage.md): Learn how to properly use the focus style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Gradient](https://designsystem.porsche.com/vanilla-extract/gradient/usage.md): Learn how to properly use the Gradient style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Grid](https://designsystem.porsche.com/vanilla-extract/grid/examples.md): Learn about the Vanilla Extract grid styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Media Query](https://designsystem.porsche.com/vanilla-extract/media-query/examples.md): Learn about the Vanilla Extract styles of our design language and how to use them. Tabs: `examples`, `usage`, `api`.
+- [Motion](https://designsystem.porsche.com/vanilla-extract/motion/usage.md): Learn how to properly use the motion style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Shadow](https://designsystem.porsche.com/vanilla-extract/shadow/usage.md): Learn how to properly use the Shadow style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Skeleton](https://designsystem.porsche.com/vanilla-extract/skeleton/usage.md): Learn how to properly use the skeleton style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Spacing](https://designsystem.porsche.com/vanilla-extract/spacing/usage.md): Learn how to properly use the spacing style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+- [Typography](https://designsystem.porsche.com/vanilla-extract/typography/usage.md): Learn how to properly use the typography style with best practices and guidelines for effective design and user experience. Tabs: `usage`, `api`.
+
+## AG Grid
+
+- [Theme](https://designsystem.porsche.com/ag-grid/theme.md): Learn how to use the Porsche Design System theme for AG Grid in light and dark mode. Per framework.
+
+## Must Know
+
+- [Initialization](https://designsystem.porsche.com/must-know/initialization/introduction.md): Learn how to initialize and set up the Porsche Design System in your app. Tabs: `introduction`, `vanilla-js`, `angular`, `react`, `vue`, `next-js`, `remix`.
+- [Theme](https://designsystem.porsche.com/must-know/theme.md): Learn how to use the theming of the Porsche Design System.
+- [Typography](https://designsystem.porsche.com/must-know/typography.md): Porsche Next typeface and system font fallbacks for Latin, CJK, Thai, Arabic and more — selected automatically per language.
+- [Performance](https://designsystem.porsche.com/must-know/performance/cdn.md): Learn how the Porsche Design System uses a CDN to deliver its assets and how to configure it for maximum performance. Tabs: `cdn`, `loading-behaviour`.
+- [Accessibility](https://designsystem.porsche.com/must-know/accessibility/introduction.md): Accessibility is a key aspect of the Porsche Design System. Learn more about the importance of accessibility and how we ensure compliance. Tabs: `introduction`, `dos-and-donts`, `ai-agent-context`, `ai-accessibility-audit`, `statement` (per framework).
+- [Security](https://designsystem.porsche.com/must-know/security/vulnerabilities.md): Learn how the Porsche Design System protects your app from common vulnerabilities and exposures (CVE). Tabs: `vulnerabilities`, `content-security-policy`.
+- [Browser Compatibility](https://designsystem.porsche.com/must-know/browser-compatibility.md): Browser compatibility table for the Porsche Design System.
+- [Versioning](https://designsystem.porsche.com/must-know/versioning.md): Learn about the versioning strategy of the Porsche Design System.
+- [Definition of Done](https://designsystem.porsche.com/must-know/definition-of-done.md): We value high quality and transparency - our Definition of Done (DOD) criteria.
+
+## Help
+
+- [Support](https://designsystem.porsche.com/help/support.md): Support channels for the Porsche Design System
+- [FAQ](https://designsystem.porsche.com/help/faq.md): Frequently asked questions about the Porsche Design System.
+- [Feature Request](https://designsystem.porsche.com/help/feature-request.md): How to  make a feature request on GitHub for the Porsche Design System.
+- [Bug Report](https://designsystem.porsche.com/help/bug-report.md): If you encounter a bug by using the Porsche Design System, please report it to us and help us improve.
+- [Contribution](https://designsystem.porsche.com/help/contribution.md): Guidelines and checklist for contributing to the Porsche Design System
+
+## Optional
+
+The license and the accessibility statement, which an agent rarely needs.
+
+- [License](https://designsystem.porsche.com/license.md): License of the Porsche Design System.
+- [Accessibility Statement](https://designsystem.porsche.com/accessibility-statement.md): Accessibility Statement of the Porsche Design System.

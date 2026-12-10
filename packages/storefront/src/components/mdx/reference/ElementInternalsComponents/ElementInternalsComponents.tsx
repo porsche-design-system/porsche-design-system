@@ -1,11 +1,10 @@
-import { componentMeta } from '@porsche-design-system/component-meta';
-import type { TagName } from '@porsche-design-system/shared';
+import type { ElementInternalsComponents as ElementInternalsComponentsContract } from '@porsche-design-system/docs-components/reference/ElementInternalsComponents';
+import { getElementInternalsTagNames } from '@porsche-design-system/docs-components/reference/ElementInternalsComponents/data';
 import { Fragment } from 'react';
+import type { ReactComponentOf } from '@/models/docsComponents';
 
-export const ElementInternalsComponents = () => {
-  const tagNames = (Object.keys(componentMeta) as TagName[])
-    .filter((tagName) => componentMeta[tagName]?.hasElementInternals)
-    .sort();
+export const ElementInternalsComponents: ReactComponentOf<typeof ElementInternalsComponentsContract> = () => {
+  const tagNames = getElementInternalsTagNames();
 
   return (
     <>

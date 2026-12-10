@@ -1,0 +1,14 @@
+---
+title: 'Astro: Demo - Developing'
+description: Start developing in Astro with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/astro/demo/
+version: <version>
+framework: vanilla-js
+---
+
+# Astro
+
+We've created a public GitHub repository with a basic sample project to demonstrate how Astro is managed in real-world code. Explore the Astro example project here:
+
+- Live: [Astro: Demo application](https://porsche-design-system.github.io/examples/v4/astro)
+- Source code: [frameworks/astro](https://github.com/porsche-design-system/examples/tree/v4/frameworks/astro)

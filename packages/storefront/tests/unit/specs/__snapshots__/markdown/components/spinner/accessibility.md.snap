@@ -1,0 +1,15 @@
+---
+title: 'Spinner: Accessibility - Components'
+description: Accessibility information and best practices for the Spinner component
+url: https://designsystem.porsche.com/components/spinner/accessibility/
+version: <version>
+---
+
+# Spinner: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/spinner/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/spinner/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/spinner/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/spinner/accessibility.vue.md)

@@ -31,8 +31,9 @@ export const isDocsRoute = (path: string): path is DocsRoute => docsRoutes.has(p
  *   adds the base path and the trailing slash.
  * - `anchor`: a heading on the same page: `#do`.
  * - `file`: a file in `public/`, root-relative like a route, but with an extension: `/assets/compulsory-statement.txt`.
- *   Its `path` has no leading slash. MDX shows it as an image or offers it with `DownloadList`, which add the base path;
- *   a Markdown link renders `next/link`, which is for routes.
+ *   Its `path` has no leading slash. MDX shows it as an image or offers it with `DownloadList`, which add the base path.
+ *   A Markdown link only reaches a file the Markdown build writes (`/llms.txt`), which `InlineLink` renders as a plain
+ *   anchor with the base path.
  * - `relative`: anything else, which neither output resolves the same way.
  * - `external`: anything with a scheme: `https:`, `mailto:`.
  */

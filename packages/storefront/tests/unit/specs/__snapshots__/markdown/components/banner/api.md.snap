@@ -1,0 +1,62 @@
+---
+title: 'Banner: API - Components'
+description: Detailed API reference for the Banner component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/banner/api/
+version: <version>
+---
+
+# Banner
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                               | Attribute        | Description                                                                                                       | Type                                                                                | Default                       |
+| -------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------- |
+| `description`                          | `description`    | Sets the supporting description text shown below the heading.                                                     | `string`                                                                            | `''`                          |
+| `dismissButton`                        | `dismiss-button` | Shows a dismiss button so the user can manually close the banner.                                                 | `boolean`                                                                           | `true`                        |
+| `heading`                              | `heading`        | Sets the heading text displayed at the top of the banner.                                                         | `string`                                                                            | `''`                          |
+| `headingTag`                           | `heading-tag`    | Sets the HTML heading tag (e.g. h2, h3) to maintain correct document structure for the heading.                   | `BannerHeadingTag`<br>`'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'`                | `'h5'`                        |
+| `open` *(required)*                    | `open`           | Controls whether the banner is visible. Set to `true` to show it and `false` to hide it.                          | `boolean`                                                                           | `false`                       |
+| `position` *(breakpoint customizable)* | `position`       | Sets the position of the banner on screen — `top` or `bottom`. Supports responsive breakpoint values.             | `BannerPosition`<br>`'top' \| 'bottom'`<br>`BreakpointCustomizable<BannerPosition>` | `{"base":"bottom","s":"top"}` |
+| `state`                                | `state`          | Sets the visual state of the banner — controls the icon and color scheme (`info`, `warning`, `error`, `success`). | `BannerState`<br>`'info' \| 'success' \| 'warning' \| 'error'`                      | `'info'`                      |
+
+## Events
+
+| Event     | Description                                                                   | Type                |
+| --------- | ----------------------------------------------------------------------------- | ------------------- |
+| `dismiss` | Emitted when the user closes the banner via the dismiss button or Escape key. | `CustomEvent<void>` |
+
+## Slots
+
+| Slot                                       | Description                                                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `<slot name="heading">`                    | Defines the heading of the banner. Can be used as an alternative to the `heading` prop for rich content. |
+| `<slot>`                                   | Default slot for the banner description content.                                                         |
+| `<slot name="description">` *(deprecated)* | Deprecated: Use the default slot instead.                                                                |
+
+## CSS Variables
+
+| CSS Variable         | Description                                                                                                                                             | Default                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `--p-banner-max-w`   | Defines the maximum width of the Banner.                                                                                                                | `100ch`                      |
+| `--p-banner-top`     | Defines the distance from the top of the viewport. Only takes effect when the `position` property is set to `top` (at the respective breakpoint).       | `56px`                       |
+| `--p-banner-bottom`  | Defines the distance from the bottom of the viewport. Only takes effect when the `position` property is set to `bottom` (at the respective breakpoint). | `56px`                       |
+| `--p-banner-inset-x` | Defines the horizontal offset of the Banner from the edges of the viewport.                                                                             | `max(22px, 10.625vw - 12px)` |

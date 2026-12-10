@@ -1,0 +1,21 @@
+---
+title: 'Link Tile Product: Accessibility - Components'
+description: Accessibility information and best practices for the Link Tile Product component
+url: https://designsystem.porsche.com/components/link-tile-product/accessibility/
+version: <version>
+---
+
+# Link Tile Product (experimental)
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Tests](#tests)
+
+## Accessibility support
+
+Not yet considered due to experimental state (experimental).
+
+## Tests
+
+Accessibility test support is not yet considered due to the component's experimental state.

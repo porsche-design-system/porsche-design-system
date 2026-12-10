@@ -22,12 +22,23 @@ import { exampleAppPaths, sourceFiles, toFrameworkMarkup, toPreview } from '../l
  * - `generated/previews/`: the live React preview of every example, a client component each, named by its React source.
  * - `generated/examples/<id>.ts`: every example as a module of its own – its data, its live `Preview` and its
  *   `Description`. A page imports the examples it shows, and so loads their previews only.
+ * - `generated/markdown/<id>.ts`: the same module without its `Preview`, for the Markdown build (`markdown` condition).
  */
 
-const projectDir = path.resolve(__dirname, '..');
+const projectDir = path.resolve(import.meta.dirname, '..');
 const srcDir = path.join(projectDir, 'src');
 const packagesDir = path.resolve(projectDir, '../../..');
 const generatedDir = path.join(projectDir, 'generated');
+
+/**
+ * Writes the module of an example without its preview to `generated/markdown/<id>.ts`, which the `markdown` condition
+ * of `./examples/*` resolves to, so the Markdown build loads neither React nor a wrapper.
+ */
+const writeMarkdownModule = (id: string, lines: string[]): void => {
+  const file = path.join(generatedDir, 'markdown', `${id}.ts`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${lines.join('\n')}\n`);
+};
 const previewsDir = path.join(generatedDir, 'previews');
 
 const PROJECT = 'examples-framework';
@@ -129,6 +140,16 @@ const generate = async (): Promise<void> => {
       'export default {',
       `  ...frameworkExamples['${source.id}'],`,
       '  Preview,',
+      ...(hasDescription ? ['  Description,'] : []),
+      '};',
+    ]);
+    writeMarkdownModule(source.id, [
+      header,
+      `import { frameworkExamples } from '${up}index';`,
+      ...(hasDescription ? [`import Description from '${up}../src/${source.id}/example.mdx';`] : []),
+      '',
+      'export default {',
+      `  ...frameworkExamples['${source.id}'],`,
       ...(hasDescription ? ['  Description,'] : []),
       '};',
     ]);

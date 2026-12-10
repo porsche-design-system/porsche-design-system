@@ -1,0 +1,27 @@
+---
+title: 'Tag Dismissible: API - Components'
+description: Detailed API reference for the Tag Dismissible component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/tag-dismissible/api/
+version: <version>
+---
+
+# Tag Dismissible
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+
+## Properties
+
+| Property  | Attribute | Description                                                                                                                                | Type                                                           | Default     |
+| --------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ----------- |
+| `aria`    | `aria`    | Sets ARIA attributes on the dismiss button element, for example use `aria-label` to provide a descriptive close action for screen readers. | `type TagDismissibleAriaAttribute = { 'aria-label'?: string }` | `undefined` |
+| `compact` | `compact` | Reduces the tag's padding and height for use in dense layouts where vertical space is limited.                                             | `boolean`                                                      | `false`     |
+| `label`   | `label`   | Sets the visible label text displayed inside the tag alongside the dismiss button.                                                         | `string`                                                       | `undefined` |
+
+## Slots
+
+| Slot     | Description                       |
+| -------- | --------------------------------- |
+| `<slot>` | Default slot for the tag content. |

@@ -1,0 +1,42 @@
+---
+title: 'Wordmark: Examples - Components'
+description: Discover detailed examples and insights of the Wordmark component.
+url: https://designsystem.porsche.com/components/wordmark/examples/
+version: <version>
+framework: vue
+---
+
+# Wordmark
+
+**Table of Contents**
+
+- [Size](#size)
+- [Custom clickable/focusable area](#custom-clickablefocusable-area)
+
+## Size
+
+By default, the sizing is fluid, which can be changed to `inherit` a specified value.
+
+```vue
+<script setup lang="ts">
+  import { PWordmark } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PWordmark class="h-[20px]" size="inherit"></PWordmark>
+</template>
+```
+
+## Custom clickable/focusable area
+
+Sometimes it may be useful to enlarge the clickable/focusable area of the `p-wordmark`. Therefore, custom padding can be set on the host element.
+
+```vue
+<script setup lang="ts">
+  import { PWordmark } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PWordmark class="p-static-md" href="https://porsche.com" :aria="{'aria-label': 'Porsche Homepage'}"></PWordmark>
+</template>
+```

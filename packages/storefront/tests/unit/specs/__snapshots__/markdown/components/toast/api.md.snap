@@ -1,0 +1,18 @@
+---
+title: 'Toast: API - Components'
+description: Detailed API reference for the Toast component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/toast/api/
+version: <version>
+---
+
+# Toast
+
+**Table of Contents**
+
+- [CSS Variables](#css-variables)
+
+## CSS Variables
+
+| CSS Variable                | Description                                                                 | Default |
+| --------------------------- | --------------------------------------------------------------------------- | ------- |
+| `--p-toast-position-bottom` | Defines the spacing between the toast and the bottom edge of its container. | `56px`  |

@@ -1,0 +1,64 @@
+---
+title: 'Tag: Accessibility - Components'
+description: Accessibility information and best practices for the Tag component
+url: https://designsystem.porsche.com/components/tag/accessibility/
+version: <version>
+framework: react
+---
+
+# Tag
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+This component does not include any special accessibility features.
+
+## Development considerations
+
+Tags should communicate status or category in visible text. Do not rely on color or icon alone.
+
+### Common do's and don'ts
+
+- **Do** include descriptive text in the default slot.
+- **Do** use color and icon as supporting cues, not the only indicator.
+- **Don't** use an icon-only tag without visible text.
+
+## Integration examples
+
+### Status conveyed by color and icon only
+
+❌ Anti-pattern
+
+```tsx
+<PTag variant="success" icon="check"></PTag>
+```
+
+✅ Recommended
+
+```tsx
+<PTag variant="success" icon="check">
+  Configuration saved
+</PTag>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Screen reader (VoiceOver, NVDA) | ✅       |

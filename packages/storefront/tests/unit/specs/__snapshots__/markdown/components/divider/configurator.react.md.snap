@@ -1,0 +1,26 @@
+---
+title: 'Divider: Configurator - Components'
+description: Learn how to use the Porsche Design System's Divider component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/divider/configurator/
+version: <version>
+framework: react
+---
+
+# Divider
+
+The `p-divider` is used as 'horizontal or vertical rule' and displays a dividing line. The component is self-closing. Slotted content between the component tags won't be displayed.
+
+```tsx
+import React from 'react';
+import { PDivider } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PDivider></PDivider>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/divider/api.md).

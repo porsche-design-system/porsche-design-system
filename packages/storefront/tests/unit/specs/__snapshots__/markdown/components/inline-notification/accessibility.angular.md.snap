@@ -1,0 +1,100 @@
+---
+title: 'Inline Notification: Accessibility - Components'
+description: Accessibility information and best practices for the Inline Notification component
+url: https://designsystem.porsche.com/components/inline-notification/accessibility/
+version: <version>
+framework: angular
+---
+
+# Inline Notification
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+| Key / state        | Function                                   |
+| ------------------ | ------------------------------------------ |
+| `Tab`, `Shift-Tab` | Moves focus to the next focusable element. |
+
+### ARIA enhancements
+
+#### Internal **ARIA** that is managed by the component:
+
+| ARIA                  | Usage                                                                                                    |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| `role="status"`       | When content is populated or changed in `state="info"`, the component announces it unobtrusively.        |
+| `role="alert"`        | When content is populated or changed in `state="warning/error"`, the component announces it immediately. |
+| `aria-label="STRING"` | References the accessible name.                                                                          |
+
+## Development considerations
+
+### ARIA live announcements
+
+The `Inline Notification` component uses `role="status"` and `role="alert"` to announce **content changes** for assistive technologies, but only if the component is **pre-rendered** and the content is added dynamically.
+
+### Common do's and don'ts
+
+- **Do** pre-render the notification and update `heading`/`description` when status changes.
+- **Do** use `state="warning"` or `state="error"` with descriptive content for urgent issues.
+- **Don't** conditionally mount the component only when an alert should be announced.
+
+## Integration examples
+
+### Notification mounted only when needed
+
+❌ Anti-pattern
+
+```html
+@if (hasWarning) {
+  <p-inline-notification state="warning" description="Warning"></p-inline-notification>
+}
+```
+
+✅ Recommended
+
+```html
+<p-inline-notification
+  id="account-warning"
+  state="warning"
+  heading="Verify your email address"
+  description="Confirm your email to receive order updates."
+></p-inline-notification>
+```
+
+### Warning without descriptive heading
+
+❌ Anti-pattern
+
+```html
+<p-inline-notification state="warning" description="Something went wrong"></p-inline-notification>
+```
+
+✅ Recommended
+
+```html
+<p-inline-notification state="warning" heading="Delivery date unavailable" description="Choose another date or contact your Porsche Centre."></p-inline-notification>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Keyboard                        | ✅       |
+| Screen reader (VoiceOver, NVDA) | ✅       |

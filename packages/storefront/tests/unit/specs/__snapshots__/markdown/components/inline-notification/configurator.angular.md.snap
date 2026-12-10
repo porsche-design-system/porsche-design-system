@@ -1,0 +1,31 @@
+---
+title: 'Inline Notification: Configurator - Components'
+description: Learn how to use the Porsche Design System's Inline Notification component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/inline-notification/configurator/
+version: <version>
+framework: angular
+---
+
+# Inline Notification
+
+The `p-inline-notification` is a controlled component that provides action-based feedback messages (e.g. after performing a task) or to convey informational and/or critical notification like some site related topics.
+
+Review the [notification decision tree](https://designsystem.porsche.com/patterns/notifications/decision-tree.md) to determine which notification component is best for a particular scenario.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-inline-notification heading="Some heading" headingTag="h2" description="Some description."></p-inline-notification>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/inline-notification/api.md).

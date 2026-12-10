@@ -1,19 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`should return correct partial markup for getVanillaJsPartialExample 1`] = `
+exports[`should return the usage of the partial with the options of its call 1`] = `
 "<!-- index.html -->
-<head>
-  <!--PLACEHOLDER_FONT_LINKS-->
-</head>
+<body>
+  <!--PLACEHOLDER_LOADER_SCRIPT-->
+</body>
 
 <!-- package.json (tested on macOS, the script may need to be adjusted depending on the operating system used) -->
 <!-- make sure to adjust the path to the index.html file -->
 "scripts": {
   "prestart": "npm run replace",
-  "replace": "placeholder='<!--PLACEHOLDER_FONT_LINKS-->' && partial=$placeholder$(node -e 'console.log(require(\\"@porsche-design-system/components-js/partials\\").getFontLinks())') && regex=$placeholder'.*' && sed -i '' -E -e \\"s^$regex^$partial^\\" index.html"
-  <!-- Alternative: With custom prefix to match your prefixed components -->
-  "replace": "placeholder='<!--PLACEHOLDER_FONT_LINKS-->' && partial=$placeholder$(node -e 'console.log(require(\\"@porsche-design-system/components-js/partials\\").getFontLinks({ prefix: \\"custom-prefix\\" }))') && regex=$placeholder'.*' && sed -i '' -E -e \\"s^$regex^$partial^\\" index.html"
-  <!-- Alternative: With multiple prefixes to match prefixed components coming from micro frontends -->
-  "replace": "placeholder='<!--PLACEHOLDER_FONT_LINKS-->' && partial=$placeholder$(node -e 'console.log(require(\\"@porsche-design-system/components-js/partials\\").getFontLinks({ prefix: [\\"\\", \\"custom-prefix\\", \\"another-prefix\\"] }))') && regex=$placeholder'.*' && sed -i '' -E -e \\"s^$regex^$partial^\\" index.html"
+  "replace": "placeholder='<!--PLACEHOLDER_LOADER_SCRIPT-->' && partial=$placeholder$(node -e 'console.log(require(\\"@porsche-design-system/components-js/partials\\").getLoaderScript({ prefix: [\\"\\", \\"custom-prefix\\"] }))') && regex=$placeholder'.*' && sed -i '' -E -e \\"s^$regex^$partial^\\" index.html"
 }"
 `;

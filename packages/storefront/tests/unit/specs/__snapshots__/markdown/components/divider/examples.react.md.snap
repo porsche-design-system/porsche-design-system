@@ -1,0 +1,52 @@
+---
+title: 'Divider: Examples - Components'
+description: Discover detailed examples and insights of the Divider component.
+url: https://designsystem.porsche.com/components/divider/examples/
+version: <version>
+framework: react
+---
+
+# Divider
+
+**Table of Contents**
+
+- [Vertical](#vertical)
+- [Responsive](#responsive)
+
+## Vertical
+
+**Hint:** The component has not an implicit vertical height unless we set a container which provides it or define the height on the component itself.
+
+```tsx
+import React from 'react';
+import { PDivider } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <div className="flex h-[100px]">
+        <PDivider direction="vertical"></PDivider>
+      </div>
+    </>
+  )
+}
+```
+
+## Responsive
+
+You can change the divider's direction by using different major breakpoints `xs`, `s`, `m`, `l`, `xl`.
+
+```tsx
+import React from 'react';
+import { PDivider } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <div className="lg:flex lg:h-[150px]">
+        <PDivider direction={{'base': 'horizontal', 'l': 'vertical'}}></PDivider>
+      </div>
+    </>
+  )
+}
+```

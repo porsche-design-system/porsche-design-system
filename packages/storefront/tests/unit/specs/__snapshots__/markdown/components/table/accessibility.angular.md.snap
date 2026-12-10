@@ -1,0 +1,105 @@
+---
+title: 'Table: Accessibility - Components'
+description: Accessibility information and best practices for the Table component
+url: https://designsystem.porsche.com/components/table/accessibility/
+version: <version>
+framework: angular
+---
+
+# Table
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+| Key / state        | Function                                           |
+| ------------------ | -------------------------------------------------- |
+| `Tab`, `Shift-Tab` | Moves focus to the next (or previous) sort button. |
+| `Enter`, `Space`   | Changes sorting direction.                         |
+
+### ARIA enhancements
+
+#### Internal **ARIA** that is managed by the component:
+
+| ARIA                                             | Usage                                                |
+| ------------------------------------------------ | ---------------------------------------------------- |
+| `aria-label="STRING"`, `aria-labelledby="IDREF"` | Captions are provided by aria labels.                |
+| `aria-sort="VALUE"`                              | Provides the sorting direction of the column header. |
+
+## Development considerations
+
+### Common do's and don'ts
+
+- **Do** provide a `caption` or `slot="caption"` that describes the table purpose.
+- **Do** keep visible header text for sortable columns.
+- **Don't** use `hide-label` on a sortable column without an alternative accessible name.
+
+## Integration examples
+
+### Data table without caption
+
+❌ Anti-pattern
+
+```html
+<p-table>
+  <p-table-head>
+    ...
+  </p-table-head>
+  <p-table-body>
+    ...
+  </p-table-body>
+</p-table>
+```
+
+✅ Recommended
+
+```html
+<p-table caption="Available Porsche 911 models and starting prices">
+  <p-table-head>
+    ...
+  </p-table-head>
+  <p-table-body>
+    ...
+  </p-table-body>
+</p-table>
+```
+
+### Column with hidden label
+
+❌ Anti-pattern
+
+```html
+<p-table-head-cell [hideLabel]="true"></p-table-head-cell>
+```
+
+✅ Recommended
+
+```html
+<p-table-head-cell [hideLabel]="true">
+  Model
+</p-table-head-cell>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support                                                                                                                                                                                                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Keyboard                        | ✅                                                                                                                                                                                                                                                                              |
+| Screen reader (VoiceOver, NVDA) | 🟠 (Partially supported, [Safari issues 1](https://adrianroselli.com/2022/07/its-mid-2022-and-browsers-mostly-safari-still-break-accessibility-via-display-properties.html), [Safari issues 2](https://adrianroselli.com/2018/02/tables-css-display-properties-and-aria.html)) |

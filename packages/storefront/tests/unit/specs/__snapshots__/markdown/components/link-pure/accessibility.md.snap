@@ -1,0 +1,15 @@
+---
+title: 'Link Pure: Accessibility - Components'
+description: Accessibility information and best practices for the Link Pure component
+url: https://designsystem.porsche.com/components/link-pure/accessibility/
+version: <version>
+---
+
+# Link Pure: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/link-pure/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/link-pure/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/link-pure/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/link-pure/accessibility.vue.md)

@@ -1,30 +1,24 @@
 import { expect, it } from 'vitest';
-import { getAngularPartialExample } from '@/utils/partials/getAngularPartialExample';
+import { getAngularPartialExample, getAngularPartialLine } from '@/utils/partials/getAngularPartialExample';
 
-it('should return correct partial markup for getVanillaJsPartialExample', () => {
-  const partialCalls = [
-    {
-      params: [],
-    },
-    {
-      comment: 'Alternative: With custom prefix to match your prefixed components',
-      params: [
-        {
-          key: 'prefix',
-          value: 'custom-prefix',
-        },
-      ],
-    },
-    {
-      comment: 'Alternative: With multiple prefixes to match prefixed components coming from micro frontends',
-      params: [
-        {
-          key: 'prefix',
-          value: ['', 'custom-prefix', 'another-prefix'],
-        },
-      ],
-    },
-  ];
-  const partialExample = getAngularPartialExample('getFontLinks', 'head', partialCalls);
-  expect(partialExample).toMatchSnapshot();
+it('should return the usage of the partial with the options of its call', () => {
+  expect(
+    getAngularPartialExample('getLoaderScript', 'body', [{ key: 'prefix', value: ['', 'custom-prefix'] }])
+  ).toMatchSnapshot();
+});
+
+it('should call the partial without options once', () => {
+  const usage = getAngularPartialExample('getFontLinks', 'head', []);
+
+  expect(usage.split('getFontLinks()')).toHaveLength(2);
+  expect(usage).not.toContain('Alternative');
+});
+
+it('should hold the line that changes with the options as it returns it on its own', () => {
+  const params = [{ key: 'cdn', value: 'cn' }];
+
+  expect(getAngularPartialExample('getFontLinks', 'head', params)).toContain(
+    `\n${' '.repeat(2)}${getAngularPartialLine('getFontLinks', params)}\n`
+  );
+  expect(getAngularPartialLine('getFontLinks', params)).toBe("const partialContent = getFontLinks({ cdn: 'cn' });");
 });

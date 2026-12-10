@@ -1,0 +1,15 @@
+---
+title: 'Input Number: Configurator - Components'
+description: Learn how to use the Porsche Design System's Input Number component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/input-number/configurator/
+version: <version>
+---
+
+# Input Number: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-number/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-number/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/input-number/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-number/configurator.vue.md)

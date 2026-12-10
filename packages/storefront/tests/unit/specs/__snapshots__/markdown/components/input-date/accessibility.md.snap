@@ -1,0 +1,15 @@
+---
+title: 'Input Date: Accessibility - Components'
+description: Accessibility information and best practices for the Input Date component
+url: https://designsystem.porsche.com/components/input-date/accessibility/
+version: <version>
+---
+
+# Input Date: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-date/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-date/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-date/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-date/accessibility.vue.md)
