@@ -23,6 +23,7 @@ coverage/
 playwright-report/
 ort/
 **/tests/**/results/
+/snapshot-lists/
 
 # Cache
 .npm
