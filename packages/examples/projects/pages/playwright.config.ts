@@ -75,6 +75,7 @@ const projectsOf = (suite: Suite, base: Config): Project<TestOptions>[] =>
   }));
 
 export default defineConfig<TestOptions>({
+  globalSetup: playwrightConfigE2E.globalSetup,
   fullyParallel: playwrightConfigE2E.fullyParallel,
   forbidOnly: playwrightConfigE2E.forbidOnly,
   retries: playwrightConfigE2E.retries,
