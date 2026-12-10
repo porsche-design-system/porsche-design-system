@@ -19,7 +19,7 @@ const extractVersions = (content: string): string[] => {
 };
 
 const prepareChangelog = (): void => {
-  const srcFilPath = path.resolve(__dirname, '../../components/CHANGELOG.md');
+  const srcFilPath = path.resolve(import.meta.dirname, '../../components/CHANGELOG.md');
   const srcContent = fs.readFileSync(srcFilPath, 'utf8');
 
   const replacedContent = srcContent
@@ -29,14 +29,14 @@ const prepareChangelog = (): void => {
       `\n<TableOfContents headings={${JSON.stringify(extractVersions(srcContent))}}></TableOfContents>\n$&`
     );
 
-  const content = `import { TableOfContents } from "@/components/mdx/structure/TableOfContents";
+  const content = `import { TableOfContents } from "@porsche-design-system/docs-components/structure/TableOfContents";
 export const metadata = {
   title: 'Changelog - News',
   description: 'Stay up to date with the latest changes to the Porsche Design System.',
 }\n\n${replacedContent}`;
 
   const targetFileName = 'page.mdx';
-  const targetFolder = path.resolve(__dirname, '../src/app/(main)/news/changelog');
+  const targetFolder = path.resolve(import.meta.dirname, '../src/app/(main)/news/changelog');
 
   // Ensure folder exists
   fs.mkdirSync(targetFolder, { recursive: true });

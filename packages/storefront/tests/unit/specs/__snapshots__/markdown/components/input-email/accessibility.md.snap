@@ -1,0 +1,15 @@
+---
+title: 'Input Email: Accessibility - Components'
+description: Accessibility information and best practices for the Input Email component
+url: https://designsystem.porsche.com/components/input-email/accessibility/
+version: <version>
+---
+
+# Input Email: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-email/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-email/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-email/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-email/accessibility.vue.md)

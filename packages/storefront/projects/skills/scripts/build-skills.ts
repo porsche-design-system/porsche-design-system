@@ -10,7 +10,7 @@ import { stagedFrameworkDir, stagedSkillDir } from '../src/shared/skillTree';
  * Builds every registered skill's tree for every framework into `SKILL_STAGING_DIR`, from where each
  * wrapper's build stages its own copy. The generation — MDX-backed component docs plus the
  * package-skill and tokens serializers — only resolves under the MDX/alias-aware runtime this script
- * is started with (`node --import tsx --require ./scripts/skill-mdx-loader.cjs`), so the heavy
+ * is started with (`node --import tsx --import ./scripts/skill-mdx-loader.mjs`), so the heavy
  * modules are imported dynamically inside `main`.
  */
 

@@ -1,0 +1,15 @@
+---
+title: 'Flyout: Accessibility - Components'
+description: Accessibility information and best practices for the Flyout component
+url: https://designsystem.porsche.com/components/flyout/accessibility/
+version: <version>
+---
+
+# Flyout: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/flyout/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/flyout/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/flyout/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/flyout/accessibility.vue.md)

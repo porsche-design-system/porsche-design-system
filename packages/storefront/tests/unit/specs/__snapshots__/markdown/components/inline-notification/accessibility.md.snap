@@ -1,0 +1,15 @@
+---
+title: 'Inline Notification: Accessibility - Components'
+description: Accessibility information and best practices for the Inline Notification component
+url: https://designsystem.porsche.com/components/inline-notification/accessibility/
+version: <version>
+---
+
+# Inline Notification: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/inline-notification/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/inline-notification/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/inline-notification/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/inline-notification/accessibility.vue.md)

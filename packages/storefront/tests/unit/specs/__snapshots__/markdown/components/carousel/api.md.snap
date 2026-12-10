@@ -1,0 +1,73 @@
+---
+title: 'Carousel: API - Components'
+description: Detailed API reference for the Carousel component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/carousel/api/
+version: <version>
+---
+
+# Carousel
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                                    | Attribute               | Description                                                                                                                        | Type                                                                                                                                       | Default     |
+| ------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| `activeSlideIndex`                          | `active-slide-index`    | Sets the zero-based index of the currently visible slide. Update this to navigate programmatically.                                | `number`                                                                                                                                   | `0`         |
+| `alignControls`                             | `align-controls`        | Controls the alignment of custom slotted controls within the header area.                                                          | `CarouselAlignControls`<br>`'start' \| 'center' \| 'auto'`                                                                                 | `'auto'`    |
+| `alignHeader`                               | `align-header`          | Controls the horizontal alignment of the heading and description.                                                                  | `CarouselAlignHeader`<br>`'start' \| 'center'`                                                                                             | `'start'`   |
+| `aria`                                      | `aria`                  | Sets ARIA attributes on the carousel region element for improved accessibility.                                                    | `type CarouselAriaAttribute = { 'aria-label'?: string }`                                                                                   | `undefined` |
+| `description`                               | `description`           | Sets the description text displayed below the heading for additional context.                                                      | `string`                                                                                                                                   | `undefined` |
+| `focusOnCenterSlide`                        | `focus-on-center-slide` | When enabled, each slide is individually focusable and the carousel navigates one slide at a time instead of one page.             | `boolean`                                                                                                                                  | `false`     |
+| `gradient`                                  | `gradient`              | Shows a gradient fade at the start and end edges to visually indicate more slides beyond the viewport.                             | `boolean`                                                                                                                                  | `false`     |
+| `heading`                                   | `heading`               | Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.                  | `string`                                                                                                                                   | `undefined` |
+| `headingSize`                               | `heading-size`          | Sets the font size of the carousel heading.                                                                                        | `CarouselHeadingSize`<br>`'x-large' \| 'xx-large'`                                                                                         | `'x-large'` |
+| `intl`                                      | `intl`                  | Overrides the default label strings used for the previous, next, and page indicators — useful for localization.                    | `type CarouselInternationalization = { prev?: string; next?: string; first?: string; last?: string; slideLabel?: string; slide?: string }` | `undefined` |
+| `pagination` *(breakpoint customizable)*    | `pagination`            | Shows pagination dot indicators below the carousel. Supports responsive breakpoint values.                                         | `boolean`<br>`BreakpointCustomizable<boolean>`                                                                                             | `false`     |
+| `rewind`                                    | `rewind`                | Enables infinite looping — navigating past the last slide wraps back to the first, and vice versa.                                 | `boolean`                                                                                                                                  | `false`     |
+| `skipLinkTarget`                            | `skip-link-target`      | Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides.                                    | `string`                                                                                                                                   | `undefined` |
+| `slidesPerPage` *(breakpoint customizable)* | `slides-per-page`       | Sets how many slides are visible at once. Use `auto` to control each slide's width via CSS. Supports responsive breakpoint values. | `CarouselSlidesPerPage`<br>`'auto' \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8 \| 9 \| 10`<br>`BreakpointCustomizable<CarouselSlidesPerPage>`  | `1`         |
+| `trimSpace`                                 | `trim-space`            | Removes whitespace before the first and after the last slide when `focusOnCenterSlide` is enabled.                                 | `boolean`                                                                                                                                  | `false`     |
+| `width`                                     | `width`                 | Sets the maximum width and outer spacing of the carousel, aligned to PDS grid widths.                                              | `CarouselWidth`<br>`'basic' \| 'extended' \| 'wide' \| 'full'`                                                                             | `'basic'`   |
+
+## Events
+
+| Event    | Description                                                                                                         | Type                                                                                                                          |
+| -------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `update` | Emitted when the carousel navigates to a new slide, with the active and previous slide indexes in the event detail. | `CustomEvent<CarouselUpdateEventDetail>`<br>`type CarouselUpdateEventDetail = { activeIndex: number; previousIndex: number }` |
+
+## Slots
+
+| Slot                        | Description                                                       |
+| --------------------------- | ----------------------------------------------------------------- |
+| `<slot name="heading">`     | Renders a heading above the carousel.                             |
+| `<slot name="description">` | Renders descriptive content below the heading.                    |
+| `<slot name="controls">`    | Renders custom controls such as navigation buttons or indicators. |
+| `<slot>`                    | Default slot for the carousel slides.                             |
+
+## CSS Variables
+
+| CSS Variable                          | Description                                                                                                                                                                                                                                                     | Default                                      |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `--p-carousel-px`                     | Defines the logical inline start and end padding of the carousel, the extra space is used to show parts of the next/previous slide. When used then the prop `width` has no effect anymore.                                                                      |                                              |
+| `--p-carousel-ps`                     | Defines the logical inline start padding of the carousel, the extra space is used to show parts of the next/previous slide. Needs to be used in combination with `--p-carousel-px` or `--p-carousel-pe`. When used then the prop `width` has no effect anymore. |                                              |
+| `--p-carousel-pe`                     | Defines the logical inline end padding of the carousel, the extra space is used to show parts of the next/previous slide. Needs to be used in combination with `--p-carousel-px` or `--p-carousel-ps`. When used then the prop `width` has no effect anymore.   |                                              |
+| `--p-carousel-prev-next-color-scheme` | Color Scheme applied to the navigation (prev/next buttons)                                                                                                                                                                                                      |                                              |
+| `--p-carousel-border-radius`          | Sets the border radius of each carousel slide.                                                                                                                                                                                                                  | `var(--p-radius-large, var(--p-radius-4xl))` |

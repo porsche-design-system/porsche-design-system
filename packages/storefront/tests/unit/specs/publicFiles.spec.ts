@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
  * `public/assets` they name exists, is written from the root and reaches an element with the base path.
  */
 
-const storefrontDir = path.resolve(__dirname, '../../..');
+const storefrontDir = path.resolve(import.meta.dirname, '../../..');
 const srcDir = path.join(storefrontDir, 'src');
 
 /** A file of `public/assets`, from the root or relative: `/assets/github.svg`, `assets/github.svg`. */

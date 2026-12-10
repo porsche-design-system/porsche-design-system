@@ -7,6 +7,11 @@ import {
   PTabsBar,
   type TabsBarUpdateEventDetail,
 } from '@porsche-design-system/components-react/ssr';
+import type { WebsiteViewer as WebsiteViewerContract } from '@porsche-design-system/docs-components/examples/WebsiteViewer';
+import {
+  EXAMPLE_CODE_FILES,
+  getDemoApplicationUrls,
+} from '@porsche-design-system/docs-components/examples/WebsiteViewer/data';
 // Types only: the package exports every example, and a client component is handed the one it shows.
 import type { PageExample } from '@porsche-design-system/examples';
 import { COLOR_SCHEMES } from '@porsche-design-system/shared';
@@ -15,6 +20,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DocsLink } from '@/components/common/DocsLink';
 import { useResizeHandle } from '@/hooks/useResizeHandle';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { followsStorefrontColorScheme, withColorScheme } from '@/utils/exampleColorScheme';
 import { withMediaOrigin } from '@/utils/exampleMediaOrigin';
 import { withBasePath } from '@/utils/getBasePath';
@@ -44,17 +50,10 @@ type ExternalProps = {
 
 type WebsiteViewerProps = ExampleProps | ExternalProps;
 
-// The framework apps still live in, and are deployed from, the examples repository.
-const GITHUB_TREE_BASE = 'https://github.com/porsche-design-system/examples/tree';
-const GITHUB_PAGES_BASE = 'https://porsche-design-system.github.io/examples';
 const MIN_WIDTH = 320;
 
-/** The files of an example's project the code view shows, in the order of its tabs. */
-const codeFiles: { file: string; name: string; language: CodeLanguage }[] = [
-  { file: 'index.html', name: 'HTML', language: 'html' },
-  { file: 'style.css', name: 'CSS', language: 'css' },
-  { file: 'main.js', name: 'JS', language: 'js' },
-];
+/** The files of an example's project the code view shows, in the order of its tabs; its Markdown holds the same. */
+const codeFiles: readonly { file: string; name: string; language: CodeLanguage }[] = EXAMPLE_CODE_FILES;
 
 /** Opens an example in StackBlitz, with its media pointing at this deployment and in the scheme of the storefront. */
 const OpenExampleInStackblitz = ({ example, mediaPath }: Pick<ExampleProps, 'example' | 'mediaPath'>) => {
@@ -91,12 +90,11 @@ const ExampleCode = ({
   </CodeBlock>
 );
 
-export const WebsiteViewer = (props: WebsiteViewerProps) => {
+export const WebsiteViewer: ReactComponentOf<typeof WebsiteViewerContract, WebsiteViewerProps> = (props) => {
   const isExample = 'example' in props;
   const title = isExample ? props.example.title : props.title;
-  const viewUrl = isExample
-    ? props.src
-    : `${GITHUB_PAGES_BASE}/v${localPorscheDesignSystemMajorVersion}/${props.viewPath}`;
+  const demoUrls = isExample ? undefined : getDemoApplicationUrls(props, localPorscheDesignSystemMajorVersion);
+  const viewUrl = isExample ? props.src : demoUrls?.view;
 
   const { trackRef, width, setWidth, isResizing, handleProps } = useResizeHandle({ minWidth: MIN_WIDTH });
 
@@ -183,14 +181,13 @@ export const WebsiteViewer = (props: WebsiteViewerProps) => {
           {isExample ? (
             <OpenExampleInStackblitz example={props.example} mediaPath={props.mediaPath} />
           ) : (
-            <PLinkPure icon="external">
-              <DocsLink
-                href={`${GITHUB_TREE_BASE}/v${localPorscheDesignSystemMajorVersion}/${props.sourceCodePath}`}
-                target="_blank"
-              >
-                Source Code
-              </DocsLink>
-            </PLinkPure>
+            demoUrls && (
+              <PLinkPure icon="external">
+                <DocsLink href={demoUrls.source} target="_blank">
+                  Source Code
+                </DocsLink>
+              </PLinkPure>
+            )
           )}
           <PLinkPure icon="external">
             {/* A plain anchor: an example is a file in `public/`, not a route `next/link` could navigate to. */}

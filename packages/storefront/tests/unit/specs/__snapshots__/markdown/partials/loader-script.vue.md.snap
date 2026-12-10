@@ -1,0 +1,82 @@
+---
+title: Loader Script - Partials
+description: Learn how to integrate the Porsche Design System loader script into your app.
+url: https://designsystem.porsche.com/partials/loader-script/
+version: <version>
+framework: vue
+---
+
+# Loader Script
+
+**Table of Contents**
+
+- [Supported options](#supported-options)
+- [Examples](#examples)
+
+**Function name:** `getLoaderScript()`
+
+When using `porsche-design-system/components-{angular|react}` our core loader gets bundled into your application. This impacts the loading behavior of Porsche Design System components because the code gets executed **later**, once the framework bootstraps.
+
+To achieve this bootstrapping **earlier** we provide a partial in all `@porsche-design-system/components-{js|angular|react|vue}` packages which needs to be injected into the `<body>` of your `index.html`.
+
+An in-depth optimization guide can be found at [Vanilla Js Optimization](https://designsystem.porsche.com/must-know/initialization/vanilla-js.md#optimization).
+
+## Supported options
+
+| Option   | Description                                                                                                                                                                                                                                                                                             | Type                          | Default     |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------- |
+| `prefix` | Prefix will be added to the component names.                                                                                                                                                                                                                                                            | `string \| string[]`          | `undefined` |
+| `format` | Defines the output format of the partial. By default it returns a html string. For `jsx` it returns a jsx element. For `sha256` it returns a SHA-256 hash of the innerHTML to use in a [Content Security Policy (CSP)](https://designsystem.porsche.com/must-know/security/content-security-policy.md). | `'html' \| 'jsx' \| 'sha256'` | `'html'`    |
+
+When using `jsx` in the `format` option, it is necessary to have `react/jsx-runtime` as a dependency in the project included.
+
+## Examples
+
+Project integration differs based on the project setup. The following showcases the most common ways.
+
+```ts
+<!-- prerequisite -->
+<!-- docs: https://github.com/vbenjs/vite-plugin-html -->
+npm install --save-dev vite-plugin-html
+
+<!-- index.html -->
+<body>
+  <%- loaderScript %>
+</body>
+
+<!-- vite.config.ts -->
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import { createHtmlPlugin } from 'vite-plugin-html';
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    createHtmlPlugin({
+      inject: {
+        data: {
+          loaderScript: require('@porsche-design-system/components-vue/partials').getLoaderScript(),
+        },
+      },
+    }),
+  ],
+})
+```
+
+The output of `getLoaderScript()` contains hashed file names, which change with every release: generate it at build time, as shown, and never copy it into your code.
+
+### Alternatives
+
+The same usage with other options: the call that changes, and the line of the usage that holds it.
+
+With custom prefix: `getLoaderScript({ prefix: 'custom-prefix' })`
+
+```ts
+loaderScript: require('@porsche-design-system/components-vue/partials').getLoaderScript({ prefix: 'custom-prefix' }),
+```
+
+With multiple custom prefixes: `getLoaderScript({ prefix: ['', 'custom-prefix', 'another-prefix'] })`
+
+```ts
+loaderScript: require('@porsche-design-system/components-vue/partials').getLoaderScript({ prefix: ['', 'custom-prefix', 'another-prefix'] }),
+```

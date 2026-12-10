@@ -1,0 +1,31 @@
+---
+title: 'Tag Dismissible: Configurator - Components'
+description: Learn how to use the Porsche Design System's Tag Dismissible component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/tag-dismissible/configurator/
+version: <version>
+framework: angular
+---
+
+# Tag Dismissible
+
+`p-tag-dismissible` is used in contexts where the user can actively remove a tag. It is often seen in filtering.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-tag-dismissible>
+        Some label
+      </p-tag-dismissible>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/tag-dismissible/api.md).

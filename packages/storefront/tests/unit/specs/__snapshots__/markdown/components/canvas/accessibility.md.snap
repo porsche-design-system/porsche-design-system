@@ -1,0 +1,21 @@
+---
+title: 'Canvas: Accessibility - Components'
+description: Accessibility information and best practices for the Canvas component
+url: https://designsystem.porsche.com/components/canvas/accessibility/
+version: <version>
+---
+
+# Canvas (experimental)
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Tests](#tests)
+
+## Accessibility support
+
+Not yet considered due to experimental state (experimental).
+
+## Tests
+
+Accessibility test support is not yet considered due to the component's experimental state.

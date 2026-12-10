@@ -1,0 +1,78 @@
+---
+title: 'Next.js: Advanced - Developing'
+description: Explore advanced Porsche Design System techniques in Next.js.
+url: https://designsystem.porsche.com/developing/next-js/advanced/
+version: <version>
+framework: react
+---
+
+# Next.js
+
+**Table of Contents**
+
+- [Global Theme](#global-theme)
+- [SSR](#ssr)
+- [Prefixing](#prefixing)
+
+## Global Theme
+
+All system colors are controlled via the CSS [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme) property and are included in our mandatory [Global Styles](https://designsystem.porsche.com/stylesheets/introduction.md). These styles also provide utility classes for selecting the active theme and a polyfill to ensure compatibility with browsers that do not yet support `light-dark()` (see [browser support](https://caniuse.com/mdn-css_types_color_light-dark)).
+
+By default, color tokens use the light theme with `color-scheme: only light`, which prevents browsers with an automatic dark mode from recoloring your application. To enable automatic theme switching based on system settings, add the `.scheme-light-dark` CSS class to the `<html>` element or any HTML element. This applies the selected theme to all child elements. For pages or sections that support one theme only, use `.scheme-only-light` or `.scheme-only-dark`.
+
+Learn more in the [Theme](https://designsystem.porsche.com/must-know/theme.md) section.
+
+## SSR
+
+The sub-package `@porsche-design-system/components-react/ssr` is a specialized build of the Porsche Design System components that renders different markup on the server compared to the browser. While this deviates from traditional SSR/SSG rules (where browser and server markup should be identical), it's necessary to enable SSR/SSG with web components and Shadow DOM.
+
+The two environments are detected via the `process.browser` flag, which is replaced with a boolean value at build time. In the browser, the components behave like the standard React components from `@porsche-design-system/components-react`.
+
+On the server, the behavior differs: Relevant markup and styles are rendered into a Declarative Shadow DOM, which modern browsers convert to a real Shadow DOM without JavaScript. This handles the initial render efficiently. Once the client code loads and executes, the Porsche Design System components initialize as usual.
+
+The props that differ from their default are also passed in a `data-ssr-props` attribute. A component that initializes before React hydrates, e.g. when it is streamed in through a Suspense boundary or registered early by the [Loader Script](https://designsystem.porsche.com/partials/loader-script.react.md), renders with these props instead of its defaults. The attribute is removed once the component or React has applied the props.
+
+The attribute sets props directly, and an HTML sanitizer keeps `data-*` attributes by default without checking what is in them. If you render HTML from an untrusted source, e.g. user content, remove `data-ssr-props` from it, wherever it is rendered: on the server or in the browser. As a safeguard, a component ignores the attribute in markup that is inserted with `innerHTML`, and never applies a `javascript:` URL from it to a link.
+
+Streaming is supported: a component that is streamed in through a Suspense boundary after the components were loaded waits until the browser has parsed its markup, so its Declarative Shadow DOM stays in place until the component renders. Server rendered components carry a `data-dsr` attribute for this until they initialize or React hydrates them, and end with a `<!--dsr-end-->` comment, which tells the component that all of its markup has arrived. React can't render a comment, so the server markup contains it within a `<frame>` element, whose tags browsers drop when they parse the markup. An HTML validator reports these tags as stray. Don't remove comments from the server markup: components without the comment only initialize once React has hydrated them or the document is parsed.
+
+The server rendered markup is replaced, not reused, when a component initializes. What a user did with it before is not carried over: text typed into a form field is lost and the field loses the keyboard focus. A slow connection or a streamed response makes the time in which this can happen longer.
+
+**Important:** Ensure dead code elimination is enabled for the client build to prevent server-side code from leaking into the browser bundle.
+
+## Prefixing
+
+In case of a micro-service architecture, multiple instances and versions of the Porsche Design System can be combined in a final application. This could cause conflicts due to the way how custom webcomponents are registered in the browser. During the bootstrap phase of the Porsche Design System, custom elements are defined. If a second application wants to register Porsche Design System again it will cause issues especially when different versions are used.
+
+A way of preventing those conflicts is by using a unique custom prefix for the components. Simply pass your desired prefix to the `prefix` property of `PorscheDesignSystemProvider`.
+
+```tsx
+// app/layout.tsx
+import { PorscheDesignSystemProvider } from '@porsche-design-system/components-react/ssr';
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <head></head>
+      <body>
+        <PorscheDesignSystemProvider prefix="sample-prefix">{children}</PorscheDesignSystemProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+In the following example the `PHeading` component will render as `<sample-prefix-p-heading>`.
+
+```tsx
+// app/page.tsx
+import { PHeading } from '@porsche-design-system/components-react/ssr';
+
+export default function Home() {
+  return <PHeading>Some heading</PHeading>;
+}
+```

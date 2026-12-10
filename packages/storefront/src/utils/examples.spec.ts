@@ -5,7 +5,7 @@ import { mediaPath } from '@porsche-design-system/examples-pages';
 import { describe, expect, it } from 'vitest';
 import { followsStorefrontColorScheme, withColorScheme } from './exampleColorScheme';
 import { withMediaOrigin } from './exampleMediaOrigin';
-import { getExampleMediaPath, getExampleUrl, insertBasePath, toDeployedExample } from './examples';
+import { getExampleMediaPath, getExampleUrl, insertBasePath, toDeployedExample, withMediaUrls } from './examples';
 
 describe('insertBasePath()', () => {
   const html = `<img src="${mediaPath}718.webp" /><video poster="${mediaPath}mood.webp"></video>`;
@@ -55,6 +55,20 @@ describe('toDeployedExample()', () => {
     expect(files['index.html']).toContain(`"${mediaPath}`);
     expect(example.files['index.html']).toContain('"/v4/examples/media/');
     expect(example.files['index.html']).not.toContain(`"${mediaPath}`);
+  });
+});
+
+describe('withMediaUrls()', () => {
+  it('names the media by their URLs in this deployment, for what is read outside the Storefront', () => {
+    const code = `<img src="${mediaPath}718.webp" /> <video poster="${mediaPath}911.webp"></video>`;
+
+    expect(withMediaUrls(code, 'https://designsystem.porsche.com/v4')).toBe(
+      '<img src="https://designsystem.porsche.com/v4/examples/media/718.webp" /> ' +
+        '<video poster="https://designsystem.porsche.com/v4/examples/media/911.webp"></video>'
+    );
+    expect(withMediaUrls(code, 'https://designsystem.porsche.com')).toContain(
+      '"https://designsystem.porsche.com/examples/media/718.webp"'
+    );
   });
 });
 

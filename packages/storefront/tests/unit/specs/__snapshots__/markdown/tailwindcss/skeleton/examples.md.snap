@@ -1,0 +1,15 @@
+---
+title: 'Skeleton: Examples - Tailwind CSS'
+description: Learn about the Tailwind skeleton of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/skeleton/examples/
+version: <version>
+---
+
+# Skeleton: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/tailwindcss/skeleton/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/tailwindcss/skeleton/examples.angular.md)
+- [React](https://designsystem.porsche.com/tailwindcss/skeleton/examples.react.md)
+- [Vue](https://designsystem.porsche.com/tailwindcss/skeleton/examples.vue.md)

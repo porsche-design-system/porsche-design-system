@@ -1,24 +1,16 @@
 import { PInlineNotification } from '@porsche-design-system/components-react/ssr';
-import type { Framework } from '@porsche-design-system/shared';
-import type { ReactNode } from 'react';
+import type { Notification as NotificationContract } from '@porsche-design-system/docs-components/content/Notification';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { FrameworkContent } from '../../framework/FrameworkContent';
 
-type NotificationProps = {
-  heading?: string;
-  headingTag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-  state?: 'warning' | 'error' | 'success' | 'info';
-  /** Shows the notification only while one of these frameworks is selected, e.g. for a React specific hint. */
-  frameworks?: Framework[];
-  children?: ReactNode;
-};
-
-export const Notification = ({
+/** With `frameworks`, shown only while one of them is selected. */
+export const Notification: ReactComponentOf<typeof NotificationContract> = ({
   heading = '',
   headingTag = 'h2',
   state = 'info',
   frameworks,
   children,
-}: NotificationProps) => {
+}) => {
   const notification = (
     <PInlineNotification heading={heading} headingTag={headingTag} state={state} dismissButton={false}>
       {children}

@@ -1,0 +1,39 @@
+---
+title: 'Scroller: API - Components'
+description: Detailed API reference for the Scroller component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/scroller/api/
+version: <version>
+---
+
+# Scroller
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+| Property                              | Attribute                | Description                                                                                                                                    | Type                                                                                                 | Default     |
+| ------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------- |
+| `alignScrollIndicator` *(deprecated)* | `align-scroll-indicator` | **deprecated** since v4.0.0, will be removed with next major release, has no effect anymore.                                                   | `ScrollerAlignScrollIndicator`<br>`'top' \| 'center'`                                                | `'center'`  |
+| `aria`                                | `aria`                   | Sets ARIA role and attributes on the scroller's scroll container, useful for tablist navigation patterns and additional accessibility context. | `type ScrollerAriaAttribute = { role?: string; 'aria-label'?: string; 'aria-description'?: string }` | `undefined` |
+| `compact`                             | `compact`                | Reduces the scroller's padding and the gap between slotted items for use in dense layouts.                                                     | `boolean`                                                                                            | `undefined` |
+| `scrollbar`                           | `scrollbar`              | Shows the browser's native scrollbar inside the scroller, in addition to the scroll indicator arrows.                                          | `boolean`                                                                                            | `false`     |
+| `scrollToPosition` *(deprecated)*     | `scroll-to-position`     | **deprecated** since v4.0.0, use native `scrollIntoView()` on the slotted element itself.                                                      | `type ScrollerScrollToPosition = { scrollPosition?: number; isSmooth?: boolean }`                    | `undefined` |
+| `sticky` *(experimental)*             | `sticky`                 | **experimental** Makes the indicator sticky at the top or bottom while scrolling depending on the scroll direction.                            | `boolean`                                                                                            | `false`     |
+
+## Slots
+
+| Slot     | Description                            |
+| -------- | -------------------------------------- |
+| `<slot>` | Default slot for the scroller content. |
+
+## CSS Variables
+
+| CSS Variable                    | Description                                                                                                                   | Default |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `--p-scroller-gap`              | Defines the gap between slotted nodes.                                                                                        | `8px`   |
+| `--p-scroller-indicator-top`    | Defines the distance from the top of the viewport at which the indicator sticks when scrolling down and `sticky` is enabled.  | `0px`   |
+| `--p-scroller-indicator-bottom` | Defines the distance from the bottom of the viewport at which the indicator sticks when scrolling up and `sticky` is enabled. | `0px`   |

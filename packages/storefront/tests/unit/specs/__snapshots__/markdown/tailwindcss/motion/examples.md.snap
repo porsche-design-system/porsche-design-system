@@ -1,0 +1,15 @@
+---
+title: 'Motion: Examples - Tailwind CSS'
+description: Learn about the Tailwind motion of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/motion/examples/
+version: <version>
+---
+
+# Motion: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/tailwindcss/motion/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/tailwindcss/motion/examples.angular.md)
+- [React](https://designsystem.porsche.com/tailwindcss/motion/examples.react.md)
+- [Vue](https://designsystem.porsche.com/tailwindcss/motion/examples.vue.md)

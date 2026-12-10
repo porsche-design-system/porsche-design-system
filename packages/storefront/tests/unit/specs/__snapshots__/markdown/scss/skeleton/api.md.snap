@@ -1,0 +1,14 @@
+---
+title: 'Skeleton: API - SCSS'
+description: Detailed API reference for the skeleton style.
+url: https://designsystem.porsche.com/scss/skeleton/api/
+version: <version>
+---
+
+# Skeleton
+
+## SCSS Mixins
+
+| SCSS mixin            | Description                                                     |
+| --------------------- | --------------------------------------------------------------- |
+| `@include skeleton()` | Applies a skeleton placeholder style to indicate loading state. |

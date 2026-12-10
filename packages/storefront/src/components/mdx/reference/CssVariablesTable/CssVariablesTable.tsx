@@ -1,16 +1,14 @@
+import type { CssVariablesTable as CssVariablesTableContract } from '@porsche-design-system/docs-components/reference/CssVariablesTable';
 import type { CssVariableMeta } from '@porsche-design-system/stylesheets/meta';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';
 import { MetaTable } from '../MetaTable';
 
-type CssVariablesTableProps = {
-  /** A flat list or a record of CSS variable meta entries to render. */
-  variables: CssVariableMeta[] | Record<string, CssVariableMeta>;
-  /** Renders a leading color swatch column (for color variables). */
-  showColorSwatch?: boolean;
-};
-
-export const CssVariablesTable = ({ variables, showColorSwatch }: CssVariablesTableProps) => (
+export const CssVariablesTable: ReactComponentOf<typeof CssVariablesTableContract> = ({
+  variables,
+  showColorSwatch,
+}) => (
   <MetaTable
     caption="List of CSS variables with their descriptions and values."
     items={Array.isArray(variables) ? variables : Object.values(variables)}

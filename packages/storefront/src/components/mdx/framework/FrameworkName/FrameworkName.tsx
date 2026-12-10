@@ -1,5 +1,10 @@
-import type { SkillId } from '@porsche-design-system/skills/registry';
-import { type FrameworkRenderContext, resolveFrameworkValues } from '@/models/framework';
+import type {
+  FrameworkName as FrameworkNameContract,
+  FrameworkPackage as FrameworkPackageContract,
+  FrameworkSkill as FrameworkSkillContract,
+} from '@porsche-design-system/docs-components/framework/FrameworkName';
+import { type FrameworkRenderContext, resolveFrameworkValues } from '@porsche-design-system/shared';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { FrameworkContent } from '../FrameworkContent';
 
 const formatMap = {
@@ -11,19 +16,15 @@ const FrameworkValue = ({ resolve }: { resolve: (context: FrameworkRenderContext
   <FrameworkContent content={resolveFrameworkValues(resolve)} />
 );
 
-/**
- * The framework selected storefront-wide, e.g. `react`; Vanilla JS resolves to `js` to match the
- * package and skill names. Renders plain text so it can be used inline anywhere, including inside a
- * code block, and composed into the values that are derived from it.
- */
-export const FrameworkName = ({ format = 'suffix' }: { format?: keyof typeof formatMap }) => (
+/** The framework selected storefront-wide, as plain text. */
+export const FrameworkName: ReactComponentOf<typeof FrameworkNameContract> = ({ format = 'suffix' }) => (
   <FrameworkValue resolve={(context) => context[formatMap[format]]} />
 );
 
-/** npm package of the selected framework, e.g. `@porsche-design-system/components-react`. */
-export const FrameworkPackage = () => <FrameworkValue resolve={(context) => context.componentPackageName} />;
+export const FrameworkPackage: ReactComponentOf<typeof FrameworkPackageContract> = () => (
+  <FrameworkValue resolve={(context) => context.componentPackageName} />
+);
 
-/** Skill directory of the selected framework, e.g. `pds-knowledge-react`. */
-export const FrameworkSkill = ({ skill = 'knowledge' }: { skill?: SkillId }) => (
+export const FrameworkSkill: ReactComponentOf<typeof FrameworkSkillContract> = ({ skill = 'knowledge' }) => (
   <FrameworkValue resolve={(context) => context.getSkillName(skill)} />
 );

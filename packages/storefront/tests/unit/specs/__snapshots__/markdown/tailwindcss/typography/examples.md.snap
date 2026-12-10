@@ -1,0 +1,15 @@
+---
+title: 'Typography: Examples - Tailwind CSS'
+description: Learn about the Tailwind typography of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/typography/examples/
+version: <version>
+---
+
+# Typography: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/tailwindcss/typography/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/tailwindcss/typography/examples.angular.md)
+- [React](https://designsystem.porsche.com/tailwindcss/typography/examples.react.md)
+- [Vue](https://designsystem.porsche.com/tailwindcss/typography/examples.vue.md)

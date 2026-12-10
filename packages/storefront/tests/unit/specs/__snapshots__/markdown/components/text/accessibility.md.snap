@@ -1,0 +1,15 @@
+---
+title: 'Text: Accessibility - Components'
+description: Accessibility information and best practices for the Text component
+url: https://designsystem.porsche.com/components/text/accessibility/
+version: <version>
+---
+
+# Text: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/text/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/text/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/text/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/text/accessibility.vue.md)

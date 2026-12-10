@@ -6,7 +6,7 @@ export default mergeConfig(
   vitestConfig,
   defineConfig({
     test: {
-      root: resolve(__dirname, '../../../'),
+      root: resolve(import.meta.dirname, '../../../'),
       include: ['tests/unit/specs/**/*.spec.{ts,tsx}'],
     },
   })

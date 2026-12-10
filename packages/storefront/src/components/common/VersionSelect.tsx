@@ -2,9 +2,9 @@ import { PButton, PSelect, PSelectOption, type PSelectProps } from '@porsche-des
 import type { PDSVersionGroup } from '@/models/pdsVersion';
 import { isDevEnvironment } from '@/utils/isDev';
 import { getMajorVersion } from '@/utils/pdsVersion';
+import { STOREFRONT_ORIGIN } from '@/utils/storefrontUrl';
 
 // Version deployments only exist in production, so the development server sends every choice there instead.
-const productionOrigin = 'https://designsystem.porsche.com';
 
 type VersionSelectProps = {
   readonly pdsVersion: PDSVersionGroup;
@@ -15,7 +15,7 @@ export const VersionSelect = ({ pdsVersion }: VersionSelectProps) => {
 
   const onVersionChange = (version: PSelectProps['value']) => {
     const ver = latest !== undefined && version === latest ? getMajorVersion(latest) : version;
-    const origin = isDevEnvironment ? productionOrigin : window.location.origin;
+    const origin = isDevEnvironment ? STOREFRONT_ORIGIN : window.location.origin;
     window.location.href = `${origin}/v${ver}`;
   };
 

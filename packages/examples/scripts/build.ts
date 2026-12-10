@@ -11,7 +11,7 @@ import { generatedHeader } from '../lib/build';
  * it shows, so it loads their stories and previews only.
  */
 
-const generatedDir = path.resolve(__dirname, '../generated');
+const generatedDir = path.resolve(import.meta.dirname, '../generated');
 const header = generatedHeader('the examples of every project');
 
 /** From `generated/<id>.ts` up to this package: `components/button/form` → `../../../`. */

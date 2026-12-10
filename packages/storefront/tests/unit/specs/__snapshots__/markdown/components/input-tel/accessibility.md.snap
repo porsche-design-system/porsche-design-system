@@ -1,0 +1,15 @@
+---
+title: 'Input Tel: Accessibility - Components'
+description: Accessibility information and best practices for the Input Tel component
+url: https://designsystem.porsche.com/components/input-tel/accessibility/
+version: <version>
+---
+
+# Input Tel: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-tel/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-tel/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-tel/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-tel/accessibility.vue.md)

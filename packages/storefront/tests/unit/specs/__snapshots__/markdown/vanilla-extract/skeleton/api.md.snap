@@ -1,0 +1,25 @@
+---
+title: 'Skeleton: API - Vanilla Extract'
+description: Detailed API reference for the skeleton style.
+url: https://designsystem.porsche.com/vanilla-extract/skeleton/api/
+version: <version>
+---
+
+# Skeleton
+
+**Table of Contents**
+
+- [JS Functions](#js-functions)
+- [JS](#js)
+
+## JS Functions
+
+| JS Function        | Description                                                     |
+| ------------------ | --------------------------------------------------------------- |
+| `getSkeletonStyle` | Applies a skeleton placeholder style to indicate loading state. |
+
+## JS
+
+| JS                  | Description                                                                       | Value                                                                          |
+| ------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `skeletonKeyframes` | Holds the **keyframes** to be used with the `keyframes` vanilla-extract function. | `{"from":{"backgroundPositionX":"100%"},"to":{"backgroundPositionX":"-100%"}}` |

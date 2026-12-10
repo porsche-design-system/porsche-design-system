@@ -1,0 +1,15 @@
+---
+title: 'Scroller: Accessibility - Components'
+description: Accessibility information and best practices for the Scroller component
+url: https://designsystem.porsche.com/components/scroller/accessibility/
+version: <version>
+---
+
+# Scroller: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/scroller/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/scroller/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/scroller/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/scroller/accessibility.vue.md)

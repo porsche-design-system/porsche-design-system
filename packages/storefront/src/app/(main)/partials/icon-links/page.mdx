@@ -1,5 +1,6 @@
-import { TableOfContents } from '@/components/mdx/structure/TableOfContents';
-import { PartialDocs } from '@/components/mdx/reference/PartialDocs';
+import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
+import { PartialDocs } from '@porsche-design-system/docs-components/reference/PartialDocs';
+import { getPartialDocs } from '@/utils/partials/getPartialDocs';
 
 export const metadata = {
   title: 'Icon Links - Partials',
@@ -43,9 +44,7 @@ Project integration differs based on the project setup. The following showcases 
 **Note:** Make sure to preload only icons which are really needed initially!
 
 <PartialDocs
-  name="getIconLinks"
-  location="head"
-  partialCalls={[
+  partial={getPartialDocs('getIconLinks', 'head', [
     {
       params: [
         {
@@ -55,7 +54,7 @@ Project integration differs based on the project setup. The following showcases 
       ],
     },
     {
-      comment: 'Alternative: Force using China CDN',
+      comment: 'Force using China CDN',
       params: [
         {
           key: 'icons',
@@ -67,5 +66,5 @@ Project integration differs based on the project setup. The following showcases 
         },
       ],
     },
-  ]}
+  ])}
 />

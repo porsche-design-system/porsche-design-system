@@ -1,0 +1,79 @@
+---
+title: Component Chunk Links - Partials
+description: Learn how to optimize the loading behaviour of Porsche Design System components in your app.
+url: https://designsystem.porsche.com/partials/component-chunk-links/
+version: <version>
+framework: vue
+---
+
+# Component Chunk Links
+
+**Table of Contents**
+
+- [Supported options](#supported-options)
+- [Examples](#examples)
+
+**Function name:** `getComponentChunkLinks()`
+
+Porsche Design System components load dynamically from a CDN as soon as they are used for the first time. This results in a waterfall like loading behaviour where your application bootstraps first, then loads the Porsche Design System Core and when any component rendered the corresponding component chunk gets loaded afterwards. This can be optimized by fetching used chunks in parallel while the application is bootstrapping.
+
+Therefore, we provide a ready to use partial in all `@porsche-design-system/components-{js|angular|react|vue}` packages which needs to be injected into the `<head>` of your `index.html`.
+
+An in-depth optimization guide can be found at [Vanilla Js Optimization](https://designsystem.porsche.com/must-know/initialization/vanilla-js.md#optimization).
+
+## Supported options
+
+| Option       | Description                                                                                                                                                                           | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Default  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `components` | All components listed in the array are loaded from the CDN. By default, our core is always preloaded when using this partial.                                                         | `('accordion' \| 'ai-tag' \| 'banner' \| 'button-pure' \| 'button-tile' \| 'button' \| 'canvas' \| 'carousel' \| 'checkbox' \| 'crest' \| 'display' \| 'divider' \| 'drilldown' \| 'fieldset' \| 'flag' \| 'flyout' \| 'heading' \| 'icon' \| 'inline-notification' \| 'input-date' \| 'input-email' \| 'input-month' \| 'input-number' \| 'input-password' \| 'input-search' \| 'input-tel' \| 'input-text' \| 'input-time' \| 'input-url' \| 'input-week' \| 'link-pure' \| 'link-tile-product' \| 'link-tile' \| 'link' \| 'modal' \| 'model-signature' \| 'multi-select' \| 'optgroup' \| 'pagination' \| 'pin-code' \| 'popover' \| 'radio-group' \| 'scroller' \| 'segmented-control' \| 'select' \| 'sheet' \| 'spinner' \| 'stepper-horizontal' \| 'switch' \| 'table' \| 'tabs-bar' \| 'tabs' \| 'tag-dismissible' \| 'tag' \| 'text-list' \| 'text' \| 'textarea' \| 'toast' \| 'wordmark')[]` | `[]`     |
+| `cdn`        | Decides from which CDN the resources are loaded.                                                                                                                                      | `'auto' \| 'cn'`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `'auto'` |
+| `format`     | Defines the output format of the partial. By default, it returns a html string, with `jsx` it returns valid jsx elements. When using the `js` option a javascript object is returned. | `'html' \| 'jsx' \| 'js'`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `'html'` |
+
+When using `jsx` in the `format` option, it is necessary to have `react/jsx-runtime` as a dependency in the project included.
+
+## Examples
+
+Project integration differs based on the project setup. The following showcases the most common ways.
+
+**Note:** Make sure to preload only component chunks which are really needed initially!
+
+```ts
+<!-- prerequisite -->
+<!-- docs: https://github.com/vbenjs/vite-plugin-html -->
+npm install --save-dev vite-plugin-html
+
+<!-- index.html -->
+<head>
+  <%- componentChunkLinks %>
+</head>
+
+<!-- vite.config.ts -->
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import { createHtmlPlugin } from 'vite-plugin-html';
+
+export default defineConfig({
+  plugins: [
+    vue(),
+    createHtmlPlugin({
+      inject: {
+        data: {
+          componentChunkLinks: require('@porsche-design-system/components-vue/partials').getComponentChunkLinks({ components: ['button', 'wordmark'] }),
+        },
+      },
+    }),
+  ],
+})
+```
+
+The output of `getComponentChunkLinks()` contains hashed file names, which change with every release: generate it at build time, as shown, and never copy it into your code.
+
+### Alternatives
+
+The same usage with other options: the call that changes, and the line of the usage that holds it.
+
+Force using China CDN: `getComponentChunkLinks({ components: ['button', 'wordmark'], cdn: 'cn' })`
+
+```ts
+componentChunkLinks: require('@porsche-design-system/components-vue/partials').getComponentChunkLinks({ components: ['button', 'wordmark'], cdn: 'cn' }),
+```

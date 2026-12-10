@@ -1,0 +1,170 @@
+---
+title: 'Input Search: Accessibility - Components'
+description: Accessibility information and best practices for the Input Search component
+url: https://designsystem.porsche.com/components/input-search/accessibility/
+version: <version>
+framework: vanilla-js
+---
+
+# Input Search
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Limitations](#limitations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+| Key / state        | Function                                                 |
+| ------------------ | -------------------------------------------------------- |
+| `Tab`, `Shift-Tab` | Moves focus to the next (or previous) focusable element. |
+
+### ARIA enhancements
+
+#### External **ARIA** provided by the `aria` property:
+
+Use the `aria` property to pass supported attributes to the **native `<input>` inside the shadow DOM**, for example when you implement a combobox-style pattern (search field + suggestion list).
+
+| ARIA                    | Usage                                                                                                                                                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `role`                  | Overrides the implicit role when needed (e.g. `combobox` for an autocomplete pattern alongside a separate listbox).                                                                          |
+| `aria-autocomplete`     | Indicates whether and how the component predicts text (`none`, `inline`, `list`, `both`).                                                                                                    |
+| `aria-activedescendant` | Identifies the currently highlighted suggestion. Pass the element itself when it lives outside the shadow tree.                                                                              |
+| `aria-controls`         | Identifies the element(s) whose contents or presence are controlled by the input (e.g. the suggestion list). Pass the element, or a list of elements, when it lives outside the shadow tree. |
+| `aria-expanded`         | Indicates whether the suggestion popup or related surface is expanded or collapsed.                                                                                                          |
+| `aria-haspopup`         | Indicates that activating the input triggers a popup (e.g. `listbox`, `dialog`).                                                                                                             |
+| `aria-label`            | Defines an accessible name when the visible label is insufficient or hidden; prefer a visible `label` for most cases.                                                                        |
+| `aria-description`      | Provides additional context for assistive technologies without replacing the accessible name.                                                                                                |
+
+You can pass a JSON object on the element (vanilla JS) or use your framework’s prop binding, for example `aria={{ role: 'combobox', 'aria-expanded': isOpen, 'aria-haspopup': 'listbox' }}`.
+
+#### Internal **ARIA** that is managed by the component:
+
+The following apply in addition to any `aria` values you pass. On the **native search input**, `aria-describedby`, `aria-invalid`, `aria-disabled`, and `aria-readonly` are always set by the component and **take precedence** over the same keys if they were supplied in `aria`.
+
+| ARIA                            | Usage                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `aria-describedby="IDREF"`      | Combines references for description, state message, and loading feedback on the native input.           |
+| `aria-invalid="true"`           | When `state` is `error`.                                                                                |
+| `aria-disabled="true"`          | When `disabled` or `loading` is active.                                                                 |
+| `aria-readonly="true"`          | When `readOnly` is active.                                                                              |
+| `role="status"`, `role="alert"` | When `message` and `state` or `loading` change, the status message region is exposed for announcements. |
+| `aria-hidden="true"`            | On decorative icons (e.g. search indicator).                                                            |
+
+## Development considerations
+
+### Disabled state
+
+In general, avoid using the `disabled` state. Disabled elements are no longer focusable and may be missed by screen reader users. They can also confuse sighted users if the reason they are disabled is not made clear.
+
+### Combobox and suggestion lists
+
+A working list of choices that writes the selected one back into the field lives in the [search combobox option list example](https://designsystem.porsche.com/patterns/forms.md#search-combobox-option-list). When a match is a page of its own, the [search combobox link list example](https://designsystem.porsche.com/patterns/forms.md#search-combobox-link-list) keeps the results as links inside a dialog. Both patterns use a dealer search as an integration example. For a search field that controls a separate list of choices and writes the choice back into the field, set the `aria` property so the input exposes the expected semantics supported by this component, for example:
+
+- `role: 'combobox'`
+- `aria-controls` referring to the controlled region. A string id does not resolve across the shadow boundary; pass the element (or a list of elements) instead: `aria={{ 'aria-controls': listElement, 'aria-activedescendant': activeElement }}`. That sets `ariaControlsElements` and `ariaActiveDescendantElement` on the native `<input>`
+- `aria-activedescendant` referring to the highlighted suggestion, again as an element when that suggestion is outside the shadow tree
+- `aria-expanded` reflecting open/closed state
+- `aria-haspopup` indicating the presence of a popup (e.g. `listbox`)
+- `aria-autocomplete` as required by your pattern
+
+Associate the suggestion list and keyboard interaction in the host application according to the [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox) you implement there.
+
+### Common do's and don'ts
+
+- **Do** keep a persistent `label` and pass combobox-related ARIA through the `aria` prop when needed.
+- **Do** use the component state/message API so validation and status changes are announced.
+- **Do** use clear error wording that helps users recover.
+- **Don't** rely on placeholder text as the only label.
+- **Don't** add native `aria-*` attributes directly on the component host.
+- **Don't** use `hide-label` without an accessible name.
+
+## Limitations
+
+A string id in `aria-controls` or `aria-activedescendant` cannot name an element across the shadow boundary. Pass the element instead (`aria={{ 'aria-controls': listElement, 'aria-activedescendant': activeElement }}`) and the component sets `ariaControlsElements` and `ariaActiveDescendantElement` on the native `<input>`. `aria-owns` is not forwarded.
+
+| ARIA                    | Support                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| `aria-owns`             | 🚫                                                                                                   |
+| `aria-controls`         | String id only inside the same tree. An element, or a list of elements, crosses the shadow boundary. |
+| `aria-activedescendant` | String id only inside the same tree. An element crosses the shadow boundary.                         |
+
+## Integration examples
+
+### Placeholder used as the only label
+
+❌ Anti-pattern
+
+```html
+<p-input-search name="search" placeholder="Search"></p-input-search>
+```
+
+✅ Recommended
+
+```html
+<p-input-search name="search" label="Search vehicles" description="Search by model name or VIN."></p-input-search>
+```
+
+### ARIA on component host vs aria prop
+
+❌ Anti-pattern
+
+```html
+<p-input-search name="search" label="Search vehicles" role="combobox" aria-expanded="false" aria-haspopup="listbox"></p-input-search>
+```
+
+✅ Recommended
+
+```html
+<p-input-search name="search" label="Search vehicles" aria="{'role': 'combobox', 'aria-expanded': 'false', 'aria-haspopup': 'listbox'}"></p-input-search>
+```
+
+### Hidden label without accessible name
+
+❌ Anti-pattern
+
+```html
+<p-input-search name="search" hide-label="true"></p-input-search>
+```
+
+✅ Recommended
+
+```html
+<p-input-search name="search" hide-label="true" label="Search vehicles"></p-input-search>
+```
+
+### Validation feedback via state and message API
+
+❌ Anti-pattern
+
+```html
+<p-input-search name="search" label="Search vehicles" aria-invalid="true" message="Invalid"></p-input-search>
+```
+
+✅ Recommended
+
+```html
+<p-input-search name="search" label="Search vehicles" state="error" message="Enter at least 3 characters to search."></p-input-search>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Keyboard                        | ✅       |
+| Screen reader (VoiceOver, NVDA) | ✅       |

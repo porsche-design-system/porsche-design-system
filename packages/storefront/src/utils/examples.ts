@@ -50,3 +50,13 @@ export const toDeployedExample = <Example extends PageExample>(example: Example,
     ),
   };
 };
+
+/**
+ * Text that names the media of the examples from the root, such as the code of an example, with their absolute URLs in
+ * a deployment: `/examples/media/718.webp` → `https://designsystem.porsche.com/v4/examples/media/718.webp`. For what
+ * is read outside the Storefront, as its Markdown is, so the code works where it is copied to.
+ *
+ * @param baseUrl the deployment, with its slug: `https://designsystem.porsche.com/v4`.
+ */
+export const withMediaUrls = (content: string, baseUrl: string): string =>
+  content.replaceAll(mediaPath, `${baseUrl}${mediaPath}`);

@@ -1,0 +1,15 @@
+---
+title: 'Input Month: Accessibility - Components'
+description: Accessibility information and best practices for the Input Month component
+url: https://designsystem.porsche.com/components/input-month/accessibility/
+version: <version>
+---
+
+# Input Month: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-month/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-month/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-month/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-month/accessibility.vue.md)
