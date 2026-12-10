@@ -1,5 +1,4 @@
 import type { TokensTable as TokensTableContract } from '@porsche-design-system/docs-components/reference/TokensTable';
-import type { TokenMeta } from '@porsche-design-system/tokens-meta';
 import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';

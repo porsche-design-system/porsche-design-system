@@ -1,5 +1,4 @@
 import type { TailwindVariablesTable as TailwindVariablesTableContract } from '@porsche-design-system/docs-components/reference/TailwindVariablesTable';
-import type { TailwindThemeVariable } from '@porsche-design-system/tailwindcss';
 import { Fragment } from 'react';
 import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
