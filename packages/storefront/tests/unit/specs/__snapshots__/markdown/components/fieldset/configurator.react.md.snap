@@ -1,0 +1,28 @@
+---
+title: 'Fieldset: Configurator - Components'
+description: Learn how to use the Porsche Design System's Fieldset component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/fieldset/configurator/
+version: <version>
+framework: react
+---
+
+# Fieldset
+
+The `p-fieldset` is a grouping component for wrapping contextual associated form elements. Its visible part is an HTML *legend* element, which can be seen like a headline for describing the meaning of a form block.
+
+```tsx
+import React from 'react';
+import { PFieldset, PInputText } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PFieldset label="Some legend label">
+        <PInputText label="Some label" name="some-name"></PInputText>
+      </PFieldset>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/fieldset/api.md).

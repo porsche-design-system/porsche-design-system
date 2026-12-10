@@ -1,0 +1,86 @@
+---
+title: 'Pagination: Accessibility - Components'
+description: Accessibility information and best practices for the Pagination component
+url: https://designsystem.porsche.com/components/pagination/accessibility/
+version: <version>
+framework: vanilla-js
+---
+
+# Pagination
+
+**Table of Contents**
+
+- [Accessibility support](#accessibility-support)
+- [Development considerations](#development-considerations)
+- [Integration examples](#integration-examples)
+- [Tests](#tests)
+
+## Accessibility support
+
+### Keyboard
+
+| Key / state        | Function                                                 |
+| ------------------ | -------------------------------------------------------- |
+| `Tab`, `Shift-Tab` | Moves focus to the next (or previous) focusable element. |
+| `Enter`, `Space`   | Activates the item.                                      |
+
+### ARIA enhancements
+
+#### Internal **ARIA** that is managed by the component:
+
+| ARIA           | Usage                                  |
+| -------------- | -------------------------------------- |
+| `aria-current` | Exposes the current state of the item. |
+
+#### External **ARIA** provided by the `intl` property:
+
+| ARIA         | Usage                                                                       |
+| ------------ | --------------------------------------------------------------------------- |
+| `aria-label` | Defines a string value that labels the navigation and interactive elements. |
+
+## Development considerations
+
+### Common do's and don'ts
+
+- **Do** localize `intl` strings so navigation labels match the page language.
+- **Do** keep prev/next and page button labels specific enough to identify the pagination control.
+- **Don't** rely on default English `intl` strings on localized pages.
+
+## Integration examples
+
+### Default English labels on a localized page
+
+❌ Anti-pattern
+
+```html
+<html lang="de_DE">
+  ...
+  <p-pagination total-items-count="120" items-per-page="10" active-page="1"></p-pagination>
+</html>
+```
+
+✅ Recommended
+
+```html
+<html lang="de_DE">
+  ...
+  <p-pagination total-items-count="120" items-per-page="10" active-page="1" intl="{'root': 'Seitennavigation', 'prev': 'Vorherige Seite', 'next': 'Nächste Seite', 'page': 'Seite'}"></p-pagination>
+</html>
+```
+
+## Tests
+
+### Automated
+
+| Technology                            | Support |
+| ------------------------------------- | ------- |
+| AXE-Core (WCAG 2.2 AA, Best-Practice) | ✅       |
+| High-Contrast Mode (light/dark)       | ✅       |
+| Text-Zoom (200%)                      | ✅       |
+
+### Manual
+
+| Technology                      | Support |
+| ------------------------------- | ------- |
+| Keyboard                        | ✅       |
+| Screen reader (VoiceOver, NVDA) | ✅       |

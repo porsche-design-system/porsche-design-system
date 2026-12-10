@@ -1,23 +1,18 @@
 import type { ComponentMeta } from '@porsche-design-system/component-meta';
+import type { ComponentApi as ComponentApiContract } from '@porsche-design-system/docs-components/reference/ComponentApi';
 import { getHeadingAnchorId } from '@/links';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { TableOfContents } from '../../structure/TableOfContents/TableOfContents';
 import { ApiCssVariables } from './ApiCssVariables';
 import { ApiEvents } from './ApiEvents';
 import { ApiProps } from './ApiProps';
 import { ApiSlots } from './ApiSlots';
 
-type ComponentApiProps = {
-  api: ComponentMeta;
-  showTableOfContents?: boolean;
-  /** Set on every component after the first on one page, so its headings do not repeat the first one's ids. */
-  headingIdPrefix?: string;
-};
-
-export const ComponentApi = ({
+export const ComponentApi: ReactComponentOf<typeof ComponentApiContract> = ({
   api: { propsMeta, eventsMeta, slotsMeta, cssVariablesMeta },
   showTableOfContents = true,
   headingIdPrefix,
-}: ComponentApiProps) => {
+}) => {
   const headingId = (heading: string) => headingIdPrefix && `${headingIdPrefix}-${getHeadingAnchorId(heading)}`;
 
   return (

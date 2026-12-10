@@ -1,0 +1,15 @@
+---
+title: 'Shadow: Examples - Tailwind CSS'
+description: Learn about the Tailwind theme of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/shadow/examples/
+version: <version>
+---
+
+# Shadow: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/tailwindcss/shadow/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/tailwindcss/shadow/examples.angular.md)
+- [React](https://designsystem.porsche.com/tailwindcss/shadow/examples.react.md)
+- [Vue](https://designsystem.porsche.com/tailwindcss/shadow/examples.vue.md)

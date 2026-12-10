@@ -1,0 +1,74 @@
+---
+title: 'Scroller: Configurator - Components'
+description: Learn how to use the Porsche Design System's Scroller component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/scroller/configurator/
+version: <version>
+framework: angular
+---
+
+# Scroller
+
+The `p-scroller` component forces its child nodes to be rendered horizontally next to each other. In case not enough viewport space is given a clickable scroll indicator is shown and the elements become scrollable.
+
+As soon as the slotted element(s) exceed the viewport / their respective container, scroll indicators are shown.
+
+If the `p-scroller` component is accessed by keyboard navigation and is focused, scrolling via `arrow right` and `arrow left` is possible. If `p-scroller` contains focusable element(s) these can be also accessed by keyboard navigation.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-scroller class="max-w-[600px] whitespace-nowrap">
+        <p-tag class="me-static-md" color="primary">
+          <button type="button">
+            Some tag content
+          </button>
+        </p-tag>
+        <p-tag class="me-static-md" color="notification-info-soft">
+          <button type="button">
+            Some tag content
+          </button>
+        </p-tag>
+        <p-tag class="me-static-md" color="notification-warning-soft">
+          <button type="button">
+            Some tag content
+          </button>
+        </p-tag>
+        <p-tag class="me-static-md" color="primary">
+          <button type="button">
+            Some tag content
+          </button>
+        </p-tag>
+        <p-tag class="me-static-md" color="notification-info-soft">
+          <button type="button">
+            Some tag content
+          </button>
+        </p-tag>
+        <p-tag class="me-static-md" color="notification-warning-soft">
+          <button type="button">
+            Some tag content
+          </button>
+        </p-tag>
+        <p-tag class="me-static-md" color="primary">
+          <button type="button">
+            Some tag content
+          </button>
+        </p-tag>
+        <p-tag color="notification-info-soft">
+          <button type="button">
+            Some tag content
+          </button>
+        </p-tag>
+      </p-scroller>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/scroller/api.md).

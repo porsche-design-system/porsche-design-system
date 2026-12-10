@@ -1,0 +1,15 @@
+---
+title: 'Tabs Bar: Accessibility - Components'
+description: Accessibility information and best practices for the Tabs Bar component
+url: https://designsystem.porsche.com/components/tabs-bar/accessibility/
+version: <version>
+---
+
+# Tabs Bar: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/tabs-bar/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/tabs-bar/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/tabs-bar/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/tabs-bar/accessibility.vue.md)

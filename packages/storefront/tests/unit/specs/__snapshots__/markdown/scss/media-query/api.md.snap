@@ -1,0 +1,32 @@
+---
+title: 'Media Query: API - SCSS'
+description: Detailed API reference for the Media Query style.
+url: https://designsystem.porsche.com/scss/media-query/api/
+version: <version>
+---
+
+# Media Query
+
+**Table of Contents**
+
+- [SCSS Mixins](#scss-mixins)
+- [SCSS Variables](#scss-variables)
+
+## SCSS Mixins
+
+| SCSS mixin                                             | Description                                                       |
+| ------------------------------------------------------ | ----------------------------------------------------------------- |
+| `@include media-query-min($min: null)`                 | Applies a **min** media query with the specified breakpoint.      |
+| `@include media-query-max($max: null)`                 | Applies a **max** media query with the specified breakpoint.      |
+| `@include media-query-min-max($min: null, $max: null)` | Applies a **min-max** media query with the specified breakpoints. |
+
+## SCSS Variables
+
+| SCSS variable     | Description                                   | Value  |
+| ----------------- | --------------------------------------------- | ------ |
+| `$breakpoint-xs`  | Holds the **x-small** responsive breakpoint.  | `480`  |
+| `$breakpoint-sm`  | Holds the **small** responsive breakpoint.    | `760`  |
+| `$breakpoint-md`  | Holds the **medium** responsive breakpoint.   | `1000` |
+| `$breakpoint-lg`  | Holds the **large** responsive breakpoint.    | `1300` |
+| `$breakpoint-xl`  | Holds the **x-large** responsive breakpoint.  | `1760` |
+| `$breakpoint-2xl` | Holds the **2x-large** responsive breakpoint. | `1920` |

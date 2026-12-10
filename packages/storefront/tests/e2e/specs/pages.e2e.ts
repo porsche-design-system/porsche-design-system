@@ -7,6 +7,9 @@ const internalUrls = getInternalUrls();
 /** The patterns and templates `WebsiteViewer` frames: static files copied into `public/examples/`, not routes. */
 const isExampleUrl = (url: string): boolean => url.startsWith('/examples/');
 
+/** A file rather than a page: one in `public/`, e.g. `/assets/compulsory-statement.txt`, or one the build writes. */
+const isFileUrl = (url: string): boolean => /\.\w{2,4}$/.test(url);
+
 test('should have no exponential increase in internal urls', () => {
   expect(internalUrls.filter((url) => !isExampleUrl(url)).length).toBeLessThanOrEqual(600);
 });
@@ -21,8 +24,8 @@ for (const [url, index] of internalUrls.map<[string, number]>((url, i) => [url, 
 
     test(`should load without errors at (${index + 1}/${internalUrls.length}) "${url}"`, async ({ page }) => {
       const response = await page.goto(url);
-      // match static files in public/assets directory, and the examples in public/examples
-      if (url.match(/^\/assets\/.*\.\w{3,4}$/) || isExampleUrl(url)) {
+      // static files, those in public/ and the ones the build writes, and the examples in public/examples
+      if (isFileUrl(url) || isExampleUrl(url)) {
         expect(response?.status()).toBe(200);
         // Only the example pages render PDS components. Their media, e.g. a .webp, has none to wait for.
         if (isExampleUrl(url) && url.endsWith('.html')) {

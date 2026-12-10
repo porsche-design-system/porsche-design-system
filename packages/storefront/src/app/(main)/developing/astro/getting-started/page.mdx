@@ -1,6 +1,6 @@
-import { TableOfContents } from '@/components/mdx/structure/TableOfContents';
+import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { localPorscheDesignSystemMajorVersion } from '@/utils/porscheDesignSystemVersion';
-import { DependencyList } from '@/components/mdx/content/DependencyList';
+import { DependencyList } from '@porsche-design-system/docs-components/content/DependencyList';
 
 export const metadata = {
   title: 'Astro: Getting Started - Developing',
@@ -227,6 +227,19 @@ import background from '../assets/background.svg';
 </div>
 <div id="container">…</div>
 ```
+
+### Step 7 (recommended)
+
+Give your AI coding agent the knowledge of the Porsche Design System version you installed: link the
+[Agent Skills](/skills/introduction/installation) bundled with the package into the skills directory your agent reads,
+`.agents/skills` for Codex and GitHub Copilot or `.claude/skills` for Claude Code.
+
+```bash
+npx pds-skill --package @porsche-design-system/components-js --location .agents/skills
+```
+
+Agents without skills can read this documentation as Markdown: every page is available at its URL with `.md` instead of
+the trailing slash, and [`llms.txt`](/llms.txt) lists them all.
 
 ## Astro + Vue (optional)
 

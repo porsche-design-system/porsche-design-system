@@ -1,0 +1,14 @@
+---
+title: 'Vue: Demo - Developing'
+description: Start developing in Vue with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/vue/demo/
+version: <version>
+framework: vue
+---
+
+# Vue
+
+We've created a public GitHub repository with a basic sample project to demonstrate how Vue is managed in real-world code. Explore the Vue example project here:
+
+- Live: [Vue: Demo application](https://porsche-design-system.github.io/examples/v4/vue)
+- Source code: [frameworks/vue](https://github.com/porsche-design-system/examples/tree/v4/frameworks/vue)

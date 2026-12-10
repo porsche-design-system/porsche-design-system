@@ -1,3 +1,4 @@
+import type { CodeLanguage as DocsCodeLanguage } from '@porsche-design-system/docs-components/framework/FrameworkCodeBlock';
 import SyntaxHighlighter, { type SyntaxHighlighterProps } from 'react-syntax-highlighter';
 
 const languageMap = {
@@ -17,7 +18,7 @@ const languageMap = {
   css: 'css',
   shell: 'shell',
   bash: 'bash',
-} satisfies Record<string, SyntaxHighlighterProps['language']>;
+} satisfies Record<DocsCodeLanguage, SyntaxHighlighterProps['language']>;
 
 export type CodeLanguage = keyof typeof languageMap;
 

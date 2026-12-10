@@ -1,13 +1,9 @@
+import type { PromptBox as PromptBoxContract } from '@porsche-design-system/docs-components/content/PromptBox';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { CopyToClipboardButton } from './CopyToClipboardButton';
 
-type PromptBoxProps = {
-  /** Prompt text to display and copy. */
-  children: string;
-  className?: string;
-};
-
-/** Ready-to-use agent prompt, rendered as wrapped monospace text with a copy button. */
-export const PromptBox = ({ children, className = '' }: PromptBoxProps) => (
+/** Wrapped monospace text with a copy button. */
+export const PromptBox: ReactComponentOf<typeof PromptBoxContract> = ({ children, className = '' }) => (
   <div className={`relative my-fluid-md ${className}`} dir="ltr">
     <pre className="m-0">
       <code

@@ -1,17 +1,15 @@
+import type { TailwindVariablesTable as TailwindVariablesTableContract } from '@porsche-design-system/docs-components/reference/TailwindVariablesTable';
 import type { TailwindThemeVariable } from '@porsche-design-system/tailwindcss';
 import { Fragment } from 'react';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';
 import { MetaTable } from '../MetaTable';
 
-type TailwindVariablesTableProps = {
-  /** A flat list or a record of Tailwind theme variable meta entries to render. */
-  variables: TailwindThemeVariable[] | Record<string, TailwindThemeVariable>;
-  /** Renders a leading color swatch column (for color variables). */
-  showColorSwatch?: boolean;
-};
-
-export const TailwindVariablesTable = ({ variables, showColorSwatch }: TailwindVariablesTableProps) => (
+export const TailwindVariablesTable: ReactComponentOf<typeof TailwindVariablesTableContract> = ({
+  variables,
+  showColorSwatch,
+}) => (
   <MetaTable
     caption="List of Tailwind CSS variables with their classes, descriptions and values."
     items={Array.isArray(variables) ? variables : Object.values(variables)}

@@ -12,14 +12,16 @@ import {
   PTableRow,
   type SwitchUpdateEventDetail,
 } from '@porsche-design-system/components-react/ssr';
+import type { ComponentOverview as ComponentOverviewContract } from '@porsche-design-system/docs-components/reference/ComponentOverview';
 import type { TagName } from '@porsche-design-system/shared';
 import { INTERNAL_TAG_NAMES, TAG_NAMES } from '@porsche-design-system/shared';
 import { Fragment, type ReactNode, useState } from 'react';
+import type { ReactComponentOf } from '@/models/docsComponents';
 import { getFlags } from '@/utils/getFlags';
 
 const tagNames = TAG_NAMES.filter((x) => !INTERNAL_TAG_NAMES.includes(x));
 
-export const ComponentOverview = () => {
+export const ComponentOverview: ReactComponentOf<typeof ComponentOverviewContract> = () => {
   const [showAllValues, setShowAllValues] = useState(false);
   // The props toggled individually, which show the opposite of what the switch sets for all.
   const [toggledProps, setToggledProps] = useState<ReadonlySet<string>>(new Set());

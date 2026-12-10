@@ -1,0 +1,42 @@
+---
+title: 'Button Tile: Configurator - Components'
+description: Learn how to use the Porsche Design System's Button Tile component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/button-tile/configurator/
+version: <version>
+framework: react
+---
+
+# Button Tile
+
+The `p-button-tile` is an interactive component that displays a provided image to tease content and performs form or **interaction** events within one container. Whenever you want to provide navigational elements, stick to the [Link Tile](https://designsystem.porsche.com/components/link-tile/configurator.react.md) component instead.
+
+**Note:** The component does not take care of processing and aligning the image.
+
+An `<img/>`, `<picture/>` or `<video/>` tag has to be provided as default slot.
+
+Additionally, the properties `description` and `label` are required. The `description` property is used as a teaser with a more detailed description of the button and its action.
+
+The `label` property is used to describe the button.
+
+```tsx
+import React from 'react';
+import { PButtonTile, PTag, PText } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PButtonTile label="Some label" description="Some Description" gradient={true}>
+        <PTag slot="header" color="background-frosted" compact={true}>
+          Some tag
+        </PTag>
+        <img src="assets/lights.jpg" alt="Some image description" />
+        <PText slot="footer">
+          Some footer text
+        </PText>
+      </PButtonTile>
+    </>
+  )
+}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/button-tile/api.md).

@@ -1,0 +1,78 @@
+---
+title: 'Text: Examples - Components'
+description: Discover detailed examples and insights of the Text component.
+url: https://designsystem.porsche.com/components/text/examples/
+version: <version>
+framework: react
+---
+
+# Text
+
+**Table of Contents**
+
+- [Static Size](#static-size)
+- [Responsive Size](#responsive-size)
+- [Semantics](#semantics)
+
+## Static Size
+
+There are predefined fluid text sizes for the text component which should cover most use cases. If a specific text size is needed, the size can be set to `inherit` to specify the text size from outside via custom CSS (e.g. `font-size: 3rem`).
+
+```tsx
+import React from 'react';
+import { PText } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PText className="text-[3rem]" size="inherit">
+        The quick brown fox jumps over the lazy dog
+      </PText>
+    </>
+  )
+}
+```
+
+## Responsive Size
+
+The `size` property accepts a breakpoint object to render different text sizes per viewport. This allows the text to adapt responsively without writing custom CSS.
+
+```tsx
+import React from 'react';
+import { PText } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PText size={{'base': 'sm', 'l': '2xl'}}>
+        The quick brown fox jumps over the lazy dog
+      </PText>
+    </>
+  )
+}
+```
+
+## Semantics
+
+To provide more contextual HTML semantics you can either pass them with the `tag` property or directly inside a slot.
+
+```tsx
+import React from 'react';
+import { PText } from '@porsche-design-system/components-react';
+
+export const Example = () => {
+  return (
+    <>
+      <PText tag="blockquote">
+        The quick brown fox jumps over the lazy dog
+      </PText>
+
+      <PText>
+        <blockquote>
+          The quick brown fox jumps over the lazy dog
+        </blockquote>
+      </PText>
+    </>
+  )
+}
+```

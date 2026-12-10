@@ -1,0 +1,14 @@
+---
+title: 'Skeleton: API - Emotion'
+description: Detailed API reference for the skeleton style.
+url: https://designsystem.porsche.com/emotion/skeleton/api/
+version: <version>
+---
+
+# Skeleton
+
+## JS Functions
+
+| JS Function        | Description                                                     |
+| ------------------ | --------------------------------------------------------------- |
+| `getSkeletonStyle` | Applies a skeleton placeholder style to indicate loading state. |

@@ -1,0 +1,14 @@
+---
+title: 'Focus: API - SCSS'
+description: Detailed API reference for the Focus style.
+url: https://designsystem.porsche.com/scss/focus/api/
+version: <version>
+---
+
+# Focus
+
+## SCSS Mixins
+
+| SCSS mixin                             | Description                        |
+| -------------------------------------- | ---------------------------------- |
+| `@include focus-visible($offset: 2px)` | Applies a **focus-visible** style. |

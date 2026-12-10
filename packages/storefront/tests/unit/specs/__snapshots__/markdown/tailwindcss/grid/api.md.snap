@@ -1,0 +1,72 @@
+---
+title: 'Grid: API - Tailwind CSS'
+description: Detailed API reference for the Grid style.
+url: https://designsystem.porsche.com/tailwindcss/grid/api/
+version: <version>
+---
+
+# Grid
+
+**Table of Contents**
+
+- [Base](#base)
+- [Narrow](#narrow)
+- [Basic](#basic)
+- [Extended](#extended)
+- [Wide](#wide)
+- [Full](#full)
+- [Span](#span)
+
+## Base
+
+| Tailwind @utility CSS class | Description                                                           |
+| --------------------------- | --------------------------------------------------------------------- |
+| `.grid-template`            | Applies the responsive Porsche Grid template with named column areas. |
+
+## Narrow
+
+| Tailwind @utility CSS class | Description                                                         |
+| --------------------------- | ------------------------------------------------------------------- |
+| `.col-narrow`               | Places content across the narrow area of the Porsche Grid.          |
+| `.col-start-narrow`         | Sets the start position of the narrow area within the Porsche Grid. |
+| `.col-end-narrow`           | Sets the end position of the narrow area within the Porsche Grid.   |
+
+## Basic
+
+| Tailwind @utility CSS class | Description                                                        |
+| --------------------------- | ------------------------------------------------------------------ |
+| `.col-basic`                | Places content across the basic area of the Porsche Grid.          |
+| `.col-start-basic`          | Sets the start position of the basic area within the Porsche Grid. |
+| `.col-end-basic`            | Sets the end position of the basic area within the Porsche Grid.   |
+
+## Extended
+
+| Tailwind @utility CSS class | Description                                                           |
+| --------------------------- | --------------------------------------------------------------------- |
+| `.col-extended`             | Places content across the extended area of the Porsche Grid.          |
+| `.col-start-extended`       | Sets the start position of the extended area within the Porsche Grid. |
+| `.col-end-extended`         | Sets the end position of the extended area within the Porsche Grid.   |
+
+## Wide
+
+| Tailwind @utility CSS class | Description                                                       |
+| --------------------------- | ----------------------------------------------------------------- |
+| `.col-wide`                 | Places content across the wide area of the Porsche Grid.          |
+| `.col-start-wide`           | Sets the start position of the wide area within the Porsche Grid. |
+| `.col-end-wide`             | Sets the end position of the wide area within the Porsche Grid.   |
+
+## Full
+
+| Tailwind @utility CSS class | Description                                                              |
+| --------------------------- | ------------------------------------------------------------------------ |
+| `.col-full`                 | Applies the start/end position of the full area within the Porsche Grid. |
+| `.col-start-full`           | Sets the start position of the full area within the Porsche Grid.        |
+| `.col-end-full`             | Sets the end position of the full area within the Porsche Grid.          |
+
+## Span
+
+| Tailwind @utility CSS class | Description                                                       |
+| --------------------------- | ----------------------------------------------------------------- |
+| `.col-span-one-half`        | Spans content across one half of the current Porsche Grid area.   |
+| `.col-span-one-third`       | Spans content across one third of the current Porsche Grid area.  |
+| `.col-span-two-thirds`      | Spans content across two thirds of the current Porsche Grid area. |

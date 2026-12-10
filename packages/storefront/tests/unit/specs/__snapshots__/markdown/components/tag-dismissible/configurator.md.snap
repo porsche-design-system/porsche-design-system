@@ -1,0 +1,15 @@
+---
+title: 'Tag Dismissible: Configurator - Components'
+description: Learn how to use the Porsche Design System's Tag Dismissible component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/tag-dismissible/configurator/
+version: <version>
+---
+
+# Tag Dismissible: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/tag-dismissible/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/tag-dismissible/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/tag-dismissible/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/tag-dismissible/configurator.vue.md)

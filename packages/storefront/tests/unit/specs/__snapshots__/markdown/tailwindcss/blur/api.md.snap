@@ -1,0 +1,14 @@
+---
+title: 'Blur: API - Tailwind CSS'
+description: Detailed API reference for the Blur style.
+url: https://designsystem.porsche.com/tailwindcss/blur/api/
+version: <version>
+---
+
+# Blur
+
+## Variables
+
+| Tailwind CSS variable | Tailwind CSS class                       | Description                                                                                                                    | Value  |
+| --------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| `--blur-frosted`      | `.backdrop-blur-frosted` `.blur-frosted` | Applies a **frosted** effect when used with `backdrop-filter` or `filter: blur()` when combined with a semi-transparent color. | `32px` |

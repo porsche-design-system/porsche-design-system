@@ -1,0 +1,84 @@
+---
+title: Meta Tags And Icon Links - Partials
+description: Learn how to use the Meta Tags And Icon Links partial in the Porsche Design System.
+url: https://designsystem.porsche.com/partials/meta-tags-and-icon-links/
+version: <version>
+framework: angular
+---
+
+# Meta Tags And Icon Links
+
+**Table of Contents**
+
+- [Supported options](#supported-options)
+- [Examples](#examples)
+
+**Function name:** `getMetaTagsAndIconLinks()`
+
+Meta Icons are a set of icons to be used for the following purposes: **Favicon**, **Apple Touch Icons**, **Android Touch Icons** and **Microsoft Windows Tiles**. To simplify the implementation process we provide a `getMetaTagsAndIconLinks` partial.
+
+Therefore, we provide a ready to use partial in all `@porsche-design-system/components-{js|angular|react|vue}` packages which needs to be injected into the `<head>` of your `index.html`.
+
+The linked webmanifest also includes **maskable icons** in 192x192 and 512x512 for Android PWA installation. These icons have an opaque white background so launchers can crop them to their own shape without letterboxing the crest.
+
+The provided webmanifest contains only icons; it does not make your app installable on its own. For an installable PWA, include these icon entries in your app's own manifest alongside its application metadata, such as `name`, `start_url` and `display`, and link that manifest instead of the provided CDN manifest.
+
+This partial also provides some default Open Graph and Twitter meta tags which will display a thumbnail image when sharing a link on social media. If you want to define your own information you can set the `ogImage` option to false.
+
+## Supported options
+
+| Option     | Description                                                                                                                                                                           | Type                      | Default     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------- |
+| `appTitle` | **Mandatory:** Title of your app which will be reflected in the meta tag.                                                                                                             | `string`                  | `undefined` |
+| `cdn`      | Decides from which CDN the resources are loaded.                                                                                                                                      | `'auto' \| 'cn'`          | `'auto'`    |
+| `format`   | Defines the output format of the partial. By default, it returns a html string, with `jsx` it returns valid jsx elements. When using the `js` option a javascript object is returned. | `'html' \| 'jsx' \| 'js'` | `'html'`    |
+| `ogImage`  | Boolean attribute to decide whether the Open Graph and Twitter meta tags should be included.                                                                                          | `boolean`                 | `true`      |
+
+When using `jsx` in the `format` option, it is necessary to have `react/jsx-runtime` as a dependency in the project included.
+
+## Examples
+
+Project integration differs based on the project setup. The following showcases the most common ways.
+
+```ts
+<!-- prerequisite -->
+<!-- docs: https://github.com/just-jeb/angular-builders/tree/master/packages/custom-webpack#index-transform -->
+npm install --save-dev @angular-builders/custom-webpack
+
+<!-- angular.json -->
+...
+"architect": {
+  "build": {
+-   "builder": "@angular-devkit/build-angular:browser",
++   "builder": "@angular-builders/custom-webpack:browser",
+    "options": {
+      "outputPath": "dist/components-angular",
++     "indexTransform": "./scripts/injectPartials.ts",
+    }
+  }
+  "serve": {
+-   "builder": "@angular-devkit/build-angular:dev-server",
++   "builder": "@angular-builders/custom-webpack:dev-server",
+
+<!-- ./scripts/injectPartials.ts -->
+import type { TargetOptions } from '@angular-builders/custom-webpack';
+import { getMetaTagsAndIconLinks } from '@porsche-design-system/components-angular/partials';
+
+export default (targetOptions: TargetOptions, indexHtml: string): string => {
+  const partialContent = getMetaTagsAndIconLinks({ appTitle: 'TITLE_OF_YOUR_APP' });
+
+  return indexHtml.replace(/<\/head>/, `${partialContent}$&`);
+};
+```
+
+The output of `getMetaTagsAndIconLinks()` contains hashed file names, which change with every release: generate it at build time, as shown, and never copy it into your code.
+
+### Alternatives
+
+The same usage with other options: the call that changes, and the line of the usage that holds it.
+
+Force using China CDN: `getMetaTagsAndIconLinks({ appTitle: 'TITLE_OF_YOUR_APP', cdn: 'cn' })`
+
+```ts
+const partialContent = getMetaTagsAndIconLinks({ appTitle: 'TITLE_OF_YOUR_APP', cdn: 'cn' });
+```

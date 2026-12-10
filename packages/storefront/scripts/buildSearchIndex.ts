@@ -2,7 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { applyRules, searchIndexRules, searchRoutes } from './searchIndexRules';
 
-const distDir = path.resolve(__dirname, '../dist');
+const distDir = path.resolve(import.meta.dirname, '../dist');
 
 const buildSearchIndex = async () => {
   // `pagefind` exports only an `import` condition, so a CommonJS `require` of it cannot be resolved.
