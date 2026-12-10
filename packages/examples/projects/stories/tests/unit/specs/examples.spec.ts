@@ -10,7 +10,7 @@ import { isAccessibilityExample, isDefaultExample, PROJECT, readStoryExports } f
 
 /** The sources below `src/` as the build reads them, so a broken example fails here without a build. */
 
-const srcDir = path.resolve(__dirname, '../../../src');
+const srcDir = path.resolve(import.meta.dirname, '../../../src');
 
 const importModule = async (file: string) =>
   (await import(path.join(srcDir, file))) as Record<string, unknown> & { meta?: Partial<StoryExampleMeta> };

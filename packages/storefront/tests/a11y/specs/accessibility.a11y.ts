@@ -23,10 +23,10 @@ const enableDarkMode = async (page: Page, themeSelect: Locator): Promise<void> =
 
 test.describe('storefront pages', () => {
   const allUrls = getInternalUrls();
-  // filter out files from public/assets directory and ag-grid
+  // filter out files, those in public/ and the ones the build writes such as llms.txt, and ag-grid
   const internalUrls = allUrls.filter(
     (url) =>
-      !url.match(/^\/assets\/.*\.\w{3,4}$/) &&
+      !url.match(/\.\w{2,4}$/) &&
       // The examples framed from public/examples/ are no storefront pages; packages/examples scans them with axe itself.
       !url.startsWith('/examples/') &&
       // Skip redirect "base" pages: category/page routes that have no own content and client-side redirect

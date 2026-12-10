@@ -18,6 +18,8 @@ exports[`should have no regression for dependency tree 1`] = `
     "lib/tagNamesWithChunk.js",
     "models/colorScheme.js",
     "models/framework.js",
+    "models/frameworkRenderContext.js",
+    "models/skill.js",
     "styles/getMinifiedCss.js",
     "utils/convertToAngular.js",
     "utils/convertToReact.js",
@@ -28,6 +30,13 @@ exports[`should have no regression for dependency tree 1`] = `
   "lib/tagNamesWithChunk.js": [],
   "models/colorScheme.js": [],
   "models/framework.js": [],
+  "models/frameworkRenderContext.js": [
+    "models/framework.js",
+    "models/skill.js",
+  ],
+  "models/skill.js": [
+    "models/framework.js",
+  ],
   "styles/getMinifiedCss.js": [],
   "utils/convertToAngular.js": [],
   "utils/convertToReact.js": [],

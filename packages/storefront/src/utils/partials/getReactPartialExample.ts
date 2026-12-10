@@ -1,15 +1,13 @@
-import type { PartialCall, PartialLocation, Partials } from '@/models/partials';
-import { formatPartialParams } from '@/utils/partials/formatPartialParams';
+import type { PartialLocation, PartialParam, Partials } from '@/models/partials';
+import { formatPartialCall } from '@/utils/partials/formatPartialParams';
 
-export const getReactPartialExample = (name: Partials, location: PartialLocation, partialCall: PartialCall[]) => {
-  const partialImportPath = '@porsche-design-system/components-react/partials';
-  const partialRequirePath = `require('${partialImportPath}').${name}`;
-  const glue = '\n  ';
-  return `<${location}>\n  ${partialCall
-    .map(({ params, comment }) => {
-      return [comment && `<!-- ${comment} -->`, `<%= ${partialRequirePath}(${formatPartialParams(params)}) %>`]
-        .filter(Boolean)
-        .join(glue);
-    })
-    .join('\n\n  ')}\n</${location}>`;
-};
+const partialImportPath = '@porsche-design-system/components-react/partials';
+
+/** The line of `index.html` that calls the partial, the one line of the usage that changes with its options. */
+export const getReactPartialLine = (name: Partials, params: PartialParam[]) =>
+  `<%= require('${partialImportPath}').${formatPartialCall(name, params)} %>`;
+
+export const getReactPartialExample = (name: Partials, location: PartialLocation, params: PartialParam[]) =>
+  `<${location}>
+  ${getReactPartialLine(name, params)}
+</${location}>`;

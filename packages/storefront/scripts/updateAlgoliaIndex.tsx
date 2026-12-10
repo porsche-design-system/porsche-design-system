@@ -120,7 +120,7 @@ const generateAlgoliaRecords = (categories: Record<string, Category>): AlgoliaRe
   }
 
   // Uncomment this for easier debugging
-  // fs.writeFileSync(path.resolve(__dirname, 'indexed.json'), JSON.stringify(records, null, 2), {
+  // fs.writeFileSync(path.resolve(import.meta.dirname, 'indexed.json'), JSON.stringify(records, null, 2), {
   //   encoding: 'utf8',
   // });
 
@@ -164,7 +164,7 @@ const updateAlgoliaIndex = async () => {
   const records = generateAlgoliaRecords(sitemap).filter((record) => record.objectID !== '/news/changelog');
 
   //Uncomment this for easier debugging
-  // fs.writeFileSync(path.resolve(__dirname, 'algoliaRecords.json'), JSON.stringify(records, null, 2), {
+  // fs.writeFileSync(path.resolve(import.meta.dirname, 'algoliaRecords.json'), JSON.stringify(records, null, 2), {
   //   encoding: 'utf8',
   // });
 

@@ -1,0 +1,64 @@
+---
+title: 'Tabs: API - Components'
+description: Detailed API reference for the Tabs component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/tabs/api/
+version: <version>
+---
+
+# Tabs
+
+**Table of Contents**
+
+- [Tabs](#tabs)
+- [Tabs Item](#tabs-item)
+
+## Tabs
+
+### Properties
+
+```ts
+type BreakpointCustomizable<T> = {
+  base: T;
+  xs?: T;
+  s?: T;
+  m?: T;
+  l?: T;
+  xl?: T;
+  xxl?: T;
+};
+```
+
+| Property                           | Attribute          | Description                                                                                                       | Type                                                                              | Default     |
+| ---------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------- |
+| `activeTabIndex`                   | `active-tab-index` | Sets the zero-based index of the currently active tab; update this prop to switch tabs programmatically.          | `number`                                                                          | `0`         |
+| `aria`                             | `aria`             | Sets ARIA attributes on the tablist, such as `aria-label` and `aria-description`.                                 | `type TabsAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string }` | `undefined` |
+| `background`                       | `background`       | Sets the background color of the tabs bar. Use `frosted` only when placed on top of images, videos, or gradients. | `TabsBackground`<br>`'canvas' \| 'surface' \| 'frosted' \| 'none'`                | `'none'`    |
+| `compact`                          | `compact`          | Reduces the tab height and padding for use in dense layouts where vertical space is limited.                      | `boolean`                                                                         | `undefined` |
+| `size` *(breakpoint customizable)* | `size`             | Sets the font size of the tab labels using the PDS typographic scale. Supports responsive breakpoint values.      | `TabsSize`<br>`'small' \| 'medium'`<br>`BreakpointCustomizable<TabsSize>`         | `'small'`   |
+| `weight` *(deprecated)*            | `weight`           | **deprecated** Will be removed in the next major release. Has no effect anymore.                                  | `TabsWeight`<br>`'regular' \| 'semi-bold'`                                        | `'regular'` |
+
+### Events
+
+| Event    | Description                                                                                               | Type                                                                                              |
+| -------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `update` | Emitted when the user switches to a different tab, carrying the new `activeTabIndex` in the event detail. | `CustomEvent<TabsUpdateEventDetail>`<br>`type TabsUpdateEventDetail = { activeTabIndex: number }` |
+
+### Slots
+
+| Slot     | Description                              |
+| -------- | ---------------------------------------- |
+| `<slot>` | Default slot for the `p-tabs-item` tags. |
+
+## Tabs Item
+
+### Properties
+
+| Property             | Attribute | Description                                                                                                     | Type     | Default     |
+| -------------------- | --------- | --------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| `label` *(required)* | `label`   | Sets the label text displayed in the tab navigation button that the user clicks to activate this tab's content. | `string` | `undefined` |
+
+### Slots
+
+| Slot     | Description                       |
+| -------- | --------------------------------- |
+| `<slot>` | Default slot for the tab content. |

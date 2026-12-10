@@ -1,0 +1,31 @@
+---
+title: 'Tag: Configurator - Components'
+description: Learn how to use the Porsche Design System's Tag component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/tag/configurator/
+version: <version>
+framework: angular
+---
+
+# Tag
+
+`p-tag` is used to label, categorize, or organize items by using keywords that describe them.
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PorscheDesignSystemModule } from '@porsche-design-system/components-angular';
+
+@Component({
+  selector: 'porsche-design-system-app',
+  template: `
+      <p-tag>
+        Some label
+      </p-tag>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [PorscheDesignSystemModule], // <-- PDS module is imported here
+})
+export class ExampleComponent {}
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/tag/api.md).

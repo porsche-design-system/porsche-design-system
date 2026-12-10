@@ -1,0 +1,15 @@
+---
+title: 'Display: Configurator - Components'
+description: Learn how to use the Porsche Design System's Display component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/display/configurator/
+version: <version>
+---
+
+# Display: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/display/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/display/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/display/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/display/configurator.vue.md)

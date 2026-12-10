@@ -6,7 +6,7 @@ import { assertExampleId } from '../../../../../lib/ids';
 import type { FrameworkExampleMeta } from '../../../lib/meta';
 import { exampleAppPaths, sourceFiles } from '../../../lib/sources';
 
-const projectDir = path.resolve(__dirname, '../../..');
+const projectDir = path.resolve(import.meta.dirname, '../../..');
 const srcDir = path.join(projectDir, 'src');
 const packagesDir = path.resolve(projectDir, '../../..');
 
@@ -62,5 +62,20 @@ describe('src/**/meta.ts', () => {
         (file) => !['meta.ts', 'example.mdx'].includes(path.basename(file)) || !exampleDirs.has(path.dirname(file))
       )
     ).toEqual([]);
+  });
+});
+
+describe('generated/markdown/', () => {
+  const generatedDir = path.join(projectDir, 'generated');
+  const ids = metaFiles.map((file) => path.dirname(file).split(path.sep).join('/'));
+
+  it('holds a module of every example without its preview, for the markdown condition', () => {
+    const modules = ids.map((id) => {
+      const file = path.join(generatedDir, 'markdown', `${id}.ts`);
+      return { id, source: fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined };
+    });
+
+    expect(modules.filter(({ source }) => source === undefined).map(({ id }) => id)).toEqual([]);
+    expect(modules.filter(({ source }) => source?.includes('Preview')).map(({ id }) => id)).toEqual([]);
   });
 });

@@ -1,8 +1,7 @@
-import { type FlagName, PFlag } from '@porsche-design-system/components-react/ssr';
+import { PFlag } from '@porsche-design-system/components-react/ssr';
+import type { Flag as FlagContract } from '@porsche-design-system/docs-components/content/Flag';
+import type { ReactComponentOf } from '@/models/docsComponents';
 
-type FlagProps = {
-  name: FlagName;
-};
-
-/** A decorative flag in front of a heading or text, sized like the text around it. */
-export const Flag = ({ name }: FlagProps) => <PFlag className="me-static-sm" name={name} size="inherit" />;
+export const Flag: ReactComponentOf<typeof FlagContract> = ({ name }) => (
+  <PFlag className="me-static-sm" name={name} size="inherit" />
+);

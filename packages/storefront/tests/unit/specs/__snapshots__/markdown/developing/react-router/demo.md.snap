@@ -1,0 +1,14 @@
+---
+title: 'React Router: Demo - Developing'
+description: Start developing in React Router with the Porsche Design System.
+url: https://designsystem.porsche.com/developing/react-router/demo/
+version: <version>
+framework: react
+---
+
+# React Router
+
+We've created a public GitHub repository with a basic sample project to demonstrate how React Router is managed in real-world code. Explore the React Router example project here:
+
+- Live: [React Router: Demo application](https://porsche-design-system.github.io/examples/v4/react-router)
+- Source code: [frameworks/react-router](https://github.com/porsche-design-system/examples/tree/v4/frameworks/react-router)

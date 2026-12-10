@@ -1,0 +1,15 @@
+---
+title: 'Input Search: Accessibility - Components'
+description: Accessibility information and best practices for the Input Search component
+url: https://designsystem.porsche.com/components/input-search/accessibility/
+version: <version>
+---
+
+# Input Search: Accessibility
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/input-search/accessibility.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/input-search/accessibility.angular.md)
+- [React](https://designsystem.porsche.com/components/input-search/accessibility.react.md)
+- [Vue](https://designsystem.porsche.com/components/input-search/accessibility.vue.md)

@@ -1,0 +1,15 @@
+---
+title: Audit Deprecations - Skills
+description: Audit a project for deprecated Porsche Design System API usage with Claude Code, GitHub Copilot, Codex and compatible AI coding tools.
+url: https://designsystem.porsche.com/skills/audit-deprecations/
+version: <version>
+---
+
+# Audit Deprecations
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/skills/audit-deprecations.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/skills/audit-deprecations.angular.md)
+- [React](https://designsystem.porsche.com/skills/audit-deprecations.react.md)
+- [Vue](https://designsystem.porsche.com/skills/audit-deprecations.vue.md)

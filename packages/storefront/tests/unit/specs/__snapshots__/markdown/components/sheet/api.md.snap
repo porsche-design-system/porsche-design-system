@@ -1,0 +1,49 @@
+---
+title: 'Sheet: API - Components'
+description: Detailed API reference for the Sheet component, including properties, slots, events, and customizable CSS properties.
+url: https://designsystem.porsche.com/components/sheet/api/
+version: <version>
+---
+
+# Sheet
+
+**Table of Contents**
+
+- [Properties](#properties)
+- [Events](#events)
+- [Slots](#slots)
+- [CSS Variables](#css-variables)
+
+## Properties
+
+| Property               | Attribute                | Description                                                                                                                | Type                                                                 | Default     |
+| ---------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------- |
+| `aria`                 | `aria`                   | Sets ARIA attributes on the sheet dialog element for improved accessibility when the default `aria-label` is insufficient. | `type SheetAriaAttribute = { 'aria-label'?: string; role?: string }` | `undefined` |
+| `background`           | `background`             | Sets the background color of the sheet panel (`canvas` or `surface`).                                                      | `SheetBackground`<br>`'canvas' \| 'surface'`                         | `'canvas'`  |
+| `disableBackdropClick` | `disable-backdrop-click` | When enabled, clicking the backdrop will not close the sheet.                                                              | `boolean`                                                            | `false`     |
+| `dismissButton`        | `dismiss-button`         | Shows a dismiss button in the sheet header so users can manually close it.                                                 | `boolean`                                                            | `true`      |
+| `open` *(required)*    | `open`                   | Controls whether the sheet panel slides in from the bottom and is visible to the user.                                     | `boolean`                                                            | `false`     |
+| `swipeHandle`          | `swipe-handle`           | Shows a swipe handle and lets a downward drag close the sheet when its content is scrolled to the top.                     | `boolean`                                                            | `false`     |
+
+## Events
+
+| Event              | Description                                                                                                                                                               | Type                                                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dismiss`          | Emitted when the user closes the sheet via the dismiss button, swipe handle, backdrop click, Escape key, or a downward swipe. The event detail identifies which was used. | `CustomEvent<SheetDismissEventDetail>`<br>`type SheetDismissEventDetail = { reason: 'dismiss-button' \| 'backdrop' \| 'escape' \| 'swipe' }` |
+| `motionVisibleEnd` | Emitted after the sheet's open transition has fully completed and the panel is visible.                                                                                   | `CustomEvent<SheetMotionVisibleEndEventDetail>`<br>`type SheetMotionVisibleEndEventDetail = TransitionEvent`                                 |
+| `motionHiddenEnd`  | Emitted after the sheet's close transition has fully completed and the panel is hidden.                                                                                   | `CustomEvent<SheetMotionHiddenEndEventDetail>`<br>`type SheetMotionHiddenEndEventDetail = TransitionEvent`                                   |
+
+## Slots
+
+| Slot                   | Description                                      |
+| ---------------------- | ------------------------------------------------ |
+| `<slot name="header">` | Renders a header section above the content area. |
+| `<slot>`               | Default slot for the main content.               |
+
+## CSS Variables
+
+| CSS Variable       | Description                                                                                                                                                                                                         | Default |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `--ref-p-sheet-pt` | Exposes the internally used padding-top of the Sheet as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the top of the Sheet.                     |         |
+| `--ref-p-sheet-pb` | Exposes the internally used padding-bottom of the Sheet as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the bottom of the Sheet.               |         |
+| `--ref-p-sheet-px` | Exposes the internally used padding-inline of the Sheet as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the full horizontal size of the Sheet. |         |

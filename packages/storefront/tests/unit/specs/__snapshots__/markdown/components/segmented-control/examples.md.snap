@@ -1,0 +1,15 @@
+---
+title: 'Segmented Control: Examples - Components'
+description: Discover detailed examples and insights of the Segmented Control component.
+url: https://designsystem.porsche.com/components/segmented-control/examples/
+version: <version>
+---
+
+# Segmented Control: Examples
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/segmented-control/examples.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/segmented-control/examples.angular.md)
+- [React](https://designsystem.porsche.com/components/segmented-control/examples.react.md)
+- [Vue](https://designsystem.porsche.com/components/segmented-control/examples.vue.md)

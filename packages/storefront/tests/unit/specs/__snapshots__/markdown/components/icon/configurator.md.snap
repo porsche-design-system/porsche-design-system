@@ -1,0 +1,15 @@
+---
+title: 'Icon: Configurator - Components'
+description: Learn how to use the Porsche Design System's Icon component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/icon/configurator/
+version: <version>
+---
+
+# Icon: Configurator
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/components/icon/configurator.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/components/icon/configurator.angular.md)
+- [React](https://designsystem.porsche.com/components/icon/configurator.react.md)
+- [Vue](https://designsystem.porsche.com/components/icon/configurator.vue.md)

@@ -1,8 +1,8 @@
-import { FrameworkCodeBlock } from '@/components/mdx/framework/FrameworkCodeBlock';
-import { FrameworkTabs } from '@/components/mdx/framework/FrameworkTabs';
-import { SkillFacts } from '@/components/mdx/widgets/SkillFacts';
-import { FrameworkSkill } from '@/components/mdx/framework/FrameworkName';
-import { TableOfContents } from '@/components/mdx/structure/TableOfContents';
+import { FrameworkCodeBlock } from '@porsche-design-system/docs-components/framework/FrameworkCodeBlock';
+import { FrameworkTabs } from '@porsche-design-system/docs-components/framework/FrameworkTabs';
+import { SkillFacts } from '@porsche-design-system/docs-components/widgets/SkillFacts';
+import { FrameworkSkill } from '@porsche-design-system/docs-components/framework/FrameworkName';
+import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 
 export const metadata = {
   title: 'Knowledge - Skills',
@@ -21,8 +21,7 @@ packages installed in a project. It covers components, styles, tokens, accessibi
 helping assistants answer questions, generate UI and review or fix Porsche Design System code.
 
 The skill is generated from the same source as this documentation and ships inside the Porsche Design System npm
-packages, so it always describes the version your project actually uses. There is one variant per supported framework;
-select yours to adapt the skill name and prompts on this page.
+packages, so it always describes the version your project actually uses. There is one variant per supported framework.
 
 <FrameworkTabs className="my-fluid-md" label="Select the framework the Knowledge Skill examples apply to" />
 
@@ -42,7 +41,7 @@ Invoking it looks like this, using your agent's skill selection syntax:
       Automatic or explicit. Your agent activates{' '}
       <code>
         <FrameworkSkill />
-      </code>
+      </code>{' '}
       when a task matches its description, and you can invoke it yourself.
     </>
   }

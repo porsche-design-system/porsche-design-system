@@ -3,11 +3,11 @@ import {
   renderAuditFiles,
   renderAuditReport,
 } from '@/app/(main)/skills/audit-deprecations/auditReportSample';
-import { FrameworkCodeBlock } from '@/components/mdx/framework/FrameworkCodeBlock';
-import { FrameworkTabs } from '@/components/mdx/framework/FrameworkTabs';
-import { SkillFacts } from '@/components/mdx/widgets/SkillFacts';
-import { FrameworkSkill } from '@/components/mdx/framework/FrameworkName';
-import { TableOfContents } from '@/components/mdx/structure/TableOfContents';
+import { FrameworkCodeBlock } from '@porsche-design-system/docs-components/framework/FrameworkCodeBlock';
+import { FrameworkTabs } from '@porsche-design-system/docs-components/framework/FrameworkTabs';
+import { SkillFacts } from '@porsche-design-system/docs-components/widgets/SkillFacts';
+import { FrameworkSkill } from '@porsche-design-system/docs-components/framework/FrameworkName';
+import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 
 export const metadata = {
   title: 'Audit Deprecations - Skills',
@@ -34,8 +34,7 @@ The Audit Deprecations Skill scans a project for Porsche Design System APIs that
 and scheduled for removal in the next major release. It uses the version-exact deprecation index and includes the file,
 line and source evidence for every finding.
 
-The audit is read-only: it writes two report files but never changes your code. Select your framework to adapt the skill
-name and examples on this page.
+The audit is read-only: it writes two report files but never changes your code.
 
 <FrameworkTabs className="my-fluid-md" label="Select the framework the Audit Deprecations Skill examples apply to" />
 
@@ -55,7 +54,7 @@ Invoking it looks like this, using your agent's skill selection syntax:
       Explicit only. An agent never starts an audit on its own; you invoke{' '}
       <code>
         <FrameworkSkill skill="audit-deprecations" />
-      </code>
+      </code>{' '}
       yourself.
     </>
   }

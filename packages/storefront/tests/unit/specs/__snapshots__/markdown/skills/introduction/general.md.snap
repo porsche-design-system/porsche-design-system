@@ -1,0 +1,15 @@
+---
+title: 'Introduction: General - Skills'
+description: Learn how the Porsche Design System Agent Skills work and which skills are available for AI coding tools.
+url: https://designsystem.porsche.com/skills/introduction/general/
+version: <version>
+---
+
+# Introduction: General
+
+This page differs per framework. Read the variant for your project's framework:
+
+- [Vanilla JS](https://designsystem.porsche.com/skills/introduction/general.vanilla-js.md)
+- [Angular](https://designsystem.porsche.com/skills/introduction/general.angular.md)
+- [React](https://designsystem.porsche.com/skills/introduction/general.react.md)
+- [Vue](https://designsystem.porsche.com/skills/introduction/general.vue.md)

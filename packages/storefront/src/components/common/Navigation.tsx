@@ -28,7 +28,7 @@ const initialAccordionState = Object.keys(sitemap).reduce<Record<string, boolean
  */
 const SECTION_GROUP_HEADERS: Partial<Record<string, string>> = {
   news: 'Get Started', // designing, developing
-  skills: 'AI (experimental)',
+  skills: 'AI (experimental)', // skills, markdown
   components: 'Core', // components, styles, tokens, patterns, templates, partials
   tailwindcss: 'Styling', // tailwindcss, scss, emotion, vanilla-extract
   'ag-grid': 'Integrations', // ag-grid

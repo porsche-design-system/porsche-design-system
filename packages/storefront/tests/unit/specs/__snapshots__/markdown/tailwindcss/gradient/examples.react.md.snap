@@ -1,0 +1,36 @@
+---
+title: 'Gradient: Examples - Tailwind CSS'
+description: Learn about the Tailwind theme of our design language and how to use it.
+url: https://designsystem.porsche.com/tailwindcss/gradient/examples/
+version: <version>
+framework: react
+---
+
+# Gradient
+
+The Porsche Design System Tailwind theme includes the custom `@utility` CSS classes `.bg-fade-to-*`, which apply directional faded gradients as `background-image`.
+
+```tsx
+import React from 'react';
+
+export const Example = () => {
+  return (
+    <>
+      <div className="grid gap-fluid-md prose-text-sm text-center text-white">
+        <div className="bg-fade-to-t rounded-lg p-fluid-md">
+          .bg-fade-to-t
+        </div>
+        <div className="bg-fade-to-r rounded-lg p-fluid-md">
+          .bg-fade-to-r
+        </div>
+        <div className="bg-fade-to-b rounded-lg p-fluid-md">
+          .bg-fade-to-b
+        </div>
+        <div className="bg-fade-to-l rounded-lg p-fluid-md">
+          .bg-fade-to-l
+        </div>
+      </div>
+    </>
+  )
+}
+```

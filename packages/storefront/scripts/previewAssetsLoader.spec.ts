@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/suspicious/noTemplateCurlyInString: the previews have template literals */
 import { describe, expect, it } from 'vitest';
-import previewAssetsLoader, { insertBasePath } from './previewAssetsLoader';
+import previewAssetsLoader, { insertBasePath } from './previewAssetsLoader.cjs';
 
 describe('insertBasePath', () => {
   it('inserts the base path into the media of a preview: strings, templates and the candidates of a srcSet', () => {

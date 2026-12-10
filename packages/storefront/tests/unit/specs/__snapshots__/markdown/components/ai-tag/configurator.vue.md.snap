@@ -1,0 +1,23 @@
+---
+title: 'AI Tag: Configurator - Components'
+description: Learn how to use the Porsche Design System's AI Tag component. Explore usage examples, configuration options, and behavior details in a fully controlled setup.
+url: https://designsystem.porsche.com/components/ai-tag/configurator/
+version: <version>
+framework: vue
+---
+
+# AI Tag
+
+`p-ai-tag` is used to indicate AI-generated or AI-modified content. It displays a localized and legally compliant AI label text (abbreviated or as long-form) combined with an icon.
+
+```vue
+<script setup lang="ts">
+  import { PAiTag } from '@porsche-design-system/components-vue';
+</script>
+
+<template>
+  <PAiTag></PAiTag>
+</template>
+```
+
+Its properties, slots, events and CSS variables are listed in its [API](https://designsystem.porsche.com/components/ai-tag/api.md).
