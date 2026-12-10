@@ -73,13 +73,18 @@ const Page = () => (
         </div>
       </section>
 
-      <section class="col-full grid grid-cols-subgrid py-fluid-xl" aria-label="Some section 3 label">
+      <section class="col-full grid grid-cols-subgrid gap-y-fluid-md py-fluid-xl" aria-label="Some section 3 label">
+        <p-heading class="col-extended" tag="h2" size="xl" align="center">
+          Carousel
+        </p-heading>
         <p-carousel
           class="col-span-full"
           slides-per-page="{ base: 1, xs: 1, m: 1 }"
-          align-header="center"
           width="extended"
-          heading="Carousel"
+          controls-layout="bar"
+          controls-background="surface"
+          pagination="true"
+          aria="{ 'aria-label': 'Carousel' }"
         >
           <p-link-tile
             gradient={true}
