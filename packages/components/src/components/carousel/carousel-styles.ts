@@ -13,6 +13,7 @@ import {
   forcedColorsMediaQuery,
   getFocusBaseStyles,
   getHiddenTextJssStyle,
+  getTransition,
   hostHiddenStyles,
   hoverMediaQuery,
   preventFoucOfNestedElementsStyles,
@@ -25,8 +26,6 @@ import {
   colorFrostedStrong,
   colorPrimary,
   colorSurface,
-  durationSm,
-  easeInOut,
   fontPorscheNext,
   fontWeightNormal,
   leadingNormal,
@@ -116,7 +115,6 @@ const mediaQueryReducedMotion = '@media (prefers-reduced-motion: reduce)';
 // bullets of the controls bar
 const controlsBulletSize = '24px'; // minimum target size of WCAG 2.2 SC 2.5.8
 const controlsBulletActiveSize = '36px';
-const controlsBulletTransition = `${ref(durationSm)} ${ref(easeInOut)}`;
 
 // background of the buttons and the pagination without a rail, and of the rail unless it is frosted
 const controlsBackgroundMap: Record<CarouselControlsBackground, string> = {
@@ -415,7 +413,12 @@ export const getComponentCss = (
           bottom: ref(spacingStaticLg),
         }),
         alignSelf: 'center',
-        display: 'flex',
+        // with the edges layout the bar holds the pagination only, so it leaves no room where the pagination is hidden
+        ...(isEdgesLayout
+          ? buildResponsiveBooleanStyles(hasPagination, (hasPaginationValue: boolean) => ({
+              display: hasPaginationValue ? 'flex' : 'none',
+            }))
+          : { display: 'flex' }),
         alignItems: 'center',
         // on a rail the gap equals the inset of the rail, so that hovered controls are as far apart as from its edge
         gap: ref(hasRail || isCompact ? spacingStaticXs : spacingStaticSm),
@@ -510,7 +513,7 @@ export const getComponentCss = (
           height: controlsBulletSize,
           borderRadius: ref(radiusFull),
           cursor: 'pointer',
-          transition: `width ${controlsBulletTransition}, visibility ${controlsBulletTransition}`,
+          transition: `${getTransition('width')}, ${getTransition('visibility')}`,
           // on hover a bullet gets the color of the bullet of the current page
           ...hoverMediaQuery({
             '&:hover::before': {
@@ -523,7 +526,7 @@ export const getComponentCss = (
             height: paginationBulletSize,
             borderRadius: ref(radiusFull),
             background: ref(colorContrastMedium),
-            transition: `background-color ${controlsBulletTransition}, width ${controlsBulletTransition}, height ${controlsBulletTransition}`,
+            transition: `${getTransition('background-color')}, ${getTransition('width')}, ${getTransition('height')}`,
             // overwrites the hover color, which is no system color and would be dropped, and the bullet with it
             ...forcedColorsMediaQuery({
               background: addImportantToRule('ButtonText'),

@@ -646,6 +646,7 @@ describe('controls bar', () => {
 
     const initComponent = (): Carousel => {
       const component = new Carousel();
+      component.host = document.createElement('p-carousel');
       component['splide'] = { Components: { Elements: { slides: [] } } } as unknown as Splide;
       component['controlsEl'] = document.createElement('div');
       component['controlsEl'].style.bottom = '32px';
@@ -735,6 +736,23 @@ describe('controls bar', () => {
         }
       }
     );
+
+    it('should leave a color scheme the slides share with the page to inheritance', () => {
+      vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
+      const component = initComponent();
+      component['slides'] = [document.createElement('div')];
+      component['observeControls']();
+      emitIntersection(false, 500);
+      expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('dark');
+
+      // the page, and with it the host, changes to the color scheme of the slides
+      const getComputedStyle = window.getComputedStyle;
+      vi.spyOn(window, 'getComputedStyle').mockImplementation((el) =>
+        el === component.host ? ({ colorScheme: 'dark' } as CSSStyleDeclaration) : getComputedStyle(el)
+      );
+      emitIntersection(false, 500);
+      expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('');
+    });
 
     it('should update the color scheme on moved event', () => {
       vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});

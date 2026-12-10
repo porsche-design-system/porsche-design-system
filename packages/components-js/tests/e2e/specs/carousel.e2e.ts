@@ -1916,6 +1916,23 @@ test.describe('controls bar', () => {
       await expect.poll(() => getColorScheme(controls)).toBe(pageColorScheme);
     });
 
+    test('should follow the page when its color scheme changes while the controls bar floats above a slide that follows it', async ({
+      page,
+    }) => {
+      await initFloatingControls(page, ['inherit', 'dark']);
+      const controls = getControls(page);
+
+      await page.evaluate(() => {
+        document.documentElement.style.colorScheme = 'light';
+      });
+      await expect.poll(() => getColorScheme(controls)).toBe('light');
+
+      await page.evaluate(() => {
+        document.documentElement.style.colorScheme = 'dark';
+      });
+      await expect.poll(() => getColorScheme(controls)).toBe('dark');
+    });
+
     test('should only take over the color scheme if all slides below the controls bar have the same', async ({
       page,
     }) => {
@@ -2261,6 +2278,31 @@ test.describe('controls bar', () => {
       await expect(getControls(page)).toHaveCount(0);
     });
 
+    test('should leave no room for the controls bar where a breakpoint customizable pagination is hidden', async ({
+      page,
+    }) => {
+      await setContentWithDesignSystem(
+        page,
+        `<p-carousel controls-layout="edges" pagination="{ base: false, m: true }">
+  <div style="height: 200px">Slide 1</div>
+  <div style="height: 200px">Slide 2</div>
+</p-carousel>`
+      );
+      const getHostHeight = async (): Promise<number> => {
+        const box = await getHost(page).boundingBox();
+        assertDefined(box);
+        return box.height;
+      };
+
+      await page.setViewportSize({ width: 1300, height: 600 });
+      await expect(getBullets(page).first()).toBeVisible();
+      expect(await getHostHeight()).toBeGreaterThan(200);
+
+      await page.setViewportSize({ width: 800, height: 600 });
+      await expect(getControls(page)).toBeHidden();
+      expect(await getHostHeight()).toBe(200);
+    });
+
     test('should give the pagination and the buttons a background of their own', async ({ page }) => {
       await initEdgesCarousel(page, 'controls-background="surface"');
       const controls = getControls(page);
@@ -2400,6 +2442,16 @@ test.describe('controls bar', () => {
         await waitForSlideToBeActive(slide2);
         await expect.poll(() => getColorScheme(getEdgePrev(page))).toBe('light');
         await expect.poll(() => getColorScheme(getEdgeNext(page))).toBe('light');
+      });
+
+      test('should keep the color scheme of the slide below a frosted button after reconnect', async ({ page }) => {
+        await initColoredCarousel(page, ['dark', 'light']);
+        await expect.poll(() => getColorScheme(getEdgePrev(page))).toBe('dark');
+
+        await reattachElement(getHost(page));
+        await waitForStencilLifecycle(page);
+        await expect.poll(() => getColorScheme(getEdgePrev(page))).toBe('dark');
+        await expect.poll(() => getColorScheme(getEdgeNext(page))).toBe('dark');
       });
 
       test('should take over the color scheme for each button on its own', async ({ page }) => {

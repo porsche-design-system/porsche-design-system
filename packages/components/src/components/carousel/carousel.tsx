@@ -275,10 +275,10 @@ export class Carousel {
 
     if (this.splide) {
       this.observeSlides(); // on reconnect, adjust aria attributes on slides
-      this.observeControls();
       // on reconnect we can reuse the splide instance
       this.updateSlidesAndPagination();
       this.registerSplideHandlers(this.splide);
+      this.observeControls(); // after splide is mounted again, as in componentDidLoad
     }
   }
 
@@ -685,7 +685,9 @@ export class Carousel {
       if (el) {
         const colorScheme = isAboveSlides && getColorSchemeBelowControls(el, this.splideSlides, this.slides);
 
-        if (colorScheme) {
+        // The color scheme of slides that follow the page is the one the controls inherit as well. It is not copied,
+        // so that the controls keep following the page when its color scheme changes.
+        if (colorScheme && colorScheme !== getComputedStyle(this.host).colorScheme) {
           el.style.setProperty(cssVariableControlsColorScheme, colorScheme);
         } else {
           el.style.removeProperty(cssVariableControlsColorScheme);
