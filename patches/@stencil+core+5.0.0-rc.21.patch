@@ -1,8 +1,8 @@
 diff --git a/node_modules/@stencil/core/dist/runtime/client/runtime.js b/node_modules/@stencil/core/dist/runtime/client/runtime.js
-index 650b117..476238f 100644
+index 0d46bd5..da85f20 100644
 --- a/node_modules/@stencil/core/dist/runtime/client/runtime.js
 +++ b/node_modules/@stencil/core/dist/runtime/client/runtime.js
-@@ -1827,7 +1827,11 @@ const parsePropertyValue = (propValue, propType) => {
+@@ -1870,7 +1870,11 @@ const parsePropertyValue = (propValue, propType) => {
  		/**
  		* ensure this value is of the correct prop type
  		*/
@@ -15,7 +15,7 @@ index 650b117..476238f 100644
  		/**
  		* force it to be a number
  		*/
-@@ -3078,6 +3082,12 @@ const updateComponent = (hostRef, instance, isInitialLoad) => {
+@@ -3142,6 +3146,12 @@ const updateComponent = (hostRef, instance, isInitialLoad) => {
  	if (BUILD$1.style && isInitialLoad) attachStyles(hostRef);
  	const endRender = createTime("render", hostRef.$cmpMeta$.$tagName$);
  	if (BUILD$1.isDev) hostRef.$flags$ |= HOST_FLAGS.devOnRender;
@@ -28,7 +28,7 @@ index 650b117..476238f 100644
  	if (BUILD$1.hydrateServerSide) return callRender(hostRef, instance, elm, isInitialLoad).then(() => {
  		afterRender(hostRef, elm, rc, isInitialLoad, endRender, endUpdate);
  	});
-@@ -4664,8 +4674,9 @@ const proxyComponent = (Cstr, cmpMeta, flags) => {
+@@ -4734,8 +4744,9 @@ const proxyComponent = (Cstr, cmpMeta, flags) => {
  					if (BUILD$1.reflect && propMemberFlags & MEMBER_FLAGS.ReflectAttr && propMemberFlags & MEMBER_FLAGS.Any && !isComplexType(this[propName]) && reflectedAttrValue(this[propName]) === newValue) return;
  					const isSpuriousBooleanRemoval = isBooleanTarget && newValue === null && this[propName] === void 0;
  					if (isBooleanTarget) {
@@ -40,10 +40,10 @@ index 650b117..476238f 100644
  					}
  					const propDesc = Object.getOwnPropertyDescriptor(prototype, propName);
  					const isUnchanged = newValue === this[propName] || newValue == null && this[propName] == null;
-@@ -5021,9 +5032,18 @@ const parentOf = (node) => node.parentNode ?? (node.nodeType === NODE_TYPE.Docum
+@@ -5114,9 +5125,18 @@ const parentOf = (node) => node.parentNode ?? (node.nodeType === NODE_TYPE.Docum
  */
  const isParsed = (elm) => {
- 	if (parsedHosts.has(elm) || win.document.readyState !== "loading") return true;
+ 	if (parsedHosts.has(elm) || win.document.readyState !== "loading" || elm.hasAttribute("s-end")) return true;
 +	//========= PDS PATCH START
 +	// SSR streaming patch: the React SSR wrapper removes `data-dsr` once React has hydrated the host. React only hydrates
 +	// markup that is complete, and may have changed the children since, the end marker included.
@@ -60,7 +60,7 @@ index 650b117..476238f 100644
  };
  const hasPendingAncestor = (elm) => {
  	for (let n = parentOf(elm); n; n = parentOf(n)) if (pending.has(n)) return true;
-@@ -5047,7 +5067,12 @@ const flush = () => {
+@@ -5140,7 +5160,12 @@ const flush = () => {
  * @param elm the host element
  * @returns `true` if the element's subtree may be incomplete
  */
@@ -74,7 +74,7 @@ index 650b117..476238f 100644
  /**
  * Holds back `elm`'s `connectedCallback` while it's an SSR host the parser hasn't finished
  * with, or one nested inside such a host. Its shadow root is attached once its own subtree
-@@ -5057,12 +5082,21 @@ const mayStillBeParsing = (elm) => win.document?.readyState === "loading" && (!e
+@@ -5150,15 +5175,22 @@ const mayStillBeParsing = (elm) => win.document?.readyState === "loading" && (!e
  */
  const deferUntilParsed = (elm) => {
  	if (pending.has(elm)) return true;
@@ -86,19 +86,20 @@ index 650b117..476238f 100644
  	if (done && !hasPendingAncestor(elm)) return false;
  	if (done) elm.__attachShadow?.();
  	const observer = new MutationObserver(flush);
--	observer.observe(elm, { childList: true });
 +	//========= PDS PATCH START
-+	// SSR streaming patch: Stencil watches the children of a held host for its end marker. The React SSR wrapper also
-+	// lets a host pass by removing `data-dsr` once React has hydrated it, which changes no child.
-+	observer.observe(elm, {
-+		childList: true,
-+		attributeFilter: ["data-dsr"]
-+	});
++	// SSR streaming patch: Stencil watches a held host for its end marker among the children and for `s-end`, which its
++	// own wrappers set on a hydrated host. The React SSR wrapper removes `data-dsr` instead once React has hydrated the
++	// host, which changes no child either.
+ 	observer.observe(elm, {
+ 		childList: true,
+-		attributeFilter: [HOST_END_ATTR]
++		attributeFilter: [HOST_END_ATTR, "data-dsr"]
+ 	});
 +	//========= PDS PATCH END
  	pending.set(elm, observer);
  	win.document.addEventListener("DOMContentLoaded", flush, { once: true });
  	return true;
-@@ -5236,7 +5270,16 @@ const bootstrapLazy = (lazyBundles, options = {}) => {
+@@ -5332,7 +5364,16 @@ const bootstrapLazy = (lazyBundles, options = {}) => {
  			if (BUILD$1.shadowReferenceTarget) cmpMeta.$referenceTarget$ = compactMeta[7];
  			const tagName = transformTag(cmpMeta.$tagName$);
  			const attachShadowRoot = (elm) => {
@@ -116,7 +117,7 @@ index 650b117..476238f 100644
  			};
  			const HostElement = class extends HTMLElement {
  				["s-p"];
-@@ -5246,13 +5289,52 @@ const bootstrapLazy = (lazyBundles, options = {}) => {
+@@ -5342,13 +5383,52 @@ const bootstrapLazy = (lazyBundles, options = {}) => {
  					super(self);
  					self = this;
  					registerHost(self, cmpMeta);
@@ -171,7 +172,7 @@ index 650b117..476238f 100644
  					/**
  					* The `connectedCallback` lifecycle event can potentially be fired multiple times
  					* if the element is removed from the DOM and re-inserted. This is not a common use case,
-@@ -5313,9 +5395,11 @@ const bootstrapLazy = (lazyBundles, options = {}) => {
+@@ -5409,9 +5489,11 @@ const bootstrapLazy = (lazyBundles, options = {}) => {
  					if (BUILD$1.slotTextContent) patchTextContent(HostElement.prototype);
  				}
  			}
