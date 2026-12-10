@@ -105,6 +105,7 @@
     "build:storefront": "npm run build --workspace=@porsche-design-system/storefront",
     "build:skills": "npm run build:skills --workspace=@porsche-design-system/skills",
     "build:utilities": "npm run build --workspace=utilities-v2",
+    "check:orphaned-snapshots": "tsx scripts/check-orphaned-snapshots.ts",
     "format": "biome format",
     "lint": "biome lint",
     "lint:components": "biome lint",
