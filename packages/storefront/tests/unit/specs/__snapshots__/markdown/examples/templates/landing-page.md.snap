@@ -169,16 +169,18 @@ version: <version>
             </div>
             <!-- Covers the whole tile, so a single link names and opens it. -->
             <p-link
-              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-lg me-fluid-lg sm:mt-fluid-md sm:me-fluid-md"
               variant="secondary"
               icon="arrow-up-right"
               hide-label="true"
               compact="true"
               cover
             >
-              <a href="#">Tickets 2026</a>
+              <a href="#">Teaser Heading</a>
             </p-link>
-            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h2" size="xl">Tickets 2026</p-heading></div>
+            <div class="col-start-1 row-start-2 p-fluid-lg sm:p-fluid-md">
+              <p-heading tag="h2" size="lg">Teaser Heading</p-heading>
+            </div>
           </div>
           <div
             class="col-span-full sm:col-span-one-half self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-4/3 xs:aspect-16/9 sm:aspect-3/4 md:aspect-square rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
@@ -195,16 +197,18 @@ version: <version>
               />
             </div>
             <p-link
-              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-lg me-fluid-lg sm:mt-fluid-md sm:me-fluid-md"
               variant="secondary"
               icon="arrow-up-right"
               hide-label="true"
               compact="true"
               cover
             >
-              <a href="#">Results</a>
+              <a href="#">Teaser Heading</a>
             </p-link>
-            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h2" size="xl">Results</p-heading></div>
+            <div class="col-start-1 row-start-2 p-fluid-lg sm:p-fluid-md">
+              <p-heading tag="h2" size="lg">Teaser Heading</p-heading>
+            </div>
           </div>
         </div>
       </section>
@@ -215,8 +219,9 @@ version: <version>
           slides-per-page="{ base: 1, xs: 1, m: 1 }"
           width="extended"
           controls-layout="bar"
-          controls-background="surface"
+          controls-background="frosted"
           pagination="true"
+          sticky
           aria="{ 'aria-label': 'Carousel' }"
         >
           <div
@@ -234,17 +239,17 @@ version: <version>
               />
             </div>
             <p-link
-              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md xs:mt-fluid-lg xs:me-fluid-lg"
               variant="secondary"
               icon="arrow-up-right"
               hide-label="true"
               compact="true"
               cover
             >
-              <a href="#">Timeless Enthusiast</a>
+              <a href="#">Teaser Heading</a>
             </p-link>
-            <div class="col-start-1 row-start-2 p-fluid-md">
-              <p-heading tag="h3" size="xl">Timeless Enthusiast</p-heading>
+            <div class="col-start-1 row-start-2 p-fluid-md xs:p-fluid-lg">
+              <p-heading tag="h3" size="lg">Teaser Heading</p-heading>
             </div>
           </div>
           <div
@@ -262,16 +267,18 @@ version: <version>
               />
             </div>
             <p-link
-              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md xs:mt-fluid-lg xs:me-fluid-lg"
               variant="secondary"
               icon="arrow-up-right"
               hide-label="true"
               compact="true"
               cover
             >
-              <a href="#">The Loyalist</a>
+              <a href="#">Teaser Heading</a>
             </p-link>
-            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h3" size="xl">The Loyalist</p-heading></div>
+            <div class="col-start-1 row-start-2 p-fluid-md xs:p-fluid-lg">
+              <p-heading tag="h3" size="lg">Teaser Heading</p-heading>
+            </div>
           </div>
           <div
             class="self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-square xs:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
@@ -288,16 +295,18 @@ version: <version>
               />
             </div>
             <p-link
-              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md xs:mt-fluid-lg xs:me-fluid-lg"
               variant="secondary"
               icon="arrow-up-right"
               hide-label="true"
               compact="true"
               cover
             >
-              <a href="#">Urbanist</a>
+              <a href="#">Teaser Heading</a>
             </p-link>
-            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h3" size="xl">Urbanist</p-heading></div>
+            <div class="col-start-1 row-start-2 p-fluid-md xs:p-fluid-lg">
+              <p-heading tag="h3" size="lg">Teaser Heading</p-heading>
+            </div>
           </div>
           <div
             class="self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-square xs:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
@@ -314,16 +323,18 @@ version: <version>
               />
             </div>
             <p-link
-              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md xs:mt-fluid-lg xs:me-fluid-lg"
               variant="secondary"
               icon="arrow-up-right"
               hide-label="true"
               compact="true"
               cover
             >
-              <a href="#">Urbanist</a>
+              <a href="#">Teaser Heading</a>
             </p-link>
-            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h3" size="xl">Urbanist</p-heading></div>
+            <div class="col-start-1 row-start-2 p-fluid-md xs:p-fluid-lg">
+              <p-heading tag="h3" size="lg">Teaser Heading</p-heading>
+            </div>
           </div>
         </p-carousel>
       </section>

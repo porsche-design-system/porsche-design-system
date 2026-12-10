@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Personalized mailing: Video](https://designsystem.porsche.com/examples/templates/personalized-mailing/video/index.html)
 - Shown on: [Personalized Mailing](https://designsystem.porsche.com/templates/personalized-mailing.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-carousel`](https://designsystem.porsche.com/components/carousel/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-modal`](https://designsystem.porsche.com/components/modal/configurator.md), [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/configurator.md), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-textarea`](https://designsystem.porsche.com/components/textarea/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-carousel`](https://designsystem.porsche.com/components/carousel/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-modal`](https://designsystem.porsche.com/components/modal/configurator.md), [`p-model-signature`](https://designsystem.porsche.com/components/model-signature/configurator.md), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/configurator.md), [`p-tag`](https://designsystem.porsche.com/components/tag/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-textarea`](https://designsystem.porsche.com/components/textarea/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
 - Color schemes: light and dark
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 
@@ -491,16 +491,16 @@ version: <version>
           aria="{ 'aria-label': 'Recommended options' }"
         >
           <!-- The tile follows the width of this wrapper rather than of the window, so it fits any column. -->
-          <div class="@container">
+          <div class="@container flex flex-col h-full">
             <!--
               - Positioned, so that its covering link spans it. The cover radius variable gives the focus indicator of
                 that link the corners of the tile.
               - Light text on dark media, whatever the color scheme of the page.
-              - Upright in a narrow column, where the text needs the height. Longer text extends the tile beyond its
-                aspect ratio.
+              - Grows to the height of its wrapper, which takes the height of its row, so the tiles of a row are equally
+                high when one of them exceeds its aspect ratio.
             -->
             <div
-              class="group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-3/4 @lg:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+              class="group relative isolate grid grid-rows-[1fr_auto] aspect-3/4 xs:max-sm:aspect-square lg:aspect-square grow rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
             >
               <!--
                 - Clips the zooming media to the corners, which the tile cannot do without cutting off the focus
@@ -523,7 +523,20 @@ version: <version>
                   height="810"
                 />
               </div>
-              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-lg">
+              <!--
+                - Lies on the image, as far from the edges of the tile as the text below it. Its row is at least as high
+                  as it is, so enlarged text extends the tile rather than running below the tag.
+                - A tag does not wrap by default – it is told to here, so a long one fits a narrow tile at a large text
+                  size.
+              -->
+              <p-tag
+                class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md md:mt-fluid-lg md:mx-fluid-lg"
+                variant="secondary"
+                compact
+              >
+                Popular
+              </p-tag>
+              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md md:p-fluid-lg">
                 <!-- Keeps the lines at a readable length, however wide the tile is. -->
                 <div class="grid gap-fluid-sm max-w-[40ch]">
                   <p-heading tag="h3" size="lg">Burmester® High-End Surround Sound System</p-heading>
@@ -534,9 +547,9 @@ version: <version>
               </div>
             </div>
           </div>
-          <div class="@container">
+          <div class="@container flex flex-col h-full">
             <div
-              class="group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-3/4 @lg:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+              class="group relative isolate grid grid-rows-[1fr_auto] aspect-3/4 xs:max-sm:aspect-square lg:aspect-square grow rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
             >
               <div
                 class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
@@ -549,7 +562,14 @@ version: <version>
                   height="456"
                 />
               </div>
-              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-lg">
+              <p-tag
+                class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md md:mt-fluid-lg md:mx-fluid-lg"
+                variant="secondary"
+                compact
+              >
+                Popular
+              </p-tag>
+              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md md:p-fluid-lg">
                 <div class="grid gap-fluid-sm max-w-[40ch]">
                   <p-heading tag="h3" size="lg">HD-Matrix LED main headlights</p-heading>
                   <p-text>Precise light for every situation.</p-text>
@@ -558,9 +578,9 @@ version: <version>
               </div>
             </div>
           </div>
-          <div class="@container">
+          <div class="@container flex flex-col h-full">
             <div
-              class="group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-3/4 @lg:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+              class="group relative isolate grid grid-rows-[1fr_auto] aspect-3/4 xs:max-sm:aspect-square lg:aspect-square grow rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
             >
               <div
                 class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
@@ -573,7 +593,14 @@ version: <version>
                   height="900"
                 />
               </div>
-              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-lg">
+              <p-tag
+                class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md md:mt-fluid-lg md:mx-fluid-lg"
+                variant="secondary"
+                compact
+              >
+                Popular
+              </p-tag>
+              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md md:p-fluid-lg">
                 <div class="grid gap-fluid-sm max-w-[40ch]">
                   <p-heading tag="h3" size="lg">Sport Chrono Package</p-heading>
                   <p-text>For the decisive moment.</p-text>
@@ -806,7 +833,7 @@ version: <version>
           <div class="motion-safe:opacity-0 motion-safe:data-revealed:animate-fade-in-up" data-reveal="true">
             <div class="@container">
               <div
-                class="group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-3/4 @lg:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+                class="group relative isolate grid grid-rows-[1fr_auto] aspect-square md:aspect-3/4 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
               >
                 <div
                   class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
@@ -819,7 +846,15 @@ version: <version>
                     height="1365"
                   />
                 </div>
-                <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-lg">
+                <!-- The image is bright at the top, so the tag takes the light scheme to stay readable on it. -->
+                <p-tag
+                  class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md scheme-light"
+                  variant="secondary"
+                  compact
+                >
+                  Porsche Financial Services
+                </p-tag>
+                <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md">
                   <div class="grid gap-fluid-sm max-w-[40ch]">
                     <p-heading tag="h3" size="lg">A matter of perspective.</p-heading>
                     <p-text>
@@ -827,7 +862,7 @@ version: <version>
                       without detours.
                     </p-text>
                   </div>
-                  <p-link variant="secondary" cover><a href="#">Porsche Financial Services</a></p-link>
+                  <p-link variant="secondary" cover><a href="#">Calculate instalments</a></p-link>
                 </div>
               </div>
             </div>
@@ -839,7 +874,7 @@ version: <version>
           >
             <div class="@container">
               <div
-                class="group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-3/4 @lg:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+                class="group relative isolate grid grid-rows-[1fr_auto] aspect-square md:aspect-3/4 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
               >
                 <div
                   class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
@@ -852,12 +887,19 @@ version: <version>
                     height="1365"
                   />
                 </div>
-                <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-lg">
+                <p-tag
+                  class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md scheme-light"
+                  variant="secondary"
+                  compact
+                >
+                  Porsche Insurance
+                </p-tag>
+                <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md">
                   <div class="grid gap-fluid-sm max-w-[40ch]">
                     <p-heading tag="h3" size="lg">What if?</p-heading>
                     <p-text>You enjoy the here and now while we take care of everything around your insurance.</p-text>
                   </div>
-                  <p-link variant="secondary" cover><a href="#">Porsche Insurance</a></p-link>
+                  <p-link variant="secondary" cover><a href="#">Request an offer</a></p-link>
                 </div>
               </div>
             </div>
