@@ -57,7 +57,7 @@ export const carouselStory: Story<'p-carousel'> = {
             {
               tag: 'img',
               properties: {
-                className: 'absolute -z-1 inset-0 size-full object-cover',
+                className: imageClassName,
                 src: 'assets/porsche-911-gt3-tribute-front.webp',
                 alt: 'Porsche 911 GT3 with a white, blue and red livery in a studio',
               },
@@ -80,7 +80,7 @@ export const carouselStory: Story<'p-carousel'> = {
             {
               tag: 'img',
               properties: {
-                className: 'absolute -z-1 inset-0 size-full object-cover',
+                className: imageClassName,
                 src: 'assets/porsche-911-gt3-tribute-crest.webp',
                 alt: 'Gloved hands placing the Porsche crest on the bonnet',
               },
@@ -105,7 +105,7 @@ export const carouselStory: Story<'p-carousel'> = {
             {
               tag: 'img',
               properties: {
-                className: 'absolute -z-1 inset-0 size-full object-cover object-[75%_center]',
+                className: `${imageClassName} object-[75%_center]`,
                 src: 'assets/porsche-911-gt3-tribute-paint.webp',
                 alt: 'Painter working on the body parts of a Porsche 911 GT3 in a paint booth',
               },
