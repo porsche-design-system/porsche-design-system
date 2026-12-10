@@ -1,302 +1,302 @@
 [
   {
     "chunkShortName": "accordion",
-    "size": 7935,
-    "gzipSize": 3157
+    "size": 8006,
+    "gzipSize": 3165
   },
   {
     "chunkShortName": "ai-tag",
-    "size": 8920,
-    "gzipSize": 3835
+    "size": 8992,
+    "gzipSize": 3849
   },
   {
     "chunkShortName": "banner",
-    "size": 12044,
-    "gzipSize": 4626
+    "size": 12112,
+    "gzipSize": 4668
   },
   {
     "chunkShortName": "button",
-    "size": 9554,
-    "gzipSize": 3585
+    "size": 9627,
+    "gzipSize": 3600
   },
   {
     "chunkShortName": "button-pure",
-    "size": 9608,
-    "gzipSize": 3702
+    "size": 9675,
+    "gzipSize": 3739
   },
   {
     "chunkShortName": "button-tile",
-    "size": 8599,
-    "gzipSize": 3375
+    "size": 8661,
+    "gzipSize": 3409
   },
   {
     "chunkShortName": "canvas",
-    "size": 11905,
-    "gzipSize": 3341
+    "size": 11975,
+    "gzipSize": 3356
   },
   {
     "chunkShortName": "carousel",
-    "size": 47002,
-    "gzipSize": 18600
+    "size": 47047,
+    "gzipSize": 18607
   },
   {
     "chunkShortName": "checkbox",
-    "size": 12780,
-    "gzipSize": 4566
+    "size": 12845,
+    "gzipSize": 4629
   },
   {
     "chunkShortName": "crest",
-    "size": 2726,
-    "gzipSize": 1341
+    "size": 2797,
+    "gzipSize": 1352
   },
   {
     "chunkShortName": "display",
-    "size": 3515,
-    "gzipSize": 1544
+    "size": 3585,
+    "gzipSize": 1573
   },
   {
     "chunkShortName": "divider",
-    "size": 1764,
-    "gzipSize": 851
+    "size": 1836,
+    "gzipSize": 860
   },
   {
     "chunkShortName": "drilldown",
-    "size": 21612,
-    "gzipSize": 6254
+    "size": 21605,
+    "gzipSize": 6253
   },
   {
     "chunkShortName": "fieldset",
-    "size": 5150,
-    "gzipSize": 2037
+    "size": 5219,
+    "gzipSize": 2054
   },
   {
     "chunkShortName": "flag",
-    "size": 5279,
-    "gzipSize": 2626
+    "size": 5347,
+    "gzipSize": 2636
   },
   {
     "chunkShortName": "flyout",
-    "size": 14770,
-    "gzipSize": 5582
+    "size": 14764,
+    "gzipSize": 5584
   },
   {
     "chunkShortName": "heading",
-    "size": 4790,
-    "gzipSize": 1881
+    "size": 4856,
+    "gzipSize": 1924
   },
   {
     "chunkShortName": "icon",
-    "size": 15232,
-    "gzipSize": 5951
+    "size": 15299,
+    "gzipSize": 5978
   },
   {
     "chunkShortName": "inline-notification",
-    "size": 8640,
-    "gzipSize": 3296
+    "size": 8708,
+    "gzipSize": 3328
   },
   {
     "chunkShortName": "input-date",
-    "size": 13922,
-    "gzipSize": 5112
+    "size": 13987,
+    "gzipSize": 5145
   },
   {
     "chunkShortName": "input-email",
-    "size": 13743,
-    "gzipSize": 4998
+    "size": 13808,
+    "gzipSize": 5025
   },
   {
     "chunkShortName": "input-month",
-    "size": 13977,
-    "gzipSize": 5132
+    "size": 14042,
+    "gzipSize": 5165
   },
   {
     "chunkShortName": "input-number",
-    "size": 14435,
-    "gzipSize": 5207
+    "size": 14500,
+    "gzipSize": 5238
   },
   {
     "chunkShortName": "input-password",
-    "size": 14018,
-    "gzipSize": 5080
+    "size": 14083,
+    "gzipSize": 5111
   },
   {
     "chunkShortName": "input-search",
-    "size": 15178,
-    "gzipSize": 5481
+    "size": 15243,
+    "gzipSize": 5516
   },
   {
     "chunkShortName": "input-tel",
-    "size": 13674,
-    "gzipSize": 4985
+    "size": 13739,
+    "gzipSize": 5013
   },
   {
     "chunkShortName": "input-text",
-    "size": 14628,
-    "gzipSize": 5246
+    "size": 14692,
+    "gzipSize": 5294
   },
   {
     "chunkShortName": "input-time",
-    "size": 13921,
-    "gzipSize": 5116
+    "size": 13986,
+    "gzipSize": 5150
   },
   {
     "chunkShortName": "input-url",
-    "size": 13675,
-    "gzipSize": 4985
+    "size": 13740,
+    "gzipSize": 5013
   },
   {
     "chunkShortName": "input-week",
-    "size": 13973,
-    "gzipSize": 5131
+    "size": 14038,
+    "gzipSize": 5163
   },
   {
     "chunkShortName": "link",
-    "size": 7519,
-    "gzipSize": 2885
+    "size": 7588,
+    "gzipSize": 2910
   },
   {
     "chunkShortName": "link-pure",
-    "size": 7469,
-    "gzipSize": 2932
+    "size": 7532,
+    "gzipSize": 2969
   },
   {
     "chunkShortName": "link-tile",
-    "size": 8276,
-    "gzipSize": 3269
+    "size": 8338,
+    "gzipSize": 3304
   },
   {
     "chunkShortName": "link-tile-product",
-    "size": 6453,
-    "gzipSize": 2718
+    "size": 6521,
+    "gzipSize": 2734
   },
   {
     "chunkShortName": "main",
-    "size": 88477,
-    "gzipSize": 27500
+    "size": 88764,
+    "gzipSize": 27627
   },
   {
     "chunkShortName": "modal",
-    "size": 14166,
-    "gzipSize": 5417
+    "size": 14159,
+    "gzipSize": 5419
   },
   {
     "chunkShortName": "model-signature",
-    "size": 2887,
-    "gzipSize": 1307
+    "size": 2959,
+    "gzipSize": 1320
   },
   {
     "chunkShortName": "multi-select",
-    "size": 47429,
-    "gzipSize": 16341
+    "size": 47496,
+    "gzipSize": 16445
   },
   {
     "chunkShortName": "optgroup",
-    "size": 2568,
-    "gzipSize": 1205
+    "size": 2637,
+    "gzipSize": 1218
   },
   {
     "chunkShortName": "pagination",
-    "size": 7044,
-    "gzipSize": 2994
+    "size": 7113,
+    "gzipSize": 3018
   },
   {
     "chunkShortName": "pin-code",
-    "size": 14856,
-    "gzipSize": 5434
+    "size": 14922,
+    "gzipSize": 5481
   },
   {
     "chunkShortName": "popover",
-    "size": 29601,
-    "gzipSize": 11189
+    "size": 29676,
+    "gzipSize": 11197
   },
   {
     "chunkShortName": "radio-group",
-    "size": 16950,
-    "gzipSize": 5714
+    "size": 17016,
+    "gzipSize": 5784
   },
   {
     "chunkShortName": "scroller",
-    "size": 6978,
-    "gzipSize": 2845
+    "size": 7041,
+    "gzipSize": 2857
   },
   {
     "chunkShortName": "segmented-control",
-    "size": 15460,
-    "gzipSize": 5601
+    "size": 15524,
+    "gzipSize": 5661
   },
   {
     "chunkShortName": "select",
-    "size": 45848,
-    "gzipSize": 15855
+    "size": 45914,
+    "gzipSize": 15951
   },
   {
     "chunkShortName": "sheet",
-    "size": 18174,
-    "gzipSize": 6836
+    "size": 18167,
+    "gzipSize": 6839
   },
   {
     "chunkShortName": "spinner",
-    "size": 4573,
-    "gzipSize": 1851
+    "size": 4640,
+    "gzipSize": 1876
   },
   {
     "chunkShortName": "stepper-horizontal",
-    "size": 10522,
-    "gzipSize": 4224
+    "size": 10588,
+    "gzipSize": 4255
   },
   {
     "chunkShortName": "switch",
-    "size": 6071,
-    "gzipSize": 2534
+    "size": 6143,
+    "gzipSize": 2549
   },
   {
     "chunkShortName": "table",
-    "size": 8643,
-    "gzipSize": 3033
+    "size": 8712,
+    "gzipSize": 3049
   },
   {
     "chunkShortName": "tabs",
-    "size": 4145,
-    "gzipSize": 1749
+    "size": 4214,
+    "gzipSize": 1769
   },
   {
     "chunkShortName": "tabs-bar",
-    "size": 9265,
-    "gzipSize": 3727
+    "size": 9336,
+    "gzipSize": 3734
   },
   {
     "chunkShortName": "tag",
-    "size": 4860,
-    "gzipSize": 1821
+    "size": 4931,
+    "gzipSize": 1840
   },
   {
     "chunkShortName": "tag-dismissible",
-    "size": 3433,
-    "gzipSize": 1599
+    "size": 3504,
+    "gzipSize": 1608
   },
   {
     "chunkShortName": "text",
-    "size": 4675,
-    "gzipSize": 1851
+    "size": 4741,
+    "gzipSize": 1894
   },
   {
     "chunkShortName": "text-list",
-    "size": 2776,
-    "gzipSize": 1283
+    "size": 2846,
+    "gzipSize": 1295
   },
   {
     "chunkShortName": "textarea",
-    "size": 11907,
-    "gzipSize": 4233
+    "size": 11973,
+    "gzipSize": 4283
   },
   {
     "chunkShortName": "toast",
-    "size": 9839,
-    "gzipSize": 3839
+    "size": 9909,
+    "gzipSize": 3877
   },
   {
     "chunkShortName": "wordmark",
-    "size": 3357,
-    "gzipSize": 1669
+    "size": 3428,
+    "gzipSize": 1680
   }
 ]
