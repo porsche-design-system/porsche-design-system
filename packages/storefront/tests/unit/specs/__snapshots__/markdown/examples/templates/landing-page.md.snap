@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Landing page](https://designsystem.porsche.com/examples/templates/landing-page/index.html)
 - Shown on: [Landing Page](https://designsystem.porsche.com/templates/landing-page.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-carousel`](https://designsystem.porsche.com/components/carousel/configurator.md), [`p-crest`](https://designsystem.porsche.com/components/crest/configurator.md), [`p-drilldown`](https://designsystem.porsche.com/components/drilldown/configurator.md), [`p-flag`](https://designsystem.porsche.com/components/flag/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-link-tile`](https://designsystem.porsche.com/components/link-tile/configurator.md), [`p-select`](https://designsystem.porsche.com/components/select/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-carousel`](https://designsystem.porsche.com/components/carousel/configurator.md), [`p-crest`](https://designsystem.porsche.com/components/crest/configurator.md), [`p-drilldown`](https://designsystem.porsche.com/components/drilldown/configurator.md), [`p-flag`](https://designsystem.porsche.com/components/flag/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-select`](https://designsystem.porsche.com/components/select/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
 - Color schemes: light only
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 
@@ -140,100 +140,191 @@ version: <version>
         aria-label="Some section 2 label"
       >
         <div class="col-basic grid grid-cols-subgrid gap-y-fluid-md">
-          <p-link-tile
-            class="col-span-full sm:col-span-one-half"
-            href="#"
-            label="Tickets 2026"
-            description="Teaser Headline"
-            compact="true"
-            weight="regular"
-            aspect-ratio="{base: '4/3', xs: '16/9', s: '3/4', m: '1/1'}"
+          <!--
+            - Positioned, so that its covering link spans it. The cover radius variable gives the focus indicator of
+              that link the corners of the tile.
+            - Light text on dark media, whatever the color scheme of the page.
+            - Not stretched to its row, so that content exceeding the aspect ratio extends the tile in Safari too.
+          -->
+          <div
+            class="col-span-full sm:col-span-one-half self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-4/3 xs:aspect-16/9 sm:aspect-3/4 md:aspect-square rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
           >
-            <img
-              src="https://designsystem.porsche.com/examples/media/chrono-car.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
-          <p-link-tile
-            class="col-span-full sm:col-span-one-half"
-            href="#"
-            label="Results"
-            description="Teaser Headline"
-            compact="true"
-            weight="regular"
-            aspect-ratio="{base: '4/3', xs: '16/9', s: '3/4', m: '1/1'}"
+            <!--
+              - Clips the zooming media to the corners, which the tile cannot do without cutting off the focus indicator
+                of its link.
+              - Adopts the two rows of the tile, the lower one as high as the text. Its gradient is twice as high as
+                that row, so the text lies in the dark half and stays legible on any image.
+            -->
+            <div
+              class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+            >
+              <!-- Zooms in while the tile is hovered, unless the user prefers reduced motion. -->
+              <img
+                class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                src="https://designsystem.porsche.com/examples/media/chrono-car.webp"
+                alt="Some alternative text for screen readers describing the media element"
+                width="2048"
+                height="1540"
+              />
+            </div>
+            <!-- Covers the whole tile, so a single link names and opens it. -->
+            <p-link
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              variant="secondary"
+              icon="arrow-up-right"
+              hide-label="true"
+              compact="true"
+              cover
+            >
+              <a href="#">Tickets 2026</a>
+            </p-link>
+            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h2" size="xl">Tickets 2026</p-heading></div>
+          </div>
+          <div
+            class="col-span-full sm:col-span-one-half self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-4/3 xs:aspect-16/9 sm:aspect-3/4 md:aspect-square rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
           >
-            <img
-              src="https://designsystem.porsche.com/examples/media/addon.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
+            <div
+              class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+            >
+              <img
+                class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                src="https://designsystem.porsche.com/examples/media/addon.webp"
+                alt="Some alternative text for screen readers describing the media element"
+                width="1365"
+                height="2048"
+              />
+            </div>
+            <p-link
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              variant="secondary"
+              icon="arrow-up-right"
+              hide-label="true"
+              compact="true"
+              cover
+            >
+              <a href="#">Results</a>
+            </p-link>
+            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h2" size="xl">Results</p-heading></div>
+          </div>
         </div>
       </section>
-      <section class="col-full grid grid-cols-subgrid py-fluid-xl" aria-label="Some section 3 label">
+      <section class="col-full grid grid-cols-subgrid gap-y-fluid-md py-fluid-xl" aria-label="Some section 3 label">
+        <p-heading class="col-extended" tag="h2" size="xl" align="center">Carousel</p-heading>
         <p-carousel
           class="col-span-full"
           slides-per-page="{ base: 1, xs: 1, m: 1 }"
-          align-header="center"
           width="extended"
-          heading="Carousel"
+          controls-layout="bar"
+          controls-background="surface"
+          pagination="true"
+          aria="{ 'aria-label': 'Carousel' }"
         >
-          <p-link-tile
-            gradient
-            href="#"
-            label="Timeless Enthusiast"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
+          <div
+            class="self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-square xs:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
           >
-            <img
-              src="https://designsystem.porsche.com/examples/media/interieur-1.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
-          <p-link-tile
-            gradient
-            href="#"
-            label="The Loyalist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
+            <div
+              class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+            >
+              <img
+                class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                src="https://designsystem.porsche.com/examples/media/interieur-1.webp"
+                alt="Some alternative text for screen readers describing the media element"
+                width="6144"
+                height="4608"
+              />
+            </div>
+            <p-link
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              variant="secondary"
+              icon="arrow-up-right"
+              hide-label="true"
+              compact="true"
+              cover
+            >
+              <a href="#">Timeless Enthusiast</a>
+            </p-link>
+            <div class="col-start-1 row-start-2 p-fluid-md">
+              <p-heading tag="h3" size="xl">Timeless Enthusiast</p-heading>
+            </div>
+          </div>
+          <div
+            class="self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-square xs:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
           >
-            <img
-              src="https://designsystem.porsche.com/examples/media/interieur-2.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
-          <p-link-tile
-            gradient
-            href="#"
-            label="Urbanist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
+            <div
+              class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+            >
+              <img
+                class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                src="https://designsystem.porsche.com/examples/media/interieur-2.webp"
+                alt="Some alternative text for screen readers describing the media element"
+                width="6144"
+                height="4608"
+              />
+            </div>
+            <p-link
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              variant="secondary"
+              icon="arrow-up-right"
+              hide-label="true"
+              compact="true"
+              cover
+            >
+              <a href="#">The Loyalist</a>
+            </p-link>
+            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h3" size="xl">The Loyalist</p-heading></div>
+          </div>
+          <div
+            class="self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-square xs:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
           >
-            <img
-              src="https://designsystem.porsche.com/examples/media/interieur-3.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
-          <p-link-tile
-            gradient
-            href="#"
-            label="Urbanist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
+            <div
+              class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+            >
+              <img
+                class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                src="https://designsystem.porsche.com/examples/media/interieur-3.webp"
+                alt="Some alternative text for screen readers describing the media element"
+                width="6144"
+                height="4608"
+              />
+            </div>
+            <p-link
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              variant="secondary"
+              icon="arrow-up-right"
+              hide-label="true"
+              compact="true"
+              cover
+            >
+              <a href="#">Urbanist</a>
+            </p-link>
+            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h3" size="xl">Urbanist</p-heading></div>
+          </div>
+          <div
+            class="self-start group relative isolate grid grid-rows-[minmax(0,1fr)_auto] aspect-square xs:aspect-16/9 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
           >
-            <img
-              src="https://designsystem.porsche.com/examples/media/interieur-4.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
+            <div
+              class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+            >
+              <img
+                class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                src="https://designsystem.porsche.com/examples/media/interieur-4.webp"
+                alt="Some alternative text for screen readers describing the media element"
+                width="6144"
+                height="4608"
+              />
+            </div>
+            <p-link
+              class="col-start-1 row-start-1 self-start justify-self-end mt-fluid-md me-fluid-md"
+              variant="secondary"
+              icon="arrow-up-right"
+              hide-label="true"
+              compact="true"
+              cover
+            >
+              <a href="#">Urbanist</a>
+            </p-link>
+            <div class="col-start-1 row-start-2 p-fluid-md"><p-heading tag="h3" size="xl">Urbanist</p-heading></div>
+          </div>
         </p-carousel>
       </section>
       <section class="col-basic grid grid-cols-subgrid gap-y-fluid-xl" aria-label="Some section 4 label">
