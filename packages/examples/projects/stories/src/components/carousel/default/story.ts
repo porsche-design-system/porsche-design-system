@@ -19,7 +19,8 @@ const darkImage: ElementConfig<HTMLTagOrComponent> = {
     alt: 'Rear wing and light strip of a Porsche 911 GT3 in the dark',
   },
 };
-// follows the preference of the user, as a page does whose color scheme is `scheme-light-dark`
+// Follows the preference of the user, as a page does whose color scheme is `scheme-light-dark`. Its alternative text
+// has to describe either image, since the browser chooses between them.
 const lightDarkImage: ElementConfig<HTMLTagOrComponent> = {
   tag: 'picture',
   children: [
@@ -27,7 +28,7 @@ const lightDarkImage: ElementConfig<HTMLTagOrComponent> = {
       tag: 'source',
       properties: { media: '(prefers-color-scheme: dark)', srcSet: 'assets/porsche-911-gt3-tribute-rear-dark.webp' },
     },
-    lightImage,
+    { ...lightImage, properties: { ...lightImage.properties, alt: 'Rear of a Porsche 911 GT3' } },
   ],
 };
 

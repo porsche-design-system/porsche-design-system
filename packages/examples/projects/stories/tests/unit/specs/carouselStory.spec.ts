@@ -26,6 +26,9 @@ describe('default story of the carousel', () => {
       '<source media="(prefers-color-scheme: dark)" srcset="assets/porsche-911-gt3-tribute-rear-dark.webp" />'
     );
     expect(markup['vanilla-js']).toContain('src="assets/porsche-911-gt3-tribute-rear-light.webp"');
+    // describes either image, since the browser chooses between them
+    expect(markup['vanilla-js']).toContain('alt="Rear of a Porsche 911 GT3"');
+    expect(markup['vanilla-js']).not.toContain('Gloved hands fitting a part');
     expect(markup.react).toContain(
       '<source media="(prefers-color-scheme: dark)" srcSet="assets/porsche-911-gt3-tribute-rear-dark.webp" />'
     );
