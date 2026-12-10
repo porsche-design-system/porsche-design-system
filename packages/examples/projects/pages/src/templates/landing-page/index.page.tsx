@@ -15,18 +15,21 @@ export const meta: ExampleMeta = {
 
 const imageAlt = 'Some alternative text for screen readers describing the media element';
 
-/** The two teasers below the hero, each an image tile of the tile patterns. */
+/**
+ * The two teasers below the hero, each an image tile of the tile patterns. Where they are wider than high, they take more
+ * padding than the pattern – up to `sm`, from where on they are upright or square.
+ */
 const teasers = [
-  { heading: 'Tickets 2026', image: { src: '/examples/media/chrono-car.webp', width: 2048, height: 1540 } },
-  { heading: 'Results', image: { src: '/examples/media/addon.webp', width: 1365, height: 2048 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/chrono-car.webp', width: 2048, height: 1540 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/addon.webp', width: 1365, height: 2048 } },
 ];
 
-/** The slides of the carousel, image tiles as well. */
+/** The slides of the carousel, image tiles as well, with more padding from `xs` on, where they are wider than high. */
 const slides = [
-  { heading: 'Timeless Enthusiast', image: { src: '/examples/media/interieur-1.webp', width: 6144, height: 4608 } },
-  { heading: 'The Loyalist', image: { src: '/examples/media/interieur-2.webp', width: 6144, height: 4608 } },
-  { heading: 'Urbanist', image: { src: '/examples/media/interieur-3.webp', width: 6144, height: 4608 } },
-  { heading: 'Urbanist', image: { src: '/examples/media/interieur-4.webp', width: 6144, height: 4608 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/interieur-1.webp', width: 6144, height: 4608 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/interieur-2.webp', width: 6144, height: 4608 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/interieur-3.webp', width: 6144, height: 4608 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/interieur-4.webp', width: 6144, height: 4608 } },
 ];
 
 /** Landing page – demonstrates overriding the shared navigation with a page level list. */
@@ -65,6 +68,8 @@ const Page = () => (
               class="col-span-full sm:col-span-one-half"
               aspect="aspect-4/3 xs:aspect-16/9 sm:aspect-3/4 md:aspect-square"
               heading={heading}
+              size="lg"
+              padding={{ base: 'lg', sm: 'md' }}
               href="#"
               image={{ ...image, alt: imageAlt }}
             />
@@ -81,8 +86,9 @@ const Page = () => (
           slides-per-page="{ base: 1, xs: 1, m: 1 }"
           width="extended"
           controls-layout="bar"
-          controls-background="surface"
+          controls-background="frosted"
           pagination="true"
+          sticky={true}
           aria="{ 'aria-label': 'Carousel' }"
         >
           {slides.map(({ heading, image }) => (
@@ -91,6 +97,8 @@ const Page = () => (
               aspect="aspect-square xs:aspect-16/9"
               heading={heading}
               tag="h3"
+              size="lg"
+              padding={{ base: 'md', xs: 'lg' }}
               href="#"
               image={{ ...image, alt: imageAlt }}
             />
