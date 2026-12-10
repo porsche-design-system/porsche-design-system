@@ -108,6 +108,13 @@ const getBullets = (page: Page) => getControls(page).locator('.bullet');
 const getEdgePrev = (page: Page) => page.locator('p-carousel .stage > .control--prev button');
 const getEdgeNext = (page: Page) => page.locator('p-carousel .stage > .control--next button');
 const getSlideStatus = (page: Page) => page.locator('p-carousel .slide-status');
+// whether the element is painted above the slides at its center, though it precedes them in the DOM
+const isPaintedOnTop = (locator: Locator): Promise<boolean> =>
+  locator.evaluate((el) => {
+    const { left, top, width, height } = el.getBoundingClientRect();
+    const topmost = (el.getRootNode() as ShadowRoot).elementFromPoint(left + width / 2, top + height / 2);
+    return !!topmost && (el === topmost || el.contains(topmost));
+  });
 const isElementCompletelyInViewport = (slide: Locator) => expect(slide).toBeInViewport({ ratio: 1 });
 const isElementNotInViewport = (slide: Locator) => expect(slide).not.toBeInViewport({ ratio: 1 });
 const waitForSlideToBeActive = (slide: Locator) => expect(slide).toHaveClass(/is-active/);
@@ -887,6 +894,17 @@ test.describe('focus behavior', () => {
     await waitForSlideToBeActive(slide2);
 
     await expect(slideStatus).toBeEmpty();
+  });
+
+  test('should move to the last slide when the focus enters the carousel there', async ({ page }) => {
+    await initCarousel(page, { amountOfSlides: 5, withFocusableElements: true, rewind: false });
+    const [, , , , slide5] = await getSlideElements(page);
+
+    await page.locator('#link-after').focus();
+    await page.keyboard.press('Shift+Tab');
+    expect(await getActiveElementId(page)).toBe('link-5');
+    await waitForSlideToBeActive(slide5);
+    await isElementCompletelyInViewport(slide5);
   });
 
   test('should have correct focus cycle if skip link has focus and is clicked', async ({ page }) => {
@@ -1799,6 +1817,7 @@ test.describe('controls bar', () => {
       await scrollSlidesTo(page, 0);
       expect((await getBox(controls)).bottom).toBe(400 - 32);
       expect((await getBox(controls)).bottom).toBeLessThan((await getBox(getSplide(page))).bottom);
+      expect(await isPaintedOnTop(controls)).toBe(true);
 
       // stays below the slides once the end of the carousel is visible
       await scrollSlidesTo(page, -700);
@@ -1980,6 +1999,19 @@ test.describe('controls bar', () => {
       await page.keyboard.press('Tab');
       expect(await getActiveElementId(page)).toBe('link-before');
 
+      // the controls precede the slides, as the buttons of the header layout do
+      await page.keyboard.press('Tab');
+      await expect(getControlPrev(page)).toBeFocused();
+
+      await page.keyboard.press('Tab');
+      await expect(getBullets(page).nth(0)).toBeFocused();
+
+      await page.keyboard.press('Tab');
+      await expect(getBullets(page).nth(1)).toBeFocused();
+
+      await page.keyboard.press('Tab');
+      await expect(getControlNext(page)).toBeFocused();
+
       await page.keyboard.press('Tab');
       expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide01');
 
@@ -1991,18 +2023,6 @@ test.describe('controls bar', () => {
 
       await page.keyboard.press('Tab');
       expect(await getActiveElementId(page)).toBe('link-2');
-
-      await page.keyboard.press('Tab');
-      expect(await getActiveElementTagNameInShadowRoot(host)).toBe('P-BUTTON');
-
-      await page.keyboard.press('Tab');
-      await expect(getBullets(page).nth(0)).toBeFocused();
-
-      await page.keyboard.press('Tab');
-      await expect(getBullets(page).nth(1)).toBeFocused();
-
-      await page.keyboard.press('Tab');
-      expect(await getActiveElementTagNameInShadowRoot(host)).toBe('P-BUTTON');
 
       await page.keyboard.press('Tab');
       expect(await getActiveElementId(page)).toBe('link-after');
@@ -2018,39 +2038,54 @@ test.describe('controls bar', () => {
       await expect(getControlNext(page)).toBeFocused();
     });
 
-    test('should focus the active slide if prev button is clicked and then tabbed backwards', async ({ page }) => {
+    test('should focus the active slide if next button is clicked and then tabbed', async ({ page }) => {
       await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'frosted' });
       const host = getHost(page);
-      const [, , slide3] = await getSlideElements(page);
+      const [slide1, slide2] = await getSlideElements(page);
 
-      await getControlPrev(page).focus();
+      await getControlNext(page).focus();
       await page.keyboard.press('Enter');
+      await waitForSlideToBeActive(slide2);
+      await page.keyboard.press('Tab');
+
+      expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide02');
+      await waitForSlideToBeActive(slide2);
+      await isElementCompletelyInViewport(slide2);
+      await isElementNotInViewport(slide1);
+    });
+
+    test('should focus the active slide if the last visible bullet is tabbed while prev/next buttons are missing', async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 480, height: 600 }); // the buttons of the edges layout are hidden
+      await initCarousel(page, { controlsLayout: 'edges', activeSlideIndex: 2 });
+      const host = getHost(page);
+      const [, , slide3] = await getSlideElements(page);
       await waitForSlideToBeActive(slide3);
-      await page.keyboard.press('Shift+Tab');
+
+      await getBullets(page).nth(2).focus();
+      await page.keyboard.press('Tab');
 
       expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide03');
       await isElementCompletelyInViewport(slide3);
     });
 
-    test('should move to the first slide when the focus enters the carousel there', async ({ page }) => {
+    test('should move to the last slide when the focus enters the carousel there', async ({ page }) => {
       await initCarousel(page, {
         controlsLayout: 'bar',
         controlsBackground: 'frosted',
+        amountOfSlides: 5,
         withFocusableElements: true,
-        activeSlideIndex: 2,
+        rewind: false,
         heading: '',
       });
-      const host = getHost(page);
-      const [slide1, , slide3] = await getSlideElements(page);
-      await waitForSlideToBeActive(slide3);
+      const [, , , , slide5] = await getSlideElements(page);
 
-      await page.keyboard.press('Tab');
-      expect(await getActiveElementId(page)).toBe('link-before');
-
-      await page.keyboard.press('Tab');
-      expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide01');
-      await waitForSlideToBeActive(slide1);
-      await isElementCompletelyInViewport(slide1);
+      await page.locator('#link-after').focus();
+      await page.keyboard.press('Shift+Tab');
+      expect(await getActiveElementId(page)).toBe('link-5');
+      await waitForSlideToBeActive(slide5);
+      await isElementCompletelyInViewport(slide5);
     });
   });
 
@@ -2074,7 +2109,7 @@ test.describe('controls bar', () => {
       const [slide1] = await getSlideElements(page);
 
       await expect(getHeader(page)).toHaveCount(0);
-      await expect(page.locator('p-carousel .stage > .skip-link')).toHaveCount(1);
+      await expect(page.locator('p-carousel .body > .skip-link')).toHaveCount(1);
       expect(await getElementStyle(skipLinkHost, 'opacity')).toBe('0');
 
       await getSkipLink(page).focus();
@@ -2087,6 +2122,18 @@ test.describe('controls bar', () => {
       assertDefined(slideBox);
       expect(skipLinkBox.x - slideBox.x).toBe(16);
       expect(skipLinkBox.y - slideBox.y).toBe(16);
+    });
+
+    test('should be painted above the slides and the prev button of the edges layout', async ({ page }) => {
+      await initCarouselWithSkipLink(page, 'controls-background="surface" controls-layout="edges"');
+      await page.locator('p-carousel > div').evaluateAll((slides) => {
+        for (const slide of slides) {
+          (slide as HTMLElement).style.height = '80px'; // low enough for the button to reach the skip link
+        }
+      });
+
+      await getSkipLink(page).focus();
+      expect(await isPaintedOnTop(getSkipLinkHost(page))).toBe(true);
     });
 
     test('should be shown on viewports smaller than breakpoint s', async ({ page }) => {
@@ -2102,16 +2149,15 @@ test.describe('controls bar', () => {
       await initCarouselWithSkipLink(page, '');
 
       await expect(page.locator('p-carousel .nav > .skip-link')).toHaveCount(1);
-      await expect(page.locator('p-carousel .stage > .skip-link')).toHaveCount(0);
+      await expect(page.locator('p-carousel .body > .skip-link')).toHaveCount(0);
     });
 
     test.describe('focus behavior', () => {
       skipInBrowsers(['firefox', 'webkit']);
 
-      test('should come before the slides in the focus cycle and move the focus to its target', async ({ page }) => {
+      test('should come before the controls in the focus cycle and move the focus to its target', async ({ page }) => {
         await goto(page, ''); // need to have actual window.location
         await initCarouselWithSkipLink(page);
-        const host = getHost(page);
 
         await page.keyboard.press('Tab');
         expect(await getActiveElementId(page)).toBe('link-before');
@@ -2120,7 +2166,7 @@ test.describe('controls bar', () => {
         await expect(getSkipLink(page)).toBeFocused();
 
         await page.keyboard.press('Tab');
-        expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide01');
+        await expect(getControlPrev(page)).toBeFocused();
 
         await page.keyboard.press('Shift+Tab');
         await expect(getSkipLink(page)).toBeFocused();
@@ -2288,6 +2334,9 @@ test.describe('controls bar', () => {
         expect((await getBox(prev)).bottom).toBe(400 - 32);
         expect((await getBox(next)).bottom).toBe(400 - 32);
         expect((await getBox(getControls(page))).bottom).toBe(400 - 32);
+        expect(await isPaintedOnTop(page.locator('p-carousel .control--prev'))).toBe(true);
+        expect(await isPaintedOnTop(page.locator('p-carousel .control--next'))).toBe(true);
+        expect(await isPaintedOnTop(getControls(page))).toBe(true);
 
         // the center of the slides is within the viewport
         await scrollSlidesTo(page, -200);
@@ -2402,6 +2451,19 @@ test.describe('controls bar', () => {
         await page.keyboard.press('Tab');
         expect(await getActiveElementId(page)).toBe('link-before');
 
+        // the controls precede the slides: the pagination, then both buttons
+        await page.keyboard.press('Tab');
+        await expect(getBullets(page).nth(0)).toBeFocused();
+
+        await page.keyboard.press('Tab');
+        await expect(getBullets(page).nth(1)).toBeFocused();
+
+        await page.keyboard.press('Tab');
+        await expect(getEdgePrev(page)).toBeFocused();
+
+        await page.keyboard.press('Tab');
+        await expect(getEdgeNext(page)).toBeFocused();
+
         await page.keyboard.press('Tab');
         expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide01');
 
@@ -2415,33 +2477,21 @@ test.describe('controls bar', () => {
         expect(await getActiveElementId(page)).toBe('link-2');
 
         await page.keyboard.press('Tab');
-        await expect(getEdgePrev(page)).toBeFocused();
-
-        await page.keyboard.press('Tab');
-        await expect(getEdgeNext(page)).toBeFocused();
-
-        await page.keyboard.press('Tab');
-        await expect(getBullets(page).nth(0)).toBeFocused();
-
-        await page.keyboard.press('Tab');
-        await expect(getBullets(page).nth(1)).toBeFocused();
-
-        await page.keyboard.press('Tab');
         expect(await getActiveElementId(page)).toBe('link-after');
       });
 
-      test('should focus the active slide if prev button is clicked and then tabbed backwards', async ({ page }) => {
+      test('should focus the active slide if next button is clicked and then tabbed', async ({ page }) => {
         await initCarousel(page, { controlsBackground: 'frosted', controlsLayout: 'edges' });
         const host = getHost(page);
-        const [, , slide3] = await getSlideElements(page);
+        const [, slide2] = await getSlideElements(page);
 
-        await getEdgePrev(page).focus();
+        await getEdgeNext(page).focus();
         await page.keyboard.press('Enter');
-        await waitForSlideToBeActive(slide3);
-        await page.keyboard.press('Shift+Tab');
+        await waitForSlideToBeActive(slide2);
+        await page.keyboard.press('Tab');
 
-        expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide03');
-        await isElementCompletelyInViewport(slide3);
+        expect(await getActiveElementIdInShadowRoot(host)).toBe('splide-slide02');
+        await isElementCompletelyInViewport(slide2);
       });
     });
   });

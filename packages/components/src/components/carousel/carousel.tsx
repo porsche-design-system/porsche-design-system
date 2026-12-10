@@ -362,6 +362,8 @@ export class Carousel {
     const parsedIntl = parseJSONAttribute(this.intl || {}) as Partial<Record<'prev' | 'next', string>>;
     const isHeaderLayout = this.controlsLayout === 'header';
     const isEdgesLayout = this.controlsLayout === 'edges';
+    // with the edges layout only the pagination is left for the bar
+    const hasControlsBar = !isHeaderLayout && this.hasNavigation && (!isEdgesLayout || !!this.parsedPagination);
 
     return (
       <Host>
@@ -415,20 +417,83 @@ export class Carousel {
           </div>
         )}
         <div class="body">
-          {/* the area of the slides, which the skip link and the buttons of the edges layout are placed above */}
-          <div class="stage">
-            {/* with the controls bar there is no header left for the skip link, it comes right before the slides */}
-            {!isHeaderLayout && this.skipLinkTarget && (
-              <PrefixedTagNames.pLink
-                href={this.skipLinkTarget}
-                icon="arrow-last"
-                class="skip-link"
-                variant="primary"
-                compact={true}
+          {/* with the controls bar there is no header left for the skip link, it is shown above the start of the slides */}
+          {!isHeaderLayout && this.skipLinkTarget && (
+            <PrefixedTagNames.pLink
+              href={this.skipLinkTarget}
+              icon="arrow-last"
+              class="skip-link"
+              variant="primary"
+              compact={true}
+            >
+              {/* TODO: make it i18n configurable */}
+              Skip carousel entries
+            </PrefixedTagNames.pLink>
+          )}
+          {/* The controls precede the slides in the tab sequence, as the buttons of the header do, and are placed below
+              them by their styles. The key prevents that the pagination of the header layout is patched into them,
+              since both render their bullets themselves. */}
+          {hasControlsBar && (
+            <div class="controls" key="controls" ref={(ref) => (this.controlsEl = ref)}>
+              {!isEdgesLayout && (
+                <PrefixedTagNames.pButton
+                  {...controlProps}
+                  class="control"
+                  icon="arrow-head-left"
+                  ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
+                  onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                >
+                  {/* names the button until its aria-label is set, which happens after its first render */}
+                  {parsedIntl.prev || DEFAULT_PREV_LABEL}
+                </PrefixedTagNames.pButton>
+              )}
+              {this.parsedPagination && (
+                // the key keeps the element and its bullets, when the buttons next to it are added or removed
+                // biome-ignore lint/a11y/noStaticElementInteractions: handles the clicks of its buttons
+                <div
+                  class="pagination"
+                  key="bullets"
+                  ref={(ref) => (this.paginationEl = ref)}
+                  onClick={this.onBulletClick}
+                />
+              )}
+              {!isEdgesLayout && (
+                <PrefixedTagNames.pButton
+                  {...controlProps}
+                  class="control"
+                  icon="arrow-head-right"
+                  ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
+                  onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+                >
+                  {parsedIntl.next || DEFAULT_NEXT_LABEL}
+                </PrefixedTagNames.pButton>
+              )}
+            </div>
+          )}
+          {/* the area of the slides, which the buttons of the edges layout are placed above */}
+          <div class="stage" key="stage">
+            {/* Do not render both buttons conditional in an array, see the buttons of the header */}
+            {isEdgesLayout && this.hasNavigation && (
+              <PrefixedTagNames.pButton
+                {...controlProps}
+                class="control control--prev"
+                icon="arrow-head-left"
+                ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
+                onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
               >
-                {/* TODO: make it i18n configurable */}
-                Skip carousel entries
-              </PrefixedTagNames.pLink>
+                {parsedIntl.prev || DEFAULT_PREV_LABEL}
+              </PrefixedTagNames.pButton>
+            )}
+            {isEdgesLayout && this.hasNavigation && (
+              <PrefixedTagNames.pButton
+                {...controlProps}
+                class="control control--next"
+                icon="arrow-head-right"
+                ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
+                onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
+              >
+                {parsedIntl.next || DEFAULT_NEXT_LABEL}
+              </PrefixedTagNames.pButton>
             )}
             {/* biome-ignore lint/a11y/noStaticElementInteractions: ok */}
             <div
@@ -453,85 +518,17 @@ export class Carousel {
                 </div>
               </div>
             </div>
-            {/* Do not render both buttons conditional in an array, see the buttons of the header */}
-            {isEdgesLayout && this.hasNavigation && (
-              <PrefixedTagNames.pButton
-                {...controlProps}
-                class="control control--prev"
-                icon="arrow-head-left"
-                ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
-                onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-                onKeyDown={this.onPrevKeyDown}
-              >
-                {parsedIntl.prev || DEFAULT_PREV_LABEL}
-              </PrefixedTagNames.pButton>
-            )}
-            {isEdgesLayout && this.hasNavigation && (
-              <PrefixedTagNames.pButton
-                {...controlProps}
-                class="control control--next"
-                icon="arrow-head-right"
-                ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
-                onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-              >
-                {parsedIntl.next || DEFAULT_NEXT_LABEL}
-              </PrefixedTagNames.pButton>
-            )}
           </div>
 
           {/* marks the end of the slides for the controls bar that takes over their color scheme */}
-          {!isHeaderLayout &&
-            this.controlsBackground === 'frosted' &&
-            this.sticky &&
-            this.hasNavigation &&
-            (!isEdgesLayout || this.parsedPagination) && <div key="sentinel" ref={(ref) => (this.sentinelEl = ref)} />}
-          {/* the keys prevent that one is patched into the other, since both render their bullets themselves */}
-          {!isHeaderLayout
-            ? this.hasNavigation &&
-              (!isEdgesLayout || this.parsedPagination) && (
-                <div class="controls" key="controls" ref={(ref) => (this.controlsEl = ref)}>
-                  {!isEdgesLayout && (
-                    <PrefixedTagNames.pButton
-                      {...controlProps}
-                      class="control"
-                      icon="arrow-head-left"
-                      ref={(ref: HTMLPButtonElement) => (this.btnPrev = ref)}
-                      onClick={() => slidePrev(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-                      onKeyDown={this.onPrevKeyDown}
-                    >
-                      {/* names the button until its aria-label is set, which happens after its first render */}
-                      {parsedIntl.prev || DEFAULT_PREV_LABEL}
-                    </PrefixedTagNames.pButton>
-                  )}
-                  {this.parsedPagination && (
-                    // the key keeps the element and its bullets, when the buttons next to it are added or removed
-                    // biome-ignore lint/a11y/noStaticElementInteractions: handles the clicks of its buttons
-                    <div
-                      class="pagination"
-                      key="bullets"
-                      ref={(ref) => (this.paginationEl = ref)}
-                      onClick={this.onBulletClick}
-                    />
-                  )}
-                  {!isEdgesLayout && (
-                    <PrefixedTagNames.pButton
-                      {...controlProps}
-                      class="control"
-                      icon="arrow-head-right"
-                      ref={(ref: HTMLPButtonElement) => (this.btnNext = ref)}
-                      onClick={() => slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide)}
-                    >
-                      {parsedIntl.next || DEFAULT_NEXT_LABEL}
-                    </PrefixedTagNames.pButton>
-                  )}
-                </div>
-              )
-            : this.parsedPagination &&
-              this.hasNavigation && (
-                <div class="pagination-container" key="pagination" aria-hidden="true">
-                  <div class="pagination" ref={(ref) => (this.paginationEl = ref)} />
-                </div>
-              )}
+          {hasControlsBar && this.controlsBackground === 'frosted' && this.sticky && (
+            <div key="sentinel" ref={(ref) => (this.sentinelEl = ref)} />
+          )}
+          {isHeaderLayout && this.parsedPagination && this.hasNavigation && (
+            <div class="pagination-container" key="pagination" aria-hidden="true">
+              <div class="pagination" ref={(ref) => (this.paginationEl = ref)} />
+            </div>
+          )}
         </div>
         <div class="slide-status" aria-live="polite" aria-atomic="true" ref={(ref) => (this.slideStatusEl = ref)} />
       </Host>
@@ -712,33 +709,51 @@ export class Carousel {
     }
   };
 
-  // the controls bar comes after the slides, so the way back leads to the active slide instead of the last one
-  private onPrevKeyDown = (e: KeyboardEvent): void => {
-    if (e.key === 'Tab' && e.shiftKey) {
-      const activeSlide = this.splideSlides.at(this.splide.index);
-      activeSlide.focus();
-      e.preventDefault();
-    }
-  };
-
   private getPageCount = (): number => (this.focusOnCenterSlide ? this.slides.length : this.amountOfPages);
 
   private onSplideFocusIn = (e: FocusEvent & { target: HTMLElement }): void => {
-    const { target } = e;
+    const { target, relatedTarget } = e;
     const { index: splideIndex } = this.splide;
-    const slideIndexOfFocusedElement = this.splideSlides.findIndex(
+    const slides = this.splideSlides;
+
+    // The controls precede the slides in the tab sequence, so tabbing on from them leads to the first slide. The focus
+    // moves on to the active slide instead, as it does from the next button of the header layout.
+    if (
+      splideIndex > 0 &&
+      target === slides[0] &&
+      relatedTarget instanceof Node &&
+      this.host.shadowRoot.contains(relatedTarget) &&
+      !this.container.contains(relatedTarget)
+    ) {
+      slides[splideIndex].focus();
+      return;
+    }
+
+    const slideIndexOfFocusedElement = slides.findIndex(
       (slide) => slide.querySelector('slot').assignedElements()[0].contains(target) || slide.contains(target)
     ); // focussed element is slot or within slide, e.g. link or button
 
-    const slideIsVisible = this.splideSlides[slideIndexOfFocusedElement].classList.contains('is-visible');
+    const slideIsVisible = slides[slideIndexOfFocusedElement].classList.contains('is-visible');
 
     if (splideIndex !== slideIndexOfFocusedElement) {
       if (slideIndexOfFocusedElement > splideIndex && (!slideIsVisible || this.focusOnCenterSlide)) {
         this.suppressNextStatusAnnounce = true;
-        slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide);
+        // not necessarily the next slide: tabbing backwards, the focus enters the carousel at its last slide
+        if (
+          this.focusOnCenterSlide
+            ? slideIndexOfFocusedElement === splideIndex + 1
+            : slides[slideIndexOfFocusedElement - 1].classList.contains('is-visible')
+        ) {
+          slideNext(this.splide, this.amountOfPages, this.focusOnCenterSlide);
+        } else {
+          // the focused slide becomes the centered one, or the last one of its page
+          this.splide.go(
+            slideIndexOfFocusedElement - (this.focusOnCenterSlide ? 0 : (this.splide.options.perPage || 1) - 1)
+          );
+        }
       } else if (slideIndexOfFocusedElement < splideIndex) {
         this.suppressNextStatusAnnounce = true;
-        // not necessarily the previous slide: with the controls bar the focus enters the carousel at its first slide
+        // not necessarily the previous slide: the focus can enter the carousel at any slide before the active one
         this.splide.go(slideIndexOfFocusedElement);
       }
     }

@@ -102,8 +102,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Drilldown`, `Flyout`, `Modal`, `Sheet`: `dismiss` was emitted with reason `escape` when the file picker of a slotted
   `<input type="file">` was cancelled
   ([#4923](https://github.com/porsche-design-system/porsche-design-system/pull/4923))
-- `Carousel`: the carousel moved back by one slide only when a slide further back received focus, so the focused slide
-  could stay out of view ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: the carousel moved by one slide only when a slide further back or further ahead received focus, so the
+  focused slide could stay out of view
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ## [4.12.0-rc.0] - 2026-11-30
 

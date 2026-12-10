@@ -826,42 +826,107 @@ describe('controls bar', () => {
     });
   });
 
-  describe('onPrevKeyDown()', () => {
-    const initComponent = (): { component: Carousel; focusSpy: ReturnType<typeof vi.fn> } => {
-      const focusSpy = vi.fn();
+  describe('onSplideFocusIn()', () => {
+    const initComponent = (
+      index: number,
+      visibleSlides: number[],
+      opts?: { focusOnCenterSlide?: boolean; perPage?: number }
+    ): {
+      component: Carousel;
+      slides: HTMLElement[];
+      control: HTMLElement;
+      goSpy: ReturnType<typeof vi.fn>;
+      slideNextSpy: ReturnType<typeof vi.spyOn>;
+    } => {
+      const goSpy = vi.fn();
+      const slideNextSpy = vi.spyOn(carouselUtils, 'slideNext').mockImplementation(() => {});
       const component = new Carousel();
+      component.host = document.createElement('p-carousel');
+      component.host.attachShadow({ mode: 'open' });
+      component.focusOnCenterSlide = !!opts?.focusOnCenterSlide;
+
+      const control = document.createElement('button');
+      const container = document.createElement('div');
+      const slides = Array.from(Array(5), (_, i) => {
+        const slide = document.createElement('div');
+        const slot = document.createElement('slot');
+        slot.assignedElements = () => [document.createElement('div')];
+        slide.append(slot);
+        slide.classList.toggle('is-visible', visibleSlides.includes(i));
+        vi.spyOn(slide, 'focus');
+        return slide;
+      });
+      container.append(...slides);
+      component.host.shadowRoot.append(control, container);
+      component['container'] = container;
       component['splide'] = {
-        index: 1,
-        Components: { Elements: { slides: [{ focus: vi.fn() }, { focus: focusSpy }] } },
+        index,
+        go: goSpy as any,
+        options: { perPage: opts?.perPage ?? 1 },
+        Components: { Elements: { slides } },
       } as unknown as Splide;
 
-      return { component, focusSpy };
+      return { component, slides, control, goSpy, slideNextSpy };
     };
+    const focusIn = (component: Carousel, target: HTMLElement, relatedTarget: HTMLElement | null = null): void =>
+      component['onSplideFocusIn']({ target, relatedTarget } as unknown as FocusEvent & { target: HTMLElement });
 
-    it('should focus the active slide and prevent the default on Shift+Tab', () => {
-      const { component, focusSpy } = initComponent();
-      const preventDefaultSpy = vi.fn();
+    it('should focus the active slide when the focus moves on from a control to the first slide', () => {
+      const { component, slides, control, goSpy } = initComponent(2, [2]);
 
-      component['onPrevKeyDown']({
-        key: 'Tab',
-        shiftKey: true,
-        preventDefault: preventDefaultSpy,
-      } as unknown as KeyboardEvent);
-      expect(focusSpy).toHaveBeenCalledWith();
-      expect(preventDefaultSpy).toHaveBeenCalledWith();
+      focusIn(component, slides[0], control);
+      expect(slides[2].focus).toHaveBeenCalledWith();
+      expect(goSpy).not.toHaveBeenCalled();
     });
 
-    it('should do nothing on Tab', () => {
-      const { component, focusSpy } = initComponent();
-      const preventDefaultSpy = vi.fn();
+    it('should not move the focus on when the first slide is the active one', () => {
+      const { component, slides, control, goSpy, slideNextSpy } = initComponent(0, [0]);
 
-      component['onPrevKeyDown']({
-        key: 'Tab',
-        shiftKey: false,
-        preventDefault: preventDefaultSpy,
-      } as unknown as KeyboardEvent);
-      expect(focusSpy).not.toHaveBeenCalled();
-      expect(preventDefaultSpy).not.toHaveBeenCalled();
+      focusIn(component, slides[0], control);
+      expect(slides[0].focus).not.toHaveBeenCalled();
+      expect(goSpy).not.toHaveBeenCalled();
+      expect(slideNextSpy).not.toHaveBeenCalled();
+    });
+
+    it('should call this.splide.go() with the index of a focused slide before the active one', () => {
+      const { component, slides, goSpy } = initComponent(3, [3]);
+
+      focusIn(component, slides[0], document.createElement('a'));
+      expect(slides[3].focus).not.toHaveBeenCalled();
+      expect(goSpy).toHaveBeenCalledWith(0);
+
+      focusIn(component, slides[1], slides[2]);
+      expect(goSpy).toHaveBeenLastCalledWith(1);
+    });
+
+    it('should call slideNext() when the focused slide follows the visible ones', () => {
+      const { component, slides, goSpy, slideNextSpy } = initComponent(0, [0, 1], { perPage: 2 });
+
+      focusIn(component, slides[1]);
+      expect(slideNextSpy).not.toHaveBeenCalled();
+
+      focusIn(component, slides[2]);
+      expect(slideNextSpy).toHaveBeenCalledWith(component['splide'], component['amountOfPages'], false);
+      expect(goSpy).not.toHaveBeenCalled();
+    });
+
+    it('should call this.splide.go() with the index that makes a focused slide further ahead the last visible one', () => {
+      const { component, slides, goSpy, slideNextSpy } = initComponent(0, [0, 1], { perPage: 2 });
+
+      focusIn(component, slides[4]);
+      expect(goSpy).toHaveBeenCalledWith(3);
+      expect(slideNextSpy).not.toHaveBeenCalled();
+    });
+
+    it('should call slideNext() for the next slide and this.splide.go() for one further ahead when focusOnCenterSlide is true', () => {
+      const { component, slides, goSpy, slideNextSpy } = initComponent(1, [0, 1, 2], { focusOnCenterSlide: true });
+
+      focusIn(component, slides[2]);
+      expect(slideNextSpy).toHaveBeenCalledWith(component['splide'], component['amountOfPages'], true);
+      expect(goSpy).not.toHaveBeenCalled();
+
+      focusIn(component, slides[4]);
+      expect(goSpy).toHaveBeenCalledWith(4);
     });
   });
 });

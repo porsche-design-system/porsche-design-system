@@ -30,7 +30,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
 }
@@ -52,9 +52,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
-}
-.stage {
   position: relative;
+  z-index: 0;
 }
 .splide {
   overflow: hidden;
@@ -100,6 +99,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
@@ -295,7 +296,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
 }
@@ -317,9 +318,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
-}
-.stage {
   position: relative;
+  z-index: 0;
 }
 .splide {
   overflow: hidden;
@@ -365,6 +365,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
@@ -464,7 +466,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
 }
@@ -486,9 +488,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
-}
-.stage {
   position: relative;
+  z-index: 0;
 }
 .splide {
   overflow: hidden;
@@ -534,6 +535,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
@@ -706,7 +709,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
 }
@@ -728,9 +731,10 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
+  position: relative;
+  z-index: 0;
 }
 .stage {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0px,1fr);
 }
@@ -787,6 +791,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   justify-self: end;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
@@ -799,6 +805,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: none;
   align-self: center;
   position: relative;
+  z-index: 1;
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
 }
 .pagination {
@@ -1154,7 +1161,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--p-spacing-static-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
 }
@@ -1176,9 +1183,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
-}
-.stage {
   position: relative;
+  z-index: 0;
 }
 .splide {
   overflow: hidden;
@@ -1224,6 +1230,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
@@ -1394,8 +1402,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
-  top: var(--p-spacing-static-md);
+  z-index: 2;
+  top: var(--p-spacing-fluid-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
 }
 .skip-link:not(:focus) {
@@ -1416,10 +1424,11 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
+  position: relative;
+  z-index: 0;
   margin-top: calc(var(--p-spacing-static-md) - var(--p-spacing-fluid-md));
 }
 .stage {
-  position: relative;
   margin-top: calc(var(--p-spacing-fluid-md) - var(--p-spacing-static-md));
 }
 .splide {
@@ -1466,6 +1475,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   position: sticky;
   bottom: var(--p-spacing-static-lg);
@@ -1629,8 +1640,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
-  top: var(--p-spacing-static-md);
+  z-index: 2;
+  top: var(--p-spacing-fluid-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
 }
 .skip-link:not(:focus) {
@@ -1651,10 +1662,11 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
+  position: relative;
+  z-index: 0;
   margin-top: calc(var(--p-spacing-static-md) - var(--p-spacing-fluid-md));
 }
 .stage {
-  position: relative;
   margin-top: calc(var(--p-spacing-fluid-md) - var(--p-spacing-static-md));
   display: grid;
   grid-template-columns: minmax(0px,1fr);
@@ -1712,6 +1724,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   justify-self: end;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   position: sticky;
   bottom: var(--p-spacing-static-lg);
@@ -1726,6 +1740,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: none;
   align-self: center;
   position: sticky;
+  z-index: 1;
   top: var(--p-spacing-static-lg);
   bottom: var(--p-spacing-static-lg);
   margin-block: var(--p-spacing-static-md);
@@ -1899,7 +1914,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
 }
@@ -1921,9 +1936,10 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
+  position: relative;
+  z-index: 0;
 }
 .stage {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0px,1fr);
 }
@@ -1980,6 +1996,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   justify-self: end;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
@@ -1992,6 +2010,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: none;
   align-self: center;
   position: relative;
+  z-index: 1;
   color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
   --p-button-bg: transparent;
   background: var(--p-color-surface);
@@ -2171,8 +2190,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
-  top: var(--p-spacing-static-sm);
+  z-index: 2;
+  top: var(--p-spacing-fluid-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
 }
 .skip-link:not(:focus) {
@@ -2193,10 +2212,11 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
+  position: relative;
+  z-index: 0;
   margin-top: calc(var(--p-spacing-static-sm) - var(--p-spacing-fluid-md));
 }
 .stage {
-  position: relative;
   margin-top: calc(var(--p-spacing-fluid-md) - var(--p-spacing-static-sm));
 }
 .splide {
@@ -2243,6 +2263,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   position: sticky;
   bottom: var(--p-spacing-static-lg);
@@ -2413,7 +2435,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
 }
@@ -2435,9 +2457,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
-}
-.stage {
   position: relative;
+  z-index: 0;
 }
 .splide {
   overflow: hidden;
@@ -2483,6 +2504,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   -webkit-touch-callout: none;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;
@@ -2655,8 +2678,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
-  top: var(--p-spacing-static-md);
+  z-index: 2;
+  top: var(--p-spacing-fluid-md);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
 }
 .skip-link:not(:focus) {
@@ -2677,10 +2700,11 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: flex;
   flex-direction: column;
   gap: 0px;
+  position: relative;
+  z-index: 0;
   margin-top: calc(var(--p-spacing-static-md) - var(--p-spacing-fluid-md));
 }
 .stage {
-  position: relative;
   margin-top: calc(var(--p-spacing-fluid-md) - var(--p-spacing-static-md));
   display: grid;
   grid-template-columns: minmax(0px,1fr);
@@ -2738,6 +2762,8 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   justify-self: end;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   position: sticky;
   bottom: var(--p-spacing-static-lg);
@@ -2752,6 +2778,7 @@ exports[`getComponentCss() > should return correct css for gradientColor: false,
   display: none;
   align-self: center;
   position: sticky;
+  z-index: 1;
   top: var(--p-spacing-static-lg);
   bottom: var(--p-spacing-static-lg);
   margin-block: var(--p-spacing-static-md);
@@ -3639,7 +3666,7 @@ p,::slotted([slot="description"]) {
 }
 .skip-link {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--p-spacing-static-sm);
   inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
 }
@@ -3661,9 +3688,8 @@ p,::slotted([slot="description"]) {
   display: flex;
   flex-direction: column;
   gap: 0px;
-}
-.stage {
   position: relative;
+  z-index: 0;
 }
 .splide {
   overflow: hidden;
@@ -3709,6 +3735,8 @@ p,::slotted([slot="description"]) {
   -webkit-touch-callout: none;
 }
 .controls {
+  order: 1;
+  z-index: 1;
   margin-top: var(--p-spacing-fluid-md);
   align-self: center;
   display: flex;

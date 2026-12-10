@@ -1,11 +1,11 @@
-- region "Some carousel":
-  - group "1 of 3": Slide 1
-  - group "2 of 3": Slide 2
-  - group "3 of 3": Slide 3
+- button "Go to page 1"
+- button "Go to page 2"
+- button "Go to page 3"
 - button "Go to last slide" [disabled]: Previous slide
 - status
 - button "Next slide"
 - status
-- button "Go to page 1"
-- button "Go to page 2"
-- button "Go to page 3"
+- region "Some carousel":
+  - group "1 of 3": Slide 1
+  - group "2 of 3": Slide 2
+  - group "3 of 3": Slide 3

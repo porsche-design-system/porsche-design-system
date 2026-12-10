@@ -284,8 +284,8 @@ export const getComponentCss = (
       // without a header the skip link is shown above the start of the slides, on every viewport
       ...(!isHeaderLayout && {
         position: 'absolute',
-        zIndex: 1, // the slides come after it and would be painted above it
-        top: edgeInset,
+        zIndex: 2, // above the slides and the controls
+        top: isSticky ? ref(spacingFluidMd) : edgeInset, // the body starts above the slides when sticky
         insetInlineStart: `calc(${ref(cssVarPaddingInlineStart, ref(cssVarPaddingInline, spacingMap[width].base))} + ${edgeInset})`,
         [mediaQueryS]: {
           insetInlineStart: `calc(${ref(cssVarPaddingInlineStart, ref(cssVarPaddingInline, spacingMap[width].s))} + ${edgeInset})`,
@@ -301,18 +301,22 @@ export const getComponentCss = (
       display: 'flex',
       flexDirection: 'column',
       gap: isHeaderLayout ? 'inherit' : '0px', // the controls bar brings the gap as its margin
-      // A sticky bar stays within the body with its margin, which is the gap to the slides. The body starts above the
-      // slides by the difference, so that the bar keeps the same distance to their start as the buttons of the edges
-      // layout do.
-      ...(!isHeaderLayout &&
-        isSticky && {
+      ...(!isHeaderLayout && {
+        // The skip link is placed within it. As a stacking context it keeps the z-index of the skip link and of the
+        // controls to itself, which precede the slides and would be painted below them otherwise.
+        position: 'relative',
+        zIndex: 0,
+        // A sticky bar stays within the body with its margin, which is the gap to the slides. The body starts above
+        // the slides by the difference, so that the bar keeps the same distance to their start as the buttons of the
+        // edges layout do.
+        ...(isSticky && {
           marginTop: `calc(${edgeInset} - ${ref(spacingFluidMd)})`,
         }),
+      }),
     },
     ...(!isHeaderLayout && {
-      // the area of the slides, which the skip link and the buttons of the edges layout are placed above
+      // the area of the slides, which the buttons of the edges layout are placed above
       stage: {
-        position: 'relative',
         ...(isSticky && {
           marginTop: `calc(${ref(spacingFluidMd)} - ${edgeInset})`,
         }),
@@ -400,6 +404,9 @@ export const getComponentCss = (
     }),
     ...(!isHeaderLayout && {
       controls: {
+        // the bar precedes the slides in the tab sequence and is placed below them
+        order: 1,
+        zIndex: 1,
         // A margin instead of the gap of the body, since a sticky element stays within its containing block with its
         // margin: the bar keeps this distance to the top of the slides as well, while only their start is in the viewport.
         marginTop: ref(spacingFluidMd),
@@ -433,6 +440,7 @@ export const getComponentCss = (
             alignSelf: 'center',
             // positioned to be painted above the slides, sticky to stay within the viewport while the slides are higher
             position: isSticky ? 'sticky' : 'relative',
+            zIndex: 1,
             ...(isSticky && {
               top: ref(spacingStaticLg),
               bottom: ref(spacingStaticLg),
