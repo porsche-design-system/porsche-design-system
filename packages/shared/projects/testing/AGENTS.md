@@ -22,13 +22,17 @@ src/
 ├── axe.ts                      # `./axe`: createAxeTest, built on the shared test
 ├── playwright/
 │   ├── index.ts                # `./playwright`: the shared test, expect and the helpers more than one package uses
-│   ├── test.ts                 # test: Playwright's test plus the request routing, console guard and motion switch fixtures
+│   ├── test.ts                 # test: Playwright's test plus the request routing, console guard, motion switch and snapshot recorder fixtures
 │   ├── externalRequests.ts     # resolveExternalRequest: the routing outcome of one request
 │   ├── consoleGuard.ts         # which console messages and page errors fail a test
-│   └── harnessPageConsole.ts   # messages the components-js harness pages log on purpose
-├── vitest.ts                   # `./vitest`: vitestConfig, the base every Vitest config merges
+│   ├── harnessPageConsole.ts   # messages the components-js harness pages log on purpose
+│   └── snapshotRecorder.ts     # the snapshotRecorder fixture and the globalSetup of the base configs
+├── snapshotLists.ts            # `./snapshot-lists`: writes and reads the lists in `snapshot-lists/` and finds orphans
+├── vitest.ts                   # `./vitest`: vitestConfig, the base every Vitest config merges, and its pds-obsolete-snapshots plugin
 └── vitestConsoleGuard.ts       # `./vitest-console-guard`: the setup file vitestConfig adds
-tests/unit/                     # the specs of assertDefined, normalizeCssNamespace, testCoverage, validateCssWithW3C, consoleGuard, externalRequests, screenshotName and vrtSnapshotPathTemplate, the Vitest base config and its console guard, and snapshotFileNames.spec.ts, the name check
+tests/unit/                     # the specs of assertDefined, normalizeCssNamespace, testCoverage, validateCssWithW3C, consoleGuard, externalRequests, screenshotName and vrtSnapshotPathTemplate, the Vitest base config and its console guard, snapshotLists, snapshotRecorder, pds-obsolete-snapshots (vitestObsoleteSnapshots.spec.ts) and scripts/check-orphaned-snapshots.ts (checkOrphanedSnapshots.spec.ts), snapshotFileNames.spec.ts, the name check, and snapshotSpecFiles.spec.ts, the check that every snap file has its spec
+tests/unit/fixtures/obsolete-snapshots/  # the Vitest suite that vitestObsoleteSnapshots.spec.ts runs
+tests/unit/fixtures/snapshot-recorder/   # the Playwright suite that snapshotRecorder.spec.ts runs
 biome-plugins/                  # the lint rules that require this package's Playwright test and vitestConfig
 ```
 
@@ -70,6 +74,9 @@ default export is anything other than `mergeConfig(vitestConfig, …)`. `linter.
 glob, so it also reaches the configs of packages excluded from linting. It reads the code, not the meaning: a config
 that exports a `const`, wraps the call or renames the import fails too, so write it in the shape above.
 
+`vitestConfig` also adds the plugin `pds-obsolete-snapshots`, which fails a local run on an obsolete `.snap` entry. See
+"Orphaned snapshots".
+
 ## Console guard
 
 `vitestConfig` adds `vitest-console-guard` as the first setup file, so it runs before a package's own. It fails:
@@ -93,10 +100,11 @@ cannot fail that file. `console.log` is not guarded.
 ## The shared Playwright `test`
 
 Every Playwright spec and test helper imports `test` from `@porsche-design-system/testing/playwright`, never from
-`@playwright/test`. It adds three automatic fixtures, all attached to the test's browser context: request routing, the
-console guard and the motion switch. The Biome plugin `biome-plugins/use-shared-playwright-test.grit` fails
-`npm run lint` on a named, default or namespace import of it from `@playwright/test`, on a re-export and on a `require`,
-smoke suite included. `biome.json` attaches it to the spec and helper globs and to every storefront file.
+`@playwright/test`. It adds four automatic fixtures. Three are attached to the test's browser context: request routing,
+the console guard and the motion switch. The fourth, `snapshotRecorder`, is not, and is described under "Orphaned
+snapshots". The Biome plugin `biome-plugins/use-shared-playwright-test.grit` fails `npm run lint` on a named, default or
+namespace import of it from `@playwright/test`, on a re-export and on a `require`, smoke suite included. `biome.json`
+attaches it to the spec and helper globs and to every storefront file.
 
 **The rule reaches a new directory of Playwright specs or test helpers without an edit to `biome.json`.**
 `linter.includes` excludes five packages from linting (`assets`, `components-angular`, `components-js`,
@@ -210,6 +218,56 @@ The naming convention for VRT screenshots and Playwright text snapshots is writt
   function, because this package depends on `shared`. Change both together.
 - `screenshotFileNamePattern` and `textSnapshotFileNamePattern` are exported next to the helper.
   `tests/unit/specs/snapshotFileNames.spec.ts` tests every tracked file in the seven snapshot folders against them.
+
+## Orphaned snapshots
+
+An orphaned snapshot is a reference file (`*.png`, `*.txt` or `*.aria.yml`) in a snapshot folder that no matcher
+compared against.
+
+**The shared `test` records every snapshot path a matcher compares against.** Its automatic `snapshotRecorder` fixture
+appends the path to a list in `snapshot-lists/` at the repo root, one file per suite, project, shard and worker. The
+folder is git-ignored. A path is recorded only when the matcher runs, so the files of a skipped test are orphans.
+
+Six folders are checked, each by its own job in `.github/workflows/test.yml`. A job runs after the suites that use its
+folder and fails on an orphan.
+
+| Folder                                                                      | Job                                     |
+| --------------------------------------------------------------------------- | --------------------------------------- |
+| `packages/components-js/tests/vrt/specs/__screenshots__`                    | `orphaned-snapshots-components-js-vrt`  |
+| `packages/components-react/projects/nextjs/tests/vrt/specs/__screenshots__` | `orphaned-snapshots-nextjs-vrt`         |
+| `packages/examples/projects/pages/tests/vrt/specs/__screenshots__`          | `orphaned-snapshots-examples-vrt`       |
+| `packages/styles/tests/vrt/specs/__screenshots__`                           | `orphaned-snapshots-styles-vrt`         |
+| `packages/components-js/tests/a11y/specs/a11ytree/__snapshots__`            | `orphaned-snapshots-components-js-a11y` |
+| `packages/components-js/tests/e2e/specs`, only inside `*-snapshots` folders | `orphaned-snapshots-components-js-e2e`  |
+
+`packages/storefront/tests/vrt/specs/__screenshots__` is not checked while the `storefront-vrt` job in
+`.github/workflows/test.yml` is commented out.
+
+Run the check locally against the lists your own runs wrote:
+
+```bash
+npm run check:orphaned-snapshots -- --folder packages/styles/tests/vrt/specs/__screenshots__
+npm run check:orphaned-snapshots -- --folder packages/styles/tests/vrt/specs/__screenshots__ --fix
+```
+
+**Run `--fix` only after a complete local run of every suite that uses the folder.** `--fix` deletes every orphan, and a
+list holds only the paths of the tests that ran.
+
+**A config that replaces `globalSetup` must call the shared one.** The base configs set it to
+`src/playwright/snapshotRecorder.ts`, which sets `PDS_SNAPSHOT_RUN_ID`, the run id in every list name. Without it the
+fixture throws `PDS_SNAPSHOT_RUN_ID is not set`. `packages/examples/projects/pages/playwright.config.ts` builds its
+config without spreading a base config and sets `globalSetup: playwrightConfigE2E.globalSetup`.
+
+**The fixture relies on `testInfo._resolveSnapshotPaths`, a private Playwright method.** It wraps the method and records
+the path when a matcher asks with `updateSnapshotIndex`. When an upgrade removes the method, the fixture throws with the
+installed Playwright version, and `tests/unit/specs/snapshotRecorder.spec.ts` fails: it runs Playwright on a fixture
+config and expects the one recorded path.
+
+**Vitest fails a local run on an obsolete `.snap` entry**, an entry no test checked. Vitest itself fails on one only in
+CI. The plugin `pds-obsolete-snapshots` in `vitestConfig` fails a local run too and lists the entries. Run with `-u` to
+remove them. A tracked `__snapshots__/<spec>.snap` whose spec file is not next to the `__snapshots__` folder fails
+`tests/unit/specs/snapshotSpecFiles.spec.ts`, except in `packages/storefront/tests/unit/specs/__snapshots__/markdown/`
+and `packages/components/projects/figma-code-connect/tests/unit/specs/__snapshots__/`.
 
 ## W3C CSS validator
 
