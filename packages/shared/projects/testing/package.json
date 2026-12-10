@@ -25,10 +25,6 @@
       "types": "./src/playwright/index.ts",
       "default": "./src/playwright/index.ts"
     },
-    "./snapshot-lists": {
-      "types": "./src/snapshotLists.ts",
-      "default": "./src/snapshotLists.ts"
-    },
     "./vitest": {
       "types": "./src/vitest.ts",
       "default": "./src/vitest.ts"

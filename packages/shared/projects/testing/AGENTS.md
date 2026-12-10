@@ -27,7 +27,7 @@ src/
 │   ├── consoleGuard.ts         # which console messages and page errors fail a test
 │   ├── harnessPageConsole.ts   # messages the components-js harness pages log on purpose
 │   └── snapshotRecorder.ts     # the snapshotRecorder fixture and the globalSetup of the base configs
-├── snapshotLists.ts            # `./snapshot-lists`: writes and reads the lists in `snapshot-lists/` and finds orphans
+├── snapshotLists.ts            # writes and reads the lists in `snapshot-lists/` and finds orphans
 ├── vitest.ts                   # `./vitest`: vitestConfig, the base every Vitest config merges, and its pds-obsolete-snapshots plugin
 └── vitestConsoleGuard.ts       # `./vitest-console-guard`: the setup file vitestConfig adds
 tests/unit/                     # the specs of assertDefined, normalizeCssNamespace, testCoverage, validateCssWithW3C, consoleGuard, externalRequests, screenshotName and vrtSnapshotPathTemplate, the Vitest base config and its console guard, snapshotLists, snapshotRecorder, pds-obsolete-snapshots (vitestObsoleteSnapshots.spec.ts) and scripts/check-orphaned-snapshots.ts (checkOrphanedSnapshots.spec.ts), snapshotFileNames.spec.ts, the name check, and snapshotSpecFiles.spec.ts, the check that every snap file has its spec
