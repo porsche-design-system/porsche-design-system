@@ -57,10 +57,11 @@ describe('snapshotRecorder fixture', () => {
 
   it('records the path a real matcher compares against and not a plain snapshotPath() lookup', () => {
     const playwrightCli = join(dirname(localRequire.resolve('@playwright/test/package.json')), 'cli.js');
+    // `spawnSync` blocks the event loop, so the test timeout cannot fire while the child runs.
     const { status, stdout, stderr } = spawnSync(
       process.execPath,
       [playwrightCli, 'test', '-c', join(fixtureDir, 'playwright.fixture.config.ts')],
-      { cwd: fixtureDir, encoding: 'utf8' }
+      { cwd: fixtureDir, encoding: 'utf8', timeout: 50_000 }
     );
 
     expect(status, stdout + stderr).toBe(0);

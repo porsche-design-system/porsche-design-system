@@ -9,6 +9,8 @@ const fixtureDir = resolve(__dirname, '../fixtures/obsolete-snapshots');
 const tmpRoot = resolve(__dirname, '../fixtures/tmp');
 const vitestBin = join(dirname(createRequire(import.meta.url).resolve('vitest/package.json')), 'vitest.mjs');
 const pluginMessage = 'Obsolete snapshots found. Run with -u to remove them.';
+// Concurrent runs of this spec share `tmpRoot`, so each run removes only the copies it made.
+const tmpDirs: string[] = [];
 
 // Runs a fresh copy of the fixture in a nested Vitest process, because a local run rewrites the `.snap` file.
 const runFixture = (
@@ -17,6 +19,7 @@ const runFixture = (
 ): { status: number | null; output: string } => {
   mkdirSync(tmpRoot, { recursive: true });
   const dir = mkdtempSync(join(tmpRoot, 'obsolete-snapshots-'));
+  tmpDirs.push(dir);
   cpSync(fixtureDir, dir, { recursive: true });
   if (!withObsoleteKey) {
     const snapFile = join(dir, '__snapshots__/obsolete.fixture.ts.snap');
@@ -30,17 +33,22 @@ const runFixture = (
   // Vitest reads `UPDATE_SNAPSHOT` before its CI check. That check also matches provider variables such as
   // `GITHUB_ACTIONS`, so removing `CI` alone does not make a run local on a CI runner.
   const modeEnv = ci ? { CI: 'true' } : { UPDATE_SNAPSHOT: 'new' };
-  const { status, stdout, stderr } = spawnSync(
+  // `spawnSync` blocks the event loop, so the test timeout cannot fire while the child runs.
+  const { status, error, stdout, stderr } = spawnSync(
     process.execPath,
     [vitestBin, 'run', '--config', 'vitest.fixture.config.ts', ...args],
-    { cwd: dir, env: { ...parentEnv, ...modeEnv }, encoding: 'utf8' }
+    { cwd: dir, env: { ...parentEnv, ...modeEnv }, encoding: 'utf8', timeout: 50_000 }
   );
-  return { status, output: stdout + stderr };
+  const output = stdout + stderr;
+  expect(error?.message, output).toBeUndefined();
+  return { status, output };
 };
 
 describe('pds-obsolete-snapshots', () => {
   afterAll(() => {
-    rmSync(tmpRoot, { recursive: true, force: true });
+    for (const dir of tmpDirs) {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('fails a local run on an obsolete snapshot and names its key', () => {
@@ -51,7 +59,9 @@ describe('pds-obsolete-snapshots', () => {
   }, 60_000);
 
   it('fails a local run when a reporter is passed on the command line', () => {
-    expect(runFixture(['--reporter=default']).status).not.toBe(0);
+    const { status, output } = runFixture(['--reporter=default']);
+    expect(status).not.toBe(0);
+    expect(output).toContain(pluginMessage);
   }, 60_000);
 
   it("keeps Vitest's reporter when a reporter is passed on the command line", () => {
