@@ -225,8 +225,8 @@ An orphaned snapshot is a reference file (`*.png`, `*.txt` or `*.aria.yml`) in a
 compared against.
 
 **The shared `test` records every snapshot path a matcher compares against.** Its automatic `snapshotRecorder` fixture
-appends the path to a list in `snapshot-lists/` at the repo root, one file per suite, project, shard and worker. The
-folder is git-ignored. A path is recorded only when the matcher runs, so the files of a skipped test are orphans.
+appends the path to a list in `snapshot-lists/` at the repo root, one file per suite, project, shard, run and worker.
+The folder is git-ignored. A path is recorded only when the matcher runs, so the files of a skipped test are orphans.
 
 Six folders are checked, each by its own job in `.github/workflows/test.yml`. A job runs after the suites that use its
 folder and fails on an orphan.
