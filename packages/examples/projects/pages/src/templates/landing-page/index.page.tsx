@@ -4,6 +4,7 @@ import { Footer } from '../../_partials/footer/Footer.tsx';
 import { HeroVideo } from '../../_partials/HeroVideo.tsx';
 import { Header } from '../../_partials/header/Header.tsx';
 import { navItems } from '../../_partials/header/MainNav.tsx';
+import { ImageTile } from '../../_partials/tile/ImageTile.tsx';
 
 /** How the example is presented – by the storefront, in StackBlitz and in the knowledge skill. */
 export const meta: ExampleMeta = {
@@ -11,6 +12,22 @@ export const meta: ExampleMeta = {
   description:
     "The template is designed for campaigns that require a high-impact, conversion-focused experience. It's built to capture user attention and guide them toward a singular goal, whether that's signing up for a newsletter, exploring a new model, or registering for an event.",
 };
+
+const imageAlt = 'Some alternative text for screen readers describing the media element';
+
+/** The two teasers below the hero, each an image tile of the tile patterns. */
+const teasers = [
+  { heading: 'Tickets 2026', image: { src: '/examples/media/chrono-car.webp', width: 2048, height: 1540 } },
+  { heading: 'Results', image: { src: '/examples/media/addon.webp', width: 1365, height: 2048 } },
+];
+
+/** The slides of the carousel, image tiles as well. */
+const slides = [
+  { heading: 'Timeless Enthusiast', image: { src: '/examples/media/interieur-1.webp', width: 6144, height: 4608 } },
+  { heading: 'The Loyalist', image: { src: '/examples/media/interieur-2.webp', width: 6144, height: 4608 } },
+  { heading: 'Urbanist', image: { src: '/examples/media/interieur-3.webp', width: 6144, height: 4608 } },
+  { heading: 'Urbanist', image: { src: '/examples/media/interieur-4.webp', width: 6144, height: 4608 } },
+];
 
 /** Landing page – demonstrates overriding the shared navigation with a page level list. */
 const Page = () => (
@@ -42,34 +59,16 @@ const Page = () => (
         aria-label="Some section 2 label"
       >
         <div class="col-basic grid grid-cols-subgrid gap-y-fluid-md">
-          <p-link-tile
-            class="col-span-full sm:col-span-one-half"
-            href="#"
-            label="Tickets 2026"
-            description="Teaser Headline"
-            compact="true"
-            weight="regular"
-            aspect-ratio="{base: '4/3', xs: '16/9', s: '3/4', m: '1/1'}"
-          >
-            <img
-              src="/examples/media/chrono-car.webp"
-              alt="Some alternative text for screen readers describing the media element"
+          {teasers.map(({ heading, image }) => (
+            <ImageTile
+              key={image.src}
+              class="col-span-full sm:col-span-one-half"
+              aspect="aspect-4/3 xs:aspect-16/9 sm:aspect-3/4 md:aspect-square"
+              heading={heading}
+              href="#"
+              image={{ ...image, alt: imageAlt }}
             />
-          </p-link-tile>
-          <p-link-tile
-            class="col-span-full sm:col-span-one-half"
-            href="#"
-            label="Results"
-            description="Teaser Headline"
-            compact="true"
-            weight="regular"
-            aspect-ratio="{base: '4/3', xs: '16/9', s: '3/4', m: '1/1'}"
-          >
-            <img
-              src="/examples/media/addon.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
+          ))}
         </div>
       </section>
 
@@ -86,62 +85,16 @@ const Page = () => (
           pagination="true"
           aria="{ 'aria-label': 'Carousel' }"
         >
-          <p-link-tile
-            gradient={true}
-            href="#"
-            label="Timeless Enthusiast"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="/examples/media/interieur-1.webp"
-              alt="Some alternative text for screen readers describing the media element"
+          {slides.map(({ heading, image }) => (
+            <ImageTile
+              key={image.src}
+              aspect="aspect-square xs:aspect-16/9"
+              heading={heading}
+              tag="h3"
+              href="#"
+              image={{ ...image, alt: imageAlt }}
             />
-          </p-link-tile>
-          <p-link-tile
-            gradient={true}
-            href="#"
-            label="The Loyalist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="/examples/media/interieur-2.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
-          <p-link-tile
-            gradient={true}
-            href="#"
-            label="Urbanist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="/examples/media/interieur-3.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
-          <p-link-tile
-            gradient={true}
-            href="#"
-            label="Urbanist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="/examples/media/interieur-4.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
+          ))}
         </p-carousel>
       </section>
 
