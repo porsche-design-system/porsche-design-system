@@ -186,7 +186,7 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
             // centered and truncated, as the select does with the text of the selected option
             <span slot="selected" className="flex h-full items-center">
               <span className="truncate">
-                {getCurrentValue(propName, propMeta) ?? 'undefined'}
+                {getCurrentValue(propName, propMeta)}
                 {isDefaultValue(propMeta, getCurrentValue(propName, propMeta)) ? ' (default)' : ''}
                 {/* the tag of the option does not fit next to the text */}
                 {isDeprecatedValue(propMeta, getCurrentValue(propName, propMeta)) && (
@@ -271,13 +271,13 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
             {isDeprecatedValue(propMeta, option.value) ? (
               // one element, so that the option lays out the text and the tag as a whole
               <span className="inline-flex flex-wrap items-center gap-x-static-sm">
-                {sanitizedOptionLabel ?? 'undefined'}
+                {sanitizedOptionLabel}
                 {isDefaultValue(propMeta, sanitizedOptionValue) ? ' (default)' : ''}{' '}
                 <PTag compact={true}>deprecated</PTag>
               </span>
             ) : (
               <>
-                {sanitizedOptionLabel ?? 'undefined'}
+                {sanitizedOptionLabel}
                 {isDefaultValue(propMeta, sanitizedOptionValue) ? ' (default)' : ''}
               </>
             )}
