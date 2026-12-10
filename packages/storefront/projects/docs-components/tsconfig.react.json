@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": ["src/react.ts", "src/components/**/*.ts", "src/components/**/*.tsx", "../../next-env.d.ts"],
+  "exclude": ["src/components/**/*.md.ts"]
+}

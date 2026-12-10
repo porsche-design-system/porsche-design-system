@@ -4,6 +4,10 @@
 @source "../../../examples/projects/framework/generated/previews/*.tsx";
 @source "../../../examples/projects/framework/src";
 @source "../../../examples/projects/stories/src";
+/* Of the docs components, only the React modules carry classes; the Markdown side names classes it documents. */
+@source not "../../projects/docs-components/{tests,AGENTS.md}";
+@source not "../../projects/docs-components/src/{renderer,*.mjs}";
+@source not "../../projects/docs-components/src/components/**/*.{md,contract}.ts";
 
 @theme {
   --porsche-canvas-grid: [full-start] minmax(0,1fr) [wide-start] minmax(0,1fr) [extended-start] repeat(10,minmax(0,1fr)) [extended-end] minmax(0,1fr) [wide-end] minmax(0,1fr) [full-end];

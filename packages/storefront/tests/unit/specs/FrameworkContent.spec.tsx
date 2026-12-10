@@ -1,11 +1,15 @@
 import { PorscheDesignSystemProvider } from '@porsche-design-system/components-react/ssr';
+import { Notification } from '@porsche-design-system/docs-components/content/Notification';
+import { FrameworkCodeBlock } from '@porsche-design-system/docs-components/framework/FrameworkCodeBlock';
+import { FrameworkLink } from '@porsche-design-system/docs-components/framework/FrameworkLink';
+import {
+  FrameworkName,
+  FrameworkPackage,
+  FrameworkSkill,
+} from '@porsche-design-system/docs-components/framework/FrameworkName';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { Notification } from '@/components/mdx/content/Notification';
-import { FrameworkCodeBlock } from '@/components/mdx/framework/FrameworkCodeBlock';
-import { FrameworkLink } from '@/components/mdx/framework/FrameworkLink';
-import { FrameworkName, FrameworkPackage, FrameworkSkill } from '@/components/mdx/framework/FrameworkName';
 import { StorefrontFrameworkProvider } from '@/components/providers/StorefrontFrameworkProvider';
 import { useStorefrontFramework } from '@/hooks/useStorefrontFramework';
 

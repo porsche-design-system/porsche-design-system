@@ -31,7 +31,7 @@ npm run start:storefront
 # Build storefront
 npm run build:storefront
 
-# Typecheck the Storefront and its projects (skills, stackblitz), and their tests
+# Typecheck the Storefront and its projects (docs-components, skills, stackblitz), and their tests
 npm run typecheck:storefront
 npm run typecheck:storefront:tests
 
@@ -151,17 +151,18 @@ for its own base path, so all of it resolves at build time.
 
 ### MDX components
 
-Every component MDX uses has a contract and a Markdown implementation in `@porsche-design-system/docs-components`, and
-its React implementation in `src/components/mdx/`, at the same path: a topic folder by how pages use it (`structure`,
-`content`, `framework`, `playground`, `examples`, `reference`, `widgets`), one folder per component. MDX imports it from
-the package: `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`, and Next
-aliases that to the React implementation. A component not imported from the package fails the compilation of the page.
-The [`README.md`](src/components/mdx/README.md) is the inventory: what each component is for, its Markdown output and
-its dependencies on the Storefront.
+Every component MDX uses lives in `@porsche-design-system/docs-components`
+([`projects/docs-components`](projects/docs-components/AGENTS.md)), in a folder of `src/components/` with its contract,
+its Markdown implementation and its React implementation: a topic folder by how pages use it (`structure`, `content`,
+`framework`, `playground`, `examples`, `reference`, `widgets`), one folder per component. MDX imports it from the
+package: `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`, which resolves
+to `Notification.tsx` in the Storefront and to `Notification.md.ts` in the Markdown build. A component not imported from
+the package fails the compilation of the page. The [`README.md`](projects/docs-components/src/components/README.md) is
+the inventory: what each component is for, its Markdown output and its dependencies on the Storefront.
 
-- A new component gets its contract in the package and a folder in its topic here with a module of the same name, an
-  `index.ts` and a row in the inventory. `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront
-  dependency is added on purpose.
+- A new component gets a folder in its topic with `<Name>.contract.ts`, `<Name>.md.ts` and `<Name>.tsx`, and a row in
+  the inventory. `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront dependency is added on
+  purpose.
 - Wrap text that only makes sense on the Storefront, because it speaks about what a reader sees there ("see the example
   below", "try it in the preview"), in `<StorefrontOnly>`: the Markdown leaves it out. It is for text, a sentence or a
   part of one; a component without a counterpart in Markdown writes nothing itself.
@@ -179,11 +180,11 @@ differs per framework, each with YAML frontmatter, `llms.txt`, which lists the s
 `<link rel="alternate" type="text/markdown">` and a `<link rel="describedby">` to `llms.txt` into the HTML of each page.
 Routes that only redirect, such as a page with tabs, get no file; links to them lead where they redirect. `next dev`
 serves none of it. How a page is rendered is in
-[`packages/shared/projects/docs-components/AGENTS.md`](../shared/projects/docs-components/AGENTS.md).
+[`projects/docs-components/AGENTS.md`](projects/docs-components/AGENTS.md).
 
 - A new page or tab needs nothing but its sitemap entry and its `page.mdx`; the build fails for a sitemap entry without
-  one. Every component MDX uses needs a contract with a Markdown implementation in
-  `@porsche-design-system/docs-components`; the build fails for one without, naming it and its line.
+  one. Every component MDX uses needs a Markdown implementation in `@porsche-design-system/docs-components`; the build
+  fails for one without, naming it and its line.
 - The framework guides name their framework on their sitemap page (`framework: 'react'`) and get one file for it. Other
   pages get a file per framework where their Markdown differs, `<route>.<framework>.md`, and `<route>.md` is then the
   index of them. Nothing declares that: a page that starts or stops differing shows in the snapshots.
@@ -214,11 +215,11 @@ src/
 │       ├── must-know/      # Guidelines (accessibility, etc.)
 │       └── ...
 ├── components/             # React components for the site
-│   ├── mdx/                # Components MDX imports, by topic, one folder each, with an inventory
 │   └── common/             # Storefront chrome: navigation, tabs, selects, DocsLink
 ├── lib/                    # Utilities and helpers
 └── styles/                 # Global styles
 projects/
+├── docs-components/        # Components MDX imports, in React and Markdown, and MDX to Markdown (@porsche-design-system/docs-components)
 ├── skills/                 # Agent skills generator (@porsche-design-system/skills)
 └── stackblitz/             # StackBlitz projects (@porsche-design-system/stackblitz)
 ```

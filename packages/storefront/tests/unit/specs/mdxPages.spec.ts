@@ -40,7 +40,7 @@ describe('MDX pages', () => {
           .filter((source) => PDS_COMPONENT_ENTRY_POINTS.includes(source))
           .map((source) => `${toRelativePath(file)}: ${source}`)
       ),
-      'Use or add a component in src/components/mdx that says what it is for, e.g. DependencyList.'
+      'Use or add a component in @porsche-design-system/docs-components that says what it is for, e.g. DependencyList.'
     ).toEqual([]);
   });
 

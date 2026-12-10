@@ -1,1 +1,0 @@
-export { ScssVariablesTable } from './ScssVariablesTable';

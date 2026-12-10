@@ -1,5 +1,4 @@
 import createMDX from '@next/mdx';
-import { getReactAliases } from '@porsche-design-system/docs-components/aliases';
 import { remarkPlugins } from '@porsche-design-system/docs-components/mdx-options';
 import type { NextConfig } from 'next';
 import { getBasePath } from '@/utils/getBasePath';
@@ -10,9 +9,6 @@ const nextConfig: NextConfig = {
   basePath: basePath ? `/${basePath}` : '',
   output: 'export',
   turbopack: {
-    // MDX imports its components from `@porsche-design-system/docs-components`, which exports their Markdown
-    // implementations; the Storefront renders its React implementations, in the folder of the same path.
-    resolveAlias: getReactAliases('./src/components/mdx'),
     rules: {
       // The live previews of the framework examples write their media from the root; this inserts the base path.
       '*.tsx': {
@@ -30,6 +26,7 @@ const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   // These packages export raw TypeScript, so the storefront build compiles them (and `next dev` reloads them on change).
   transpilePackages: [
+    '@porsche-design-system/docs-components',
     '@porsche-design-system/examples',
     '@porsche-design-system/examples-framework',
     '@porsche-design-system/examples-pages',

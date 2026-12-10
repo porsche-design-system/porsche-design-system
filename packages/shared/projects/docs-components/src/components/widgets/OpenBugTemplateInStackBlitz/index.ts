@@ -1,1 +1,0 @@
-export { OpenBugTemplateInStackBlitz } from './OpenBugTemplateInStackBlitz';

@@ -1,1 +1,0 @@
-export { SkillFacts } from './SkillFacts';
