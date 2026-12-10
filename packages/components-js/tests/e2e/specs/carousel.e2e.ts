@@ -38,7 +38,7 @@ type InitOptions = {
   pagination?: boolean;
   heading?: string;
   controlsBackground?: 'canvas' | 'surface' | 'frosted';
-  controlsLayout?: 'bar' | 'edges';
+  controlsLayout?: 'bar' | 'rail' | 'edges';
 };
 
 const initCarousel = (page: Page, opts?: InitOptions) => {
@@ -1491,9 +1491,7 @@ test.describe('controls bar', () => {
     test(`should highlight prev/next buttons on hover unless they are disabled for controlsLayout=${controlsLayout}`, async ({
       page,
     }) => {
-      await initCarousel(page, { controlsLayout: 'bar', controlsBackground: 'surface', rewind: false });
-      await setProperty(getHost(page), 'controlsLayout', controlsLayout);
-      await waitForStencilLifecycle(page);
+      await initCarousel(page, { controlsLayout, controlsBackground: 'surface', rewind: false });
       const buttonPrev = getControlPrev(page);
       const buttonNext = getControlNext(page);
       const transparent = 'rgba(0, 0, 0, 0)';
