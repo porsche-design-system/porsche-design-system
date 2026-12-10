@@ -12,6 +12,7 @@
     "rewind",
     "skipLinkTarget",
     "slidesPerPage",
+    "sticky",
     "trimSpace"
   ],
   "p-crest": ["href", "target"],
