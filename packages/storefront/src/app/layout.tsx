@@ -39,16 +39,13 @@ export const metadata: Metadata = {
   description,
   appleWebApp,
   icons: isDevEnvironment ? undefined : icons,
+  // Neither names a `title` or a `description`: Next fills both from the page, so a link preview names the page shared.
   openGraph: {
     type: 'website',
-    title,
-    description,
     images: [{ url: '/assets/og-image.png', alt: 'Porsche Wordmark' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title,
-    description,
     images: ['/assets/og-image.png'],
   },
 };

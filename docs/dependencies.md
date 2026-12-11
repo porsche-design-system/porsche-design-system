@@ -411,7 +411,7 @@ places that must be kept in sync when adding a new entry:
   Chromium. `packages/components-js/tests/vrt/helpers/cdp-helper.ts` passes the nodes a Playwright `CDPSession` returns
   to functions typed with `devtools-protocol`, so a release that is ahead of that Chromium fails the type check of the
   tests (it dropped the pseudo type `overscroll-backdrop`, which Playwright 1.65.1 still reports).
-- `@stencil/core` – pinned because a `patch-package` patch (`patches/@stencil+core+5.0.0-rc.15.patch`) targets this
+- `@stencil/core` – pinned because a `patch-package` patch (`patches/@stencil+core+5.0.0-rc.21.patch`) targets this
   exact version. Bumping it breaks `patch-package` on `postinstall`. Its packages `@stencil/cli`, `@stencil/dev-server`
   and `@stencil/mock-doc` are dependencies of `@stencil/core` with the same exact version, so they follow it.
 - `@axe-core/playwright` – pinned to `~4.13.0` (and with it `axe-core`). `axe-core` 4.14 evaluates semi-transparent
