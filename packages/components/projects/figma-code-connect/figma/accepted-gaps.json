@@ -51,7 +51,6 @@
   "p-select": ["slot-options-status", "slot-selected"],
   "p-sheet": ["disableBackdropClick", "open"],
   "p-spinner": ["color"],
-  "p-stepper-horizontal-item": ["state=null"],
   "p-table": ["caption", "compact", "layout", "slot-caption", "slot-default", "sticky"],
   "p-table-body": ["component-set"],
   "p-table-cell": ["multiline", "slot-default"],
