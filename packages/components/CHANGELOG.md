@@ -114,6 +114,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Carousel`: changing `rewind`, `trim-space`, `focus-on-center-slide` or `intl` at runtime had no effect. The carousel
   kept the values it was initialised with.
   ([#4954](https://github.com/porsche-design-system/porsche-design-system/pull/4954))
+- `Carousel`: after `slides-per-page` was raised at runtime while a slide beyond the new last page was active, the
+  previous button led to the first slide instead of the page before
+  ([#4954](https://github.com/porsche-design-system/porsche-design-system/pull/4954))
 
 ## [4.12.0-rc.0] - 2026-11-30
 
