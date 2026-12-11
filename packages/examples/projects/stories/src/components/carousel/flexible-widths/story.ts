@@ -20,8 +20,8 @@ export const carouselStoryFlexibleWidths: Story<'p-carousel'> = {
       children: [
         {
           tag: 'div',
-          properties: { className: 'grid place-content-center w-[10vw] h-[150px] bg-surface prose-text-sm' },
-          children: ['10vw'],
+          properties: { className: 'grid place-content-center w-[80px] h-[150px] bg-surface prose-text-sm' },
+          children: ['80px'],
         },
         {
           tag: 'div',
@@ -35,8 +35,8 @@ export const carouselStoryFlexibleWidths: Story<'p-carousel'> = {
         },
         {
           tag: 'div',
-          properties: { className: 'grid place-content-center w-[40vw] h-[150px] bg-surface prose-text-sm' },
-          children: ['40vw'],
+          properties: { className: 'grid place-content-center w-[250px] h-[150px] bg-surface prose-text-sm' },
+          children: ['250px'],
         },
         {
           tag: 'div',
@@ -45,8 +45,8 @@ export const carouselStoryFlexibleWidths: Story<'p-carousel'> = {
         },
         {
           tag: 'div',
-          properties: { className: 'grid place-content-center w-[50vw] h-[150px] bg-surface prose-text-sm' },
-          children: ['50vw'],
+          properties: { className: 'grid place-content-center w-[300px] h-[150px] bg-surface prose-text-sm' },
+          children: ['300px'],
         },
       ],
     },

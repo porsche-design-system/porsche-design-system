@@ -72,8 +72,8 @@ In case you want to have slides with different widths you can use `slidesPerPage
 <body class="bg-canvas">
 
 <p-carousel aria="{'aria-label': 'Some carousel'}" controls-layout="rail" slides-per-page="auto" trim-space="true" pagination="true" rewind="true">
-  <div class="grid place-content-center w-[10vw] h-[150px] bg-surface prose-text-sm">
-    10vw
+  <div class="grid place-content-center w-[80px] h-[150px] bg-surface prose-text-sm">
+    80px
   </div>
   <div class="grid place-content-center w-[200px] h-[150px] bg-surface prose-text-sm">
     200px
@@ -81,14 +81,14 @@ In case you want to have slides with different widths you can use `slidesPerPage
   <div class="grid place-content-center w-[100px] h-[150px] bg-surface prose-text-sm">
     100px
   </div>
-  <div class="grid place-content-center w-[40vw] h-[150px] bg-surface prose-text-sm">
-    40vw
+  <div class="grid place-content-center w-[250px] h-[150px] bg-surface prose-text-sm">
+    250px
   </div>
   <div class="grid place-content-center w-[150px] h-[150px] bg-surface prose-text-sm">
     150px
   </div>
-  <div class="grid place-content-center w-[50vw] h-[150px] bg-surface prose-text-sm">
-    50vw
+  <div class="grid place-content-center w-[300px] h-[150px] bg-surface prose-text-sm">
+    300px
   </div>
 </p-carousel>
 <script>
