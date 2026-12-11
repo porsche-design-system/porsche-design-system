@@ -85,9 +85,10 @@ npm run typecheck --workspace=@porsche-design-system/docs-components     # both 
 ```
 
 `typecheck:markdown` (`tsconfig.json`) checks the modules the Markdown build loads, without React. `typecheck:react`
-(`tsconfig.react.json`) checks everything else with the Storefront's config, so it needs the built wrappers.
-`next build` does not check the React implementations, because TypeScript can't see the imports of MDX; the Storefront's
-`build` runs the typecheck first.
+(`tsconfig.react.json`) checks everything else with the Storefront's config, so it needs the built wrappers. It names
+the types of Node and Next itself, because `next-env.d.ts`, which names them for the Storefront, only exists once Next
+has run. `next build` does not check the React implementations, because TypeScript can't see the imports of MDX; the
+Storefront's `build` runs the typecheck first.
 
 Running MDX through it needs the hook, registered after `tsx`:
 
