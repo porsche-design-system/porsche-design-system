@@ -1,5 +1,3 @@
-import { Notification } from '@porsche-design-system/docs-components/content/Notification';
-
 With `controlsLayout="bar"` the previous and next buttons and the pagination are rendered as a bar below the slides,
 instead of next to the heading. `controlsBackground` sets its background and `compact` reduces its height. Without a
 heading, label the carousel through the `aria` property.
@@ -18,7 +16,6 @@ edge of the slides, vertically centered above them, while the pagination stays b
 on viewports smaller than breakpoint `s`. With `sticky` the buttons stay within the viewport as well. A `frosted` button
 takes over the `color-scheme` of the slide it is above, with and without `sticky`.
 
-<Notification heading="Attention" headingTag="h3" state="warning">
-  The bar reads the `color-scheme` a slide declares, not the brightness of its content. Set `color-scheme` on a slide
-  with a dark or a light image, or use `surface` or `canvas`, which bring their own background.
-</Notification>
+> **Attention:** The bar reads the `color-scheme` a slide declares, not the brightness of its content. Set
+> `color-scheme` on a slide with a dark or a light image, or use `surface` or `canvas`, which bring their own
+> background.
