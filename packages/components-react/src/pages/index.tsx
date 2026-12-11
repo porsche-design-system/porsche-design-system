@@ -41,6 +41,7 @@ import { CanvasSidebarEndPage } from './generated/CanvasSidebarEnd';
 import { CanvasSidebarStartPage } from './generated/CanvasSidebarStart';
 import { CanvasTitlePage } from './generated/CanvasTitle';
 import { CarouselPage } from './generated/Carousel';
+import { Carousel_2Page } from './generated/Carousel_2';
 import { CheckboxPage } from './generated/Checkbox';
 import { CrestPage } from './generated/Crest';
 import { DisplayPage } from './generated/Display';
@@ -381,6 +382,11 @@ export const generatedRoutes: RouteType[] = [
     name: 'Carousel',
     path: '/carousel',
     element: <CarouselPage />,
+  },
+  {
+    name: 'Carousel 2',
+    path: '/carousel-2',
+    element: <Carousel_2Page />,
   },
   {
     name: 'Checkbox',

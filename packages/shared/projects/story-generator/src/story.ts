@@ -1,3 +1,4 @@
+import type { ColorScheme } from '@porsche-design-system/shared';
 import type { ElementConfig, HTMLElementOrComponentProps, HTMLTagOrComponent } from './element';
 
 // TODO: Generic is not necessary for static stories without state
@@ -15,7 +16,19 @@ export type Story<Tag extends HTMLTagOrComponent> = {
    * Their control in the "Properties" configurator is rendered but disabled so the user cannot change them.
    */
   disabledProps?: string[];
-  generator: (state?: StoryState<Tag>) => (string | ElementConfig<HTMLTagOrComponent> | undefined)[];
+  generator: (
+    state?: StoryState<Tag>,
+    context?: StoryContext
+  ) => (string | ElementConfig<HTMLTagOrComponent> | undefined)[];
+};
+
+/** What a story is shown in, for the markup that depends on more than its state. */
+export type StoryContext = {
+  /**
+   * The color scheme class of the page the story is shown on, e.g. to choose an image by it. Without it, the page
+   * is unknown.
+   */
+  colorScheme?: ColorScheme;
 };
 
 export type StoryState<Tag extends HTMLTagOrComponent> = {

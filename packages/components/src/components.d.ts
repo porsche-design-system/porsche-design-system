@@ -12,7 +12,7 @@ import { ButtonIcon, ButtonVariant } from "./components/button/button-utils";
 import { ButtonPureAlignLabel, ButtonPureAriaAttribute, ButtonPureColor, ButtonPureIcon, ButtonPureSize, ButtonPureType } from "./components/button-pure/button-pure-utils";
 import { ButtonTileAlign, ButtonTileAriaAttribute, ButtonTileAspectRatio, ButtonTileIcon, ButtonTileSize, ButtonTileType, ButtonTileWeight } from "./components/button-tile/button-tile-utils";
 import { CanvasBackground, CanvasSidebarStartUpdateEventDetail } from "./components/canvas/canvas-utils";
-import { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
+import { CarouselAlignControls, CarouselAlignHeader, CarouselAlignSlides, CarouselAriaAttribute, CarouselControlsBackground, CarouselControlsLayout, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
 import { CheckboxAriaAttribute, CheckboxBlurEventDetail, CheckboxChangeEventDetail, CheckboxState } from "./components/checkbox/checkbox-utils";
 import { CrestAriaAttribute, CrestTarget } from "./components/crest/crest-utils";
 import { DisplayAlign, DisplayColor, DisplaySize, DisplayTag } from "./components/display/display-utils";
@@ -75,7 +75,7 @@ export { ButtonIcon, ButtonVariant } from "./components/button/button-utils";
 export { ButtonPureAlignLabel, ButtonPureAriaAttribute, ButtonPureColor, ButtonPureIcon, ButtonPureSize, ButtonPureType } from "./components/button-pure/button-pure-utils";
 export { ButtonTileAlign, ButtonTileAriaAttribute, ButtonTileAspectRatio, ButtonTileIcon, ButtonTileSize, ButtonTileType, ButtonTileWeight } from "./components/button-tile/button-tile-utils";
 export { CanvasBackground, CanvasSidebarStartUpdateEventDetail } from "./components/canvas/canvas-utils";
-export { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
+export { CarouselAlignControls, CarouselAlignHeader, CarouselAlignSlides, CarouselAriaAttribute, CarouselControlsBackground, CarouselControlsLayout, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
 export { CheckboxAriaAttribute, CheckboxBlurEventDetail, CheckboxChangeEventDetail, CheckboxState } from "./components/checkbox/checkbox-utils";
 export { CrestAriaAttribute, CrestTarget } from "./components/crest/crest-utils";
 export { DisplayAlign, DisplayColor, DisplaySize, DisplayTag } from "./components/display/display-utils";
@@ -461,21 +461,41 @@ export namespace Components {
          */
         "activeSlideIndex"?: number;
         /**
-          * Controls the alignment of custom slotted controls within the header area.
+          * @deprecated Will be removed in the next major release, along with the `controls` slot. Render custom controls outside of the carousel instead. Controls the alignment of custom slotted controls within the header area.
           * @default 'auto'
          */
         "alignControls"?: CarouselAlignControls;
         /**
-          * Controls the horizontal alignment of the heading and description.
+          * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Use `alignSlides` to center slides that do not fill the carousel. Controls the horizontal alignment of the heading and description. `center` also centers slides that do not fill the carousel.
           * @default 'start'
          */
         "alignHeader"?: CarouselAlignHeader;
+        /**
+          * Aligns the slides when they do not fill the carousel, i.e. with fewer slides than `slidesPerPage` or with narrow slides and `slidesPerPage="auto"`: `start` places them at the start of the carousel, `center` centers them. Has no effect once the slides overflow.
+          * @default 'start'
+         */
+        "alignSlides"?: CarouselAlignSlides;
         /**
           * Sets ARIA attributes on the carousel region element for improved accessibility.
          */
         "aria"?: SelectedAriaAttributes<CarouselAriaAttribute>;
         /**
-          * Sets the description text displayed below the heading for additional context.
+          * Reduces the height and padding of the controls. Has no effect when `controlsLayout` is `header`.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Sets the background of the controls. `frosted` is meant for controls on top of images, videos, or gradients: with `sticky` a `frosted` bar takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Has no effect when `controlsLayout` is `header`.
+          * @default 'frosted'
+         */
+        "controlsBackground"?: CarouselControlsBackground;
+        /**
+          * Sets the arrangement of the previous and next buttons and the pagination. With `bar` they are rendered as a bar centered below the slides. With `rail` that bar is grouped on a common background. With `edges`, which is experimental, the buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides; the buttons are hidden on viewports smaller than breakpoint `s`. With `header` the buttons are rendered above the slides, which is deprecated and will be removed in the next major release.
+          * @default 'header'
+         */
+        "controlsLayout"?: CarouselControlsLayout;
+        /**
+          * @deprecated Will be removed in the next major release. Render the description above the carousel instead. Sets the description text displayed below the heading for additional context.
          */
         "description"?: string;
         /**
@@ -489,20 +509,20 @@ export namespace Components {
          */
         "gradient"?: boolean;
         /**
-          * Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.
+          * @deprecated Will be removed in the next major release. Render the heading above the carousel instead and label the carousel with the `aria` prop. Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.
          */
         "heading"?: string;
         /**
-          * Sets the font size of the carousel heading.
+          * @deprecated Will be removed in the next major release, along with the `heading` prop and the `heading` slot. Sets the font size of the carousel heading.
           * @default 'x-large'
          */
         "headingSize"?: CarouselHeadingSize;
         /**
-          * Overrides the default label strings used for the previous, next, and page indicators — useful for localization.
+          * Overrides the default label strings used for the previous, next, and page indicators — useful for localization. `slideX` and `pageX` label the pagination of the controls bar, e.g. `Go to page %s`.
          */
         "intl"?: CarouselInternationalization;
         /**
-          * Shows pagination dot indicators below the carousel. Supports responsive breakpoint values.
+          * Shows pagination dot indicators below the carousel, or within the controls bar unless `controlsLayout` is `header`. Supports responsive breakpoint values.
           * @default false
          */
         "pagination"?: BreakpointCustomizable<boolean>;
@@ -512,7 +532,7 @@ export namespace Components {
          */
         "rewind"?: boolean;
         /**
-          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides.
+          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: above the start of the slides, and with `controlsLayout="header"` next to the previous and next buttons above the slides.
          */
         "skipLinkTarget"?: string;
         /**
@@ -520,6 +540,11 @@ export namespace Components {
           * @default 1
          */
         "slidesPerPage"?: BreakpointCustomizable<CarouselSlidesPerPage>;
+        /**
+          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect when `controlsLayout` is `header`.
+          * @default false
+         */
+        "sticky"?: boolean;
         /**
           * Removes whitespace before the first and after the last slide when `focusOnCenterSlide` is enabled.
           * @default false
@@ -4735,21 +4760,41 @@ declare namespace LocalJSX {
          */
         "activeSlideIndex"?: number;
         /**
-          * Controls the alignment of custom slotted controls within the header area.
+          * @deprecated Will be removed in the next major release, along with the `controls` slot. Render custom controls outside of the carousel instead. Controls the alignment of custom slotted controls within the header area.
           * @default 'auto'
          */
         "alignControls"?: CarouselAlignControls;
         /**
-          * Controls the horizontal alignment of the heading and description.
+          * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Use `alignSlides` to center slides that do not fill the carousel. Controls the horizontal alignment of the heading and description. `center` also centers slides that do not fill the carousel.
           * @default 'start'
          */
         "alignHeader"?: CarouselAlignHeader;
+        /**
+          * Aligns the slides when they do not fill the carousel, i.e. with fewer slides than `slidesPerPage` or with narrow slides and `slidesPerPage="auto"`: `start` places them at the start of the carousel, `center` centers them. Has no effect once the slides overflow.
+          * @default 'start'
+         */
+        "alignSlides"?: CarouselAlignSlides;
         /**
           * Sets ARIA attributes on the carousel region element for improved accessibility.
          */
         "aria"?: SelectedAriaAttributes<CarouselAriaAttribute>;
         /**
-          * Sets the description text displayed below the heading for additional context.
+          * Reduces the height and padding of the controls. Has no effect when `controlsLayout` is `header`.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Sets the background of the controls. `frosted` is meant for controls on top of images, videos, or gradients: with `sticky` a `frosted` bar takes over the `color-scheme` of the slides it floats above, as long as all of them have the same one. Has no effect when `controlsLayout` is `header`.
+          * @default 'frosted'
+         */
+        "controlsBackground"?: CarouselControlsBackground;
+        /**
+          * Sets the arrangement of the previous and next buttons and the pagination. With `bar` they are rendered as a bar centered below the slides. With `rail` that bar is grouped on a common background. With `edges`, which is experimental, the buttons are placed at the start and the end edge of the slides, vertically centered above them, while the pagination stays below the slides; the buttons are hidden on viewports smaller than breakpoint `s`. With `header` the buttons are rendered above the slides, which is deprecated and will be removed in the next major release.
+          * @default 'header'
+         */
+        "controlsLayout"?: CarouselControlsLayout;
+        /**
+          * @deprecated Will be removed in the next major release. Render the description above the carousel instead. Sets the description text displayed below the heading for additional context.
          */
         "description"?: string;
         /**
@@ -4763,16 +4808,16 @@ declare namespace LocalJSX {
          */
         "gradient"?: boolean;
         /**
-          * Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.
+          * @deprecated Will be removed in the next major release. Render the heading above the carousel instead and label the carousel with the `aria` prop. Sets the heading text displayed above the carousel. Also used as the accessible label when no `aria` prop is set.
          */
         "heading"?: string;
         /**
-          * Sets the font size of the carousel heading.
+          * @deprecated Will be removed in the next major release, along with the `heading` prop and the `heading` slot. Sets the font size of the carousel heading.
           * @default 'x-large'
          */
         "headingSize"?: CarouselHeadingSize;
         /**
-          * Overrides the default label strings used for the previous, next, and page indicators — useful for localization.
+          * Overrides the default label strings used for the previous, next, and page indicators — useful for localization. `slideX` and `pageX` label the pagination of the controls bar, e.g. `Go to page %s`.
          */
         "intl"?: CarouselInternationalization;
         /**
@@ -4780,7 +4825,7 @@ declare namespace LocalJSX {
          */
         "onUpdate"?: (event: PCarouselCustomEvent<CarouselUpdateEventDetail>) => void;
         /**
-          * Shows pagination dot indicators below the carousel. Supports responsive breakpoint values.
+          * Shows pagination dot indicators below the carousel, or within the controls bar unless `controlsLayout` is `header`. Supports responsive breakpoint values.
           * @default false
          */
         "pagination"?: BreakpointCustomizable<boolean>;
@@ -4790,7 +4835,7 @@ declare namespace LocalJSX {
          */
         "rewind"?: boolean;
         /**
-          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides.
+          * Sets the `href` of an in-page skip link that lets keyboard users jump past the carousel slides. It is shown while it has the focus: above the start of the slides, and with `controlsLayout="header"` next to the previous and next buttons above the slides.
          */
         "skipLinkTarget"?: string;
         /**
@@ -4798,6 +4843,11 @@ declare namespace LocalJSX {
           * @default 1
          */
         "slidesPerPage"?: BreakpointCustomizable<CarouselSlidesPerPage>;
+        /**
+          * Makes the controls bar stick to the bottom of the viewport until the end of the carousel is visible, so that it floats above slides that are higher than the viewport. With `controlsLayout="edges"` the previous and next buttons stay within the viewport as well. Has no effect when `controlsLayout` is `header`.
+          * @default false
+         */
+        "sticky"?: boolean;
         /**
           * Removes whitespace before the first and after the last slide when `focusOnCenterSlide` is enabled.
           * @default false
@@ -7863,7 +7913,12 @@ declare namespace LocalJSX {
         "rewind": boolean;
         "width": CarouselWidth;
         "slidesPerPage": string;
+        "alignSlides": CarouselAlignSlides;
         "pagination": string;
+        "controlsLayout": CarouselControlsLayout;
+        "controlsBackground": CarouselControlsBackground;
+        "compact": boolean;
+        "sticky": boolean;
         "aria": SelectedAriaAttributes<CarouselAriaAttribute>;
         "intl": CarouselInternationalization;
         "activeSlideIndex": number;

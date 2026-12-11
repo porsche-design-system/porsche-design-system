@@ -14,6 +14,89 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Added
+
+- `Carousel`: `controls-layout` prop arranges the previous and next buttons and the pagination. `bar` renders them as a
+  bar centered below the slides, `rail` groups that bar on a common background. The bullets of the bar are buttons that
+  can be operated by keyboard and have a target size of 24px.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `controls-background` prop (`canvas`, `surface` or `frosted`) sets the background of the controls when
+  `controls-layout` is `bar`, `rail` or `edges`
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `compact` prop reduces the height of the controls bar
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `sticky` prop makes the controls bar stick to the bottom of the viewport until the end of the carousel is
+  visible ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel` (🧪Experimental): `controls-layout="edges"` places the previous and next buttons at the start and the end
+  edge of the slides, vertically centered above them, while the pagination stays below the slides
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `slideX` and `pageX` in `intl` label the bullets of the controls bar, e.g. `Go to page %s`
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: a `sticky` controls bar with `controls-background="frosted"` takes over the `color-scheme` of the slides
+  it floats above, as long as all of them have the same one. Set `--p-carousel-prev-next-color-scheme` to override it.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `align-slides` prop (`start` or `center`) aligns slides that do not fill the carousel, e.g. with fewer
+  slides than `slides-per-page` ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+### Changed
+
+- `Carousel`: a bullet of the pagination gets the color of the active bullet on hover
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: the previous and next buttons use the `arrow-head-left` and `arrow-head-right` icons instead of
+  `arrow-left` and `arrow-right` ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+### Deprecated
+
+- `Carousel`: `heading`, `heading-size` and `description` props and the `heading` and `description` slots. Render the
+  heading and the description above the carousel instead, e.g. with `p-heading` (`size="xl"` for
+  `heading-size="x-large"`, `size="2xl"` for `xx-large`) and `p-text`, and label the carousel with the `aria` prop. The
+  carousel no longer aligns them with its slides, so place them in the grid of the page.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+  ```diff
+  - <p-carousel heading="Some heading" description="Some description">…</p-carousel>
+  + <p-heading tag="h2" size="xl">Some heading</p-heading>
+  + <p-text>Some description</p-text>
+  + <p-carousel aria="{ 'aria-label': 'Some heading' }">…</p-carousel>
+  ```
+
+- `Carousel`: `controls-layout="header"`, the default, which renders the previous and next buttons above the slides and
+  will be removed in the next major release. Set `controls-layout` to `bar` or `rail` to render them together with the
+  pagination as a bar below the slides instead.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+  ```diff
+  - <p-carousel pagination="true">…</p-carousel>
+  + <p-carousel controls-layout="bar" pagination="true">…</p-carousel>
+  ```
+
+- `Carousel`: `controls` slot and `align-controls` prop. Render custom controls outside of the carousel instead and set
+  `controls-layout` to `bar` or `rail`, which moves the previous and next buttons from the header they shared with the
+  slot to the bar below the slides. Controls that navigate set the `active-slide-index` prop and follow the `update`
+  event. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+  ```diff
+  - <p-carousel align-controls="center">
+  -   <div slot="controls">…</div>
+  -   <div>Slide 1</div>
+  - </p-carousel>
+  + <p-carousel controls-layout="bar">
+  +   <div>Slide 1</div>
+  + </p-carousel>
+  + <div>…</div>
+  ```
+
+- `Carousel`: `align-header` prop, along with the heading and the description it aligns. Align the heading and the
+  description you render above the carousel instead, e.g. with the `align` prop of `p-heading` and `p-text`.
+  `align-header="center"` also centers slides that do not fill the carousel, set `align-slides="center"` to keep that.
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+
+  ```diff
+  - <p-carousel heading="Some heading" align-header="center">…</p-carousel>
+  + <p-heading tag="h2" size="xl" align="center">Some heading</p-heading>
+  + <p-carousel align-slides="center" aria="{ 'aria-label': 'Some heading' }">…</p-carousel>
+  ```
+
 ### Fixed
 
 - `Scroller`, `Segmented Control`, `Stepper Horizontal`, `Table`, `Tabs`, `Tabs Bar`: both scroll indicators were
@@ -22,6 +105,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Drilldown`, `Flyout`, `Modal`, `Sheet`: `dismiss` was emitted with reason `escape` when the file picker of a slotted
   `<input type="file">` was cancelled
   ([#4923](https://github.com/porsche-design-system/porsche-design-system/pull/4923))
+- `Carousel`: the carousel moved by one slide only when a slide further back or further ahead received focus, so the
+  focused slide could stay out of view
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: with `focus-on-center-slide` and several slides per page, the next button was disabled before the last
+  slide was reached, or with `rewind` labelled `Go to first slide` while it still moved to the next slide
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ## [4.12.0-rc.0] - 2026-11-30
 

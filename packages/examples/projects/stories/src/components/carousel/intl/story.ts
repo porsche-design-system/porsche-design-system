@@ -5,13 +5,17 @@ import type { Story } from '@porsche-design-system/story-generator';
 export const carouselStoryIntl: Story<'p-carousel'> = {
   state: {
     properties: {
-      heading: 'Some heading',
+      aria: { 'aria-label': 'Some carousel' },
+      controlsLayout: 'rail',
+      pagination: true,
       intl: {
         slideLabel: 'Slide %s von %s',
         prev: 'Vorheriger Slide',
-        next: 'Nchster Slide',
+        next: 'Nächster Slide',
         first: 'Zum ersten Slide',
         last: 'Zum letzten Slide',
+        slideX: 'Gehe zu Slide %s',
+        pageX: 'Gehe zu Seite %s',
       },
     },
   },

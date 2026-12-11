@@ -13,10 +13,16 @@ const onButtonClick = (e: MouseEvent): void => {
 </script>
 
 <template>
-  <PCarousel :heading="'Some Heading'" :activeSlideIndex="activeSlideIndex" @update="onUpdate">
-    <div>Slide 1</div>
-    <div>Slide 2</div>
-    <div>Slide 3</div>
+  <PCarousel
+    :aria="{ 'aria-label': 'Some carousel' }"
+    :controlsLayout="'rail'"
+    :pagination="true"
+    :activeSlideIndex="activeSlideIndex"
+    @update="onUpdate"
+  >
+    <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 1</div>
+    <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 2</div>
+    <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 3</div>
   </PCarousel>
 
   <div class="flex gap-fluid-sm mt-fluid-sm">
@@ -31,13 +37,3 @@ const onButtonClick = (e: MouseEvent): void => {
     </PButton>
   </div>
 </template>
-<style scoped>
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    height: 150px;
-  }
-</style>

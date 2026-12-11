@@ -1,25 +1,16 @@
-import { Notification } from '@porsche-design-system/docs-components/content/Notification';
+The `p-carousel` component shows related content, such as images or cards, one page at a time: only some of its slides
+are visible, the others are reached with the previous and next buttons, the pagination, by swiping or with the keyboard.
+Every child of the component is a slide, and `slidesPerPage` sets how many of them are visible at once, per breakpoint
+if needed. Slides that do not fill the carousel, e.g. because there are fewer of them than `slidesPerPage`, are placed
+at its start; set `alignSlides="center"` to center them.
 
-The `p-carousel` component allows related or similar content to be consumed on a step by step basis with a better
-overview than just showing them in a grid or as a list. The reason for this is, that only a certain amount of slides is
-visible at the same time.
+The `width` prop aligns the slides with the [Porsche Grid](/tailwindcss/grid/examples), for which the component has to
+span the full width of the viewport. Within a narrower container, set the horizontal padding with `--p-carousel-px`, or
+with `--p-carousel-ps` and `--p-carousel-pe` for each side: it is the space that reveals parts of the previous and the
+next slide.
 
-Therefore, the `p-carousel`'s content has to be divided into multiple parts or slides. The amount of slides visible can
-be specified on a per-breakpoint basis.
+With `controlsBackground="frosted"` the controls take over the `color-scheme` of the slide they are above, be it
+`light`, `dark` or `light dark`. Set it on a slide whose image is darker or lighter than the page, as in the
+[Controls bar](/components/carousel/examples) example.
 
-<Notification heading="Layout hint" headingTag="h2" state="warning">
-  When using the `width` prop to align with the **[Porsche Grid](/tailwindcss/grid/examples)**, the component must span the full viewport width.
-
-When using the `--p-carousel-px` CSS variable, the component can be placed within any container, allowing you to
-customize the horizontal padding that reveals parts of the next/previous slide.
-
-When using the `--p-carousel-ps` and `--p-carousel-pe` CSS variables, the component can be placed within any container,
-allowing you to customize the horizontal padding asymmetric that reveals parts of the next/previous slide.
-
-</Notification>
-
-<Notification heading="Dynamic changes" headingTag="h2" state="warning">
-  This component has limited support for dynamic property changes due to the way it is implemented. <br />
-  <br />
-  If you need to use a specific property dynamically, please open a [feature request](/help/feature-request).
-</Notification>
+Changing `rewind`, `trimSpace`, `focusOnCenterSlide` or `intl` after the carousel was created is not supported.

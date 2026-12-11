@@ -3,8 +3,8 @@ import { TableOfContents } from "@porsche-design-system/docs-components/structur
 
 export const metadata = {
   title: 'Carousel: Usage - Components',
-  description: 'Guidance for using the Carousel component effectively in design and development.'
-}
+  description: 'Guidance for using the Carousel component effectively in design and development.',
+};
 
 # Carousel <ComponentStatus tagName="p-carousel"></ComponentStatus>
 
@@ -22,6 +22,14 @@ situations.
 - Use when there is insufficient content space to display all items without overlapping or cluttering.
 - Keep the number of slides within the carousel to a minimum, preferably five or fewer.
 - Use specify the number of slides visible at the same time, either static or for each breakpoint individually.
+- Use `controlsLayout="bar"` to show the previous and next buttons and the pagination as a bar below the slides, or
+  `controlsLayout="rail"` to group that bar on a common background. The buttons above the slides, which the carousel
+  renders by default (`controlsLayout="header"`), are deprecated.
+- Use `sticky` to keep that bar within reach while a slide is higher than the viewport.
+- Use `controlsLayout="edges"` to place the previous and next buttons above the slides, at their start and end edge,
+  when the content of the slides leaves room for them there, such as large images.
+- Use a `frosted` controls bar only above images, videos or gradients, and `surface` or `canvas` above any other
+  content.
 
 ### Don't:
 

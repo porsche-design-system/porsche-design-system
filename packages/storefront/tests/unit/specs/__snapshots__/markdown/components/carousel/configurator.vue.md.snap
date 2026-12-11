@@ -8,42 +8,64 @@ framework: vue
 
 # Carousel
 
-The `p-carousel` component allows related or similar content to be consumed on a step by step basis with a better overview than just showing them in a grid or as a list. The reason for this is, that only a certain amount of slides is visible at the same time.
+The `p-carousel` component shows related content, such as images or cards, one page at a time: only some of its slides are visible, the others are reached with the previous and next buttons, the pagination, by swiping or with the keyboard. Every child of the component is a slide, and `slidesPerPage` sets how many of them are visible at once, per breakpoint if needed. Slides that do not fill the carousel, e.g. because there are fewer of them than `slidesPerPage`, are placed at its start; set `alignSlides="center"` to center them.
 
-Therefore, the `p-carousel`'s content has to be divided into multiple parts or slides. The amount of slides visible can be specified on a per-breakpoint basis.
+The `width` prop aligns the slides with the [Porsche Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.vue.md), for which the component has to span the full width of the viewport. Within a narrower container, set the horizontal padding with `--p-carousel-px`, or with `--p-carousel-ps` and `--p-carousel-pe` for each side: it is the space that reveals parts of the previous and the next slide.
 
-> **Layout hint**
->
-> When using the `width` prop to align with the **[Porsche Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.vue.md)**, the component must span the full viewport width.
->
-> When using the `--p-carousel-px` CSS variable, the component can be placed within any container, allowing you to customize the horizontal padding that reveals parts of the next/previous slide.
->
-> When using the `--p-carousel-ps` and `--p-carousel-pe` CSS variables, the component can be placed within any container, allowing you to customize the horizontal padding asymmetric that reveals parts of the next/previous slide.
+With `controlsBackground="frosted"` the controls take over the `color-scheme` of the slide they are above, be it `light`, `dark` or `light dark`. Set it on a slide whose image is darker or lighter than the page, as in the [Controls bar](https://designsystem.porsche.com/components/carousel/examples.vue.md) example.
 
-> **Dynamic changes**
->
-> This component has limited support for dynamic property changes due to the way it is implemented.
->
-> If you need to use a specific property dynamically, please open a [feature request](https://designsystem.porsche.com/help/feature-request.md).
+Changing `rewind`, `trimSpace`, `focusOnCenterSlide` or `intl` after the carousel was created is not supported.
 
 ```vue
 <script setup lang="ts">
-  import { PCarousel } from '@porsche-design-system/components-vue';
+  import { PCarousel, PHeading, PTag } from '@porsche-design-system/components-vue';
 </script>
 
 <template>
-  <PCarousel heading="Some heading" :trimSpace="true" :pagination="true" :rewind="true">
-    <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
-      Slide 1
+  <PCarousel :aria="{'aria-label': 'Some carousel'}" width="wide" controlsLayout="rail" controlsBackground="frosted" :sticky="true" :trimSpace="true" :pagination="true" :rewind="true">
+    <div class="relative isolate h-[480px] overflow-clip scheme-light">
+      <img class="absolute -z-1 inset-0 size-full object-cover" src="assets/porsche-911-gt3-tribute-front.webp" alt="Porsche 911 GT3 with a white, blue and red livery in a studio" />
+      <div class="flex flex-col items-start gap-static-sm p-fluid-md">
+        <PTag :compact="true">
+          Light slide
+        </PTag>
+        <PHeading tag="h2" size="xl">
+          911 GT3
+        </PHeading>
+      </div>
     </div>
-    <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
-      Slide 2
+    <div class="relative isolate h-[480px] overflow-clip scheme-dark">
+      <img class="absolute -z-1 inset-0 size-full object-cover" src="assets/porsche-911-gt3-tribute-crest.webp" alt="Gloved hands placing the Porsche crest on the bonnet" />
+      <div class="flex flex-col items-start gap-static-sm px-fluid-md pt-fluid-md pb-fluid-xl bg-fade-to-b">
+        <PTag :compact="true">
+          Dark slide
+        </PTag>
+        <PHeading tag="h2" size="xl">
+          Crest
+        </PHeading>
+      </div>
     </div>
-    <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
-      Slide 3
+    <div class="relative isolate h-[480px] overflow-clip scheme-light">
+      <img class="absolute -z-1 inset-0 size-full object-cover object-[75%_center]" src="assets/porsche-911-gt3-tribute-paint.webp" alt="Painter working on the body parts of a Porsche 911 GT3 in a paint booth" />
+      <div class="flex flex-col items-start gap-static-sm p-fluid-md">
+        <PTag :compact="true">
+          Light slide
+        </PTag>
+        <PHeading tag="h2" size="xl">
+          Livery
+        </PHeading>
+      </div>
     </div>
-    <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
-      Slide 4
+    <div class="relative isolate h-[480px] overflow-clip">
+      <img class="absolute -z-1 inset-0 size-full object-cover" src="assets/porsche-911-gt3-tribute-rear-light.webp" alt="Gloved hands fitting a part to the rear of a white Porsche 911 GT3" />
+      <div class="flex flex-col items-start gap-static-sm p-fluid-md">
+        <PTag :compact="true">
+          Color scheme of the page
+        </PTag>
+        <PHeading tag="h2" size="xl">
+          Rear
+        </PHeading>
+      </div>
     </div>
   </PCarousel>
 </template>

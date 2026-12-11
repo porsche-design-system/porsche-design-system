@@ -37,10 +37,10 @@ Following page shows an overview of all available and deprecated props, slots an
   - Named slots: `title`, `header-start`, `header-end`, `footer`, `sidebar-start`, `sidebar-end`, `sidebar-end-header`, `background`
   - Nested components: `p-button`, `p-crest`, `p-wordmark`
 - [`p-carousel`](https://designsystem.porsche.com/components/carousel/api.md)
-  - Properties: `heading`, `headingSize`, `description`, `alignHeader`, `alignControls`, `rewind`, `width`, `slidesPerPage`, `pagination`, `aria`, `intl`, `activeSlideIndex`, `skipLinkTarget`, `focusOnCenterSlide`, `gradient`, `trimSpace`
+  - Properties: `heading` (deprecated), `headingSize` (deprecated), `description` (deprecated), `alignHeader` (deprecated), `alignControls` (deprecated), `rewind`, `width`, `slidesPerPage`, `alignSlides`, `pagination`, `controlsLayout`, `controlsBackground`, `compact`, `sticky`, `aria`, `intl`, `activeSlideIndex`, `skipLinkTarget`, `focusOnCenterSlide`, `gradient`, `trimSpace`
   - Events: `update`
-  - Named slots: `heading`, `description`, `controls`
-  - Nested components: `p-link-pure`, `p-button-pure`
+  - Named slots: `heading` (deprecated), `description` (deprecated), `controls` (deprecated)
+  - Nested components: `p-link-pure`, `p-button-pure`, `p-link`, `p-button`
 - [`p-checkbox`](https://designsystem.porsche.com/components/checkbox/api.md)
   - Properties: `name`, `required`, `disabled`, `indeterminate`, `checked`, `form`, `value`, `label`, `state`, `message`, `hideLabel`, `loading` (experimental), `compact`, `aria`
   - Events: `change`, `blur`

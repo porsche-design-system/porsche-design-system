@@ -1,7 +1,7 @@
 import * as splideModule from '@splidejs/splide';
 import { Splide } from '@splidejs/splide';
 import { forceUpdate } from '@stencil/core';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as breakpointCustomizableUtils from '../../utils/breakpoint-customizable';
 import * as breakpointObserverUtils from '../../utils/breakpoint-observer';
 import * as breakpointObserverUtilsUtils from '../../utils/breakpoint-observer-utils';
@@ -405,10 +405,11 @@ describe('registerSplideHandlers()', () => {
     const splide = { ...splideMock, on: onSpy } as Splide;
 
     component['registerSplideHandlers'](splide);
-    expect(onSpy).toHaveBeenCalledTimes(3);
+    expect(onSpy).toHaveBeenCalledTimes(4);
     expect(onSpy).toHaveBeenNthCalledWith(1, 'mounted', expect.any(Function));
     expect(onSpy).toHaveBeenNthCalledWith(2, 'move', expect.any(Function));
     expect(onSpy).toHaveBeenNthCalledWith(3, 'moved', expect.any(Function));
+    expect(onSpy).toHaveBeenNthCalledWith(4, 'resized', component['syncControlsColorScheme']);
   });
 
   it('should call updatePrevNextButtons() and renderPagination() when this.splide.options.drag = true with correct parameters on mounted event', () => {
@@ -514,6 +515,437 @@ describe('registerSplideHandlers()', () => {
 
     component['registerSplideHandlers'](splide);
     expect(mountSpy).toHaveBeenCalledWith();
+  });
+});
+
+describe('controls bar', () => {
+  const getSplide = (): Splide => new Splide(getContainerEl(), { i18n: { pageX: 'Page %s', slideX: 'Slide %s' } });
+
+  it('should call renderBullets() instead of renderPagination() with correct parameters on mounted event', () => {
+    vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+    const renderPaginationSpy = vi.spyOn(carouselUtils, 'renderPagination').mockImplementation(() => {});
+    const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+    const component = new Carousel();
+    component.controlsLayout = 'bar';
+    component['amountOfPages'] = 3;
+    component['paginationEl'] = document.createElement('div');
+    component['splide'] = getSplide();
+    component['registerSplideHandlers'](component['splide']);
+
+    expect(renderBulletsSpy).toHaveBeenCalledWith(component['paginationEl'], 3, 0, 'Page %s');
+    expect(renderPaginationSpy).not.toHaveBeenCalled();
+  });
+
+  it('should call renderBullets() with the label for slides when focusOnCenterSlide is true', () => {
+    vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+    const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+    const component = new Carousel();
+    component.controlsLayout = 'bar';
+    component.focusOnCenterSlide = true;
+    component['slides'] = Array.from({ length: 4 }, () => document.createElement('div'));
+    component['paginationEl'] = document.createElement('div');
+    component['splide'] = getSplide();
+    component['registerSplideHandlers'](component['splide']);
+
+    expect(renderBulletsSpy).toHaveBeenCalledWith(component['paginationEl'], 4, 0, 'Slide %s');
+  });
+
+  it('should not call renderBullets() as long as splide is not initialized', () => {
+    const renderPaginationSpy = vi.spyOn(carouselUtils, 'renderPagination').mockImplementation(() => {});
+    const renderBulletsSpy = vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+    const component = new Carousel();
+    component.controlsLayout = 'bar';
+
+    component['updateAmountOfPages']();
+    expect(renderBulletsSpy).not.toHaveBeenCalled();
+    expect(renderPaginationSpy).not.toHaveBeenCalled();
+  });
+
+  it('should call updateBullets() instead of updatePagination() with correct parameters on move event', () => {
+    vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+    vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+    const updatePaginationSpy = vi.spyOn(carouselUtils, 'updatePagination').mockImplementation(() => {});
+    const updateBulletsSpy = vi.spyOn(carouselUtils, 'updateBullets').mockImplementation(() => {});
+    const component = new Carousel();
+    component.controlsLayout = 'bar';
+    component['amountOfPages'] = 2;
+    component['splide'] = getSplide();
+    component['update'] = { emit: vi.fn() };
+    component['registerSplideHandlers'](component['splide']);
+
+    component['splide'].emit('move', 1, 0);
+    expect(updateBulletsSpy).toHaveBeenCalledWith(component['paginationEl'], 2, 1);
+    expect(updatePaginationSpy).not.toHaveBeenCalled();
+  });
+
+  describe('syncPrevNextButtons()', () => {
+    const initComponent = (controlsLayout?: Carousel['controlsLayout']): Carousel => {
+      vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+      const component = new Carousel();
+      if (controlsLayout) {
+        component.controlsLayout = controlsLayout;
+      }
+      component['btnPrev'] = Object.assign(document.createElement('div'), { disabled: true }) as any;
+      component['btnNext'] = Object.assign(document.createElement('div'), { disabled: false }) as any;
+
+      return component;
+    };
+
+    it('should mark the disabled button, which its hover style depends on', () => {
+      const component = initComponent('bar');
+
+      component['syncPrevNextButtons']();
+      expect(component['btnPrev'].classList.contains('control--disabled')).toBe(true);
+      expect(component['btnNext'].classList.contains('control--disabled')).toBe(false);
+
+      component['btnPrev'].disabled = false;
+      component['btnNext'].disabled = true;
+      component['syncPrevNextButtons']();
+      expect(component['btnPrev'].classList.contains('control--disabled')).toBe(false);
+      expect(component['btnNext'].classList.contains('control--disabled')).toBe(true);
+    });
+
+    it('should not mark the buttons above the slides', () => {
+      const component = initComponent();
+
+      component['syncPrevNextButtons']();
+      expect(component['btnPrev'].classList.contains('control--disabled')).toBe(false);
+    });
+
+    it('should not throw as long as the buttons are not rendered', () => {
+      const component = initComponent('bar');
+      component['btnPrev'] = undefined;
+      component['btnNext'] = undefined;
+
+      expect(() => component['syncPrevNextButtons']()).not.toThrow();
+    });
+  });
+
+  describe('color scheme', () => {
+    let intersectionCallback: IntersectionObserverCallback;
+    const observeSpy = vi.fn();
+    const disconnectSpy = vi.fn();
+    let intersectionObserverSpy: ReturnType<typeof vi.fn>;
+    const originalIntersectionObserver = window.IntersectionObserver;
+
+    beforeEach(() => {
+      observeSpy.mockClear();
+      disconnectSpy.mockClear();
+      // IntersectionObserver isn't available in jsdom
+      // biome-ignore lint/complexity/useArrowFunction: vitest requires normal function
+      intersectionObserverSpy = vi.fn().mockImplementation(function (callback: IntersectionObserverCallback) {
+        intersectionCallback = callback;
+        return { observe: observeSpy, unobserve: vi.fn(), disconnect: disconnectSpy };
+      });
+      window.IntersectionObserver = intersectionObserverSpy as any;
+    });
+
+    afterEach(() => {
+      window.IntersectionObserver = originalIntersectionObserver;
+    });
+
+    const initComponent = (): Carousel => {
+      const component = new Carousel();
+      component.host = document.createElement('p-carousel');
+      component['splide'] = { Components: { Elements: { slides: [] } } } as unknown as Splide;
+      component['controlsEl'] = document.createElement('div');
+      component['controlsEl'].style.bottom = '32px';
+      component['sentinelEl'] = document.createElement('div');
+
+      return component;
+    };
+
+    const emitIntersection = (isIntersecting: boolean, top: number): void =>
+      intersectionCallback(
+        [{ isIntersecting, boundingClientRect: { top } } as IntersectionObserverEntry],
+        {} as IntersectionObserver
+      );
+
+    it('should observe the sentinel with the position the controls bar sticks to as bottom margin', () => {
+      const component = initComponent();
+
+      component['observeControls']();
+      expect(intersectionObserverSpy).toHaveBeenCalledWith(expect.any(Function), {
+        rootMargin: '0px 0px -32px 0px',
+      });
+      expect(observeSpy).toHaveBeenCalledWith(component['sentinelEl']);
+    });
+
+    it('should not observe the same sentinel again', () => {
+      const component = initComponent();
+
+      component['observeControls']();
+      component['observeControls']();
+      expect(intersectionObserverSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not observe without sentinel', () => {
+      const component = initComponent();
+      component['sentinelEl'] = undefined;
+
+      component['observeControls']();
+      expect(intersectionObserverSpy).not.toHaveBeenCalled();
+    });
+
+    it('should disconnect and reset the color scheme when the sentinel is gone', () => {
+      vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
+      const component = initComponent();
+      component['observeControls']();
+      emitIntersection(false, 500);
+      expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('dark');
+
+      component['sentinelEl'] = null;
+      component['observeControls']();
+      expect(disconnectSpy).toHaveBeenCalledWith();
+      expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('');
+    });
+
+    it('should observe anew after disconnectedCallback', () => {
+      const component = initComponent();
+      component.host = document.createElement('p-carousel');
+      component['splide'].destroy = vi.fn() as any;
+      component['observeControls']();
+
+      component.disconnectedCallback();
+      expect(disconnectSpy).toHaveBeenCalledWith();
+
+      component['observeControls']();
+      expect(intersectionObserverSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it.each<[boolean, number, string | undefined, string]>([
+      [false, 500, 'dark', 'dark'], // end of the slides is below the position the controls bar sticks to
+      [false, 500, undefined, ''], // slides below the controls bar differ in their color scheme
+      [true, 500, 'dark', ''], // end of the slides is above the position the controls bar sticks to
+      [false, -500, 'dark', ''], // carousel is above the viewport
+      [false, 0, 'dark', ''], // sentinel without a layout box
+    ])(
+      'should for isIntersecting: %s, top: %s and color scheme of the slides: %s set color scheme "%s"',
+      (isIntersecting, top, colorScheme, expected) => {
+        const spy = vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue(colorScheme);
+        const component = initComponent();
+        component['slides'] = [document.createElement('div')];
+        component['observeControls']();
+
+        emitIntersection(isIntersecting, top);
+        expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe(expected);
+        if (!isIntersecting && top > 0) {
+          expect(spy).toHaveBeenCalledWith(component['controlsEl'], [], component['slides']);
+        } else {
+          expect(spy).not.toHaveBeenCalled();
+        }
+      }
+    );
+
+    it('should leave a color scheme the slides share with the page to inheritance', () => {
+      vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
+      const component = initComponent();
+      component['slides'] = [document.createElement('div')];
+      component['observeControls']();
+      emitIntersection(false, 500);
+      expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('dark');
+
+      // the page, and with it the host, changes to the color scheme of the slides
+      const getComputedStyle = window.getComputedStyle;
+      vi.spyOn(window, 'getComputedStyle').mockImplementation((el) =>
+        el === component.host ? ({ colorScheme: 'dark' } as CSSStyleDeclaration) : getComputedStyle(el)
+      );
+      emitIntersection(false, 500);
+      expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('');
+    });
+
+    it('should update the color scheme on moved event', () => {
+      vi.spyOn(carouselUtils, 'updatePrevNextButtons').mockImplementation(() => {});
+      vi.spyOn(carouselUtils, 'renderBullets').mockImplementation(() => {});
+      const spy = vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
+      const component = initComponent();
+      component.controlsLayout = 'bar';
+      component['slideStatusEl'] = document.createElement('div');
+      component['splide'] = getSplide();
+      component['registerSplideHandlers'](component['splide']);
+      component['observeControls']();
+      emitIntersection(false, 500);
+
+      spy.mockReturnValue('light');
+      component['splide'].emit('moved', 1);
+      expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('light');
+    });
+
+    it.each<[Carousel['controlsBackground'], Carousel['controlsLayout'], string]>([
+      ['frosted', 'edges', 'dark'], // frosted buttons above the slides
+      ['frosted', 'bar', ''],
+      ['surface', 'edges', ''],
+      ['frosted', 'header', ''],
+    ])(
+      'should for controlsBackground: %s and controlsLayout: %s set color scheme "%s" on the prev/next buttons without a floating controls bar',
+      (controlsBackground, controlsLayout, expected) => {
+        const spy = vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
+        const component = initComponent();
+        component.controlsBackground = controlsBackground;
+        component.controlsLayout = controlsLayout;
+        component['sentinelEl'] = undefined;
+        component['btnPrev'] = document.createElement('div') as any;
+        component['btnNext'] = document.createElement('div') as any;
+        // left over from another layout
+        component['btnPrev'].style.setProperty('--_p-carousel-a', 'light');
+
+        component['observeControls']();
+        expect(component['btnPrev'].style.getPropertyValue('--_p-carousel-a')).toBe(expected);
+        expect(component['btnNext'].style.getPropertyValue('--_p-carousel-a')).toBe(expected);
+        expect(component['controlsEl'].style.getPropertyValue('--_p-carousel-a')).toBe('');
+        if (expected) {
+          expect(spy).toHaveBeenCalledWith(component['btnPrev'], [], component['slides']);
+          expect(spy).toHaveBeenCalledWith(component['btnNext'], [], component['slides']);
+          expect(spy).toHaveBeenCalledTimes(2);
+        } else {
+          expect(spy).not.toHaveBeenCalled();
+        }
+      }
+    );
+
+    it('should not fail without a controls bar, as with the edges layout without pagination', () => {
+      const spy = vi.spyOn(carouselUtils, 'getColorSchemeBelowControls').mockReturnValue('dark');
+      const component = initComponent();
+      component.controlsBackground = 'frosted';
+      component.controlsLayout = 'edges';
+      component['sentinelEl'] = undefined;
+      component['controlsEl'] = undefined;
+      component['btnPrev'] = document.createElement('div') as any;
+
+      component['observeControls']();
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(component['btnPrev'].style.getPropertyValue('--_p-carousel-a')).toBe('dark');
+    });
+  });
+
+  describe('onBulletClick()', () => {
+    const initComponent = (): { component: Carousel; goSpy: ReturnType<typeof vi.fn> } => {
+      const goSpy = vi.fn();
+      const component = new Carousel();
+      component['splide'] = { go: goSpy as any } as Splide;
+      component['paginationEl'] = document.createElement('div');
+      carouselUtils.renderBullets(component['paginationEl'], 3, 0, 'Page %s');
+
+      return { component, goSpy };
+    };
+
+    it('should call this.splide.go() with the index of the clicked bullet', () => {
+      const { component, goSpy } = initComponent();
+
+      component['onBulletClick']({ target: component['paginationEl'].children[2] } as unknown as MouseEvent);
+      expect(goSpy).toHaveBeenCalledWith(2);
+    });
+
+    it('should not call this.splide.go() when the click was not on a bullet', () => {
+      const { component, goSpy } = initComponent();
+
+      component['onBulletClick']({ target: component['paginationEl'] } as unknown as MouseEvent);
+      expect(goSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('onSplideFocusIn()', () => {
+    const initComponent = (
+      index: number,
+      visibleSlides: number[],
+      opts?: { focusOnCenterSlide?: boolean; perPage?: number }
+    ): {
+      component: Carousel;
+      slides: HTMLElement[];
+      control: HTMLElement;
+      goSpy: ReturnType<typeof vi.fn>;
+      slideNextSpy: ReturnType<typeof vi.spyOn>;
+    } => {
+      const goSpy = vi.fn();
+      const slideNextSpy = vi.spyOn(carouselUtils, 'slideNext').mockImplementation(() => {});
+      const component = new Carousel();
+      component.host = document.createElement('p-carousel');
+      component.host.attachShadow({ mode: 'open' });
+      component.focusOnCenterSlide = !!opts?.focusOnCenterSlide;
+
+      const control = document.createElement('button');
+      const container = document.createElement('div');
+      const slides = Array.from(Array(5), (_, i) => {
+        const slide = document.createElement('div');
+        const slot = document.createElement('slot');
+        slot.assignedElements = () => [document.createElement('div')];
+        slide.append(slot);
+        slide.classList.toggle('is-visible', visibleSlides.includes(i));
+        vi.spyOn(slide, 'focus');
+        return slide;
+      });
+      container.append(...slides);
+      component.host.shadowRoot.append(control, container);
+      component['container'] = container;
+      component['splide'] = {
+        index,
+        go: goSpy as any,
+        options: { perPage: opts?.perPage ?? 1 },
+        Components: { Elements: { slides } },
+      } as unknown as Splide;
+
+      return { component, slides, control, goSpy, slideNextSpy };
+    };
+    const focusIn = (component: Carousel, target: HTMLElement, relatedTarget: HTMLElement | null = null): void =>
+      component['onSplideFocusIn']({ target, relatedTarget } as unknown as FocusEvent & { target: HTMLElement });
+
+    it('should focus the active slide when the focus moves on from a control to the first slide', () => {
+      const { component, slides, control, goSpy } = initComponent(2, [2]);
+
+      focusIn(component, slides[0], control);
+      expect(slides[2].focus).toHaveBeenCalledWith();
+      expect(goSpy).not.toHaveBeenCalled();
+    });
+
+    it('should not move the focus on when the first slide is the active one', () => {
+      const { component, slides, control, goSpy, slideNextSpy } = initComponent(0, [0]);
+
+      focusIn(component, slides[0], control);
+      expect(slides[0].focus).not.toHaveBeenCalled();
+      expect(goSpy).not.toHaveBeenCalled();
+      expect(slideNextSpy).not.toHaveBeenCalled();
+    });
+
+    it('should call this.splide.go() with the index of a focused slide before the active one', () => {
+      const { component, slides, goSpy } = initComponent(3, [3]);
+
+      focusIn(component, slides[0], document.createElement('a'));
+      expect(slides[3].focus).not.toHaveBeenCalled();
+      expect(goSpy).toHaveBeenCalledWith(0);
+
+      focusIn(component, slides[1], slides[2]);
+      expect(goSpy).toHaveBeenLastCalledWith(1);
+    });
+
+    it('should call slideNext() when the focused slide follows the visible ones', () => {
+      const { component, slides, goSpy, slideNextSpy } = initComponent(0, [0, 1], { perPage: 2 });
+
+      focusIn(component, slides[1]);
+      expect(slideNextSpy).not.toHaveBeenCalled();
+
+      focusIn(component, slides[2]);
+      expect(slideNextSpy).toHaveBeenCalledWith(component['splide'], component['amountOfPages'], false);
+      expect(goSpy).not.toHaveBeenCalled();
+    });
+
+    it('should call this.splide.go() with the index that makes a focused slide further ahead the last visible one', () => {
+      const { component, slides, goSpy, slideNextSpy } = initComponent(0, [0, 1], { perPage: 2 });
+
+      focusIn(component, slides[4]);
+      expect(goSpy).toHaveBeenCalledWith(3);
+      expect(slideNextSpy).not.toHaveBeenCalled();
+    });
+
+    it('should call slideNext() for the next slide and this.splide.go() for one further ahead when focusOnCenterSlide is true', () => {
+      const { component, slides, goSpy, slideNextSpy } = initComponent(1, [0, 1, 2], { focusOnCenterSlide: true });
+
+      focusIn(component, slides[2]);
+      expect(slideNextSpy).toHaveBeenCalledWith(component['splide'], component['amountOfPages'], true);
+      expect(goSpy).not.toHaveBeenCalled();
+
+      focusIn(component, slides[4]);
+      expect(goSpy).toHaveBeenCalledWith(4);
+    });
   });
 });
 

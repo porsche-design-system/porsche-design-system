@@ -16,7 +16,7 @@ import type { ConfiguratorTagNames, ElementConfig, HTMLTagOrComponent } from '@p
 import { capitalCase } from 'change-case';
 import type React from 'react';
 import { getFlags } from '@/utils/getFlags';
-import { isDefaultValue } from './configuratorUtils';
+import { isDefaultValue, isDeprecatedValue, isOfferedValue } from './configuratorUtils';
 
 type ConfigurePropsProps<T extends ConfiguratorTagNames> = {
   tagName: TagName;
@@ -170,7 +170,7 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
           key={propName}
           name={propName}
           disabled={isDisabled}
-          filter={allowedValues.filter((prop) => !propMeta?.deprecatedValues?.includes(prop)).length > 10}
+          filter={allowedValues.filter((prop) => isOfferedValue(propMeta, prop)).length > 10}
           value={getCurrentValue(propName, propMeta)}
           compact={true}
           required={propMeta.isRequired}
@@ -181,6 +181,25 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
             <PPopover onClick={(e) => e.preventDefault()}>{propMeta.description}</PPopover>
             {getFlags(propMeta)}
           </span>
+          {/* An option may only hold more than text and an image if the select shows the selected one itself. */}
+          {allowedValues.some((value) => isDeprecatedValue(propMeta, value) && isOfferedValue(propMeta, value)) && (
+            // centered and truncated, as the select does with the text of the selected option
+            <span slot="selected" className="flex h-full items-center">
+              <span className="truncate">
+                {getCurrentValue(propName, propMeta)}
+                {isDefaultValue(propMeta, getCurrentValue(propName, propMeta)) ? ' (default)' : ''}
+                {/* the tag of the option does not fit next to the text */}
+                {isDeprecatedValue(propMeta, getCurrentValue(propName, propMeta)) && (
+                  <>
+                    {' '}
+                    <span role="img" aria-label="deprecated">
+                      🚫
+                    </span>
+                  </>
+                )}
+              </span>
+            </span>
+          )}
           {renderOptions(propName, propMeta)}
         </PSelect>
       );
@@ -235,7 +254,7 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
           });
       } else {
         options = propMeta.allowedValues
-          .filter((prop) => !propMeta?.deprecatedValues?.includes(prop))
+          .filter((prop) => isOfferedValue(propMeta, prop))
           .map((option) => {
             return {
               value: option,
@@ -249,8 +268,19 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
         const sanitizedOptionLabel = getSanitizedArrayValue(option.label);
         return (
           <PSelectOption key={option.value === undefined ? 'default' : option.value} value={sanitizedOptionValue}>
-            {sanitizedOptionLabel}
-            {isDefaultValue(propMeta, sanitizedOptionValue) ? ' (default)' : ''}
+            {isDeprecatedValue(propMeta, option.value) ? (
+              // one element, so that the option lays out the text and the tag as a whole
+              <span className="inline-flex flex-wrap items-center gap-x-static-sm">
+                {sanitizedOptionLabel}
+                {isDefaultValue(propMeta, sanitizedOptionValue) ? ' (default)' : ''}{' '}
+                <PTag compact={true}>deprecated</PTag>
+              </span>
+            ) : (
+              <>
+                {sanitizedOptionLabel}
+                {isDefaultValue(propMeta, sanitizedOptionValue) ? ' (default)' : ''}
+              </>
+            )}
           </PSelectOption>
         );
       });

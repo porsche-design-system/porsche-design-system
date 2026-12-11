@@ -26,6 +26,25 @@ describe('getStoryMarkup()', () => {
     );
   });
 
+  it('should generate the story for the color scheme of the document, which a story without state receives too', () => {
+    const colorSchemeStory: Story<HTMLTagOrComponent> = {
+      generator: (_, { colorScheme } = {}) => [{ tag: 'p', children: [`Story for ${colorScheme}`] }],
+    };
+
+    expect(getStoryMarkup(colorSchemeStory)['vanilla-js']).toContain('Story for scheme-light');
+    for (const colorScheme of ['scheme-dark', 'scheme-light-dark'] as const) {
+      const markup = getStoryMarkup(colorSchemeStory, { colorScheme });
+
+      expect(markup['vanilla-js']).toContain(`class="${colorScheme}"`);
+      for (const framework of ['vanilla-js', 'angular', 'react', 'vue'] as const) {
+        expect(markup[framework]).toContain(`Story for ${colorScheme}`);
+      }
+    }
+    expect(getStoryMarkup(colorSchemeStory, { colorScheme: 'scheme-dark', output: 'snippet' }).react).toContain(
+      'Story for scheme-dark'
+    );
+  });
+
   it('should generate a complete Vanilla JS document for a project', () => {
     expect(getStoryMarkup(story, { output: 'project' })['vanilla-js']).toContain('<meta charset="utf-8" />');
   });

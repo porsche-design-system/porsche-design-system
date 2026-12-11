@@ -187,7 +187,7 @@ describe('slideNext()', () => {
   );
 });
 
-const getSplide = (index = 1, length = 3): Splide =>
+const getSplide = (index = 1, length = 3, options?: Splide['options']): Splide =>
   ({
     index,
     length,
@@ -199,6 +199,7 @@ const getSplide = (index = 1, length = 3): Splide =>
         first: 'custom first',
       } as Splide['options']['i18n'],
       perPage: 1,
+      ...options,
     },
   }) as Splide;
 
@@ -244,6 +245,25 @@ describe('updatePrevNextButtons()', () => {
 
       expect(btnPrev.disabled).toBe(prevDisabled);
       expect(btnNext.disabled).toBe(nextDisabled);
+    }
+  );
+
+  // 6 slides with 3 per page are 4 pages, which the last one of starts at index 3
+  it.each<[number, Splide['options']['focus'], boolean, string]>([
+    [2, undefined, false, 'custom next'],
+    [3, undefined, true, 'custom first'],
+    [3, 'center', false, 'custom next'], // every slide is a position of its own
+    [4, 'center', false, 'custom next'],
+    [5, 'center', true, 'custom first'],
+  ])(
+    'should for splide.index: %s of 6 slides with 3 per page and focus: %s set disabled of btnNext: %s and its aria-label: %s',
+    (index, focus, nextDisabled, nextLabel) => {
+      const [btnPrev, btnNext] = getButtons();
+
+      carouselUtils.updatePrevNextButtons(btnPrev, btnNext, getSplide(index, 6, { perPage: 3, focus }));
+
+      expect(btnNext.disabled).toBe(nextDisabled);
+      expect(btnNext.aria).toEqual({ 'aria-label': nextLabel });
     }
   );
 });
@@ -420,6 +440,158 @@ describe('updatePagination()', () => {
     expect(el.children[5].outerHTML).toBe(bulletInfiniteMarkup);
     expect(el.children[4].outerHTML).toBe(bulletMarkup);
     expect(el.children[3].outerHTML).toBe(bulletActiveMarkup);
+  });
+});
+
+describe('getBulletLabel()', () => {
+  const splide = { options: { i18n: { slideX: 'Go to slide %s', pageX: 'Go to page %s' } } } as unknown as Splide;
+
+  it('should return i18n.pageX', () => {
+    expect(carouselUtils.getBulletLabel(splide, false)).toBe('Go to page %s');
+  });
+
+  it('should return i18n.slideX when focusOnCenterSlide is true', () => {
+    expect(carouselUtils.getBulletLabel(splide, true)).toBe('Go to slide %s');
+  });
+});
+
+// one letter per bullet: (a)ctive, (d)efault, (i)nfinite and (h)idden
+const getBulletStates = (el: HTMLElement): string =>
+  Array.from(el.children, ({ classList }) =>
+    classList.contains('bullet--active')
+      ? 'a'
+      : classList.contains('bullet--hidden')
+        ? 'h'
+        : classList.contains('bullet--infinite')
+          ? 'i'
+          : 'd'
+  ).join('');
+
+describe('renderBullets()', () => {
+  it('should not throw when paginationEl is undefined', () => {
+    expect(() => carouselUtils.renderBullets(undefined, 3, 0, 'Go to page %s')).not.toThrow();
+  });
+
+  it('should render one labelled button per page', () => {
+    const el = document.createElement('div');
+
+    carouselUtils.renderBullets(el, 3, 1, 'Go to page %s');
+    expect(el.innerHTML).toBe(
+      [
+        '<button type="button" class="bullet" aria-label="Go to page 1"></button>',
+        '<button type="button" class="bullet bullet--active" aria-label="Go to page 2" aria-current="true"></button>',
+        '<button type="button" class="bullet" aria-label="Go to page 3"></button>',
+      ].join('')
+    );
+  });
+
+  it('should keep existing buttons when the amount of pages changes', () => {
+    const el = document.createElement('div');
+    carouselUtils.renderBullets(el, 3, 0, 'Go to page %s');
+    const [bullet1, bullet2, bullet3] = Array.from(el.children);
+
+    carouselUtils.renderBullets(el, 4, 0, 'Go to page %s');
+    expect(Array.from(el.children).slice(0, 3)).toEqual([bullet1, bullet2, bullet3]);
+    expect(el.children.length).toBe(4);
+    expect(el.children[3].getAttribute('aria-label')).toBe('Go to page 4');
+
+    carouselUtils.renderBullets(el, 2, 0, 'Go to page %s');
+    expect(Array.from(el.children)).toEqual([bullet1, bullet2]);
+  });
+
+  it('should update the label of existing buttons', () => {
+    const el = document.createElement('div');
+    carouselUtils.renderBullets(el, 2, 0, 'Go to page %s');
+
+    carouselUtils.renderBullets(el, 2, 0, 'Gehe zu Seite %s');
+    expect(Array.from(el.children, (bullet) => bullet.getAttribute('aria-label'))).toEqual([
+      'Gehe zu Seite 1',
+      'Gehe zu Seite 2',
+    ]);
+  });
+
+  it('should mark the last bullet as active when activeIndex exceeds the amount of pages', () => {
+    const el = document.createElement('div');
+
+    carouselUtils.renderBullets(el, 3, 5, 'Go to page %s');
+    expect(getBulletStates(el)).toBe('dda');
+  });
+});
+
+describe('updateBullets()', () => {
+  const getPaginationEl = (amountOfPages: number): HTMLElement => {
+    const el = document.createElement('div');
+    carouselUtils.renderBullets(el, amountOfPages, 0, 'Go to page %s');
+    return el;
+  };
+
+  it('should not throw when paginationEl is undefined', () => {
+    expect(() => carouselUtils.updateBullets(undefined, 3, 0)).not.toThrow();
+  });
+
+  it('should set aria-current on the active bullet only', () => {
+    const el = getPaginationEl(3);
+
+    carouselUtils.updateBullets(el, 3, 2);
+    expect(Array.from(el.children, (bullet) => bullet.getAttribute('aria-current'))).toEqual([null, null, 'true']);
+  });
+
+  it.each<[number, number, string]>([
+    [5, 0, 'adddd'],
+    [5, 4, 'dddda'],
+    [6, 0, 'adddih'],
+    [6, 1, 'daddih'],
+    [6, 2, 'ddadih'],
+    [6, 3, 'hidadd'],
+    [6, 4, 'hiddad'],
+    [6, 5, 'hiddda'],
+    [10, 0, 'adddihhhhh'],
+    [10, 4, 'hhidadihhh'],
+    [10, 7, 'hhhhhidadd'],
+    [10, 9, 'hhhhhiddda'],
+  ])('should for amountOfPages: %s and newIndex: %s set bullet states %s', (amountOfPages, newIndex, expected) => {
+    const el = getPaginationEl(amountOfPages);
+
+    carouselUtils.updateBullets(el, amountOfPages, newIndex);
+    expect(getBulletStates(el)).toBe(expected);
+  });
+});
+
+describe('getColorSchemeBelowControls()', () => {
+  const getElement = (left: number, right: number, colorScheme?: string): HTMLElement => {
+    const el = document.createElement('div');
+    el.getBoundingClientRect = () => ({ left, right }) as DOMRect;
+    if (colorScheme) {
+      el.style.colorScheme = colorScheme;
+    }
+    return el;
+  };
+  // 3 slides of 100px with a gap of 20px, of which each slotted element has its own color scheme
+  const getSlides = (colorSchemes: string[]): [HTMLElement[], HTMLElement[]] => [
+    colorSchemes.map((_, i) => getElement(i * 120, i * 120 + 100)),
+    colorSchemes.map((colorScheme) => getElement(0, 0, colorScheme)),
+  ];
+
+  it.each<[[number, number], string[], string | undefined]>([
+    [[130, 210], ['light', 'dark', 'light'], 'dark'], // within the 2nd slide
+    [[90, 230], ['light', 'dark', 'light'], undefined], // covers all slides
+    [[90, 230], ['dark', 'dark', 'dark'], 'dark'],
+    [[90, 210], ['only dark', 'only dark', 'light'], 'only dark'], // covers 1st and 2nd slide
+    [[90, 210], ['dark', 'only dark', 'light'], undefined],
+    [[100, 120], ['dark', 'dark', 'dark'], undefined], // within the gap, touching both slides
+    [[400, 500], ['dark', 'dark', 'dark'], undefined], // next to the slides
+  ])('should for controls from/to: %j and color schemes: %j return %s', ([left, right], colorSchemes, expected) => {
+    const [splideSlides, slides] = getSlides(colorSchemes);
+
+    expect(carouselUtils.getColorSchemeBelowControls(getElement(left, right), splideSlides, slides)).toBe(expected);
+  });
+
+  it('should ignore a slide Splide has no element for yet', () => {
+    const [splideSlides, slides] = getSlides(['dark', 'light']);
+
+    expect(carouselUtils.getColorSchemeBelowControls(getElement(0, 400), splideSlides.slice(0, 1), slides)).toBe(
+      'dark'
+    );
   });
 });
 

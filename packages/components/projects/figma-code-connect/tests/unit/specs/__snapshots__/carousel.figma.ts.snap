@@ -10,15 +10,15 @@ import { slotted } from '../../../figma/helpers/slotted';
 
 const instance = figma.selectedInstance;
 
-const heading = read.text('heading');
-const headingSize = read.oneOf('headingSize', ['x-large', 'xx-large']);
-const description = read.text('description');
-const alignHeader = read.oneOf('alignHeader', ['start', 'center']);
-const alignControls = read.oneOf('alignControls', ['start', 'center', 'auto']);
 const rewind = read.flag('rewind');
 const width = read.oneOf('width', ['basic', 'extended', 'wide', 'full']);
 const slidesPerPage = read.oneOf('slidesPerPage', ['auto', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+const alignSlides = read.oneOf('alignSlides', ['start', 'center']);
 const pagination = read.flag('pagination');
+const controlsLayout = read.oneOf('controlsLayout', ['bar', 'rail', 'edges']);
+const controlsBackground = read.oneOf('controlsBackground', ['canvas', 'surface', 'frosted']);
+const compact = read.flag('compact');
+const sticky = read.flag('sticky');
 const activeSlideIndex = read.number('activeSlideIndex');
 const skipLinkTarget = read.text('skipLinkTarget');
 const focusOnCenterSlide = read.flag('focusOnCenterSlide');
@@ -26,7 +26,7 @@ const gradient = read.flag('gradient');
 const trimSpace = read.flag('trimSpace');
 
 export default {
-  example: figma.code`<p-carousel${heading ? ` heading="${escapeAttribute(heading)}"` : ''}${headingSize ? ` heading-size="${headingSize}"` : ''}${description ? ` description="${escapeAttribute(description)}"` : ''}${alignHeader ? ` align-header="${alignHeader}"` : ''}${alignControls ? ` align-controls="${alignControls}"` : ''}${rewind ? ' rewind="true"' : ''}${width ? ` width="${width}"` : ''}${slidesPerPage ? ` slides-per-page="${slidesPerPage}"` : ''}${pagination ? ' pagination="true"' : ''}${activeSlideIndex ? ` active-slide-index="${activeSlideIndex}"` : ''}${skipLinkTarget ? ` skip-link-target="${escapeAttribute(skipLinkTarget)}"` : ''}${focusOnCenterSlide ? ' focus-on-center-slide="true"' : ''}${gradient ? ' gradient="true"' : ''}${trimSpace ? ' trim-space="true"' : ''}>${read.has('slot-heading') ? slotted(instance.getSlot('slot-heading'), 'slot-heading', 'heading') : ''}${read.has('slot-description') ? slotted(instance.getSlot('slot-description'), 'slot-description', 'description') : ''}${read.has('slot-controls') ? slotted(instance.getSlot('slot-controls'), 'slot-controls', 'controls') : ''}${read.isSlot('slot-default') ? slotted(instance.getSlot('slot-default'), 'slot-default') : escapeText(read.text('slot-default') ?? '')}</p-carousel>`,
+  example: figma.code`<p-carousel${rewind ? ' rewind="true"' : ''}${width ? ` width="${width}"` : ''}${slidesPerPage ? ` slides-per-page="${slidesPerPage}"` : ''}${alignSlides ? ` align-slides="${alignSlides}"` : ''}${pagination ? ' pagination="true"' : ''}${controlsLayout ? ` controls-layout="${controlsLayout}"` : ''}${controlsBackground ? ` controls-background="${controlsBackground}"` : ''}${compact ? ' compact="true"' : ''}${sticky ? ' sticky="true"' : ''}${activeSlideIndex ? ` active-slide-index="${activeSlideIndex}"` : ''}${skipLinkTarget ? ` skip-link-target="${escapeAttribute(skipLinkTarget)}"` : ''}${focusOnCenterSlide ? ' focus-on-center-slide="true"' : ''}${gradient ? ' gradient="true"' : ''}${trimSpace ? ' trim-space="true"' : ''}>${read.isSlot('slot-default') ? slotted(instance.getSlot('slot-default'), 'slot-default') : escapeText(read.text('slot-default') ?? '')}</p-carousel>`,
   imports: [
     '// Setup: https://designsystem.porsche.com/v0.0.0/developing/vanilla-js/getting-started/',
     '// Docs: https://designsystem.porsche.com/v0.0.0/components/carousel/api/',

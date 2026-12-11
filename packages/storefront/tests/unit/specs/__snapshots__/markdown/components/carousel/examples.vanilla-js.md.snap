@@ -10,19 +10,20 @@ framework: vanilla-js
 
 **Table of Contents**
 
+- [Controls bar](#controls-bar)
 - [Slides with flexible widths](#slides-with-flexible-widths)
 - [Jump to slide (activeSlideIndex)](#jump-to-slide-activeslideindex)
 - [Add/remove slides](#addremove-slides)
 - [Centered Slide and Gradient Customization](#centered-slide-and-gradient-customization)
 - [Internationalization (i18n)](#internationalization-i18n)
 
-## Slides with flexible widths
+## Controls bar
 
-In case you want to have slides with different widths you can use `slidesPerPage` with a value of `auto`.
+With `controlsLayout="bar"` the previous and next buttons and the pagination are rendered as a bar below the slides; `rail` groups them on a common background. Label the carousel through the `aria` property.
 
-> **Attention**
->
-> It is **crucial** that each slide has explicit dimensions by specifying their width via CSS.
+With `sticky` the bar stays at the bottom of the viewport while a slide is higher than the viewport. A `frosted` bar then takes over the `color-scheme` of the slides it floats above, as the slides of this example show.
+
+> **Attention:** The bar reads the `color-scheme` a slide declares, not the brightness of its content. Set `color-scheme` on a slide with a dark or a light image.
 
 ```html
 <!doctype html>
@@ -32,9 +33,41 @@ In case you want to have slides with different widths you can use `slidesPerPage
 </head>
 <body class="bg-canvas">
 
-<p-carousel heading="Some heading" slides-per-page="auto" trim-space="true" pagination="true" rewind="true">
-  <div class="grid place-content-center w-[10vw] h-[150px] bg-surface prose-text-sm">
-    10vw
+<p-carousel controls-layout="bar" controls-background="frosted" sticky="true" pagination="true" rewind="true" aria="{'aria-label': 'Some carousel'}">
+  <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-dark">
+    Dark slide
+  </div>
+  <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm scheme-light">
+    Light slide
+  </div>
+  <div class="grid place-content-center h-[480px] bg-surface text-primary prose-text-sm">
+    Slide in the color scheme of the page
+  </div>
+</p-carousel>
+<script>
+
+</script>
+</body>
+</html>
+```
+
+## Slides with flexible widths
+
+In case you want to have slides with different widths you can use `slidesPerPage` with a value of `auto`.
+
+> **Attention:** It is crucial that each slide has explicit dimensions by specifying their width via CSS.
+
+```html
+<!doctype html>
+<html lang="en" class="scheme-light">
+<head>
+  <title></title>
+</head>
+<body class="bg-canvas">
+
+<p-carousel aria="{'aria-label': 'Some carousel'}" controls-layout="rail" slides-per-page="auto" trim-space="true" pagination="true" rewind="true">
+  <div class="grid place-content-center w-[80px] h-[150px] bg-surface prose-text-sm">
+    80px
   </div>
   <div class="grid place-content-center w-[200px] h-[150px] bg-surface prose-text-sm">
     200px
@@ -42,14 +75,14 @@ In case you want to have slides with different widths you can use `slidesPerPage
   <div class="grid place-content-center w-[100px] h-[150px] bg-surface prose-text-sm">
     100px
   </div>
-  <div class="grid place-content-center w-[40vw] h-[150px] bg-surface prose-text-sm">
-    40vw
+  <div class="grid place-content-center w-[250px] h-[150px] bg-surface prose-text-sm">
+    250px
   </div>
   <div class="grid place-content-center w-[150px] h-[150px] bg-surface prose-text-sm">
     150px
   </div>
-  <div class="grid place-content-center w-[50vw] h-[150px] bg-surface prose-text-sm">
-    50vw
+  <div class="grid place-content-center w-[300px] h-[150px] bg-surface prose-text-sm">
+    300px
   </div>
 </p-carousel>
 <script>
@@ -64,21 +97,10 @@ In case you want to have slides with different widths you can use `slidesPerPage
 To control the `p-carousel` from the outside you can specify its `activeSlideIndex` initially but also later.
 
 ```html
-<style>
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    height: 150px;
-  }
-</style>
-
-<p-carousel heading="Some Heading" active-slide-index="1">
-  <div>Slide 1</div>
-  <div>Slide 2</div>
-  <div>Slide 3</div>
+<p-carousel aria="{ 'aria-label': 'Some carousel' }" controls-layout="rail" pagination="true" active-slide-index="1">
+  <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 1</div>
+  <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 2</div>
+  <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 3</div>
 </p-carousel>
 
 <div class="flex gap-fluid-sm mt-fluid-sm">
@@ -87,26 +109,26 @@ To control the `p-carousel` from the outside you can specify its `activeSlideInd
   <p-button type="button">3</p-button>
 </div>
 <script>
-  const carousel = document.querySelector('p-carousel');
-  const buttons = document.querySelectorAll('p-button');
-  buttons[1].disabled = true; // Initial state
+const carousel = document.querySelector('p-carousel');
+const buttons = document.querySelectorAll('p-button');
+buttons[1].disabled = true; // Initial state
 
-  const syncButtonsAndCarousel = (newIndex) => {
-    carousel.activeSlideIndex = newIndex;
-    buttons.forEach((el, i) => {
-      el.disabled = newIndex === i;
-    });
-  };
-
-  buttons.forEach((el) => {
-    el.addEventListener('click', (e) => {
-      syncButtonsAndCarousel(parseInt(e.target.innerText) - 1);
-    });
+const syncButtonsAndCarousel = (newIndex) => {
+  carousel.activeSlideIndex = newIndex;
+  buttons.forEach((el, i) => {
+    el.disabled = newIndex === i;
   });
+};
 
-  carousel.addEventListener('update', (e) => {
-    syncButtonsAndCarousel(e.detail.activeIndex);
+buttons.forEach((el) => {
+  el.addEventListener('click', (e) => {
+    syncButtonsAndCarousel(parseInt(e.target.innerText) - 1);
   });
+});
+
+carousel.addEventListener('update', (e) => {
+  syncButtonsAndCarousel(e.detail.activeIndex);
+});
 </script>
 ```
 
@@ -115,21 +137,10 @@ To control the `p-carousel` from the outside you can specify its `activeSlideInd
 Slides can be added and removed dynamically.
 
 ```html
-<style>
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    height: 150px;
-  }
-</style>
-
-<p-carousel slides-per-page="2" heading="Some Heading">
-  <div>Slide 1</div>
-  <div>Slide 2</div>
-  <div>Slide 3</div>
+<p-carousel aria="{ 'aria-label': 'Some carousel' }" controls-layout="rail" pagination="true" slides-per-page="2">
+  <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 1</div>
+  <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 2</div>
+  <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 3</div>
 </p-carousel>
 
 <div class="flex gap-fluid-sm mt-fluid-sm">
@@ -137,87 +148,80 @@ Slides can be added and removed dynamically.
   <p-button id="btn-remove" type="button">Remove last slide</p-button>
 </div>
 <script>
-  const carousel = document.querySelector('p-carousel');
+const carousel = document.querySelector('p-carousel');
 
-  document.querySelector('#btn-add').addEventListener('click', () => {
-    const child = document.createElement('div');
-    child.innerText = `Slide ${carousel.children.length + 1}`;
-    carousel.append(child);
-  });
+document.querySelector('#btn-add').addEventListener('click', () => {
+  const child = document.createElement('div');
+  child.className = 'grid place-content-center h-[150px] bg-surface text-primary prose-text-sm';
+  child.innerText = `Slide ${carousel.children.length + 1}`;
+  carousel.append(child);
+});
 
-  document.querySelector('#btn-remove').addEventListener('click', () => {
-    carousel.lastChild.remove();
-  });
+document.querySelector('#btn-remove').addEventListener('click', () => {
+  carousel.lastChild.remove();
+});
 </script>
 ```
 
 ## Centered Slide and Gradient Customization
 
-The carousel centers the active slide and loops through slides individually rather than by page when multiple slides are visible. You can control its behavior with the `focusOnCenterSlide` prop to keep the active slide centered, and the `trimSpace` prop to manage spacing around the carousel. The `gradientColor` prop allows you to customize the background gradient, while the `--p-gradient-color-width` CSS variable gives you precise control over the gradient’s width, ensuring a consistent and visually polished design.
+The carousel centers the active slide and loops through slides individually rather than by page when multiple slides are visible. You can control its behavior with the `focusOnCenterSlide` prop to keep the active slide centered, and the `trimSpace` prop to manage spacing around the carousel. The `gradient` prop fades the slides out towards both edges, while the `--p-gradient-color-width` CSS variable sets how wide that fade is. In the example, the active slide has the strongest background and the slides next to it a weaker one.
 
 ```html
 <style>
-  p-carousel {
-    --p-gradient-color-width: 25%;
-  }
-
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    height: 150px;
-    transition: background 0.3s ease;
-  }
-
-  .is-active {
-    background: #fc4040;
-  }
-
-  .is-prev,
-  .is-next {
-    background: #f7cb47;
-  }
+p-carousel {
+  --p-gradient-color-width: 25%;
+}
 </style>
 
-<p-carousel slides-per-page="3" focus-on-center-slide="true" trim-space="false" gradient="true">
-  <div>Slide 1</div>
-  <div>Slide 2</div>
-  <div>Slide 3</div>
-  <div>Slide 4</div>
-  <div>Slide 5</div>
-  <div>Slide 6</div>
+<p-carousel
+  aria="{ 'aria-label': 'Some carousel' }"
+  controls-layout="rail"
+  pagination="true"
+  slides-per-page="3"
+  focus-on-center-slide="true"
+  trim-space="false"
+  gradient="true"
+>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 1
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 2
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 3
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 4
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 5
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 6
+  </div>
 </p-carousel>
 
 <script>
-  const carousel = document.querySelector('p-carousel');
+const carousel = document.querySelector('p-carousel');
 
-  const updateActiveSlide = (activeSlideIndex) => {
-    const slides = Array.from(carousel?.children || []);
-    slides.forEach((slide, index) => {
-      slide.classList.remove('is-active', 'is-prev', 'is-next');
+// the active slide has the strongest background, the slides next to it a weaker one
+const updateActiveSlide = (activeSlideIndex) => {
+  Array.from(carousel.children).forEach((slide, index) => {
+    const distance = Math.abs(index - activeSlideIndex);
 
-      if (index === activeSlideIndex) {
-        slide.classList.add('is-active');
-      }
-
-      if (index === activeSlideIndex - 1) {
-        slide.classList.add('is-prev');
-      }
-
-      if (index === activeSlideIndex + 1) {
-        slide.classList.add('is-next');
-      }
-    });
-  };
-
-  updateActiveSlide(0);
-
-  carousel.addEventListener('update', (e) => {
-    const { activeIndex = 0 } = e.detail || {};
-    updateActiveSlide(activeIndex);
+    slide.classList.toggle('bg-frosted-strong', distance === 0);
+    slide.classList.toggle('bg-frosted', distance === 1);
+    slide.classList.toggle('bg-frosted-soft', distance > 1);
   });
+};
+
+updateActiveSlide(0);
+
+carousel.addEventListener('update', (e) => {
+  updateActiveSlide(e.detail.activeIndex);
+});
 </script>
 ```
 
@@ -233,6 +237,8 @@ type CarouselInternationalization = {
   last: 'Go to last slide'; // aria-label of prev button when on first slide
   slideLabel: '%s of %s'; // aria-label of each slide as "1 of 6"
   slide: 'slide'; // aria-roledescription of each slide
+  slideX: 'Go to slide %s'; // aria-label of each bullet of the controls bar as "Go to slide 2", with focusOnCenterSlide
+  pageX: 'Go to page %s'; // aria-label of each bullet of the controls bar as "Go to page 2"
 };
 ```
 
@@ -244,7 +250,7 @@ type CarouselInternationalization = {
 </head>
 <body class="bg-canvas">
 
-<p-carousel heading="Some heading" intl="{'slideLabel': 'Slide %s von %s', 'prev': 'Vorheriger Slide', 'next': 'Nchster Slide', 'first': 'Zum ersten Slide', 'last': 'Zum letzten Slide'}">
+<p-carousel aria="{'aria-label': 'Some carousel'}" controls-layout="rail" pagination="true" intl="{'slideLabel': 'Slide %s von %s', 'prev': 'Vorheriger Slide', 'next': 'Nächster Slide', 'first': 'Zum ersten Slide', 'last': 'Zum letzten Slide', 'slideX': 'Gehe zu Slide %s', 'pageX': 'Gehe zu Seite %s'}">
   <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
     Slide 1
   </div>

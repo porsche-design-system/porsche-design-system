@@ -43,7 +43,13 @@ export const ComponentStory: ReactComponentOf<typeof ComponentStoryContract> = (
       onOpenInStackblitz={onOpenInStackblitz}
       showCodeBlock={showCodeBlock}
     >
-      <StoryPreview story={story} state={exampleState} onStateChange={setExampleState} baseUrl={withBasePath('/')} />
+      <StoryPreview
+        story={story}
+        state={exampleState}
+        onStateChange={setExampleState}
+        baseUrl={withBasePath('/')}
+        colorScheme={storefrontColorScheme}
+      />
     </Playground>
   );
 };

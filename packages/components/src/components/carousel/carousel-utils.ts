@@ -4,6 +4,7 @@ import type { BreakpointCustomizable } from '../../types';
 import {
   bulletActiveClass,
   bulletClass,
+  bulletHiddenClass,
   bulletInfiniteClass,
   paginationInfiniteStartCaseClass,
 } from './carousel-styles';
@@ -14,14 +15,29 @@ export type CarouselWidth = (typeof CAROUSEL_WIDTHS)[number];
 export const CAROUSEL_SLIDES_PER_PAGE = ['auto', ...Array.from(new Array(10), (_, i) => i + 1)];
 export type CarouselSlidesPerPage = (typeof CAROUSEL_SLIDES_PER_PAGE)[number];
 
+export const CAROUSEL_ALIGN_SLIDES = ['start', 'center'] as const;
+export type CarouselAlignSlides = (typeof CAROUSEL_ALIGN_SLIDES)[number];
+
+/** @deprecated */
 export const CAROUSEL_ALIGN_HEADERS = ['start', 'center'] as const;
+/** @deprecated */
 export type CarouselAlignHeader = (typeof CAROUSEL_ALIGN_HEADERS)[number];
 
+/** @deprecated */
 export const CAROUSEL_HEADING_SIZES = ['x-large', 'xx-large'] as const;
+/** @deprecated */
 export type CarouselHeadingSize = (typeof CAROUSEL_HEADING_SIZES)[number];
 
 export const CAROUSEL_ARIA_ATTRIBUTES = ['aria-label'] as const;
 export type CarouselAriaAttribute = (typeof CAROUSEL_ARIA_ATTRIBUTES)[number];
+
+export const CAROUSEL_CONTROLS_BACKGROUNDS = ['canvas', 'surface', 'frosted'] as const;
+export type CarouselControlsBackground = (typeof CAROUSEL_CONTROLS_BACKGROUNDS)[number];
+
+/** @deprecated */
+export const CAROUSEL_CONTROLS_LAYOUTS_DEPRECATED = ['header'] as const;
+export const CAROUSEL_CONTROLS_LAYOUTS = ['bar', 'rail', 'edges', ...CAROUSEL_CONTROLS_LAYOUTS_DEPRECATED] as const;
+export type CarouselControlsLayout = (typeof CAROUSEL_CONTROLS_LAYOUTS)[number];
 
 // The offset value used for calculating the number of infinite bullets
 const INFINITE_BULLET_OFFSET = 2;
@@ -33,13 +49,17 @@ const INFINITE_BULLET_THRESHOLD = 5;
 // https://splidejs.com/guides/i18n/#default-texts
 // extracted from Options from '@splidejs/splide' but defined locally to not have to rebundle types
 export type CarouselInternationalization =
-  // | Partial<Pick<Options['i18n'], 'prev' | 'next' | 'first' | 'last' | 'slideLabel' | 'slide'>> | string;
-  Partial<Record<'prev' | 'next' | 'first' | 'last' | 'slideLabel' | 'slide', string>> | string; // string to support attribute, gets removed via InputParser
+  // | Partial<Pick<Options['i18n'], 'prev' | 'next' | 'first' | 'last' | 'slideLabel' | 'slide' | 'slideX' | 'pageX'>> | string;
+  Partial<Record<'prev' | 'next' | 'first' | 'last' | 'slideLabel' | 'slide' | 'slideX' | 'pageX', string>> | string; // string to support attribute, gets removed via InputParser
 
 export type CarouselUpdateEventDetail = { activeIndex: number; previousIndex: number };
 
 /** Default Splide i18n slideLabel — "%s of %s" as "{slide number} of {slide length}". */
 export const DEFAULT_SLIDE_LABEL = '%s of %s';
+
+/** Default Splide i18n prev and next, the buttons of the controls bar are named by them until Splide is mounted. */
+export const DEFAULT_PREV_LABEL = 'Previous slide';
+export const DEFAULT_NEXT_LABEL = 'Next slide';
 
 export const getSlideStatusMessage = (slideLabel: string, activeIndex: number, total: number): string =>
   slideLabel.replace('%s', String(activeIndex + 1)).replace('%s', String(total));
@@ -48,7 +68,9 @@ export type SplideBreakpoints = Options['breakpoints'];
 
 export type CarouselLanguageDirection = Extract<Options['direction'], 'ltr' | 'rtl'>;
 
+/** @deprecated */
 export const CAROUSEL_ALIGN_CONTROLS = ['start', 'center', 'auto'] as const;
+/** @deprecated */
 export type CarouselAlignControls = (typeof CAROUSEL_ALIGN_CONTROLS)[number];
 
 export const getSplideBreakpoints = (
@@ -112,8 +134,8 @@ export const slideNext = (splide: Splide, amountOfPages: number, focusOnCenterSl
 };
 
 export const updatePrevNextButtons = (
-  btnPrev: HTMLPButtonPureElement,
-  btnNext: HTMLPButtonPureElement,
+  btnPrev: HTMLPButtonPureElement | HTMLPButtonElement,
+  btnNext: HTMLPButtonPureElement | HTMLPButtonElement,
   splide: Splide
 ): void => {
   const { i18n, rewind } = splide.options;
@@ -121,7 +143,9 @@ export const updatePrevNextButtons = (
   btnPrev.disabled = isFirst && !rewind;
   btnPrev.aria = { 'aria-label': i18n[isFirst ? 'last' : 'prev'] };
 
-  const isLast = isLastPage(splide, getAmountOfPages(splide.length, splide.options.perPage));
+  const { length, options } = splide;
+  // with the focus on the center slide every slide is a position of its own, as the pagination counts them
+  const isLast = isLastPage(splide, options.focus === 'center' ? length : getAmountOfPages(length, options.perPage));
   btnNext.disabled = isLast && !rewind;
   btnNext.aria = {
     'aria-label': i18n[isLast ? 'first' : 'next'],
@@ -207,6 +231,90 @@ export const updatePagination = (paginationEl: HTMLElement, amountOfPages: numbe
       updateBulletState(paginationEl, amountOfPages, newIndex);
     }
   }
+};
+
+/** Label of a bullet within the controls bar, e.g. "Go to page %s" as "Go to page {page number}". */
+export const getBulletLabel = (splide: Splide, focusOnCenterSlide: boolean): string =>
+  splide.options.i18n[focusOnCenterSlide ? 'slideX' : 'pageX'];
+
+/**
+ * Bullets of the controls bar. They are buttons, so the existing ones are kept instead of being rendered anew, which
+ * would take the focus from them.
+ */
+export const renderBullets = (
+  paginationEl: HTMLElement,
+  amountOfPages: number,
+  activeIndex: number,
+  label: string
+): void => {
+  if (paginationEl) {
+    const { children } = paginationEl;
+    while (children.length > amountOfPages) {
+      paginationEl.lastElementChild.remove();
+    }
+    while (children.length < amountOfPages) {
+      const bullet = document.createElement('button');
+      bullet.type = 'button';
+      bullet.className = bulletClass;
+      paginationEl.append(bullet);
+    }
+    Array.from(children).forEach((bullet, i) => {
+      bullet.setAttribute('aria-label', label.replace('%s', String(i + 1)));
+    });
+
+    // sanitize in case of removal of slide since activeIndex is from before splide.refresh()
+    updateBullets(paginationEl, amountOfPages, Math.min(activeIndex, amountOfPages - 1));
+  }
+};
+
+export const updateBullets = (paginationEl: HTMLElement, amountOfPages: number, newIndex: number): void => {
+  if (paginationEl) {
+    const isInfinite = isInfinitePagination(amountOfPages);
+    // with more bullets than fit, only those around the active one are shown
+    const firstVisibleIndex = isInfinite
+      ? Math.min(Math.max(newIndex - INFINITE_BULLET_OFFSET, 0), amountOfPages - INFINITE_BULLET_AMOUNT)
+      : 0;
+    const lastVisibleIndex = isInfinite ? firstVisibleIndex + INFINITE_BULLET_AMOUNT - 1 : amountOfPages - 1;
+
+    Array.from(paginationEl.children).forEach((bullet, i) => {
+      const isActive = i === newIndex;
+      bullet.classList.toggle(bulletActiveClass, isActive);
+      if (isActive) {
+        bullet.setAttribute('aria-current', 'true');
+      } else {
+        bullet.removeAttribute('aria-current');
+      }
+      // a hidden bullet is neither focusable nor exposed to assistive technology
+      bullet.classList.toggle(bulletHiddenClass, i < firstVisibleIndex || i > lastVisibleIndex);
+      // a smaller bullet at either end indicates more bullets beyond it
+      bullet.classList.toggle(
+        bulletInfiniteClass,
+        (i === firstVisibleIndex && i > 0) || (i === lastVisibleIndex && i < amountOfPages - 1)
+      );
+    });
+  }
+};
+
+/**
+ * Color scheme of the slides the controls bar covers horizontally, as long as all of them have the same one. It is
+ * the computed value, so a slide that follows the color scheme of the page results in the one of the page.
+ */
+export const getColorSchemeBelowControls = (
+  controlsEl: HTMLElement,
+  splideSlides: HTMLElement[],
+  slides: HTMLElement[]
+): string | undefined => {
+  const { left, right } = controlsEl.getBoundingClientRect();
+  const colorSchemes = new Set(
+    slides
+      .filter((_, i) => {
+        const slideRect = splideSlides[i]?.getBoundingClientRect();
+        return slideRect && slideRect.right > left && slideRect.left < right;
+      })
+      .map((slide) => getComputedStyle(slide).colorScheme)
+  );
+
+  return colorSchemes.size === 1 ? [...colorSchemes][0] : undefined;
 };
 
 export const getLangDirection = (el: HTMLElement): CarouselLanguageDirection => {

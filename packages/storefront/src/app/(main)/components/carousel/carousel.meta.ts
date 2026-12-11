@@ -9,6 +9,7 @@ export const carouselMeta = {
   introduction: IntroductionDescription,
   configurator: 'components/carousel/default',
   examples: [
+    'components/carousel/controls-bar',
     'components/carousel/flexible-widths',
     'components/carousel/jump-to-slide',
     'components/carousel/dynamic-slides',
