@@ -91,6 +91,7 @@ export const EquipmentTile = ({
           alt={image.alt}
           width={image.width}
           height={image.height}
+          loading={image.loading}
         />
       </div>
       {isAdaptive && (

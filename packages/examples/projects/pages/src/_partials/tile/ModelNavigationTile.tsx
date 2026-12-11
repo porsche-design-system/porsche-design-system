@@ -57,6 +57,7 @@ export const ModelNavigationTile = ({
         alt=""
         width={image.width}
         height={image.height}
+        loading={image.loading}
       />
       <p-tag>{tagLabel}</p-tag>
     </Root>

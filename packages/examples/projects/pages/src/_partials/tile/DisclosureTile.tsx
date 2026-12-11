@@ -55,6 +55,7 @@ export const DisclosureTile = ({
           alt=""
           width={image.width}
           height={image.height}
+          loading={image.loading}
         />
       </GradientMedia>
       <div class="col-start-1 row-start-2 p-fluid-md">
