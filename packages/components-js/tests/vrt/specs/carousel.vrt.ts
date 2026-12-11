@@ -1,4 +1,5 @@
 import {
+  screenshotName,
   viewportWidth3XL,
   viewportWidth4XL,
   viewportWidthM,
@@ -16,7 +17,9 @@ test.describe(component, () => {
   for (const viewportWidth of [viewportWidthXXL, viewportWidth3XL, viewportWidth4XL]) {
     test(`should have no visual regression for viewport ${viewportWidth}`, async ({ page }) => {
       await setupScenario(page, `/${component}`, viewportWidth);
-      await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidth}.png`);
+      await expect(page.locator('#app')).toHaveScreenshot(
+        screenshotName({ subject: component, viewport: viewportWidth })
+      );
     });
   }
 });
@@ -28,6 +31,8 @@ test.describe(component, () => {
 
   test(`should have no visual regression on touch device for viewport ${viewportWidthM}`, async ({ page }) => {
     await setupScenario(page, `/${component}`, viewportWidthM);
-    await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidthM}-touch.png`);
+    await expect(page.locator('#app')).toHaveScreenshot(
+      screenshotName({ subject: 'carousel-touch', viewport: viewportWidthM })
+    );
   });
 });

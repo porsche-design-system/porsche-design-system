@@ -13,7 +13,7 @@ const expectShadowDomToMatchSnapshot = async (host: Locator, tagName: TagName): 
   const prettyHtml = await format(html.replace(/>/g, '>\n'), { parser: 'html' });
 
   expect(prettyHtml).not.toContain('[object Object]');
-  expect(prettyHtml).toMatchSnapshot(`${tagName}.txt`);
+  expect(prettyHtml).toMatchSnapshot(`${tagName.replace(/^p-/, '')}.txt`);
 };
 
 for (const tagName of TAG_NAMES.filter((x) => !INTERNAL_TAG_NAMES.includes(x))) {

@@ -1,5 +1,10 @@
 import { type Config, defineConfig, devices, type Project } from '@playwright/test';
-import { playwrightConfigA11y, playwrightConfigE2E, playwrightConfigVRT } from '@porsche-design-system/testing';
+import {
+  playwrightConfigA11y,
+  playwrightConfigE2E,
+  playwrightConfigVRT,
+  vrtSnapshotPathTemplate,
+} from '@porsche-design-system/testing';
 import type { TestOptions } from '@porsche-design-system/testing/playwright';
 import { exampleWebServer } from './tests/helpers/previewServers.ts';
 
@@ -42,7 +47,7 @@ const devicesUnderTest = [
  * per device.
  *
  * The project names end in the engine because `prepare-vrt-snapshots` recognises a project's output folder by that
- * suffix. For the same reason a VRT baseline ends in the bare engine name – `--desktop-chrome.png`: the tool derives
+ * suffix. For the same reason a VRT baseline ends in the bare engine name – `--desktop--chrome.png`: the tool derives
  * the regression artifacts from it. Project names have to be unique across the suites, so they cannot be the bare
  * engine name, and the VRT suffix is fixed per project instead of taken from `{projectName}`.
  */
@@ -53,8 +58,7 @@ const projectsOf = (suite: Suite, base: Config): Project<TestOptions>[] =>
     testMatch: base.testMatch,
     timeout: base.timeout,
     expect: base.expect,
-    snapshotPathTemplate:
-      suite === 'vrt' ? `{testDir}/__screenshots__/{arg}-${engine}{ext}` : base.snapshotPathTemplate,
+    snapshotPathTemplate: suite === 'vrt' ? vrtSnapshotPathTemplate({ project: engine }) : base.snapshotPathTemplate,
     outputDir: `./tests/${suite}/results`,
     use: {
       ...base.use,

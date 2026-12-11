@@ -6,6 +6,7 @@
 export { testCoverage } from './coverage';
 export { playwrightConfigA11y } from './playwright.a11y';
 export { playwrightConfigE2E } from './playwright.e2e';
+export type { VrtBaselineFolder } from './playwright.vrt';
 export {
   playwrightConfigVRT,
   schemes,
@@ -20,6 +21,9 @@ export {
   viewportWidthXS,
   viewportWidthXXL,
   viewportWidthXXS,
+  vrtSnapshotPathTemplate,
 } from './playwright.vrt';
+export type { ScreenshotNameParts } from './screenshotName';
+export { screenshotFileNamePattern, screenshotName, textSnapshotFileNamePattern } from './screenshotName';
 export type { W3CValidationMessage, W3CValidationOptions, W3CValidationResult } from './validateCssWithW3C';
 export { formatW3CMessages, validateCssWithW3C, W3CRateLimitError } from './validateCssWithW3C';

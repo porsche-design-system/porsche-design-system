@@ -1,4 +1,4 @@
-import { viewportWidthXXL } from '@porsche-design-system/testing';
+import { screenshotName, viewportWidthXXL } from '@porsche-design-system/testing';
 import { expect, harnessPageConsole, test } from '@porsche-design-system/testing/playwright';
 
 test.describe('overview', async () => {
@@ -15,6 +15,8 @@ test.describe('overview', async () => {
       height: await page.evaluate(() => document.body.clientHeight),
     });
     await page.mouse.click(0, 0);
-    await expect(page.locator('#app')).toHaveScreenshot(`overview-components-${viewportWidthXXL}.png`);
+    await expect(page.locator('#app')).toHaveScreenshot(
+      screenshotName({ subject: 'overview-components', viewport: viewportWidthXXL })
+    );
   });
 });

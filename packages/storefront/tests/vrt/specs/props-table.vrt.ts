@@ -1,4 +1,4 @@
-import { schemes, viewportWidthXL } from '@porsche-design-system/testing';
+import { schemes, screenshotName, viewportWidthXL } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { resetAnimations } from '../helpers/helpers';
 
@@ -26,7 +26,7 @@ for (const [name, url] of Object.entries(urls)) {
           height: await page.evaluate(() => document.body.clientHeight),
         });
         await expect(page.locator('#main-content')).toHaveScreenshot(
-          `props-table-${name}-${viewportWidthXL}-scheme-${scheme}.png`
+          screenshotName({ subject: `props-table-${name}`, viewport: viewportWidthXL, scheme })
         );
       });
     });

@@ -176,6 +176,10 @@ undeclared `console.warn`, `console.error` and jsdom errors. See
 wrong import. See "The shared Playwright `test`" in
 [`packages/shared/projects/testing/AGENTS.md`](packages/shared/projects/testing/AGENTS.md).
 
+VRT screenshots and Playwright text snapshots follow one naming convention, written in
+[`docs/snapshot-naming.md`](docs/snapshot-naming.md). A VRT spec builds its name with `screenshotName()` from
+`@porsche-design-system/testing`.
+
 Key test files:
 
 - Axe-core: [`packages/components-js/tests/a11y/specs/axe-core/`](packages/components-js/tests/a11y/specs/axe-core/)

@@ -1,3 +1,4 @@
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import {
   getDevice,
@@ -38,6 +39,6 @@ test.describe(() => {
     await waitForStablePosition(panel);
     await waitForStableState(page);
 
-    await expect(page).toHaveScreenshot(`${id}--video-modal-open--${device}.png`);
+    await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-video-modal-open`, viewport: device }));
   });
 });

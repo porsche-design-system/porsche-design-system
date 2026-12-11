@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { playwrightConfigVRT } from '@porsche-design-system/testing';
+import { playwrightConfigVRT, vrtSnapshotPathTemplate } from '@porsche-design-system/testing';
 import type { TestOptions } from '@porsche-design-system/testing/playwright';
 
 export default defineConfig<TestOptions>({
@@ -11,7 +11,7 @@ export default defineConfig<TestOptions>({
     // the overview page and its iframes leave fonts from root.tsx unused for a few seconds
     expectedConsole: [/\/fonts\/porsche-next-latin-[\w-]+\.\w+\.woff2 was preloaded using link preload but not used/],
   },
-  snapshotPathTemplate: '{testDir}/../../../../nextjs/tests/vrt/specs/__screenshots__/{arg}-{projectName}{ext}',
+  snapshotPathTemplate: vrtSnapshotPathTemplate({ baselinesFrom: 'nextjs' }),
   projects: [
     {
       name: 'chrome',
