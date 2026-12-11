@@ -24,6 +24,7 @@ import {
   hasDescription,
   hasHeading,
   hasNamedSlot,
+  hasPropValueChanged,
   observeBreakpointChange,
   observeChildren,
   parseAndGetAriaAttributes,
@@ -252,14 +253,22 @@ export class Carousel {
   }
 
   @Watch('slidesPerPage')
-  public slidesPerPageHandler(): void {
-    if (this.splide) {
-      // splideJS reads its breakpoints only when constructed, so a new instance is needed to apply the new value
-      const { index } = this.splide;
-      this.splide.destroy();
-      this.initSplide(index); // splideJS clamps the start index if it exceeds the new amount of pages
+  @Watch('rewind')
+  @Watch('trimSpace')
+  @Watch('focusOnCenterSlide')
+  @Watch('intl')
+  public splideOptionsHandler(newValue: unknown, oldValue: unknown): void {
+    // a framework hands over a new object with the same content on every render, which changes nothing
+    if (hasPropValueChanged(newValue, oldValue)) {
+      if (this.splide) {
+        // splideJS reads its breakpoints only when constructed, and the other options are passed to it there as well,
+        // so a new instance is needed to apply the new value
+        const { index } = this.splide;
+        this.splide.destroy();
+        this.initSplide(index); // splideJS clamps the start index if it exceeds the new amount of pages
+      }
+      this.updateAmountOfPages();
     }
-    this.updateAmountOfPages();
   }
 
   public connectedCallback(): void {
@@ -563,7 +572,7 @@ export class Carousel {
         this.parsedSlidesPerPage as Exclude<BreakpointCustomizable<CarouselSlidesPerPage> | 'auto', string>
       ),
       // https://splidejs.com/guides/i18n/#default-texts
-      i18n: parseJSONAttribute(this.intl || {}), // can only be applied initially atm
+      i18n: parseJSONAttribute(this.intl || {}),
       direction: getLangDirection(this.host),
     });
 
