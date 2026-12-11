@@ -344,6 +344,84 @@ test('should update slide width and pagination when slidesPerPage is changed at 
   expect(widthAfter).toBeLessThan(widthBefore / 2);
 });
 
+test('should enable the prev button on the first slide when rewind is changed at runtime', async ({ page }) => {
+  await initCarousel(page, { rewind: false });
+  const host = getHost(page);
+  const buttonPrev = getButtonPrev(page);
+  const [, , slide3] = await getSlideElements(page);
+
+  await expect(buttonPrev).toHaveAttribute('aria-disabled', 'true');
+
+  await setProperty(host, 'rewind', true);
+  await waitForStencilLifecycle(page);
+
+  await expect(buttonPrev).not.toHaveAttribute('aria-disabled');
+  await expect(buttonPrev).toHaveAccessibleName('Go to last slide');
+
+  await buttonPrev.click();
+  await waitForSlideToBeActive(slide3);
+});
+
+test('should rename the prev/next buttons and the slides when intl is changed at runtime', async ({ page }) => {
+  await initCarousel(page);
+  const host = getHost(page);
+
+  await expect(getButtonNext(page)).toHaveAccessibleName('Next slide');
+
+  await setProperty(host, 'intl', {
+    prev: 'Vorheriger Slide',
+    next: 'Nächster Slide',
+    first: 'Zum ersten Slide',
+    last: 'Zum letzten Slide',
+    slideLabel: 'Slide %s von %s',
+  });
+  await waitForStencilLifecycle(page);
+
+  await expect(getButtonNext(page)).toHaveAccessibleName('Nächster Slide');
+  await expect(getButtonPrev(page)).toHaveAccessibleName('Zum letzten Slide');
+  await expect(getSlides(page).first()).toHaveAccessibleName('Slide 1 von 3');
+});
+
+test('should move slide by slide up to the last one when focusOnCenterSlide is changed at runtime', async ({
+  page,
+}) => {
+  await initCarousel(page, { amountOfSlides: 6, slidesPerPage: 3, rewind: false });
+  const host = getHost(page);
+  const pagination = getPagination(page);
+  const buttonNext = getButtonNext(page);
+  const slides = await getSlideElements(page);
+
+  // 6 slides at 3 per page = 6 - 3 + 1 = 4 pages
+  expect(await pagination.evaluate((el) => el.children.length)).toBe(4);
+
+  await setProperty(host, 'focusOnCenterSlide', true);
+  await waitForStencilLifecycle(page);
+
+  // every slide is a position of its own now
+  expect(await pagination.evaluate((el) => el.children.length)).toBe(6);
+  for (const slide of slides.slice(1)) {
+    await buttonNext.click();
+    await waitForSlideToBeActive(slide);
+  }
+});
+
+test('should center the first slide when trimSpace is changed at runtime', async ({ page }) => {
+  await initCarousel(page, { amountOfSlides: 6, slidesPerPage: 3, focusOnCenterSlide: true, trimSpace: true });
+  const host = getHost(page);
+  const getFirstSlideX = async (): Promise<number> => {
+    const box = await getSlides(page).first().boundingBox();
+    assertDefined(box);
+    return box.x;
+  };
+  const xBefore = await getFirstSlideX();
+
+  await setProperty(host, 'trimSpace', false);
+  await waitForStencilLifecycle(page);
+
+  // without trimmed space the active slide is centered, which leaves the room of one slide before the first one
+  await expect.poll(getFirstSlideX).toBeGreaterThan(xBefore + 100);
+});
+
 test('should update infinite pagination on next button clicks', async ({ page }) => {
   await initCarousel(page, { amountOfSlides: 6 });
   const buttonNext = getButtonNext(page);
