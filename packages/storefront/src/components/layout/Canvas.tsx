@@ -7,6 +7,7 @@ import {
   PButton,
   PCanvas,
   PHeading,
+  PIcon,
   PLink,
   PLinkPure,
 } from '@porsche-design-system/components-react/ssr';
@@ -50,6 +51,7 @@ export const Canvas = ({ children }: PropsWithChildren) => {
   const [isSidebarStartOpen, setIsSidebarStartOpen] = useState(false);
   const [isSidebarEndOpen, setIsSidebarEndOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState<boolean>(false);
+  const [searchShortcutKeys, setSearchShortcutKeys] = useState<string>('');
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const isDesktop = typeof window !== 'undefined' && window.matchMedia(`(min-width: ${breakpointMd}px)`).matches;
 
@@ -82,6 +84,22 @@ export const Canvas = ({ children }: PropsWithChildren) => {
   useEffect(() => {
     setIsSidebarEndOpen((isDesktop && pathname?.includes('configurator')) ?? false);
   }, [pathname, isDesktop]);
+
+  useEffect(() => {
+    // Decided after mount, so the static HTML never shows the keys of the wrong platform.
+    setSearchShortcutKeys(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K');
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      // Shift and Alt make other shortcuts, such as the web console in Firefox.
+      if (event.defaultPrevented || event.shiftKey || event.altKey) return;
+      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        setIsSearchModalOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const onNavigationChange = () => {
     if (!isDesktop && isSidebarStartOpen) {
@@ -116,18 +134,25 @@ export const Canvas = ({ children }: PropsWithChildren) => {
         </div>
       </PBanner>
 
-      <PButton
+      {/* Built by hand, as no PDS component is a button that looks like a field: the colors, border and hover of
+          p-input-search, fully rounded. Below `sm` only an icon shows, as with the other header buttons. */}
+      <button
         slot="header-end"
-        icon="search"
-        variant="secondary"
         type="button"
-        compact={true}
-        hideLabel={true}
         onClick={onOpenSearch}
-        aria={{ 'aria-haspopup': 'dialog' }}
+        aria-haspopup="dialog"
+        aria-label="Search"
+        className="flex items-center justify-center gap-3 size-9 sm:w-auto sm:ps-3 sm:pe-1.5 rounded-full border border-contrast-lower bg-frosted text-xs text-contrast-medium cursor-pointer transition-colors hover:border-primary focus-visible:outline outline-focus outline-offset-2"
       >
-        Search
-      </PButton>
+        <PIcon className="sm:hidden" name="search" size="xs" color="contrast-medium" aria-hidden="true" />
+        <span className="hidden sm:inline">Search</span>
+        {/* Trimmed to the cap height, so ⌘ and K sit in the middle. */}
+        {searchShortcutKeys && (
+          <kbd className="hidden sm:inline-grid place-items-center h-5 px-1.5 rounded-full border border-contrast-lower font-sans text-2xs leading-none [text-box:trim-both_cap_alphabetic] text-contrast-medium">
+            {searchShortcutKeys}
+          </kbd>
+        )}
+      </button>
       <PLink
         slot="header-end"
         iconSource={withBasePath('/assets/github.svg')}

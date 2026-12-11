@@ -1,35 +1,102 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@porsche-design-system/testing/playwright';
-import { ALGOLIA_APP_ID } from '@/lib/algolia/client';
-import { ALGOLIA_RESPONSE_MOCK } from '../helpers/algolia-response-mock';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => (window as any).componentsReady());
-
-  await page.route('**/*', async (route) => {
-    if (route.request().url().includes(ALGOLIA_APP_ID)) {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json; charset=UTF-8',
-        headers: { 'Access-Control-Allow-Origin': '*' },
-        body: JSON.stringify(ALGOLIA_RESPONSE_MOCK),
-      });
-    } else {
-      await route.fallback();
-    }
-  });
 });
 
-const searchTerm = 'button';
-
-const sendAlgoliaRequest = async (page: Page) =>
-  Promise.all([getSearchInput(page).fill(searchTerm), page.waitForResponse((response) => response.status() === 200)]);
+// A row is a link in the list of a category, so the recommended links of the same area are none.
+const ROW = '#search-results ol a';
+// A page's own row is the link of its list item, and its matches are the links of the list below it.
+const PAGE_ROW = '#search-results ol > li > a';
+const MATCH_ROW = '#search-results ol > li > ul a';
+// A row holds its icon, then its text, then the Open hint. The text is the title and a second line below it.
+const TITLE = ':scope > span:nth-child(2) > span:first-child';
+const SECOND_LINE = ':scope > span:nth-child(2) > span:nth-child(2)';
 
 const getOpenSearchButton = (page: Page) => page.getByRole('button', { name: 'Search' });
 const getSearchModal = (page: Page) => page.getByRole('dialog', { name: 'Search' });
 const getSearchInput = (page: Page) => page.getByPlaceholder('What are you looking for?');
-const getAlgoliaHits = (page: Page) => page.locator('.hit');
+const getResultsArea = (page: Page) => page.locator('#search-results');
+const getRows = (page: Page) => page.locator(ROW);
+const getPageRows = (page: Page) => page.locator(PAGE_ROW);
+const getMatchRows = (page: Page) => page.locator(MATCH_ROW);
+const getPageRow = (page: Page, name: string) =>
+  getPageRows(page).filter({ has: page.locator(TITLE, { hasText: new RegExp(`^${name}$`) }) });
+// A match is told apart by its address, as its title also holds its page and tab.
+const getMatchRow = (page: Page, address: string) => page.locator(`${MATCH_ROW}[href$="${address}"]`);
+// The page and tab before a match title and the tab after it are spans, the title itself is text and marks.
+const getMatchTitles = (page: Page) =>
+  getMatchRows(page).evaluateAll((links) =>
+    links.map((link) =>
+      [...(link.querySelector(':scope > span:nth-child(2) > span')?.childNodes ?? [])]
+        .filter((node) => !(node instanceof HTMLSpanElement))
+        .map((node) => node.textContent)
+        .join('')
+        .trim()
+    )
+  );
+// A category is its heading followed by the list of its pages.
+const getCategoryPageRows = (page: Page, category: string) =>
+  getResultsArea(page)
+    .locator(':scope > div > div')
+    .filter({ has: page.locator(':scope > h3', { hasText: new RegExp(`^\\s*${category}\\s*$`) }) })
+    .locator(':scope > ol > li > a');
+const getRecommendationsHeading = (page: Page) => page.getByRole('heading', { name: 'Recommended links' });
+const getCount = (page: Page) => page.locator('p-modal p').filter({ hasText: /^\d+ results?$/ });
+const getFilter = (page: Page) => page.getByRole('tablist', { name: 'Filter by category' });
+// The tablist sits in the shadow root of p-tabs-bar and the tabs are slotted, so they are found through the host.
+const getFilterHost = (page: Page) => page.locator('p-modal p-tabs-bar');
+const getFilterTab = (page: Page, name: string) => getFilterHost(page).getByRole('tab', { name, exact: true });
+const getSelectedFilterTabs = (page: Page) => getFilterHost(page).getByRole('tab', { selected: true });
+const getCategoryHeadings = (page: Page) => getResultsArea(page).locator(':scope > div > div > h3');
+const getEdges = (locator: Locator) =>
+  locator.evaluate((element) => {
+    const { top, bottom } = element.getBoundingClientRect();
+    return { top, bottom };
+  });
+const getRight = (locator: Locator) => locator.evaluate((element) => element.getBoundingClientRect().right);
+// The text shows only for a moment, so an observer records every time its hidden attribute is removed.
+const watchSearchingText = (page: Page) =>
+  page.evaluate(() => {
+    const span = [...document.querySelectorAll('p-modal span')].find((el) => el.textContent === 'Searching…');
+    const win = window as Window & { wasSearchingShown?: boolean };
+    win.wasSearchingShown = false;
+    if (!span) throw new Error('The dialog has no Searching… text');
+    new MutationObserver((records) => {
+      if (records.some((record) => record.oldValue !== null)) win.wasSearchingShown = true;
+    }).observe(span, { attributeFilter: ['hidden'], attributeOldValue: true });
+  });
+const wasSearchingTextShown = (page: Page) =>
+  page.evaluate(() => (window as Window & { wasSearchingShown?: boolean }).wasSearchingShown);
+// The rows are blocked only for a moment, so an observer records every time the results area is blocked.
+const watchBlockedResults = (page: Page) =>
+  page.evaluate(() => {
+    const area = document.querySelector('#search-results');
+    const win = window as Window & { wereResultsBlocked?: boolean };
+    win.wereResultsBlocked = false;
+    if (!area) throw new Error('The dialog has no results area');
+    new MutationObserver(() => {
+      if (area.hasAttribute('inert') && area.getAttribute('aria-busy') === 'true') win.wereResultsBlocked = true;
+    }).observe(area, { attributeFilter: ['inert', 'aria-busy'] });
+  });
+const wereResultsBlocked = (page: Page) =>
+  page.evaluate(() => (window as Window & { wereResultsBlocked?: boolean }).wereResultsBlocked);
+// Checks every frame before it is painted, so results shown for a single frame are recorded too.
+const watchResultsInOpenModal = (page: Page) =>
+  page.evaluate((row) => {
+    const win = window as Window & { wereResultsShown?: boolean };
+    win.wereResultsShown = false;
+    const check = () => {
+      const modal = document.querySelector('p-modal') as HTMLElement & { open: boolean };
+      if (modal.open && modal.querySelector(row)) win.wereResultsShown = true;
+      requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  }, ROW);
+const wereResultsShownInOpenModal = (page: Page) =>
+  page.evaluate(() => (window as Window & { wereResultsShown?: boolean }).wereResultsShown);
 
 const openSearchModal = async (page: Page) => {
   const button = getOpenSearchButton(page);
@@ -42,6 +109,38 @@ const openSearchModal = async (page: Page) => {
   await expect(input).toBeFocused();
 };
 
+const searchFor = async (page: Page, query: string) => {
+  await openSearchModal(page);
+  await getSearchInput(page).fill(query);
+  await expect(getRows(page).first()).toBeVisible();
+};
+
+// The count keeps its number while the next search runs, so the busy results area marks the end of a search.
+const waitForNextSearch = async (page: Page) => {
+  await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'true');
+  await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'false');
+};
+
+const expectClearedAfterClose = async (page: Page, close: (page: Page) => Promise<void>) => {
+  await searchFor(page, 'button');
+  await getFilterTab(page, 'Components').click();
+  await expect(getCategoryHeadings(page)).toHaveText(['Components']);
+
+  await close(page);
+  await expect(getSearchModal(page)).toBeHidden();
+  // The content stays until the dialog opens again, so the fading dialog does not change.
+  await expect(getSearchInput(page)).toHaveValue('button');
+  await expect(getCategoryHeadings(page)).toHaveText(['Components']);
+  await watchResultsInOpenModal(page);
+  await openSearchModal(page);
+
+  await expect(getSearchInput(page)).toHaveValue('');
+  await expect(getRecommendationsHeading(page)).toBeVisible();
+  await expect(getRows(page)).toHaveCount(0);
+  await expect(getFilter(page)).toHaveCount(0);
+  expect(await wereResultsShownInOpenModal(page)).toBe(false);
+};
+
 test.describe('search', () => {
   test('should not display search modal initially', async ({ page }) => {
     const modal = getSearchModal(page);
@@ -52,48 +151,623 @@ test.describe('search', () => {
     await openSearchModal(page);
   });
 
-  test('should not display hits initially', async ({ page }) => {
+  test('should display recommendations and no results initially', async ({ page }) => {
     await openSearchModal(page);
-    await expect(getAlgoliaHits(page)).toHaveCount(0);
+    await expect(getRows(page)).toHaveCount(0);
+    await expect(getRecommendationsHeading(page)).toBeVisible();
   });
 
-  test('should display 3 hits after typing "button"', async ({ page }) => {
-    await openSearchModal(page);
-    await sendAlgoliaRequest(page);
-    await expect(getAlgoliaHits(page)).toHaveCount(7);
+  test('should list the page Button with its matches after typing "button"', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    await expect(getPageRow(page, 'Button')).toHaveAttribute('href', /\/components\/button\/$/);
+    await expect(getMatchRows(page).first()).toBeVisible();
+    await expect(getCategoryHeadings(page).filter({ hasText: /^Components$/ })).toBeVisible();
+    await expect(getCount(page)).toHaveText(/^\d+ results$/);
   });
 
-  test('should hide hits after clicking on a result', async ({ page }) => {
-    await openSearchModal(page);
-    await sendAlgoliaRequest(page);
-    const modal = getSearchModal(page);
+  test('should show the address of a page below its title', async ({ page }) => {
+    await searchFor(page, 'button');
 
-    await page.locator('.hit').first().click();
-    await expect(modal).toBeHidden();
+    await expect(getPageRow(page, 'Button').locator(SECOND_LINE)).toHaveText('/components/button');
   });
 
-  test('should keep hits after navigation and reopening of search modal', async ({ page }) => {
-    await openSearchModal(page);
-    await sendAlgoliaRequest(page);
-    const modal = getSearchModal(page);
+  test('should name a match with its page and tab', async ({ page }) => {
+    await searchFor(page, 'button');
 
-    await sendAlgoliaRequest(page);
-    await expect(getAlgoliaHits(page)).toHaveCount(7);
-    await page.locator('.hit').first().click();
-    await expect(modal).toBeHidden();
-
-    await openSearchModal(page);
-    await expect(getAlgoliaHits(page)).toHaveCount(7);
+    const match = getMatchRow(page, '/components/button/api/#properties');
+    // The page and tab come first for screen readers, and the tab follows the title in grey.
+    await expect(match).toHaveAccessibleName(/^Button API Properties/);
+    await expect(match.locator(TITLE).locator(':scope > span:not(.sr-only)')).toHaveText('API');
   });
 
-  test('should hide hits after clearing the search', async ({ page }) => {
+  test('should list at most 5 matches, all of the first page', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    const addresses = await getMatchRows(page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(addresses.length).toBeGreaterThan(0);
+    expect(addresses.length).toBeLessThanOrEqual(5);
+    expect(addresses.filter((address) => !address?.includes('/components/button/'))).toEqual([]);
+  });
+
+  test('should list the matches of a typed tab on every page', async ({ page }) => {
+    await searchFor(page, 'Button API');
+
+    await expect(getMatchRow(page, '/components/button/api/#properties')).toBeVisible();
+    await expect(getMatchRow(page, '/components/button-pure/api/#properties')).toBeVisible();
+    const addresses = await getMatchRows(page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(addresses.filter((address) => !address?.includes('/api/'))).toEqual([]);
+  });
+
+  test('should list the page Button before Button Pure after typing "Button API"', async ({ page }) => {
+    await searchFor(page, 'Button API');
+
+    const pageRows = getCategoryPageRows(page, 'Components');
+    await expect(pageRows.nth(0).locator(TITLE)).toHaveText('Button');
+    await expect(pageRows.nth(1).locator(TITLE)).toHaveText('Button Pure');
+  });
+
+  test('should mark and underline the searched word in a title', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    const marks = getPageRow(page, 'Button').locator(TITLE).locator('mark');
+    await expect(marks).toHaveText(['Button']);
+    await expect(marks).toHaveCSS('text-decoration-line', 'underline');
+  });
+
+  test('should show matched words in mark below a match', async ({ page }) => {
+    await searchFor(page, 'accordion examples');
+
+    await expect(getMatchRows(page).locator(SECOND_LINE).locator('mark').first()).toBeVisible();
+  });
+
+  test.describe('in a window 1280 px wide', () => {
+    test.use({ viewport: { width: 1280, height: 900 } });
+
+    test('should show the first match of the excerpt below a match', async ({ page }) => {
+      await searchFor(page, 'skipLinkTarget');
+
+      const excerpt = getMatchRow(page, '/components/carousel/api/#properties').locator(SECOND_LINE);
+      const mark = excerpt.locator('mark').first();
+      await expect(mark).toBeAttached();
+      // The excerpt is cut off at its right edge, so a mark beyond it is hidden.
+      expect(await getRight(mark)).toBeLessThanOrEqual(await getRight(excerpt));
+    });
+  });
+
+  test('should not list a component heading as a match after typing "select api"', async ({ page }) => {
+    await searchFor(page, 'select api');
+
+    const titles = await getMatchTitles(page);
+    expect(titles.filter((title) => /^Select( Option)?$/.test(title))).toEqual([]);
+    expect(titles).toContain('Select › Properties');
+    expect(titles).toContain('Select Option › Properties');
+  });
+
+  test('should leave the # of the heading link out of the excerpts', async ({ page }) => {
+    await searchFor(page, 'select api');
+
+    const excerpts = await getMatchRows(page).locator(SECOND_LINE).allTextContents();
+    expect(excerpts.length).toBeGreaterThan(0);
+    // The link renders as a # right after the heading text, as in "Properties# Property".
+    expect(excerpts.filter((excerpt) => /\S#(\s|$)/.test(excerpt))).toEqual([]);
+  });
+
+  test('should open the table of Select Option for "Select Option › Properties"', async ({ page }) => {
+    await searchFor(page, 'select api');
+
+    await getMatchRow(page, '/components/select/api/#select-option-properties').click();
+
+    await expect(page).toHaveURL(/\/components\/select\/api\/#select-option-properties$/);
+    await expect(page.locator('p-heading#select-option-properties')).toHaveCount(1);
+    await expect(page.locator('p-heading#properties')).toHaveCount(1);
+  });
+
+  test('should give each heading of a page with several component APIs its own id', async ({ page }) => {
+    const components = [
+      'drilldown',
+      'multi-select',
+      'radio-group',
+      'segmented-control',
+      'select',
+      'stepper-horizontal',
+      'table',
+      'tabs',
+      'text-list',
+    ];
+    for (const component of components) {
+      await page.goto(`/components/${component}/api`);
+      const ids = await page.locator('p-heading[id]').evaluateAll((headings) => headings.map(({ id }) => id));
+
+      expect(ids.length).toBeGreaterThan(0);
+      expect(
+        ids.filter((id, index) => ids.indexOf(id) !== index),
+        component
+      ).toEqual([]);
+    }
+  });
+
+  test('should close the dialog and open the page after clicking on a result', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    await getPageRow(page, 'Button').click();
+
+    await expect(getSearchModal(page)).toBeHidden();
+    await expect(page).toHaveURL(/\/components\/button\//);
+  });
+
+  test.describe('should clear the query and the category after closing and reopening', () => {
+    const closeActions: [string, (page: Page) => Promise<void>][] = [
+      ['Escape', (page) => page.keyboard.press('Escape')],
+      // The dialog sits in the middle, so the corner of the window is its backdrop.
+      ['the backdrop', (page) => page.mouse.click(5, 5)],
+      ['clicking a result', (page) => getRows(page).first().click()],
+    ];
+
+    for (const [name, close] of closeActions) {
+      test(`after closing with ${name}`, async ({ page }) => {
+        await expectClearedAfterClose(page, close);
+      });
+    }
+
+    test.describe('on a touch screen', () => {
+      test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+      test('after closing with Cancel', async ({ page }) => {
+        await expectClearedAfterClose(page, (page) => page.getByRole('button', { name: 'Cancel' }).tap());
+      });
+    });
+  });
+
+  test('should close the dialog on the first Escape with text in the input', async ({ page }) => {
+    await searchFor(page, 'button');
+    await expect(getSearchInput(page)).toBeFocused();
+
+    await page.keyboard.press('Escape');
+
+    await expect(getSearchModal(page)).toBeHidden();
+  });
+
+  test('should close the dialog on Escape from a focused result', async ({ page }) => {
+    await searchFor(page, 'button');
+    await getRows(page).first().focus();
+
+    await page.keyboard.press('Escape');
+
+    await expect(getSearchModal(page)).toBeHidden();
+  });
+
+  test('should show Cancel only on a touch screen', async ({ page }) => {
     await openSearchModal(page);
-    await sendAlgoliaRequest(page);
-    await expect(getAlgoliaHits(page)).toHaveCount(7);
 
-    const input = getSearchInput(page);
-    await input.fill('');
+    await expect(page.getByRole('button', { name: 'Cancel' })).toBeHidden();
+  });
 
-    await expect(getAlgoliaHits(page)).toHaveCount(0);
+  test('should not bring the text back from a search that was still waiting at close', async ({ page }) => {
+    await openSearchModal(page);
+    // The page clock times the last input against the close, without the time Playwright needs for its commands.
+    await page.evaluate(() => {
+      const win = window as Window & { inputAt?: number; closeAt?: number };
+      document.addEventListener('input', () => (win.inputAt = performance.now()), true);
+      document.addEventListener('keydown', ({ key }) => key === 'Escape' && (win.closeAt = performance.now()), true);
+    });
+    await getSearchInput(page).fill('button');
+    await page.keyboard.press('Escape');
+    // The input waits 400 ms before it searches, so the dialog closed while that wait was still running.
+    expect(
+      await page.evaluate(() => {
+        const { inputAt, closeAt } = window as Window & { inputAt?: number; closeAt?: number };
+        return (closeAt ?? Number.POSITIVE_INFINITY) - (inputAt ?? Number.NEGATIVE_INFINITY);
+      })
+    ).toBeLessThan(400);
+    await expect(getSearchModal(page)).toBeHidden();
+    await page.waitForTimeout(600);
+    await expect(getRows(page)).toHaveCount(0);
+    await openSearchModal(page);
+
+    await expect(getSearchInput(page)).toHaveValue('');
+    await expect(getRecommendationsHeading(page)).toBeVisible();
+    await expect(getRows(page)).toHaveCount(0);
+  });
+
+  test('should show Searching while the typed text is searched', async ({ page }) => {
+    await openSearchModal(page);
+    await watchSearchingText(page);
+
+    await getSearchInput(page).fill('form');
+    await expect(getRows(page).first()).toBeVisible();
+
+    expect(await wasSearchingTextShown(page)).toBe(true);
+  });
+
+  test('should block the rows of the previous text until the new text is searched', async ({ page }) => {
+    await searchFor(page, 'accordion');
+    // Only the new text lists this page, so its row shows that the new search has finished.
+    const newRow = getPageRow(page, 'Pagination');
+    await expect(newRow).toHaveCount(0);
+    await watchBlockedResults(page);
+
+    await getSearchInput(page).fill('pagination');
+    await expect(newRow).toBeVisible();
+
+    expect(await wereResultsBlocked(page)).toBe(true);
+    await expect(getResultsArea(page)).not.toHaveAttribute('inert');
+    await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'false');
+  });
+
+  test('should remove results after clearing the search', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    await getSearchInput(page).fill('');
+
+    await expect(getRows(page)).toHaveCount(0);
+  });
+
+  test('should treat spaces as no query', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    await getSearchInput(page).fill('   ');
+
+    await expect(getRecommendationsHeading(page)).toBeVisible();
+    await expect(getRows(page)).toHaveCount(0);
+  });
+
+  test('should show "No results" for an unknown word', async ({ page }) => {
+    await openSearchModal(page);
+    await getSearchInput(page).fill('zzqqxxyy');
+
+    await expect(page.getByText('No results for “zzqqxxyy”')).toBeVisible();
+  });
+
+  test('should show page text that looks like markup as text', async ({ page }) => {
+    await searchFor(page, 'p-button');
+
+    await expect(getMatchRows(page).first()).toBeVisible();
+    await expect(getRows(page).locator(':is(p-button, script, template)')).toHaveCount(0);
+  });
+
+  test.describe('categories', () => {
+    test('should select All for a new query', async ({ page }) => {
+      await searchFor(page, 'form');
+
+      await expect(getFilterTab(page, 'All')).toHaveAttribute('aria-selected', 'true');
+      await expect(getSelectedFilterTabs(page)).toHaveText(['All']);
+      await expect.poll(async () => new Set(await getCategoryHeadings(page).allTextContents()).size).toBeGreaterThan(1);
+    });
+
+    test('should only list Patterns pages after choosing Patterns', async ({ page }) => {
+      await searchFor(page, 'form');
+
+      await getFilterTab(page, 'Patterns').click();
+
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+      await expect(getSelectedFilterTabs(page)).toHaveText(['Patterns']);
+    });
+
+    test('should not show Searching when only the category changes', async ({ page }) => {
+      await searchFor(page, 'form');
+      await watchSearchingText(page);
+
+      await getFilterTab(page, 'Patterns').click();
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+
+      expect(await wasSearchingTextShown(page)).toBe(false);
+    });
+
+    test('should block the rows of all categories until Patterns is searched', async ({ page }) => {
+      await searchFor(page, 'form');
+      await watchBlockedResults(page);
+
+      await getFilterTab(page, 'Patterns').click();
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+
+      expect(await wereResultsBlocked(page)).toBe(true);
+      await expect(getResultsArea(page)).not.toHaveAttribute('inert');
+    });
+
+    test('should name the category tabs and start them with All', async ({ page }) => {
+      await searchFor(page, 'form');
+
+      await expect(getFilter(page)).toBeAttached();
+      await expect(getFilterHost(page).getByRole('tab').first()).toHaveAccessibleName('All');
+      await expect(getFilterTab(page, 'Patterns')).toBeVisible();
+    });
+
+    test('should list all categories again after choosing All', async ({ page }) => {
+      await searchFor(page, 'form');
+      await getFilterTab(page, 'Patterns').click();
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+
+      await getFilterTab(page, 'All').click();
+
+      await expect(getSelectedFilterTabs(page)).toHaveText(['All']);
+      await expect.poll(async () => new Set(await getCategoryHeadings(page).allTextContents()).size).toBeGreaterThan(1);
+    });
+
+    test('should keep the category for a new query and clear it on close', async ({ page }) => {
+      await searchFor(page, 'form');
+      await getFilterTab(page, 'Patterns').click();
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+
+      await getSearchInput(page).fill('input');
+      await waitForNextSearch(page);
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+      await expect(getSelectedFilterTabs(page)).toHaveText(['Patterns']);
+
+      await page.keyboard.press('Escape');
+      await expect(getSearchModal(page)).toBeHidden();
+      await searchFor(page, 'form');
+
+      await expect(getSelectedFilterTabs(page)).toHaveText(['All']);
+      await expect.poll(async () => new Set(await getCategoryHeadings(page).allTextContents()).size).toBeGreaterThan(1);
+    });
+
+    test('should show a tab only for a category with results', async ({ page }) => {
+      await searchFor(page, 'accordion');
+
+      await expect(getFilterTab(page, 'Components')).toBeVisible();
+      await expect(getFilterTab(page, 'Help')).toHaveCount(0);
+    });
+
+    test('should keep the chosen category and say No results when a new text has none in it', async ({ page }) => {
+      await searchFor(page, 'form');
+      await getFilterTab(page, 'Patterns').click();
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+
+      await getSearchInput(page).fill('skipLinkTarget');
+
+      await expect(page.getByText('No results for “skipLinkTarget”')).toBeVisible();
+      await expect(getSelectedFilterTabs(page)).toHaveText(['Patterns']);
+    });
+
+    test('should not show the category tabs without a query', async ({ page }) => {
+      await openSearchModal(page);
+
+      await expect(getRecommendationsHeading(page)).toBeVisible();
+      await expect(getFilter(page)).toHaveCount(0);
+    });
+  });
+
+  test.describe('keys', () => {
+    test('should open the first result on Enter', async ({ page }) => {
+      await searchFor(page, 'button');
+      const href = await getRows(page)
+        .first()
+        .evaluate((link: HTMLAnchorElement) => link.href);
+
+      await getSearchInput(page).press('Enter');
+
+      await expect(getSearchModal(page)).toBeHidden();
+      // A page's address leads on to its first tab, so only the start of the address is the row's.
+      await expect(page).toHaveURL((url) => url.href.startsWith(href));
+    });
+
+    test('should reach a result with Tab and open it with Enter', async ({ page }) => {
+      await searchFor(page, 'button');
+      const isRowFocused = () => page.evaluate((row) => !!document.activeElement?.matches(row), ROW);
+
+      for (let tabs = 0; tabs < 30 && !(await isRowFocused()); tabs++) {
+        await page.keyboard.press('Tab');
+      }
+      expect(await isRowFocused()).toBe(true);
+      const href = await page.evaluate(() => (document.activeElement as HTMLAnchorElement).href);
+      await page.keyboard.press('Enter');
+
+      await expect(getSearchModal(page)).toBeHidden();
+      await expect(page).toHaveURL((url) => url.href.startsWith(href));
+    });
+
+    test('should not open a row of the previous query on Enter', async ({ page }) => {
+      await searchFor(page, 'button');
+      const input = getSearchInput(page);
+      const url = page.url();
+
+      // Enter comes before the delayed search for the new text has started.
+      await input.pressSequentially('s');
+      await input.press('Enter');
+      await waitForNextSearch(page);
+
+      await expect(getSearchModal(page)).toBeVisible();
+      await expect(page).toHaveURL(url);
+    });
+
+    test('should do nothing on Enter without a result', async ({ page }) => {
+      await openSearchModal(page);
+      const input = getSearchInput(page);
+      await input.fill('zzqqxxyy');
+      await expect(page.getByText('No results for “zzqqxxyy”')).toBeVisible();
+
+      await input.press('Enter');
+      // A reload would close the dialog, so a second search only succeeds without one.
+      await input.fill('button');
+
+      await expect(getRows(page).first()).toBeVisible();
+      await expect(page).not.toHaveURL(/search-input/);
+    });
+
+    test('should keep the input in view while the results scroll', async ({ page }) => {
+      await searchFor(page, 'button');
+
+      await getRows(page).last().scrollIntoViewIfNeeded();
+
+      await expect(getSearchInput(page)).toBeInViewport();
+    });
+
+    test('should leave the dialog nothing to scroll when only the results scroll', async ({ page }) => {
+      await openSearchModal(page);
+      // A typed tab name opens the matches of every page, so rows far down the list hold text for screen readers.
+      await getSearchInput(page).fill('button api');
+      await waitForNextSearch(page);
+
+      const scrollable = await page
+        .locator('p-modal dialog > .scroller')
+        .evaluate((scroller) => scroller.scrollHeight - scroller.clientHeight);
+
+      expect(scrollable).toBe(0);
+    });
+  });
+
+  test.describe('height', () => {
+    const measure = async (page: Page) => {
+      const height = await page.locator('p-modal .modal').evaluate(async (element) => {
+        // The dialog slides in on open, so it is measured once it stands still.
+        await Promise.all(element.getAnimations().map((animation) => animation.finished));
+        return Math.round(element.getBoundingClientRect().height);
+      });
+      const { top } = await getEdges(getSearchInput(page));
+      return { height, inputTop: Math.round(top) };
+    };
+
+    const measureStates = async (page: Page) => {
+      await openSearchModal(page);
+      await expect(getRecommendationsHeading(page)).toBeVisible();
+      const recommendations = await measure(page);
+
+      await getSearchInput(page).fill('button');
+      await expect(getRows(page).first()).toBeVisible();
+      const results = await measure(page);
+
+      await getSearchInput(page).fill('zzqqxxyy');
+      await expect(page.getByText('No results for “zzqqxxyy”')).toBeVisible();
+      const noResults = await measure(page);
+
+      return { recommendations, results, noResults };
+    };
+
+    test.describe('in a window 900 px high', () => {
+      test.use({ viewport: { width: 1280, height: 900 } });
+
+      test('should keep the dialog height and the input position for recommendations, results and no results', async ({
+        page,
+      }) => {
+        const { recommendations, results, noResults } = await measureStates(page);
+
+        expect(results).toEqual(recommendations);
+        expect(noResults).toEqual(recommendations);
+      });
+    });
+
+    test.describe('in a window 600 px high', () => {
+      test.use({ viewport: { width: 1280, height: 600 } });
+
+      // Below 40rem the whole dialog scrolls, so its height follows long content and only the input holds its place.
+      test('should keep the input position for recommendations, results and no results', async ({ page }) => {
+        const { recommendations, results, noResults } = await measureStates(page);
+
+        expect(results.inputTop).toBe(recommendations.inputTop);
+        expect(noResults.inputTop).toBe(recommendations.inputTop);
+      });
+    });
+  });
+
+  test.describe('shortcut', () => {
+    test('should open the search with Control+K', async ({ page }) => {
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+      await page.keyboard.press('Control+k');
+
+      await expect(getSearchModal(page)).toBeVisible();
+      await expect(getSearchInput(page)).toBeFocused();
+      await expect(getSearchInput(page)).toHaveValue('');
+    });
+
+    test('should open the search with Meta+K', async ({ page }) => {
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+      await page.keyboard.press('Meta+k');
+
+      await expect(getSearchModal(page)).toBeVisible();
+      await expect(getSearchInput(page)).toBeFocused();
+      await expect(getSearchInput(page)).toHaveValue('');
+    });
+
+    for (const keys of ['Control+Shift+K', 'Meta+Shift+K', 'Control+Alt+K']) {
+      test(`should leave ${keys} to the browser`, async ({ page }) => {
+        await page.locator('body').click({ position: { x: 1, y: 1 } });
+        // Added after the page's own listener, so it sees whether that listener took the key.
+        await page.evaluate(() =>
+          window.addEventListener('keydown', (event) => {
+            (window as Window & { wasKeyTaken?: boolean }).wasKeyTaken = event.defaultPrevented;
+          })
+        );
+
+        await page.keyboard.press(keys);
+
+        expect(await page.evaluate(() => (window as Window & { wasKeyTaken?: boolean }).wasKeyTaken)).toBe(false);
+        await expect(getSearchModal(page)).toBeHidden();
+      });
+    }
+
+    test('should keep the search open and the typed text on Control+K', async ({ page }) => {
+      await openSearchModal(page);
+      await getSearchInput(page).fill('button');
+
+      await page.keyboard.press('Control+k');
+
+      await expect(getSearchModal(page)).toBeVisible();
+      await expect(getSearchInput(page)).toHaveValue('button');
+    });
+
+    test.describe('in a window 1280 px wide', () => {
+      test.use({ viewport: { width: 1280, height: 900 } });
+
+      test('should show the shortcut on the search button', async ({ page }) => {
+        await expect(getOpenSearchButton(page)).toHaveText(/^Search\s*(⌘ K|Ctrl K)$/);
+        await expect(getOpenSearchButton(page).locator('kbd')).toBeVisible();
+        await expect(getOpenSearchButton(page)).toHaveAccessibleName('Search');
+      });
+    });
+
+    test.describe('in a window 480 px wide', () => {
+      test.use({ viewport: { width: 480, height: 900 } });
+
+      test("should hide the search button's label and shortcut below 760 px", async ({ page }) => {
+        await expect(getOpenSearchButton(page).getByText('Search', { exact: true })).toBeHidden();
+        await expect(getOpenSearchButton(page).locator('kbd')).toBeHidden();
+        await expect(getOpenSearchButton(page)).toHaveAccessibleName('Search');
+      });
+    });
+  });
+
+  test.describe('without index', () => {
+    test.use({
+      expectedConsole: [/Failed to load resource: net::ERR_FAILED .*\/pagefind\/pagefind\.js(\?retry=\d+)?$/],
+    });
+
+    test('should say the index is not available and recover', async ({ page }) => {
+      // A retry loads the file with a query string, so the pattern must match it too.
+      await page.route('**/pagefind/pagefind.js*', (route) => route.abort());
+      await openSearchModal(page);
+      const input = getSearchInput(page);
+      await input.fill('button');
+
+      await expect(page.getByText('The search index is not available.')).toBeVisible();
+
+      await page.unroute('**/pagefind/pagefind.js*');
+      await input.fill('accordion');
+
+      await expect(getRows(page).first()).toBeVisible();
+    });
+  });
+
+  test.describe('without index entry', () => {
+    test.use({
+      // Playwright reads an array of two as a value and its options, so both messages share one pattern.
+      expectedConsole: [
+        /Failed to load resource: net::ERR_FAILED .*\/pagefind\/pagefind-entry\.json\?ts=\d+$|^Failed to load Pagefind metadata/,
+      ],
+    });
+
+    test('should say the index is not available and recover', async ({ page }) => {
+      await page.route('**/pagefind/pagefind-entry.json*', (route) => route.abort());
+      await openSearchModal(page);
+      const input = getSearchInput(page);
+      await input.fill('button');
+
+      await expect(page.getByText('The search index is not available.')).toBeVisible();
+
+      await page.unroute('**/pagefind/pagefind-entry.json*');
+      await input.fill('accordion');
+
+      await expect(getRows(page).first()).toBeVisible();
+    });
   });
 });

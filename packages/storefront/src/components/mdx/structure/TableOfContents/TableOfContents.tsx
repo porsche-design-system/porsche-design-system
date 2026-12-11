@@ -6,7 +6,7 @@ import type { ReactComponentOf } from '@/models/docsComponents';
 import { withBasePath } from '@/utils/getBasePath';
 
 /** A heading and a list of links to the sections. */
-export const TableOfContents: ReactComponentOf<typeof TableOfContentsContract> = ({ headings }) => {
+export const TableOfContents: ReactComponentOf<typeof TableOfContentsContract> = ({ headings, headingIdPrefix }) => {
   if (headings.length === 0) {
     return null;
   }
@@ -20,7 +20,9 @@ export const TableOfContents: ReactComponentOf<typeof TableOfContentsContract> =
         {headings.map((heading) => (
           <li key={heading}>
             <PLinkPure iconSource={withBasePath('/assets/icon-return.svg')}>
-              <DocsLink href={`#${getHeadingAnchorId(heading)}`}>{heading}</DocsLink>
+              <DocsLink href={`#${headingIdPrefix ? `${headingIdPrefix}-` : ''}${getHeadingAnchorId(heading)}`}>
+                {heading}
+              </DocsLink>
             </PLinkPure>
           </li>
         ))}
