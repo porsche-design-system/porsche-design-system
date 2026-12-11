@@ -521,6 +521,7 @@ version: <version>
                   alt
                   width="1440"
                   height="810"
+                  loading="lazy"
                 />
               </div>
               <!--
@@ -560,6 +561,7 @@ version: <version>
                   alt
                   width="594"
                   height="456"
+                  loading="lazy"
                 />
               </div>
               <p-tag
@@ -591,6 +593,7 @@ version: <version>
                   alt
                   width="1600"
                   height="900"
+                  loading="lazy"
                 />
               </div>
               <p-tag
@@ -844,6 +847,7 @@ version: <version>
                     alt
                     width="2048"
                     height="1365"
+                    loading="lazy"
                   />
                 </div>
                 <!-- The image is bright at the top, so the tag takes the light scheme to stay readable on it. -->
@@ -885,6 +889,7 @@ version: <version>
                     alt
                     width="2048"
                     height="1365"
+                    loading="lazy"
                   />
                 </div>
                 <p-tag
