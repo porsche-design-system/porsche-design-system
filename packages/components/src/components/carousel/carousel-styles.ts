@@ -48,6 +48,7 @@ import { buildResponsiveBooleanStyles, getCss } from '../../utils';
 import type {
   CarouselAlignControls,
   CarouselAlignHeader,
+  CarouselAlignSlides,
   CarouselControlsBackground,
   CarouselControlsLayout,
   CarouselHeadingSize,
@@ -161,9 +162,12 @@ export const getComponentCss = (
   controlsBackground: CarouselControlsBackground,
   isCompact: boolean,
   isSticky: boolean,
-  controlsLayout: CarouselControlsLayout
+  controlsLayout: CarouselControlsLayout,
+  alignSlides: CarouselAlignSlides
 ): string => {
   const isHeaderAlignCenter = alignHeader === 'center';
+  // the deprecated alignHeader centers the slides as well
+  const isSlidesAlignCenter = alignSlides === 'center' || isHeaderAlignCenter;
   const isFrosted = controlsBackground === 'frosted';
   // the deprecated layout with the buttons above the slides, which none of the styles of the controls apply to
   const isHeaderLayout = controlsLayout === 'header';
@@ -371,7 +375,7 @@ export const getComponentCss = (
         '&:focus-visible': getFocusBaseStyles(),
       },
       '&__sr': getHiddenTextJssStyle(), // appears in the DOM when sliding
-      ...(isHeaderAlignCenter && {
+      ...(isSlidesAlignCenter && {
         '&:not(.is-overflow) .splide__list': {
           justifyContent: 'center',
         },

@@ -44,6 +44,7 @@ import {
 import {
   CAROUSEL_ALIGN_CONTROLS,
   CAROUSEL_ALIGN_HEADERS,
+  CAROUSEL_ALIGN_SLIDES,
   CAROUSEL_ARIA_ATTRIBUTES,
   CAROUSEL_CONTROLS_BACKGROUNDS,
   CAROUSEL_CONTROLS_LAYOUTS,
@@ -52,6 +53,7 @@ import {
   CAROUSEL_WIDTHS,
   type CarouselAlignControls,
   type CarouselAlignHeader,
+  type CarouselAlignSlides,
   type CarouselAriaAttribute,
   type CarouselControlsBackground,
   type CarouselControlsLayout,
@@ -112,6 +114,7 @@ const propTypes: PropTypes<typeof Carousel> = {
   controlsBackground: AllowedTypes.oneOf<CarouselControlsBackground>(CAROUSEL_CONTROLS_BACKGROUNDS),
   compact: AllowedTypes.boolean,
   sticky: AllowedTypes.boolean,
+  alignSlides: AllowedTypes.oneOf<CarouselAlignSlides>(CAROUSEL_ALIGN_SLIDES),
 };
 
 /**
@@ -145,8 +148,8 @@ export class Carousel {
   @Prop() public description?: string;
 
   /**
-   * @deprecated Will be removed in the next major release, along with the `heading` and the `description`.
-   * Controls the horizontal alignment of the heading and description. */
+   * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Use `alignSlides` to center slides that do not fill the carousel.
+   * Controls the horizontal alignment of the heading and description. `center` also centers slides that do not fill the carousel. */
   @Prop() public alignHeader?: CarouselAlignHeader = 'start';
 
   /**
@@ -162,6 +165,9 @@ export class Carousel {
 
   /** Sets how many slides are visible at once. Use `auto` to control each slide's width via CSS. Supports responsive breakpoint values. */
   @Prop() public slidesPerPage?: BreakpointCustomizable<CarouselSlidesPerPage> = 1;
+
+  /** Sets the horizontal alignment of the slides while they do not fill the carousel, e.g. with fewer slides than `slidesPerPage`. Has no effect on slides that overflow. */
+  @Prop() public alignSlides?: CarouselAlignSlides = 'start';
 
   /** Shows pagination dot indicators below the carousel, or within the controls bar unless `controlsLayout` is `header`. Supports responsive breakpoint values. */
   @Prop() public pagination?: BreakpointCustomizable<boolean> = false;
@@ -339,7 +345,8 @@ export class Carousel {
       this.controlsBackground,
       this.compact,
       this.sticky,
-      this.controlsLayout
+      this.controlsLayout,
+      this.alignSlides
     );
 
     const PrefixedTagNames = getPrefixedTagNames(this.host);

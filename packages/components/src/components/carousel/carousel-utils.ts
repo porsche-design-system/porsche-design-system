@@ -15,6 +15,9 @@ export type CarouselWidth = (typeof CAROUSEL_WIDTHS)[number];
 export const CAROUSEL_SLIDES_PER_PAGE = ['auto', ...Array.from(new Array(10), (_, i) => i + 1)];
 export type CarouselSlidesPerPage = (typeof CAROUSEL_SLIDES_PER_PAGE)[number];
 
+export const CAROUSEL_ALIGN_SLIDES = ['start', 'center'] as const;
+export type CarouselAlignSlides = (typeof CAROUSEL_ALIGN_SLIDES)[number];
+
 /** @deprecated */
 export const CAROUSEL_ALIGN_HEADERS = ['start', 'center'] as const;
 /** @deprecated */

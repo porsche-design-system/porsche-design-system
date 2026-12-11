@@ -1,7 +1,8 @@
 The `p-carousel` component shows related content, such as images or cards, one page at a time: only some of its slides
 are visible, the others are reached with the previous and next buttons, the pagination, by swiping or with the keyboard.
 Every child of the component is a slide, and `slidesPerPage` sets how many of them are visible at once, per breakpoint
-if needed.
+if needed. Slides that do not fill the carousel, e.g. because there are fewer of them than `slidesPerPage`, are placed
+at its start; set `alignSlides="center"` to center them.
 
 The `width` prop aligns the slides with the [Porsche Grid](/tailwindcss/grid/examples), for which the component has to
 span the full width of the viewport. Within a narrower container, set the horizontal padding with `--p-carousel-px`, or

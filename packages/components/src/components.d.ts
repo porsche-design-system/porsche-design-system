@@ -12,7 +12,7 @@ import { ButtonIcon, ButtonVariant } from "./components/button/button-utils";
 import { ButtonPureAlignLabel, ButtonPureAriaAttribute, ButtonPureColor, ButtonPureIcon, ButtonPureSize, ButtonPureType } from "./components/button-pure/button-pure-utils";
 import { ButtonTileAlign, ButtonTileAriaAttribute, ButtonTileAspectRatio, ButtonTileIcon, ButtonTileSize, ButtonTileType, ButtonTileWeight } from "./components/button-tile/button-tile-utils";
 import { CanvasBackground, CanvasSidebarStartUpdateEventDetail } from "./components/canvas/canvas-utils";
-import { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselControlsBackground, CarouselControlsLayout, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
+import { CarouselAlignControls, CarouselAlignHeader, CarouselAlignSlides, CarouselAriaAttribute, CarouselControlsBackground, CarouselControlsLayout, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
 import { CheckboxAriaAttribute, CheckboxBlurEventDetail, CheckboxChangeEventDetail, CheckboxState } from "./components/checkbox/checkbox-utils";
 import { CrestAriaAttribute, CrestTarget } from "./components/crest/crest-utils";
 import { DisplayAlign, DisplayColor, DisplaySize, DisplayTag } from "./components/display/display-utils";
@@ -75,7 +75,7 @@ export { ButtonIcon, ButtonVariant } from "./components/button/button-utils";
 export { ButtonPureAlignLabel, ButtonPureAriaAttribute, ButtonPureColor, ButtonPureIcon, ButtonPureSize, ButtonPureType } from "./components/button-pure/button-pure-utils";
 export { ButtonTileAlign, ButtonTileAriaAttribute, ButtonTileAspectRatio, ButtonTileIcon, ButtonTileSize, ButtonTileType, ButtonTileWeight } from "./components/button-tile/button-tile-utils";
 export { CanvasBackground, CanvasSidebarStartUpdateEventDetail } from "./components/canvas/canvas-utils";
-export { CarouselAlignControls, CarouselAlignHeader, CarouselAriaAttribute, CarouselControlsBackground, CarouselControlsLayout, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
+export { CarouselAlignControls, CarouselAlignHeader, CarouselAlignSlides, CarouselAriaAttribute, CarouselControlsBackground, CarouselControlsLayout, CarouselHeadingSize, CarouselInternationalization, CarouselSlidesPerPage, CarouselUpdateEventDetail, CarouselWidth } from "./components/carousel/carousel-utils";
 export { CheckboxAriaAttribute, CheckboxBlurEventDetail, CheckboxChangeEventDetail, CheckboxState } from "./components/checkbox/checkbox-utils";
 export { CrestAriaAttribute, CrestTarget } from "./components/crest/crest-utils";
 export { DisplayAlign, DisplayColor, DisplaySize, DisplayTag } from "./components/display/display-utils";
@@ -466,10 +466,15 @@ export namespace Components {
          */
         "alignControls"?: CarouselAlignControls;
         /**
-          * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Controls the horizontal alignment of the heading and description.
+          * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Use `alignSlides` to center slides that do not fill the carousel. Controls the horizontal alignment of the heading and description. `center` also centers slides that do not fill the carousel.
           * @default 'start'
          */
         "alignHeader"?: CarouselAlignHeader;
+        /**
+          * Sets the horizontal alignment of the slides while they do not fill the carousel, e.g. with fewer slides than `slidesPerPage`. Has no effect on slides that overflow.
+          * @default 'start'
+         */
+        "alignSlides"?: CarouselAlignSlides;
         /**
           * Sets ARIA attributes on the carousel region element for improved accessibility.
          */
@@ -4760,10 +4765,15 @@ declare namespace LocalJSX {
          */
         "alignControls"?: CarouselAlignControls;
         /**
-          * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Controls the horizontal alignment of the heading and description.
+          * @deprecated Will be removed in the next major release, along with the `heading` and the `description`. Use `alignSlides` to center slides that do not fill the carousel. Controls the horizontal alignment of the heading and description. `center` also centers slides that do not fill the carousel.
           * @default 'start'
          */
         "alignHeader"?: CarouselAlignHeader;
+        /**
+          * Sets the horizontal alignment of the slides while they do not fill the carousel, e.g. with fewer slides than `slidesPerPage`. Has no effect on slides that overflow.
+          * @default 'start'
+         */
+        "alignSlides"?: CarouselAlignSlides;
         /**
           * Sets ARIA attributes on the carousel region element for improved accessibility.
          */
@@ -7903,6 +7913,7 @@ declare namespace LocalJSX {
         "rewind": boolean;
         "width": CarouselWidth;
         "slidesPerPage": string;
+        "alignSlides": CarouselAlignSlides;
         "pagination": string;
         "controlsLayout": CarouselControlsLayout;
         "controlsBackground": CarouselControlsBackground;

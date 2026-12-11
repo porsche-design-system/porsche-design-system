@@ -2359,9 +2359,18 @@ exports[`should match snapshot 1`] = `
           "center",
         ],
         "defaultValue": "start",
-        "description": "@deprecated Will be removed in the next major release, along with the \`heading\` and the \`description\`. Controls the horizontal alignment of the heading and description.",
+        "description": "@deprecated Will be removed in the next major release, along with the \`heading\` and the \`description\`. Use \`alignSlides\` to center slides that do not fill the carousel. Controls the horizontal alignment of the heading and description. \`center\` also centers slides that do not fill the carousel.",
         "isDeprecated": true,
         "type": "CarouselAlignHeader",
+      },
+      "alignSlides": {
+        "allowedValues": [
+          "start",
+          "center",
+        ],
+        "defaultValue": "start",
+        "description": "Sets the horizontal alignment of the slides while they do not fill the carousel, e.g. with fewer slides than \`slidesPerPage\`. Has no effect on slides that overflow.",
+        "type": "CarouselAlignSlides",
       },
       "aria": {
         "allowedValues": {

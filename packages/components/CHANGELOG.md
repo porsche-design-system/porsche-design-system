@@ -35,6 +35,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Carousel`: a `sticky` controls bar with `controls-background="frosted"` takes over the `color-scheme` of the slides
   it floats above, as long as all of them have the same one. Set `--p-carousel-prev-next-color-scheme` to override it.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `align-slides` prop (`start` or `center`) aligns slides that do not fill the carousel, e.g. with fewer
+  slides than `slides-per-page` ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ### Changed
 
@@ -86,13 +88,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 - `Carousel`: `align-header` prop, along with the heading and the description it aligns. Align the heading and the
   description you render above the carousel instead, e.g. with the `align` prop of `p-heading` and `p-text`.
-  `align-header="center"` also centers slides that do not fill the carousel, for which there is no replacement.
+  `align-header="center"` also centers slides that do not fill the carousel, set `align-slides="center"` to keep that.
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
   ```diff
   - <p-carousel heading="Some heading" align-header="center">…</p-carousel>
   + <p-heading tag="h2" size="xl" align="center">Some heading</p-heading>
-  + <p-carousel aria="{ 'aria-label': 'Some heading' }">…</p-carousel>
+  + <p-carousel align-slides="center" aria="{ 'aria-label': 'Some heading' }">…</p-carousel>
   ```
 
 ### Fixed
