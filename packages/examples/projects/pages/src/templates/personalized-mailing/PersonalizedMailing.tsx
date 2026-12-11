@@ -596,7 +596,7 @@ export const PersonalizedMailing = ({ meta, variant }: PersonalizedMailingProps)
               padding={{ base: 'md', md: 'lg' }}
               stretch
               link={{ label: 'To the configurator', href: '#' }}
-              image={image}
+              image={{ ...image, loading: 'lazy' }}
             />
           ))}
         </p-carousel>
@@ -719,7 +719,7 @@ export const PersonalizedMailing = ({ meta, variant }: PersonalizedMailingProps)
                 tagScheme="light"
                 padding="md"
                 link={{ label: link, href: '#' }}
-                image={image}
+                image={{ ...image, loading: 'lazy' }}
               />
             </div>
           ))}

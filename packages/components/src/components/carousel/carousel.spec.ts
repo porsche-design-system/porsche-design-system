@@ -1058,19 +1058,87 @@ describe('updateAmountOfPages()', () => {
   });
 });
 
-describe('slidesPerPageHandler()', () => {
-  it('should recreate the splide instance with the current index and call this.updateAmountOfPages()', () => {
+describe('splideOptionsHandler()', () => {
+  const initComponent = (index = 2) => {
     const component = new Carousel();
     component.host = document.createElement('p-carousel');
-    component['splide'] = { ...splideMock, index: 2, destroy: vi.fn() } as any;
+    component['slides'] = Array.from({ length: 6 }, () => document.createElement('div'));
+    component['splide'] = { ...splideMock, index, destroy: vi.fn() } as any;
     const destroySpy = component['splide'].destroy;
     const initSplideSpy = vi.spyOn(component, 'initSplide' as any).mockImplementation(() => {});
     const updateAmountOfPagesSpy = vi.spyOn(component, 'updateAmountOfPages' as any).mockImplementation(() => {});
 
-    component.slidesPerPageHandler();
+    return { component, destroySpy, initSplideSpy, updateAmountOfPagesSpy };
+  };
 
-    expect(destroySpy).toHaveBeenCalledWith();
-    expect(initSplideSpy).toHaveBeenCalledWith(2);
+  // slidesPerPage, rewind, trimSpace, focusOnCenterSlide and intl are all watched by it
+  it.each<[unknown, unknown]>([
+    [3, 1],
+    [{ base: 1, s: 2 }, 1],
+    [true, false],
+    [{ next: 'Weiter' }, undefined],
+    [{ next: 'Weiter' }, { next: 'Next' }],
+    ["{ next: 'Weiter' }", "{ next: 'Next' }"],
+  ])(
+    'should recreate the splide instance with the current index and call this.updateAmountOfPages() for newValue: %j and oldValue: %j',
+    (newValue, oldValue) => {
+      const { component, destroySpy, initSplideSpy, updateAmountOfPagesSpy } = initComponent();
+
+      component.splideOptionsHandler(newValue, oldValue);
+
+      expect(destroySpy).toHaveBeenCalledWith();
+      expect(initSplideSpy).toHaveBeenCalledWith(2);
+      expect(updateAmountOfPagesSpy).toHaveBeenCalledWith();
+    }
+  );
+
+  it.each<[unknown, unknown]>([
+    [
+      { base: 1, s: 2 },
+      { base: 1, s: 2 },
+    ],
+    [{ next: 'Weiter' }, { next: 'Weiter' }],
+  ])(
+    'should keep the splide instance for an object with the same content, newValue: %j and oldValue: %j',
+    (newValue, oldValue) => {
+      const { component, destroySpy, initSplideSpy, updateAmountOfPagesSpy } = initComponent();
+
+      component.splideOptionsHandler(newValue, oldValue);
+
+      expect(destroySpy).not.toHaveBeenCalled();
+      expect(initSplideSpy).not.toHaveBeenCalled();
+      expect(updateAmountOfPagesSpy).not.toHaveBeenCalled();
+    }
+  );
+
+  // 6 slides: with 3 per page the last page starts at index 3, with focusOnCenterSlide the last slide is index 5
+  it.each<[number, number, boolean, number]>([
+    [5, 3, false, 3],
+    [3, 3, false, 3],
+    [5, 3, true, 5],
+    [5, 1, false, 5],
+    [5, 10, false, 0],
+  ])(
+    'should for index: %s, slidesPerPage: %s and focusOnCenterSlide: %s recreate the splide instance at index: %s',
+    (index, slidesPerPage, focusOnCenterSlide, expectedIndex) => {
+      const { component, initSplideSpy } = initComponent(index);
+      component.slidesPerPage = slidesPerPage;
+      component.focusOnCenterSlide = focusOnCenterSlide;
+
+      component.splideOptionsHandler(slidesPerPage, 2);
+
+      expect(initSplideSpy).toHaveBeenCalledWith(expectedIndex);
+    }
+  );
+
+  it('should call this.updateAmountOfPages() only before splide is initialized', () => {
+    const component = new Carousel();
+    const initSplideSpy = vi.spyOn(component, 'initSplide' as any).mockImplementation(() => {});
+    const updateAmountOfPagesSpy = vi.spyOn(component, 'updateAmountOfPages' as any).mockImplementation(() => {});
+
+    component.splideOptionsHandler(3, 1);
+
+    expect(initSplideSpy).not.toHaveBeenCalled();
     expect(updateAmountOfPagesSpy).toHaveBeenCalledWith();
   });
 });

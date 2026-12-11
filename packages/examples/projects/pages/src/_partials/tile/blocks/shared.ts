@@ -20,8 +20,11 @@ export type TileProps = TilePlacement & {
 /** The level of the heading of a tile – the second in a section of its own, the third below the heading of a group. */
 export type TileHeadingTag = NonNullable<JSX.IntrinsicElements['p-heading']['tag']>;
 
-/** An image of a tile, with the intrinsic size the browser reserves its room with. */
-export type TileImageSource = { src: string; width: number; height: number };
+/**
+ * An image of a tile, with the intrinsic size the browser reserves its room with. `loading: 'lazy'` is for a tile below
+ * the fold, whose image is fetched once it comes close to the viewport.
+ */
+export type TileImageSource = { src: string; width: number; height: number; loading?: 'lazy' };
 
 /** Zooms the media in while the tile is hovered – `tileComments.zoom` says so in the markup. */
 export const tileZoom = 'motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105';

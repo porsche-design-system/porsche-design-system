@@ -1,5 +1,5 @@
 import type { StoryExampleMeta } from '../../../../lib/meta';
 
 export const meta = {
-  title: 'Controls bar',
+  title: 'Color scheme of the controls bar',
 } satisfies StoryExampleMeta;

@@ -10,9 +10,9 @@ type ZoomImageProps = TileImageSource & {
 };
 
 /** The image of a tile that zooms in while the tile is hovered. */
-export const ZoomImage = ({ class: fit, src, alt, width, height }: ZoomImageProps) => (
+export const ZoomImage = ({ class: fit, src, alt, width, height, loading }: ZoomImageProps) => (
   <>
     <Comment>{tileComments.zoom}</Comment>
-    <img class={joinClasses(fit, tileZoom)} src={src} alt={alt} width={width} height={height} />
+    <img class={joinClasses(fit, tileZoom)} src={src} alt={alt} width={width} height={height} loading={loading} />
   </>
 );

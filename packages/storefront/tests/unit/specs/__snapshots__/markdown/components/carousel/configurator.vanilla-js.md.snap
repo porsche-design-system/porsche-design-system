@@ -12,9 +12,7 @@ The `p-carousel` component shows related content, such as images or cards, one p
 
 The `width` prop aligns the slides with the [Porsche Grid](https://designsystem.porsche.com/tailwindcss/grid/examples.vanilla-js.md), for which the component has to span the full width of the viewport. Within a narrower container, set the horizontal padding with `--p-carousel-px`, or with `--p-carousel-ps` and `--p-carousel-pe` for each side: it is the space that reveals parts of the previous and the next slide.
 
-With `controlsBackground="frosted"` the controls take over the `color-scheme` of the slide they are above, be it `light`, `dark` or `light dark`. Set it on a slide whose image is darker or lighter than the page, as in the [Controls bar](https://designsystem.porsche.com/components/carousel/examples.vanilla-js.md) example.
-
-Changing `rewind`, `trimSpace`, `focusOnCenterSlide` or `intl` after the carousel was created is not supported.
+With `controlsBackground="frosted"` the controls take over the `color-scheme` of the slide they are above, be it `light`, `dark` or `light dark`. Set it on a slide whose image is darker or lighter than the page, as in the [Color scheme of the controls bar](https://designsystem.porsche.com/components/carousel/examples.vanilla-js.md) example.
 
 ```html
 <!doctype html>

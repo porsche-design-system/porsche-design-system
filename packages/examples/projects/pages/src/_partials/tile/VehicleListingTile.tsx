@@ -72,7 +72,14 @@ export const VehicleListingTile = ({
       <Comment>{tileComments.modelImage}</Comment>
       <Comment>Cut out against the tile, so no box has to be clipped around it.</Comment>
       <Comment>{tileComments.vehicleWidth}</Comment>
-      <img class="justify-self-center w-4/5" src={image.src} alt="" width={image.width} height={image.height} />
+      <img
+        class="justify-self-center w-4/5"
+        src={image.src}
+        alt=""
+        width={image.width}
+        height={image.height}
+        loading={image.loading}
+      />
       <div class="grid gap-fluid-sm">
         <div class="grid gap-static-xs">
           <p-heading tag={tag} size="lg">

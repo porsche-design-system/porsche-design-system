@@ -10,18 +10,18 @@ framework: vue
 
 **Table of Contents**
 
-- [Controls bar](#controls-bar)
+- [Color scheme of the controls bar](#color-scheme-of-the-controls-bar)
 - [Slides with flexible widths](#slides-with-flexible-widths)
 - [Jump to slide (activeSlideIndex)](#jump-to-slide-activeslideindex)
 - [Add/remove slides](#addremove-slides)
 - [Centered Slide and Gradient Customization](#centered-slide-and-gradient-customization)
 - [Internationalization (i18n)](#internationalization-i18n)
 
-## Controls bar
+## Color scheme of the controls bar
 
-With `controlsLayout="bar"` the previous and next buttons and the pagination are rendered as a bar below the slides; `rail` groups them on a common background. Label the carousel through the `aria` property.
+A `frosted` controls bar that is `sticky` takes over the `color-scheme` of the slides it floats above: dark above the first slide of this example, light above the second and the one of the page above the third. With `sticky` the bar stays at the bottom of the viewport while a slide is higher than the viewport.
 
-With `sticky` the bar stays at the bottom of the viewport while a slide is higher than the viewport. A `frosted` bar then takes over the `color-scheme` of the slides it floats above, as the slides of this example show.
+The bar is rendered below the slides with `controlsLayout="bar"`, or with `rail`, which groups it on a common background. Label the carousel through the `aria` property.
 
 > **Attention:** The bar reads the `color-scheme` a slide declares, not the brightness of its content. Set `color-scheme` on a slide with a dark or a light image.
 
