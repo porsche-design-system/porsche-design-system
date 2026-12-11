@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Personalized mailing: No video](https://designsystem.porsche.com/examples/templates/personalized-mailing/no-video/index.html)
 - Shown on: [Personalized Mailing](https://designsystem.porsche.com/templates/personalized-mailing.md)
-- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-carousel`](https://designsystem.porsche.com/components/carousel/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-link-tile`](https://designsystem.porsche.com/components/link-tile/configurator.md), [`p-modal`](https://designsystem.porsche.com/components/modal/configurator.md), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/configurator.md), [`p-tag`](https://designsystem.porsche.com/components/tag/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-textarea`](https://designsystem.porsche.com/components/textarea/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
+- Components: [`p-button`](https://designsystem.porsche.com/components/button/configurator.md), [`p-button-pure`](https://designsystem.porsche.com/components/button-pure/configurator.md), [`p-carousel`](https://designsystem.porsche.com/components/carousel/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-link`](https://designsystem.porsche.com/components/link/configurator.md), [`p-link-pure`](https://designsystem.porsche.com/components/link-pure/configurator.md), [`p-modal`](https://designsystem.porsche.com/components/modal/configurator.md), [`p-segmented-control`](https://designsystem.porsche.com/components/segmented-control/configurator.md), [`p-tag`](https://designsystem.porsche.com/components/tag/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md), [`p-textarea`](https://designsystem.porsche.com/components/textarea/configurator.md), [`p-wordmark`](https://designsystem.porsche.com/components/wordmark/configurator.md)
 - Color schemes: light and dark
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 
@@ -433,46 +433,131 @@ version: <version>
           style="animation-delay: calc(var(--transition-duration-sm) * 1)"
           width="extended"
           slides-per-page="{ base: 1, s: 2 }"
+          controls-layout="rail"
+          controls-background="frosted"
           pagination="true"
           rewind
           aria="{ 'aria-label': 'Recommended options' }"
         >
-          <p-link-tile
-            class="h-full"
-            href="#"
-            label="To the configurator"
-            description="Burmester® High-End Surround Sound System"
-            aspect-ratio="4/3"
-            gradient
-          >
-            <p-tag slot="header" variant="secondary" compact>Popular</p-tag>
-            <img src="https://designsystem.porsche.com/examples/media/pm-xsell-burmester.webp" alt loading="lazy" />
-            <p-text slot="footer">Your sound experience, perfected.</p-text>
-          </p-link-tile>
-          <p-link-tile
-            class="h-full"
-            href="#"
-            label="To the configurator"
-            description="HD-Matrix LED main headlights"
-            aspect-ratio="4/3"
-            gradient
-          >
-            <p-tag slot="header" variant="secondary" compact>Popular</p-tag>
-            <img src="https://designsystem.porsche.com/examples/media/pm-xsell-led.webp" alt loading="lazy" />
-            <p-text slot="footer">Precise light for every situation.</p-text>
-          </p-link-tile>
-          <p-link-tile
-            class="h-full"
-            href="#"
-            label="To the configurator"
-            description="Sport Chrono Package"
-            aspect-ratio="4/3"
-            gradient
-          >
-            <p-tag slot="header" variant="secondary" compact>Popular</p-tag>
-            <img src="https://designsystem.porsche.com/examples/media/pm-xsell-chrono.webp" alt loading="lazy" />
-            <p-text slot="footer">For the decisive moment.</p-text>
-          </p-link-tile>
+          <!-- The tile follows the width of this wrapper rather than of the window, so it fits any column. -->
+          <div class="@container flex flex-col h-full">
+            <!--
+              - Positioned, so that its covering link spans it. The cover radius variable gives the focus indicator of
+                that link the corners of the tile.
+              - Light text on dark media, whatever the color scheme of the page.
+              - Grows to the height of its wrapper, which takes the height of its row, so the tiles of a row are equally
+                high when one of them exceeds its aspect ratio.
+            -->
+            <div
+              class="group relative isolate grid grid-rows-[1fr_auto] aspect-3/4 xs:max-sm:aspect-square lg:aspect-square grow rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+            >
+              <!--
+                - Clips the zooming media to the corners, which the tile cannot do without cutting off the focus
+                  indicator of its link.
+                - Adopts the two rows of the tile, the lower one as high as the text. Its gradient is twice as high as
+                  that row, so the text lies in the dark half and stays legible on any image.
+              -->
+              <div
+                class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+              >
+                <!--
+                  - Decorative: it sets the mood and adds nothing to the text.
+                  - Zooms in while the tile is hovered, unless the user prefers reduced motion.
+                -->
+                <img
+                  class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                  src="https://designsystem.porsche.com/examples/media/pm-xsell-burmester.webp"
+                  alt
+                  width="1440"
+                  height="810"
+                />
+              </div>
+              <!--
+                - Lies on the image, as far from the edges of the tile as the text below it. Its row is at least as high
+                  as it is, so enlarged text extends the tile rather than running below the tag.
+                - A tag does not wrap by default – it is told to here, so a long one fits a narrow tile at a large text
+                  size.
+              -->
+              <p-tag
+                class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md md:mt-fluid-lg md:mx-fluid-lg"
+                variant="secondary"
+                compact
+              >
+                Popular
+              </p-tag>
+              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md md:p-fluid-lg">
+                <!-- Keeps the lines at a readable length, however wide the tile is. -->
+                <div class="grid gap-fluid-sm max-w-[40ch]">
+                  <p-heading tag="h3" size="lg">Burmester® High-End Surround Sound System</p-heading>
+                  <p-text>Your sound experience, perfected.</p-text>
+                </div>
+                <!-- Covers the whole tile, so a single link names and opens it. -->
+                <p-link variant="secondary" cover><a href="#">To the configurator</a></p-link>
+              </div>
+            </div>
+          </div>
+          <div class="@container flex flex-col h-full">
+            <div
+              class="group relative isolate grid grid-rows-[1fr_auto] aspect-3/4 xs:max-sm:aspect-square lg:aspect-square grow rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+            >
+              <div
+                class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+              >
+                <img
+                  class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                  src="https://designsystem.porsche.com/examples/media/pm-xsell-led.webp"
+                  alt
+                  width="594"
+                  height="456"
+                />
+              </div>
+              <p-tag
+                class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md md:mt-fluid-lg md:mx-fluid-lg"
+                variant="secondary"
+                compact
+              >
+                Popular
+              </p-tag>
+              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md md:p-fluid-lg">
+                <div class="grid gap-fluid-sm max-w-[40ch]">
+                  <p-heading tag="h3" size="lg">HD-Matrix LED main headlights</p-heading>
+                  <p-text>Precise light for every situation.</p-text>
+                </div>
+                <p-link variant="secondary" cover><a href="#">To the configurator</a></p-link>
+              </div>
+            </div>
+          </div>
+          <div class="@container flex flex-col h-full">
+            <div
+              class="group relative isolate grid grid-rows-[1fr_auto] aspect-3/4 xs:max-sm:aspect-square lg:aspect-square grow rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+            >
+              <div
+                class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+              >
+                <img
+                  class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                  src="https://designsystem.porsche.com/examples/media/pm-xsell-chrono.webp"
+                  alt
+                  width="1600"
+                  height="900"
+                />
+              </div>
+              <p-tag
+                class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md md:mt-fluid-lg md:mx-fluid-lg"
+                variant="secondary"
+                compact
+              >
+                Popular
+              </p-tag>
+              <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md md:p-fluid-lg">
+                <div class="grid gap-fluid-sm max-w-[40ch]">
+                  <p-heading tag="h3" size="lg">Sport Chrono Package</p-heading>
+                  <p-text>For the decisive moment.</p-text>
+                </div>
+                <p-link variant="secondary" cover><a href="#">To the configurator</a></p-link>
+              </div>
+            </div>
+          </div>
         </p-carousel>
       </section>
       <section
@@ -694,35 +779,80 @@ version: <version>
           Useful things on your way to the 911.
         </p-heading>
         <div class="col-basic grid grid-cols-1 gap-fluid-md md:grid-cols-2">
-          <p-link-tile
-            class="motion-safe:opacity-0 motion-safe:data-revealed:animate-fade-in-up"
-            data-reveal="true"
-            href="#"
-            label="A matter of perspective."
-            description="Do some dreams seem far away? Individual instalments for your Targa – calculated transparently, without detours."
-            aspect-ratio="{ base: '1/1', m: '3/4' }"
-            gradient
-          >
-            <p-tag slot="header" class="scheme-light whitespace-normal" variant="secondary" compact>
-              Porsche Financial Services
-            </p-tag>
-            <img src="https://designsystem.porsche.com/examples/media/pm-practical-finance.webp" alt loading="lazy" />
-          </p-link-tile>
-          <p-link-tile
+          <div class="motion-safe:opacity-0 motion-safe:data-revealed:animate-fade-in-up" data-reveal="true">
+            <div class="@container">
+              <div
+                class="group relative isolate grid grid-rows-[1fr_auto] aspect-square md:aspect-3/4 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+              >
+                <div
+                  class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+                >
+                  <img
+                    class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                    src="https://designsystem.porsche.com/examples/media/pm-practical-finance.webp"
+                    alt
+                    width="2048"
+                    height="1365"
+                  />
+                </div>
+                <!-- The image is bright at the top, so the tag takes the light scheme to stay readable on it. -->
+                <p-tag
+                  class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md scheme-light"
+                  variant="secondary"
+                  compact
+                >
+                  Porsche Financial Services
+                </p-tag>
+                <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md">
+                  <div class="grid gap-fluid-sm max-w-[40ch]">
+                    <p-heading tag="h3" size="lg">A matter of perspective.</p-heading>
+                    <p-text>
+                      Do some dreams seem far away? Individual instalments for your Targa – calculated transparently,
+                      without detours.
+                    </p-text>
+                  </div>
+                  <p-link variant="secondary" cover><a href="#">Calculate instalments</a></p-link>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
             class="motion-safe:opacity-0 motion-safe:data-revealed:animate-fade-in-up"
             data-reveal="true"
             style="animation-delay: calc(var(--transition-duration-sm) * 1)"
-            href="#"
-            label="What if?"
-            description="You enjoy the here and now while we take care of everything around your insurance."
-            aspect-ratio="{ base: '1/1', m: '3/4' }"
-            gradient
           >
-            <p-tag slot="header" class="scheme-light whitespace-normal" variant="secondary" compact>
-              Porsche Insurance
-            </p-tag>
-            <img src="https://designsystem.porsche.com/examples/media/pm-practical-insurance.webp" alt loading="lazy" />
-          </p-link-tile>
+            <div class="@container">
+              <div
+                class="group relative isolate grid grid-rows-[1fr_auto] aspect-square md:aspect-3/4 rounded-3xl scheme-only-dark [--p-link-cover-radius:var(--radius-3xl)]"
+              >
+                <div
+                  class="relative -z-1 col-start-1 row-start-1 row-span-2 grid grid-rows-subgrid overflow-clip rounded-[inherit] after:absolute after:row-start-2 after:inset-x-0 after:bottom-0 after:h-[200%] after:bg-fade-to-t"
+                >
+                  <img
+                    class="absolute inset-0 size-full object-cover motion-safe:transition-[scale] duration-md ease-in-out motion-safe:group-hover:scale-105"
+                    src="https://designsystem.porsche.com/examples/media/pm-practical-insurance.webp"
+                    alt
+                    width="2048"
+                    height="1365"
+                  />
+                </div>
+                <p-tag
+                  class="col-start-1 row-start-1 self-start justify-self-start whitespace-normal mt-fluid-md mx-fluid-md scheme-light"
+                  variant="secondary"
+                  compact
+                >
+                  Porsche Insurance
+                </p-tag>
+                <div class="col-start-1 row-start-2 grid justify-items-start gap-fluid-md p-fluid-md">
+                  <div class="grid gap-fluid-sm max-w-[40ch]">
+                    <p-heading tag="h3" size="lg">What if?</p-heading>
+                    <p-text>You enjoy the here and now while we take care of everything around your insurance.</p-text>
+                  </div>
+                  <p-link variant="secondary" cover><a href="#">Request an offer</a></p-link>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <section

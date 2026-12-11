@@ -509,10 +509,14 @@ reaches through interaction**.
   comments explaining both, so they reach the markup wherever the tile is rendered. Content is props, and a page passes
   nothing but props: where the instances differ in how something is fitted rather than in content, the tile takes the
   classes and the reasons for them – `fit` and `fitComments` of `CategoryTile`, because every product is fitted
-  differently. Do not add a prop that switches a part of a tile on or off: a tile built differently is another tile. A
-  tile designed in two arrangements is one partial with a `variant`, which decides everything the arrangement entails –
-  `EquipmentTile` renders both equipment patterns, and its variants differ in classes rather than in markup, so the two
-  cannot drift apart.
+  differently. A tile also takes what a page fits to its tiles: `ImageTile` the `size` of its heading, since several of
+  them may take a smaller one than the tile is designed with; `ImageTile` and `CallToActionTile` their `padding`
+  (`TilePadding`), one size or one per breakpoint like the ratio, since a large tile that is wider than high takes more
+  of it than a small or an upright one; and `CallToActionTile` `stretch`, for tiles of equal height in a row, such as
+  the slides of a carousel. Do not add a prop that switches a part of a tile on or off: a tile built differently is
+  another tile. A tile designed in two arrangements is one partial with a `variant`, which decides everything the
+  arrangement entails – `EquipmentTile` renders both equipment patterns, and its variants differ in classes rather than
+  in markup, so the two cannot drift apart.
 
   **A tile follows the width it is given, not the one of the window.** What changes with the room – the ratio of the
   call to action tile, the panels of the equipment tile – is a container query, so the tile fits a narrow column of a

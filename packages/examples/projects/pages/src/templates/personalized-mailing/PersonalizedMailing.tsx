@@ -5,6 +5,7 @@ import { FeedbackForm } from '../../_partials/feedback/FeedbackForm.tsx';
 import { SimpleFooter } from '../../_partials/footer/Footer.tsx';
 import { HeroVideo } from '../../_partials/HeroVideo.tsx';
 import { Script } from '../../_partials/Script.tsx';
+import { CallToActionTile } from '../../_partials/tile/CallToActionTile.tsx';
 
 /** What both variants of the template are, for the description in the `meta` of each page. */
 export const description =
@@ -106,23 +107,26 @@ const highlights: Highlight[] = [
   },
 ];
 
-type Option = { description: string; teaser: string; src: string };
+/** The image of a tile, as the tile takes it – with the intrinsic size the browser reserves its room with. */
+type TileImage = Parameters<typeof CallToActionTile>[0]['image'];
+
+type Option = { heading: string; text: string; image: TileImage };
 
 const options: Option[] = [
   {
-    description: 'Burmester® High-End Surround Sound System',
-    teaser: 'Your sound experience, perfected.',
-    src: '/examples/media/pm-xsell-burmester.webp',
+    heading: 'Burmester® High-End Surround Sound System',
+    text: 'Your sound experience, perfected.',
+    image: { src: '/examples/media/pm-xsell-burmester.webp', width: 1440, height: 810 },
   },
   {
-    description: 'HD-Matrix LED main headlights',
-    teaser: 'Precise light for every situation.',
-    src: '/examples/media/pm-xsell-led.webp',
+    heading: 'HD-Matrix LED main headlights',
+    text: 'Precise light for every situation.',
+    image: { src: '/examples/media/pm-xsell-led.webp', width: 594, height: 456 },
   },
   {
-    description: 'Sport Chrono Package',
-    teaser: 'For the decisive moment.',
-    src: '/examples/media/pm-xsell-chrono.webp',
+    heading: 'Sport Chrono Package',
+    text: 'For the decisive moment.',
+    image: { src: '/examples/media/pm-xsell-chrono.webp', width: 1600, height: 900 },
   },
 ];
 
@@ -165,21 +169,22 @@ const fanCards = [
   { position: 'z-2 delay-[calc(var(--transition-duration-sm)*2)]' },
 ];
 
-type Service = { tag: string; label: string; description: string; src: string };
+type Service = { name: string; heading: string; text: string; link: string; image: TileImage };
 
 const services: Service[] = [
   {
-    tag: 'Porsche Financial Services',
-    label: 'A matter of perspective.',
-    description:
-      'Do some dreams seem far away? Individual instalments for your Targa – calculated transparently, without detours.',
-    src: '/examples/media/pm-practical-finance.webp',
+    name: 'Porsche Financial Services',
+    heading: 'A matter of perspective.',
+    text: 'Do some dreams seem far away? Individual instalments for your Targa – calculated transparently, without detours.',
+    link: 'Calculate instalments',
+    image: { src: '/examples/media/pm-practical-finance.webp', width: 2048, height: 1365 },
   },
   {
-    tag: 'Porsche Insurance',
-    label: 'What if?',
-    description: 'You enjoy the here and now while we take care of everything around your insurance.',
-    src: '/examples/media/pm-practical-insurance.webp',
+    name: 'Porsche Insurance',
+    heading: 'What if?',
+    text: 'You enjoy the here and now while we take care of everything around your insurance.',
+    link: 'Request an offer',
+    image: { src: '/examples/media/pm-practical-insurance.webp', width: 2048, height: 1365 },
   },
 ];
 
@@ -570,28 +575,29 @@ export const PersonalizedMailing = ({ meta, variant }: PersonalizedMailingProps)
           style={delay(1)}
           width="extended"
           slides-per-page="{ base: 1, s: 2 }"
+          controls-layout="rail"
+          controls-background="frosted"
           pagination="true"
           rewind={true}
           aria="{ 'aria-label': 'Recommended options' }"
         >
-          {/* A tile grows past its aspect ratio when its text needs the room – at a large text size. Each fills its
-              slide, so all of them take the height of the tallest. */}
-          {options.map(({ description, teaser, src }) => (
-            <p-link-tile
-              key={src}
-              class="h-full"
-              href="#"
-              label="To the configurator"
-              description={description}
-              aspect-ratio="4/3"
-              gradient={true}
-            >
-              <p-tag slot="header" variant="secondary" compact={true}>
-                Popular
-              </p-tag>
-              <img src={src} alt="" loading="lazy" />
-              <p-text slot="footer">{teaser}</p-text>
-            </p-link-tile>
+          {/* Each option is a call to action tile of the tile patterns, as high as the highest of them. It is upright
+              and becomes square where it is wide, since it would be higher than the window otherwise: from `xs` to
+              `sm`, where a single slide is shown, and from `lg` on. It takes the padding of the pattern from `md` on
+              only, where it is large enough for it. */}
+          {options.map(({ heading, text, image }) => (
+            <CallToActionTile
+              key={image.src}
+              aspect="aspect-3/4 xs:max-sm:aspect-square lg:aspect-square"
+              heading={heading}
+              tag="h3"
+              text={text}
+              tagLabel="Popular"
+              padding={{ base: 'md', md: 'lg' }}
+              stretch
+              link={{ label: 'To the configurator', href: '#' }}
+              image={image}
+            />
           ))}
         </p-carousel>
       </section>
@@ -699,25 +705,23 @@ export const PersonalizedMailing = ({ meta, variant }: PersonalizedMailingProps)
         </p-heading>
 
         <div class="col-basic grid grid-cols-1 gap-fluid-md md:grid-cols-2">
-          {services.map(({ tag, label, description, src }, index) => (
-            <p-link-tile
-              key={src}
-              class={reveal}
-              data-reveal
-              style={delay(index)}
-              href="#"
-              label={label}
-              description={description}
-              aspect-ratio="{ base: '1/1', m: '3/4' }"
-              gradient={true}
-            >
-              {/* The photos are bright at the top, so the tag takes the light scheme to stay readable on them. A tag does
-                  not wrap by default – it is told to here, so a long one fits a narrow tile at a large text size. */}
-              <p-tag slot="header" class="scheme-light whitespace-normal" variant="secondary" compact={true}>
-                {tag}
-              </p-tag>
-              <img src={src} alt="" loading="lazy" />
-            </p-link-tile>
+          {/* Each service is a call to action tile of the tile patterns, revealed by a wrapper of its own. It is square
+              in the single column and upright once there are two, so it takes less padding than the pattern. Its tag
+              names the service, in the light scheme, since the photos are bright at the top. */}
+          {services.map(({ name, heading, text, link, image }, index) => (
+            <div key={image.src} class={reveal} data-reveal style={delay(index)}>
+              <CallToActionTile
+                aspect="aspect-square md:aspect-3/4"
+                heading={heading}
+                tag="h3"
+                text={text}
+                tagLabel={name}
+                tagScheme="light"
+                padding="md"
+                link={{ label: link, href: '#' }}
+                image={image}
+              />
+            </div>
           ))}
         </div>
       </section>

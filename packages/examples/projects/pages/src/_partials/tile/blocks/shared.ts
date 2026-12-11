@@ -28,3 +28,96 @@ export const tileZoom = 'motion-safe:transition-[scale] duration-md ease-in-out 
 
 /** Joins the classes of an element in the order given, leaving out what is not set. */
 export const joinClasses = (...classes: (string | false | undefined)[]): string => classes.filter(Boolean).join(' ');
+
+const breakpoints = ['base', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
+
+type Breakpoint = (typeof breakpoints)[number];
+type Padding = 'md' | 'lg';
+
+/**
+ * The distance of the content of a tile to its edges: one size, or one per breakpoint, since a page sets the ratio of a
+ * tile per breakpoint as well.
+ */
+export type TilePadding = Padding | ({ base: Padding } & Partial<Record<Breakpoint, Padding>>);
+
+/**
+ * The classes of both sizes at every breakpoint, by the sides an element keeps the padding at – written out for
+ * Tailwind to find them.
+ */
+const paddingClasses = {
+  /** A box holding the content, on all its sides. */
+  box: {
+    md: {
+      base: 'p-fluid-md',
+      xs: 'xs:p-fluid-md',
+      sm: 'sm:p-fluid-md',
+      md: 'md:p-fluid-md',
+      lg: 'lg:p-fluid-md',
+      xl: 'xl:p-fluid-md',
+      '2xl': '2xl:p-fluid-md',
+    },
+    lg: {
+      base: 'p-fluid-lg',
+      xs: 'xs:p-fluid-lg',
+      sm: 'sm:p-fluid-lg',
+      md: 'md:p-fluid-lg',
+      lg: 'lg:p-fluid-lg',
+      xl: 'xl:p-fluid-lg',
+      '2xl': '2xl:p-fluid-lg',
+    },
+  },
+  /** An element in the upper corner at the end. */
+  topEnd: {
+    md: {
+      base: 'mt-fluid-md me-fluid-md',
+      xs: 'xs:mt-fluid-md xs:me-fluid-md',
+      sm: 'sm:mt-fluid-md sm:me-fluid-md',
+      md: 'md:mt-fluid-md md:me-fluid-md',
+      lg: 'lg:mt-fluid-md lg:me-fluid-md',
+      xl: 'xl:mt-fluid-md xl:me-fluid-md',
+      '2xl': '2xl:mt-fluid-md 2xl:me-fluid-md',
+    },
+    lg: {
+      base: 'mt-fluid-lg me-fluid-lg',
+      xs: 'xs:mt-fluid-lg xs:me-fluid-lg',
+      sm: 'sm:mt-fluid-lg sm:me-fluid-lg',
+      md: 'md:mt-fluid-lg md:me-fluid-lg',
+      lg: 'lg:mt-fluid-lg lg:me-fluid-lg',
+      xl: 'xl:mt-fluid-lg xl:me-fluid-lg',
+      '2xl': '2xl:mt-fluid-lg 2xl:me-fluid-lg',
+    },
+  },
+  /** An element at the top, which may be as wide as the tile. */
+  top: {
+    md: {
+      base: 'mt-fluid-md mx-fluid-md',
+      xs: 'xs:mt-fluid-md xs:mx-fluid-md',
+      sm: 'sm:mt-fluid-md sm:mx-fluid-md',
+      md: 'md:mt-fluid-md md:mx-fluid-md',
+      lg: 'lg:mt-fluid-md lg:mx-fluid-md',
+      xl: 'xl:mt-fluid-md xl:mx-fluid-md',
+      '2xl': '2xl:mt-fluid-md 2xl:mx-fluid-md',
+    },
+    lg: {
+      base: 'mt-fluid-lg mx-fluid-lg',
+      xs: 'xs:mt-fluid-lg xs:mx-fluid-lg',
+      sm: 'sm:mt-fluid-lg sm:mx-fluid-lg',
+      md: 'md:mt-fluid-lg md:mx-fluid-lg',
+      lg: 'lg:mt-fluid-lg lg:mx-fluid-lg',
+      xl: 'xl:mt-fluid-lg xl:mx-fluid-lg',
+      '2xl': '2xl:mt-fluid-lg 2xl:mx-fluid-lg',
+    },
+  },
+} satisfies Record<string, Record<Padding, Record<Breakpoint, string>>>;
+
+/** The classes keeping the padding of a tile at the given sides of an element, from the smallest breakpoint on. */
+export const getPaddingClasses = (padding: TilePadding, sides: keyof typeof paddingClasses): string => {
+  const sizes: Partial<Record<Breakpoint, Padding>> = typeof padding === 'string' ? { base: padding } : padding;
+
+  return joinClasses(
+    ...breakpoints.map((breakpoint) => {
+      const size = sizes[breakpoint];
+      return size && paddingClasses[sides][size][breakpoint];
+    })
+  );
+};

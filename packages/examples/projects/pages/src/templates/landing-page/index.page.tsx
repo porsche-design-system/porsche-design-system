@@ -4,6 +4,7 @@ import { Footer } from '../../_partials/footer/Footer.tsx';
 import { HeroVideo } from '../../_partials/HeroVideo.tsx';
 import { Header } from '../../_partials/header/Header.tsx';
 import { navItems } from '../../_partials/header/MainNav.tsx';
+import { ImageTile } from '../../_partials/tile/ImageTile.tsx';
 
 /** How the example is presented – by the storefront, in StackBlitz and in the knowledge skill. */
 export const meta: ExampleMeta = {
@@ -11,6 +12,25 @@ export const meta: ExampleMeta = {
   description:
     "The template is designed for campaigns that require a high-impact, conversion-focused experience. It's built to capture user attention and guide them toward a singular goal, whether that's signing up for a newsletter, exploring a new model, or registering for an event.",
 };
+
+const imageAlt = 'Some alternative text for screen readers describing the media element';
+
+/**
+ * The two teasers below the hero, each an image tile of the tile patterns. Where they are wider than high, they take more
+ * padding than the pattern – up to `sm`, from where on they are upright or square.
+ */
+const teasers = [
+  { heading: 'Teaser Heading', image: { src: '/examples/media/chrono-car.webp', width: 2048, height: 1540 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/addon.webp', width: 1365, height: 2048 } },
+];
+
+/** The slides of the carousel, image tiles as well, with more padding from `xs` on, where they are wider than high. */
+const slides = [
+  { heading: 'Teaser Heading', image: { src: '/examples/media/interieur-1.webp', width: 6144, height: 4608 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/interieur-2.webp', width: 6144, height: 4608 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/interieur-3.webp', width: 6144, height: 4608 } },
+  { heading: 'Teaser Heading', image: { src: '/examples/media/interieur-4.webp', width: 6144, height: 4608 } },
+];
 
 /** Landing page – demonstrates overriding the shared navigation with a page level list. */
 const Page = () => (
@@ -42,101 +62,47 @@ const Page = () => (
         aria-label="Some section 2 label"
       >
         <div class="col-basic grid grid-cols-subgrid gap-y-fluid-md">
-          <p-link-tile
-            class="col-span-full sm:col-span-one-half"
-            href="#"
-            label="Tickets 2026"
-            description="Teaser Headline"
-            compact="true"
-            weight="regular"
-            aspect-ratio="{base: '4/3', xs: '16/9', s: '3/4', m: '1/1'}"
-          >
-            <img
-              src="/examples/media/chrono-car.webp"
-              alt="Some alternative text for screen readers describing the media element"
+          {teasers.map(({ heading, image }) => (
+            <ImageTile
+              key={image.src}
+              class="col-span-full sm:col-span-one-half"
+              aspect="aspect-4/3 xs:aspect-16/9 sm:aspect-3/4 md:aspect-square"
+              heading={heading}
+              size="lg"
+              padding={{ base: 'lg', sm: 'md' }}
+              href="#"
+              image={{ ...image, alt: imageAlt }}
             />
-          </p-link-tile>
-          <p-link-tile
-            class="col-span-full sm:col-span-one-half"
-            href="#"
-            label="Results"
-            description="Teaser Headline"
-            compact="true"
-            weight="regular"
-            aspect-ratio="{base: '4/3', xs: '16/9', s: '3/4', m: '1/1'}"
-          >
-            <img
-              src="/examples/media/addon.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
+          ))}
         </div>
       </section>
 
-      <section class="col-full grid grid-cols-subgrid py-fluid-xl" aria-label="Some section 3 label">
+      <section class="col-full grid grid-cols-subgrid gap-y-fluid-md py-fluid-xl" aria-label="Some section 3 label">
+        <p-heading class="col-extended" tag="h2" size="xl" align="center">
+          Carousel
+        </p-heading>
         <p-carousel
           class="col-span-full"
           slides-per-page="{ base: 1, xs: 1, m: 1 }"
-          align-header="center"
           width="extended"
-          heading="Carousel"
+          controls-layout="bar"
+          controls-background="frosted"
+          pagination="true"
+          sticky={true}
+          aria="{ 'aria-label': 'Carousel' }"
         >
-          <p-link-tile
-            gradient={true}
-            href="#"
-            label="Timeless Enthusiast"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="/examples/media/interieur-1.webp"
-              alt="Some alternative text for screen readers describing the media element"
+          {slides.map(({ heading, image }) => (
+            <ImageTile
+              key={image.src}
+              aspect="aspect-square xs:aspect-16/9"
+              heading={heading}
+              tag="h3"
+              size="lg"
+              padding={{ base: 'md', xs: 'lg' }}
+              href="#"
+              image={{ ...image, alt: imageAlt }}
             />
-          </p-link-tile>
-          <p-link-tile
-            gradient={true}
-            href="#"
-            label="The Loyalist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="/examples/media/interieur-2.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
-          <p-link-tile
-            gradient={true}
-            href="#"
-            label="Urbanist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="/examples/media/interieur-3.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
-          <p-link-tile
-            gradient={true}
-            href="#"
-            label="Urbanist"
-            description="Teaser Heading"
-            compact="true"
-            aspect-ratio="{base: '1/1', xs: '16/9'}"
-            weight="regular"
-          >
-            <img
-              src="/examples/media/interieur-4.webp"
-              alt="Some alternative text for screen readers describing the media element"
-            />
-          </p-link-tile>
+          ))}
         </p-carousel>
       </section>
 
