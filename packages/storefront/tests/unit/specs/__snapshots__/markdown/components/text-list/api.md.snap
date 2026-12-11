@@ -33,6 +33,8 @@ version: <version>
 
 ## Text List Item
 
+Only valid inside `p-text-list`.
+
 **Table of Contents**
 
 - [Slots](#slots)

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { componentMeta } from '@porsche-design-system/component-meta';
 import { describe, expect, it } from 'vitest';
 import { appDir, getRenderedExampleIds, getStringsOf } from '../helpers/mdxDocs';
 
@@ -32,6 +33,20 @@ const fromPage = (component: string, page: string, element: string): string[] =>
 const byComponent = (getIds: (component: string) => string[]): Record<string, string[]> =>
   Object.fromEntries(components.map((component) => [component, getIds(component)]));
 
+/** The API page of a component, nothing for a tag without pages of its own, such as a child component. */
+const getApiPage = (tagName: string): string | undefined => {
+  const file = path.join(componentsDir, tagName.replace(/^p-/, ''), 'api', 'page.mdx');
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined;
+};
+
+/** Whether an API page renders the API of a tag: `<ComponentApi api={componentMeta['p-select-option']} />`. */
+const rendersApiOf = (page: string, tagName: string): boolean => page.includes(`componentMeta['${tagName}']`);
+
+/** The tags that are only valid inside others, with those: `p-select-option` → `p-select`, `p-optgroup`. */
+const childComponents = Object.entries(componentMeta).flatMap(([tagName, { requiredParent }]) =>
+  requiredParent ? [{ tagName, parents: [requiredParent].flat() as string[] }] : []
+);
+
 describe('component docs', () => {
   it('find the meta of every component', () => {
     expect(components.length).toBeGreaterThan(50);
@@ -41,6 +56,25 @@ describe('component docs', () => {
     expect(byComponent((component) => fromPage(component, 'examples', 'Example'))).toEqual(
       byComponent((component) => fromMeta(component, ['examples']))
     );
+  });
+
+  it('list the API of a child component on the API page of each parent that has one, or else on some API page', () => {
+    const apiPages = components.flatMap((component) => getApiPage(`p-${component}`) ?? []);
+    const missing = childComponents.flatMap(({ tagName, parents }) => {
+      const parentPages = parents.flatMap((parent) => {
+        const page = getApiPage(parent);
+        return page === undefined ? [] : [{ parent, page }];
+      });
+      if (parentPages.length === 0) {
+        return apiPages.some((page) => rendersApiOf(page, tagName)) ? [] : [`${tagName}: on no API page`];
+      }
+      return parentPages
+        .filter(({ page }) => !rendersApiOf(page, tagName))
+        .map(({ parent }) => `${tagName}: not on the API page of ${parent}`);
+    });
+
+    expect(childComponents.length).toBeGreaterThan(10);
+    expect(missing, "Add `<ComponentApi api={componentMeta['<tag>']} />` under a heading of the page.").toEqual([]);
   });
 
   it('render the default example of their meta on the configurator page', () => {

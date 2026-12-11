@@ -63,6 +63,8 @@ type BreakpointCustomizable<T> = {
 
 ## Radio Group Option
 
+Only valid inside `p-radio-group`.
+
 ### Properties
 
 | Property                   | Attribute  | Description                                                                                                                                             | Type               | Default     |

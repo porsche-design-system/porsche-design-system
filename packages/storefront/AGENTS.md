@@ -263,6 +263,9 @@ import componentDefault from '@porsche-design-system/examples/components/compone
 
 - Keep `export const metadata = { ... }` in the page.
 - Keep the page heading with `ComponentStatus`.
+- The API page lists the child components of the component, each under its own heading:
+  `<ComponentApi api={componentMeta['p-select-option']} />`. `componentDocs.spec.ts` fails for a child that is on the
+  API page of none of its parents.
 - The configurator takes the default story with its slot stories (and a controlled variant of both, if exported); for a
   component without a declarative default (e.g. `p-toast`), the default is a framework example, which it shows with its
   code. The meta's `configurator` is the same id, for the skill.
