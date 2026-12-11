@@ -264,8 +264,10 @@ export class Carousel {
         // splideJS reads its breakpoints only when constructed, and the other options are passed to it there as well,
         // so a new instance is needed to apply the new value
         const { index } = this.splide;
+        const lastIndex = (this.focusOnCenterSlide ? this.slides.length : this.calcAmountOfPages()) - 1;
         this.splide.destroy();
-        this.initSplide(index); // splideJS clamps the start index if it exceeds the new amount of pages
+        // a slide that is no position of its own any more, e.g. with more slides per page, makes way for the last page
+        this.initSplide(Math.max(Math.min(index, lastIndex), 0));
       }
       this.updateAmountOfPages();
     }
@@ -624,14 +626,17 @@ export class Carousel {
     this.updateAmountOfPages();
   };
 
-  private updateAmountOfPages = (): void => {
-    this.amountOfPages = getAmountOfPages(
+  private calcAmountOfPages = (): number =>
+    getAmountOfPages(
       this.slides.length,
       // round to sanitize floating numbers
       getCurrentMatchingBreakpointValue(this.parsedSlidesPerPage) === 'auto'
         ? 1
         : Math.round(getCurrentMatchingBreakpointValue(this.parsedSlidesPerPage as number))
     );
+
+  private updateAmountOfPages = (): void => {
+    this.amountOfPages = this.calcAmountOfPages();
     this.syncPagination(this.splide?.index || 0);
 
     // splideJS needs to be refreshed to apply new 'autoWidth' option which is not supported by splideJS breakpoint feature

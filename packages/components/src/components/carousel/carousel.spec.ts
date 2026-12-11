@@ -1059,10 +1059,11 @@ describe('updateAmountOfPages()', () => {
 });
 
 describe('splideOptionsHandler()', () => {
-  const initComponent = () => {
+  const initComponent = (index = 2) => {
     const component = new Carousel();
     component.host = document.createElement('p-carousel');
-    component['splide'] = { ...splideMock, index: 2, destroy: vi.fn() } as any;
+    component['slides'] = Array.from({ length: 6 }, () => document.createElement('div'));
+    component['splide'] = { ...splideMock, index, destroy: vi.fn() } as any;
     const destroySpy = component['splide'].destroy;
     const initSplideSpy = vi.spyOn(component, 'initSplide' as any).mockImplementation(() => {});
     const updateAmountOfPagesSpy = vi.spyOn(component, 'updateAmountOfPages' as any).mockImplementation(() => {});
@@ -1107,6 +1108,26 @@ describe('splideOptionsHandler()', () => {
       expect(destroySpy).not.toHaveBeenCalled();
       expect(initSplideSpy).not.toHaveBeenCalled();
       expect(updateAmountOfPagesSpy).not.toHaveBeenCalled();
+    }
+  );
+
+  // 6 slides: with 3 per page the last page starts at index 3, with focusOnCenterSlide the last slide is index 5
+  it.each<[number, number, boolean, number]>([
+    [5, 3, false, 3],
+    [3, 3, false, 3],
+    [5, 3, true, 5],
+    [5, 1, false, 5],
+    [5, 10, false, 0],
+  ])(
+    'should for index: %s, slidesPerPage: %s and focusOnCenterSlide: %s recreate the splide instance at index: %s',
+    (index, slidesPerPage, focusOnCenterSlide, expectedIndex) => {
+      const { component, initSplideSpy } = initComponent(index);
+      component.slidesPerPage = slidesPerPage;
+      component.focusOnCenterSlide = focusOnCenterSlide;
+
+      component.splideOptionsHandler(slidesPerPage, 2);
+
+      expect(initSplideSpy).toHaveBeenCalledWith(expectedIndex);
     }
   );
 
