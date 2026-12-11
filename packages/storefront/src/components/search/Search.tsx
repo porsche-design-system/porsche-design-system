@@ -155,10 +155,11 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
         )}
         {/* The padding keeps a row's focus ring from being cut off at the edge of the scroll area. */}
         <div className="relative flex-1 min-h-0 flex flex-col">
+          {/* Positioned, so a row's text for screen readers scrolls and is cut off with its row. */}
           <div
             ref={resultsRef}
             id="search-results"
-            className="flex-1 min-h-0 overflow-y-auto p-1 -m-1"
+            className="relative flex-1 min-h-0 overflow-y-auto p-1 -m-1"
             inert={areResultsStale}
             aria-busy={areResultsStale}
             {...(query && {
