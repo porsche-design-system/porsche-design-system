@@ -3,7 +3,7 @@
 One [`patch-package`](https://www.npmjs.com/package/patch-package) file changes the Stencil runtime:
 `patches/@stencil+core+<version>.patch`. The root `postinstall` script applies it on every install.
 
-Stencil version used when this document was last updated: `5.0.0-rc.15`
+Stencil version used when this document was last updated: `5.0.0-rc.21`
 
 The patch only touches `node_modules/@stencil/core/dist/runtime/client/runtime.js`, the runtime Stencil bundles into the
 `loader-bundle` and `www` output targets (`lazy.js` next to it is only used with `externalRuntime`). Every change is
@@ -132,11 +132,11 @@ replace it. These are its parts, all in `runtime.js`:
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mayStillBeParsing(elm)`  | Asked in the constructor: can the parser still give this host a declarative shadow root? If so, Stencil attaches none yet.                         |
 | `deferUntilParsed(elm)`   | Asked in `connectedCallback`: does this host have to wait? If so, it is put into `pending` and `connectedCallback` returns before anything starts. |
-| `isParsed(elm)`           | Has the parser read all of this host? Yes, if its end marker is its last child or the document is no longer loading.                               |
-| `pending`                 | The held hosts in the order they connected, which is document order. Each one has a `MutationObserver` on its direct children.                     |
+| `isParsed(elm)`           | Has the parser read all of this host? Yes, if its end marker is its last child or the document has loaded. Stencil's own hosts also with `s-end`.  |
+| `pending`                 | The held hosts in the order they connected, which is document order. Each one has a `MutationObserver` on its direct children and on `s-end`.      |
 | `parsedHosts`             | The hosts whose end marker was seen once. They stay parsed, whatever happens to their children afterwards.                                         |
 | `hasPendingAncestor(elm)` | Is a host around this one still held? It also walks out of shadow roots (`parentOf`).                                                              |
-| `flush()`                 | Looks at all held hosts again and releases those that can start. Runs when a held host gets a child, and on `DOMContentLoaded`.                    |
+| `flush()`                 | Looks at all held hosts again and releases those that can start. Runs when a held host gets a child or `s-end`, and on `DOMContentLoaded`.         |
 | `elm.__attachShadow()`    | Lets the gate call `attachShadowRoot` of a host.                                                                                                   |
 
 A host that is held has done nothing yet: it has no shadow root of its own, its component is not loaded and it has not
@@ -296,6 +296,16 @@ In `isParsed`, the comment it waits for:
 
 `n` is the last child of the host, or the one before it if the last one is text: whitespace may follow the marker.
 
+Also in `isParsed`, the attribute that ends a host. Stencil's own wrappers set `s-end` on a host they know is complete,
+and the gate takes such a host for parsed. Nothing of PDS sets it, so a host with `data-dsr` ignores it. Otherwise a
+host that has the attribute in the markup of the server, e.g. because an application passes it to the wrapper, which
+forwards it to the host, would start at its opening tag, and one a script sets it on would start without its children:
+
+```diff
+- if (parsedHosts.has(elm) || win.document.readyState !== "loading" || elm.hasAttribute("s-end")) return true;
++ if (parsedHosts.has(elm) || win.document.readyState !== "loading" || elm.hasAttribute("s-end") && !elm.hasAttribute("data-dsr")) return true;
+```
+
 **4. A host React has hydrated passes.** The children of our hosts belong to React. Once it has hydrated a host it may
 replace them, the end marker included, before the components are loaded: a label that changes in an effect is enough.
 Such a host would wait for a marker that is gone, until the document is parsed, which takes as long as the response is
@@ -307,17 +317,17 @@ A host that connects without `data-dsr` already passes in `deferUntilParsed` (ch
 removes the attribute needs two more lines. `isParsed`, so that `flush` releases it:
 
 ```diff
-  if (parsedHosts.has(elm) || win.document.readyState !== "loading") return true;
+  if (parsedHosts.has(elm) || win.document.readyState !== "loading" || elm.hasAttribute("s-end") && !elm.hasAttribute("data-dsr")) return true;
 + if (!isServerRendered(elm)) return true;
 ```
 
-And the observer of a held host in `deferUntilParsed`, so that `flush` runs at all. Stencil only watches the children,
-and removing an attribute changes none:
+And the observer of a held host in `deferUntilParsed`, so that `flush` runs at all. Stencil watches the children and its
+own `s-end` attribute, and removing `data-dsr` changes neither:
 
 ```diff
   const observer = new MutationObserver(flush);
-- observer.observe(elm, { childList: true });
-+ observer.observe(elm, { childList: true, attributeFilter: ["data-dsr"] });
+- observer.observe(elm, { childList: true, attributeFilter: [HOST_END_ATTR] });
++ observer.observe(elm, { childList: true, attributeFilter: [HOST_END_ATTR, "data-dsr"] });
 ```
 
 **5. The markers are removed when the host starts**, in `connectedCallback`, right after the gate has let it pass:
@@ -358,13 +368,19 @@ and removing an attribute changes none:
   of `<frame>`, which only shows in the unit tests of the React SSR wrapper, where it renders what the server renders.
 - **Why does the wrapper remove `data-dsr`, instead of the gate waiting for the marker in any case?** See change 4:
   React may have removed the marker.
+- **Why does the wrapper remove `data-dsr`, and not set Stencil's `s-end`?** Since `5.0.0-rc.21` Stencil's own React
+  output target tells the gate the same thing by setting `s-end` on a host React has hydrated
+  ([stenciljs/core#7097](https://github.com/stenciljs/core/pull/7097)). Only Stencil's client hydration removes that
+  attribute again, which our build doesn't have, and `data-dsr` has to go when the host starts in any case (change 5).
+  It is no replacement for the end marker either: React hydrates a host later than the parser has read it. So our hosts
+  keep their own signal and ignore `s-end` (change 3).
 
 #### Tests
 
 - `packages/components-js/tests/e2e/specs/streaming.e2e.ts` streams a document in chunks, in every browser: the
   declarative shadow root while it is streamed, nested hosts, a node a script inserts meanwhile, the components being
-  loaded while a host is parsed, a host without end marker, a host in a shadow root that is not its own, a host React
-  has hydrated or changed, and the clone of a started host.
+  loaded while a host is parsed, a host without end marker, a host with an `s-end` attribute, a host in a shadow root
+  that is not its own, a host React has hydrated or changed, and the clone of a started host.
 - `packages/components-react/projects/nextjs/tests/e2e/specs/streaming.e2e.ts` covers Suspense boundaries, and holds a
   streamed response in the middle of a host while a script inserts a node. `pages.e2e.ts` next to it checks on every
   page that no marker of the server is left once the components have started.
