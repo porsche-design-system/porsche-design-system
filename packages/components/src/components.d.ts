@@ -471,7 +471,7 @@ export namespace Components {
          */
         "alignHeader"?: CarouselAlignHeader;
         /**
-          * Sets the horizontal alignment of the slides while they do not fill the carousel, e.g. with fewer slides than `slidesPerPage`. Has no effect on slides that overflow.
+          * Aligns the slides when they do not fill the carousel, i.e. with fewer slides than `slidesPerPage` or with narrow slides and `slidesPerPage="auto"`: `start` places them at the start of the carousel, `center` centers them. Has no effect once the slides overflow.
           * @default 'start'
          */
         "alignSlides"?: CarouselAlignSlides;
@@ -4770,7 +4770,7 @@ declare namespace LocalJSX {
          */
         "alignHeader"?: CarouselAlignHeader;
         /**
-          * Sets the horizontal alignment of the slides while they do not fill the carousel, e.g. with fewer slides than `slidesPerPage`. Has no effect on slides that overflow.
+          * Aligns the slides when they do not fill the carousel, i.e. with fewer slides than `slidesPerPage` or with narrow slides and `slidesPerPage="auto"`: `start` places them at the start of the carousel, `center` centers them. Has no effect once the slides overflow.
           * @default 'start'
          */
         "alignSlides"?: CarouselAlignSlides;
