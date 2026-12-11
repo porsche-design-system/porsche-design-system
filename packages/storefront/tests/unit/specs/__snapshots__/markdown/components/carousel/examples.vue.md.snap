@@ -67,7 +67,7 @@ In case you want to have slides with different widths you can use `slidesPerPage
 </script>
 
 <template>
-  <PCarousel :aria="{'aria-label': 'Some carousel'}" slidesPerPage="auto" :trimSpace="true" :pagination="true" :rewind="true">
+  <PCarousel :aria="{'aria-label': 'Some carousel'}" controlsLayout="rail" slidesPerPage="auto" :trimSpace="true" :pagination="true" :rewind="true">
     <div class="grid place-content-center w-[10vw] h-[150px] bg-surface prose-text-sm">
       10vw
     </div>
@@ -110,10 +110,16 @@ const onButtonClick = (e: MouseEvent): void => {
 </script>
 
 <template>
-  <PCarousel :heading="'Some Heading'" :activeSlideIndex="activeSlideIndex" @update="onUpdate">
-    <div>Slide 1</div>
-    <div>Slide 2</div>
-    <div>Slide 3</div>
+  <PCarousel
+    :aria="{ 'aria-label': 'Some carousel' }"
+    :controlsLayout="'rail'"
+    :pagination="true"
+    :activeSlideIndex="activeSlideIndex"
+    @update="onUpdate"
+  >
+    <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 1</div>
+    <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 2</div>
+    <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 3</div>
   </PCarousel>
 
   <div class="flex gap-fluid-sm mt-fluid-sm">
@@ -128,16 +134,6 @@ const onButtonClick = (e: MouseEvent): void => {
     </PButton>
   </div>
 </template>
-<style scoped>
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    height: 150px;
-  }
-</style>
 ```
 
 ## Add/remove slides
@@ -160,30 +156,26 @@ const onRemoveClick = (): void => {
 </script>
 
 <template>
-  <PCarousel :slidesPerPage="2" :heading="'Some Heading'">
-    <div v-for="(_, i) in Array.from(Array(amountOfSlides))" :key="i">Slide {{ i + 1 }}</div>
+  <PCarousel :aria="{ 'aria-label': 'Some carousel' }" :controlsLayout="'rail'" :pagination="true" :slidesPerPage="2">
+    <div
+      v-for="(_, i) in Array.from(Array(amountOfSlides))"
+      :key="i"
+      class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm"
+    >
+      Slide {{ i + 1 }}
+    </div>
   </PCarousel>
 
-  <div class="flex gap-fluid-sm mt-fluid-sm"> 
+  <div class="flex gap-fluid-sm mt-fluid-sm">
     <PButton type="button" @click="onAddClick">Add slide</PButton>
     <PButton type="button" @click="onRemoveClick">Remove last slide</PButton>
   </div>
 </template>
-<style scoped>
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    height: 150px;
-  }
-</style>
 ```
 
 ## Centered Slide and Gradient Customization
 
-The carousel centers the active slide and loops through slides individually rather than by page when multiple slides are visible. You can control its behavior with the `focusOnCenterSlide` prop to keep the active slide centered, and the `trimSpace` prop to manage spacing around the carousel. The `gradientColor` prop allows you to customize the background gradient, while the `--p-gradient-color-width` CSS variable gives you precise control over the gradient’s width, ensuring a consistent and visually polished design.
+The carousel centers the active slide and loops through slides individually rather than by page when multiple slides are visible. You can control its behavior with the `focusOnCenterSlide` prop to keep the active slide centered, and the `trimSpace` prop to manage spacing around the carousel. The `gradient` prop fades the slides out towards both edges, while the `--p-gradient-color-width` CSS variable sets how wide that fade is. In the example, the active slide has the strongest background and the slides next to it a weaker one.
 
 ```vue
 <script setup lang="ts">
@@ -193,12 +185,15 @@ import { ref } from 'vue';
 
 const activeSlideIndex = ref(0);
 
-const getSlideClass = (index: number) => {
-  return {
-    'is-active': index === activeSlideIndex.value,
-    'is-prev': index === activeSlideIndex.value - 1,
-    'is-next': index === activeSlideIndex.value + 1,
-  };
+// the active slide has the strongest background, the slides next to it a weaker one
+const getSlideBackground = (index: number): string => {
+  if (index === activeSlideIndex.value) {
+    return 'bg-frosted-strong';
+  }
+  if (index === activeSlideIndex.value - 1 || index === activeSlideIndex.value + 1) {
+    return 'bg-frosted';
+  }
+  return 'bg-frosted-soft';
 };
 
 const onCarouselUpdate = (event: CustomEvent<CarouselUpdateEventDetail>) => {
@@ -208,44 +203,26 @@ const onCarouselUpdate = (event: CustomEvent<CarouselUpdateEventDetail>) => {
 
 <template>
   <PCarousel
-    gradientColor="background-surface"
+    :aria="{ 'aria-label': 'Some carousel' }"
+    :controlsLayout="'rail'"
+    :pagination="true"
     :slidesPerPage="3"
     :focusOnCenterSlide="true"
     :trimSpace="false"
-    :intl="{
-      slideLabel: 'Slide %s von %s',
-      prev: 'Vorheriger Slide',
-      next: 'Nächster Slide',
-      first: 'Zum ersten Slide',
-      last: 'Zum letzten Slide',
-    }"
-    :heading="'Some heading'"
+    :gradient="true"
     @update="onCarouselUpdate"
     :style="{ '--p-gradient-color-width': '25%' }"
   >
-    <div v-for="(_, i) in Array.from(Array(6))" :key="i" :class="getSlideClass(i)">Slide {{ i + 1 }}</div>
+    <div
+      v-for="(_, i) in Array.from(Array(6))"
+      :key="i"
+      class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors"
+      :class="getSlideBackground(i)"
+    >
+      Slide {{ i + 1 }}
+    </div>
   </PCarousel>
 </template>
-<style scoped>
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    transition: background 0.3s ease;
-    height: 150px;
-  }
-
-  .is-active {
-    background: #fc4040 !important;
-  }
-
-  .is-prev,
-  .is-next {
-    background: #f7cb47 !important;
-  }
-</style>
 ```
 
 ## Internationalization (i18n)
@@ -271,7 +248,7 @@ type CarouselInternationalization = {
 </script>
 
 <template>
-  <PCarousel :aria="{'aria-label': 'Some carousel'}" :intl="{'slideLabel': 'Slide %s von %s', 'prev': 'Vorheriger Slide', 'next': 'Nchster Slide', 'first': 'Zum ersten Slide', 'last': 'Zum letzten Slide'}">
+  <PCarousel :aria="{'aria-label': 'Some carousel'}" controlsLayout="rail" :pagination="true" :intl="{'slideLabel': 'Slide %s von %s', 'prev': 'Vorheriger Slide', 'next': 'Nächster Slide', 'first': 'Zum ersten Slide', 'last': 'Zum letzten Slide', 'slideX': 'Gehe zu Slide %s', 'pageX': 'Gehe zu Seite %s'}">
     <div class="grid place-content-center h-[150px] bg-surface prose-text-sm">
       Slide 1
     </div>

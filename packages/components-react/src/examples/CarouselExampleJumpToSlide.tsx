@@ -13,21 +13,18 @@ export const CarouselExampleJumpToSlidePage = () => {
     []
   );
 
-  const slideStyle = {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    background: '#00b0f4',
-    color: '#000',
-    height: '150px',
-  };
-
   return (
     <>
-      <PCarousel heading="Some Heading" activeSlideIndex={activeSlideIndex} onUpdate={onUpdate}>
-        <div style={slideStyle}>Slide 1</div>
-        <div style={slideStyle}>Slide 2</div>
-        <div style={slideStyle}>Slide 3</div>
+      <PCarousel
+        aria={{ 'aria-label': 'Some carousel' }}
+        controlsLayout="rail"
+        pagination={true}
+        activeSlideIndex={activeSlideIndex}
+        onUpdate={onUpdate}
+      >
+        <div className="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 1</div>
+        <div className="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 2</div>
+        <div className="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 3</div>
       </PCarousel>
 
       <div className="flex gap-fluid-sm mt-fluid-sm">

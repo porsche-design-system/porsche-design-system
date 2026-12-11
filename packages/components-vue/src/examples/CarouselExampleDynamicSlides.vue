@@ -13,22 +13,18 @@ const onRemoveClick = (): void => {
 </script>
 
 <template>
-  <PCarousel :slidesPerPage="2" :heading="'Some Heading'">
-    <div v-for="(_, i) in Array.from(Array(amountOfSlides))" :key="i">Slide {{ i + 1 }}</div>
+  <PCarousel :aria="{ 'aria-label': 'Some carousel' }" :controlsLayout="'rail'" :pagination="true" :slidesPerPage="2">
+    <div
+      v-for="(_, i) in Array.from(Array(amountOfSlides))"
+      :key="i"
+      class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm"
+    >
+      Slide {{ i + 1 }}
+    </div>
   </PCarousel>
 
-  <div class="flex gap-fluid-sm mt-fluid-sm"> 
+  <div class="flex gap-fluid-sm mt-fluid-sm">
     <PButton type="button" @click="onAddClick">Add slide</PButton>
     <PButton type="button" @click="onRemoveClick">Remove last slide</PButton>
   </div>
 </template>
-<style scoped>
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    height: 150px;
-  }
-</style>

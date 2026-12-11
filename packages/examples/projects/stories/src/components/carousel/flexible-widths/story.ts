@@ -6,6 +6,7 @@ export const carouselStoryFlexibleWidths: Story<'p-carousel'> = {
   state: {
     properties: {
       aria: { 'aria-label': 'Some carousel' },
+      controlsLayout: 'rail',
       slidesPerPage: 'auto',
       trimSpace: true,
       pagination: true,

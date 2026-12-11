@@ -1,63 +1,55 @@
 <style>
-  p-carousel {
-    --p-gradient-color-width: 25%;
-  }
-
-  p-carousel div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #00b0f4;
-    color: #000;
-    height: 150px;
-    transition: background 0.3s ease;
-  }
-
-  .is-active {
-    background: #fc4040;
-  }
-
-  .is-prev,
-  .is-next {
-    background: #f7cb47;
-  }
+p-carousel {
+  --p-gradient-color-width: 25%;
+}
 </style>
 
-<p-carousel slides-per-page="3" focus-on-center-slide="true" trim-space="false" gradient="true">
-  <div>Slide 1</div>
-  <div>Slide 2</div>
-  <div>Slide 3</div>
-  <div>Slide 4</div>
-  <div>Slide 5</div>
-  <div>Slide 6</div>
+<p-carousel
+  aria="{ 'aria-label': 'Some carousel' }"
+  controls-layout="rail"
+  pagination="true"
+  slides-per-page="3"
+  focus-on-center-slide="true"
+  trim-space="false"
+  gradient="true"
+>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 1
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 2
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 3
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 4
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 5
+  </div>
+  <div class="grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors">
+    Slide 6
+  </div>
 </p-carousel>
 
 <script>
-  const carousel = document.querySelector('p-carousel');
+const carousel = document.querySelector('p-carousel');
 
-  const updateActiveSlide = (activeSlideIndex) => {
-    const slides = Array.from(carousel?.children || []);
-    slides.forEach((slide, index) => {
-      slide.classList.remove('is-active', 'is-prev', 'is-next');
+// the active slide has the strongest background, the slides next to it a weaker one
+const updateActiveSlide = (activeSlideIndex) => {
+  Array.from(carousel.children).forEach((slide, index) => {
+    const distance = Math.abs(index - activeSlideIndex);
 
-      if (index === activeSlideIndex) {
-        slide.classList.add('is-active');
-      }
-
-      if (index === activeSlideIndex - 1) {
-        slide.classList.add('is-prev');
-      }
-
-      if (index === activeSlideIndex + 1) {
-        slide.classList.add('is-next');
-      }
-    });
-  };
-
-  updateActiveSlide(0);
-
-  carousel.addEventListener('update', (e) => {
-    const { activeIndex = 0 } = e.detail || {};
-    updateActiveSlide(activeIndex);
+    slide.classList.toggle('bg-frosted-strong', distance === 0);
+    slide.classList.toggle('bg-frosted', distance === 1);
+    slide.classList.toggle('bg-frosted-soft', distance > 1);
   });
+};
+
+updateActiveSlide(0);
+
+carousel.addEventListener('update', (e) => {
+  updateActiveSlide(e.detail.activeIndex);
+});
 </script>
