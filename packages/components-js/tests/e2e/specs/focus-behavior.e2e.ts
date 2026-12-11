@@ -1,5 +1,5 @@
 import { expect, test } from '@porsche-design-system/testing/playwright';
-import { TAG_NAMES, TagName } from '@porsche-design-system/shared';
+import { TAG_NAMES, type TagName } from '@porsche-design-system/shared';
 import { getComponentMeta } from '@porsche-design-system/component-meta';
 import {
   expectToSkipFocusOnComponent,

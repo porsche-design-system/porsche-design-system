@@ -10,7 +10,7 @@ import {
   type StoryState,
 } from '@porsche-design-system/story-generator';
 import { StoryPreview } from '@porsche-design-system/story-generator/react';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
 import { useStorefrontFramework } from '@/hooks/useStorefrontFramework';
 import { withBasePath } from '@/utils/getBasePath';

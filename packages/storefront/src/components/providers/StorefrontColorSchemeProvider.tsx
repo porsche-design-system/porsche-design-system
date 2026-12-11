@@ -1,7 +1,7 @@
 'use client';
 
 import { COLOR_SCHEMES, type ColorScheme, isColorScheme } from '@porsche-design-system/shared';
-import React, { createContext, type PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import { createContext, type PropsWithChildren, useEffect, useMemo, useState } from 'react';
 import { usePreferredColorScheme } from '@/hooks/usePreferredColorScheme';
 
 interface StorefrontColorSchemeContextProps {

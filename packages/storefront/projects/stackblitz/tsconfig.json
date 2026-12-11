@@ -1,7 +1,6 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "ignoreDeprecations": "6.0",
     "types": ["node"]
   },
   "include": ["scripts"]

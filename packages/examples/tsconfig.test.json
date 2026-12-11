@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    // The specs run in Vitest's default Node environment and read files with node:fs.
     "types": ["node"]
   },
   "include": ["tests", "vitest.config.ts"]

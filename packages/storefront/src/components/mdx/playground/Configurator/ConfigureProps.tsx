@@ -14,7 +14,6 @@ import { FLAGS_ISO_3166, type FlagName } from '@porsche-design-system/flags';
 import type { TagName } from '@porsche-design-system/shared';
 import type { ConfiguratorTagNames, ElementConfig, HTMLTagOrComponent } from '@porsche-design-system/story-generator';
 import { capitalCase } from 'change-case';
-import type React from 'react';
 import { getFlags } from '@/utils/getFlags';
 import { isDefaultValue } from './configuratorUtils';
 
@@ -54,7 +53,7 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
   const getSanitizedArrayValue = (value: string | number | null) => {
     if (typeof value === 'string') return value;
     if (typeof value === 'number') return `${value}`;
-    if (value === null) return undefined;
+    return undefined;
   };
 
   const getCurrentValue = (propName: keyof ElementConfig<T>['properties'], propMeta: PropMeta): string | undefined => {
@@ -71,6 +70,8 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
     if (typeof value === 'boolean') {
       return value ? 'true' : 'false';
     }
+
+    return undefined;
   };
 
   const renderInput = (propName: keyof ElementConfig<T>['properties'], propMeta: PropMeta) => {
@@ -185,6 +186,8 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
         </PSelect>
       );
     }
+
+    return undefined;
   };
 
   const renderOptions = (propName: string, propMeta: PropMeta) => {
@@ -255,6 +258,8 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
         );
       });
     }
+
+    return undefined;
   };
 
   return (

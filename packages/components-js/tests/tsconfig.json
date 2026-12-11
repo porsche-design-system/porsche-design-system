@@ -1,12 +1,9 @@
 {
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    "types": ["node", "@playwright/test", "vitest/jsdom"],
-    "noImplicitAny": false,
-    "noImplicitThis": false,
-    "noImplicitReturns": false,
-    "strictNullChecks": false,
-    "strictPropertyInitialization": false
+    // This config covers every suite under tests.
+    // The Playwright suites run in Node, and the unit specs run in Vitest under jsdom.
+    "types": ["node", "@playwright/test", "vitest/jsdom"]
   },
   "include": ["**/*.ts"]
 }
-

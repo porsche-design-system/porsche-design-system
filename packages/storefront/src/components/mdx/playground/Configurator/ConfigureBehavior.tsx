@@ -1,5 +1,4 @@
 import { PHeading, PPopover, PSelect, PSelectOption } from '@porsche-design-system/components-react/ssr';
-import React from 'react';
 
 export type ConfiguratorMode = 'uncontrolled' | 'controlled';
 

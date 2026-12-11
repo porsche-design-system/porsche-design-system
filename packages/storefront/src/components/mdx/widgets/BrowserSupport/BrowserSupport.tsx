@@ -9,10 +9,7 @@ import {
   PTableHeadRow,
   PTableRow,
 } from '@porsche-design-system/components-react/ssr';
-import type {
-  BrowserSupport as BrowserSupportContract,
-  BrowserSupportStatus as Status,
-} from '@porsche-design-system/docs-components/widgets/BrowserSupport';
+import type { BrowserSupport as BrowserSupportContract } from '@porsche-design-system/docs-components/widgets/BrowserSupport';
 import type { ReactComponentOf } from '@/models/docsComponents';
 
 export const BrowserSupport: ReactComponentOf<typeof BrowserSupportContract> = ({ support }) => {

@@ -1,12 +1,11 @@
 {
-  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]
     },
-    "types": ["vite/client"],
-    "noEmit": false
+    "types": ["vite/client"]
   },
 
   "references": [

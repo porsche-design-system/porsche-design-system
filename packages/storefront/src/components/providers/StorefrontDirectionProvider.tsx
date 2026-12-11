@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, type PropsWithChildren, useEffect, useState } from 'react';
+import { createContext, type PropsWithChildren, useEffect, useState } from 'react';
 import { STOREFRONT_DIRECTION_TYPES, type StorefrontDirection } from '@/models/dir';
 
 interface StorefrontDirectionContextProps {

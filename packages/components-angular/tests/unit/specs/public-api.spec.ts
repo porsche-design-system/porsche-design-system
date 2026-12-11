@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
 import {
   componentsReady,
-  IconName,
+  type IconName,
   PorscheDesignSystemModule,
-  TabsUpdateEventDetail,
+  type TabsUpdateEventDetail,
   ToastManager,
 } from '../../../projects/angular-wrapper/src/public-api';
 

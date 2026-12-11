@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    // scripts/inject-partials.ts runs in Node through tsx in build-app, outside Vitest and jsdom.
     "types": ["node"],
     "noEmit": true
   },

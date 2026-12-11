@@ -1,6 +1,5 @@
 import { PHeading } from '@porsche-design-system/components-react/ssr';
 import type { Hit as AlgoliaHit } from 'instantsearch.js/es/types/results';
-import React from 'react';
 import { type UseHitsProps, useHits } from 'react-instantsearch';
 import { DocsLink } from '@/components/common/DocsLink';
 import type { AlgoliaRecord, AlgoliaResult } from '@/components/search/Search';

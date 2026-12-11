@@ -9,7 +9,6 @@ import {
   type SelectChangeEventDetail,
 } from '@porsche-design-system/components-react/ssr';
 import { type ColorScheme, colorSchemeNameMap } from '@porsche-design-system/shared';
-import React from 'react';
 
 type ThemeSelectProps = {
   value: ColorScheme;

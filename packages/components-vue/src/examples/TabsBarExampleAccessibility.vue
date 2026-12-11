@@ -23,7 +23,7 @@ const onUpdate = (e: CustomEvent<TabsBarUpdateEventDetail>): void => {
     </button>
   </PTabsBar>
   <div
-    v-for="(content, i) in tabPanels"
+    v-for="(_, i) in tabPanels"
     :key="i"
     :role="'tabpanel'"
     :id="`tab-panel-${i}`"

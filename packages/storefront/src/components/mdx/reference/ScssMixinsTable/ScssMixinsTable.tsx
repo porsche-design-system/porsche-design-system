@@ -1,5 +1,4 @@
 import type { ScssMixinsTable as ScssMixinsTableContract } from '@porsche-design-system/docs-components/reference/ScssMixinsTable';
-import type { ScssMixin } from '@porsche-design-system/scss';
 import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';
