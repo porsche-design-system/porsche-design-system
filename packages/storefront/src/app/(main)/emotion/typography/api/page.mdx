@@ -21,14 +21,22 @@ export const metadata = {
 
 <StylesTable meta={emotionMeta.typography.text} columnLabel="JS" showValue={false} />
 
+### Hyphenation
+
+<StylesTable
+  meta={{ fontHyphenationStyle: emotionMeta.font.fontHyphenationStyle }}
+  columnLabel="JS"
+  showValue={false}
+/>
+
 ## JS Variables
 
 <StylesTable
   meta={{
-    ...emotionMeta.font.family,
-    ...emotionMeta.font.weight,
-    ...emotionMeta.font.lineHeight,
-    ...emotionMeta.font.size,
+    family: emotionMeta.font.family,
+    weight: emotionMeta.font.weight,
+    lineHeight: emotionMeta.font.lineHeight,
+    size: emotionMeta.font.size,
   }}
   columnLabel="JS"
 />
