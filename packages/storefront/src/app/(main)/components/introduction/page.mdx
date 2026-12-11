@@ -1,14 +1,67 @@
+import { Notification } from '@porsche-design-system/docs-components/content/Notification';
 import { ComponentOverview } from '@porsche-design-system/docs-components/reference/ComponentOverview';
+import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 
 export const metadata = {
   title: 'Introduction - Components',
   description:
-    'An overview of all available and deprecated props, slots and events of the Porsche Design System components.',
+    'How to write the components in your framework, and an overview of all available and deprecated props, slots and events of the Porsche Design System components.',
 };
 
 # Introduction
 
-Following page shows an overview of all available and deprecated props, slots and events of the Porsche Design System
+<TableOfContents headings={['Framework syntax', 'API overview']} />
+
+## Framework syntax
+
+The pages of a component name its tag, properties, events and slots as the web component defines them. How to write them
+depends on the framework.
+
+<Notification frameworks={['vanilla-js']} heading="Vanilla JS" headingTag="h3">
+
+- Use the tags of the components in HTML: `<p-button>`, `<p-input-text>`.
+- Set a property as an attribute, in kebab-case: `hide-label="true"`. Write an object as a string
+  (`aria="{ 'aria-label': 'Close' }"`), or set it as a property of the element.
+- Listen to an event with `addEventListener`: `element.addEventListener('dismiss', …)`.
+- Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
+
+</Notification>
+
+<Notification frameworks={['angular']} heading="Angular" headingTag="h3">
+
+- Use the tags of the components in templates: `<p-button>`, `<p-input-text>`.
+- Bind a property with `[property]`, in camelCase: `[open]="open"`, `[hideLabel]="true"`,
+  `[aria]="{ 'aria-label': 'Close' }"`.
+- Listen to an event with `(event)`: `(dismiss)="onDismiss()"`.
+- Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
+
+</Notification>
+
+<Notification frameworks={['react']} heading="React" headingTag="h3">
+
+- Import a component by name and use it in PascalCase: `p-button` is `<PButton>`, `p-input-text` is `<PInputText>`.
+- Write a property in camelCase: `hideLabel`, not `hide-label`. Use `className` for CSS classes and pass ARIA attributes
+  with the `aria` property: `aria={{ 'aria-label': 'Close' }}`.
+- Handle an event with its `on<Event>` property: `dismiss` is `onDismiss`, `update` is `onUpdate`.
+- Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
+
+</Notification>
+
+<Notification frameworks={['vue']} heading="Vue" headingTag="h3">
+
+- Import a component by name and use it in PascalCase: `p-button` is `<PButton>`, `p-input-text` is `<PInputText>`.
+- Bind a property with `:`, in camelCase: `:open="open"`, `:hideLabel="true"`, `:aria="{ 'aria-label': 'Close' }"`.
+- Listen to an event with `@`: `@dismiss="onDismiss"`.
+- Bind a form component in both directions with `v-model` and the name of its property, e.g. `v-model:value` or
+  `v-model:checked`: `<PInputText v-model:value="text" />`. `v-model` without a name has no effect, because the
+  components have no `modelValue` property.
+- Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
+
+</Notification>
+
+## API overview
+
+The following overview lists all available and deprecated props, slots and events of the Porsche Design System
 components.
 
 <br />

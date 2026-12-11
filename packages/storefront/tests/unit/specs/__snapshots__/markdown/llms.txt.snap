@@ -49,7 +49,7 @@ How AI agents read this documentation: `llms.txt` and the Markdown of every page
 
 ## Components
 
-- [Introduction](https://designsystem.porsche.com/components/introduction.md): An overview of all available and deprecated props, slots and events of the Porsche Design System components.
+- [Introduction](https://designsystem.porsche.com/components/introduction.md): How to write the components in your framework, and an overview of all available and deprecated props, slots and events of the Porsche Design System components. Per framework.
 - [Accordion](https://designsystem.porsche.com/components/accordion/configurator.md): Learn how to use the Porsche Design System's Accordion component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
 - [AI Tag](https://designsystem.porsche.com/components/ai-tag/configurator.md): Learn how to use the Porsche Design System's AI Tag component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility`, `api`.
 - [Banner](https://designsystem.porsche.com/components/banner/configurator.md): Learn how to use the Porsche Design System's Banner component. Explore usage examples, configuration options, and behavior details in a fully controlled setup. Tabs: `configurator` (per framework), `examples` (per framework), `usage`, `accessibility` (per framework), `api`.
