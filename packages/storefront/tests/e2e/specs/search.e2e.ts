@@ -592,6 +592,19 @@ test.describe('search', () => {
 
       await expect(getSearchInput(page)).toBeInViewport();
     });
+
+    test('should leave the dialog nothing to scroll when only the results scroll', async ({ page }) => {
+      await openSearchModal(page);
+      // A typed tab name opens the matches of every page, so rows far down the list hold text for screen readers.
+      await getSearchInput(page).fill('button api');
+      await waitForNextSearch(page);
+
+      const scrollable = await page
+        .locator('p-modal dialog > .scroller')
+        .evaluate((scroller) => scroller.scrollHeight - scroller.clientHeight);
+
+      expect(scrollable).toBe(0);
+    });
   });
 
   test.describe('height', () => {
