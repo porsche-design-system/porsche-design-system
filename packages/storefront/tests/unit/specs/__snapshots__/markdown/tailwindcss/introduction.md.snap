@@ -51,6 +51,8 @@ Add the following lines to your global CSS file, placing the Porsche Design Syst
 @import '@porsche-design-system/components-{js|angular|react|vue}/tailwindcss';
 ```
 
+The theme resets the default breakpoints, colors, radii, shadows and font sizes of Tailwind CSS, so only those of the Porsche Design System remain: `.bg-canvas` and `.rounded-md` exist, `.bg-red-500` does not.
+
 ## Color Scheme
 
 The color system leverages the CSS [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark) function to deliver native, preference-based theming. By adopting this browser-native engine, we have eliminated the need for proprietary switching logic, resulting in a more performant and standardized architecture.
