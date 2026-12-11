@@ -1,1 +1,0 @@
-export { BrowserSupport } from './BrowserSupport';

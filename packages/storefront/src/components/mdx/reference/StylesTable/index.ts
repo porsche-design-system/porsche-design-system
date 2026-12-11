@@ -1,1 +1,0 @@
-export { StylesTable } from './StylesTable';

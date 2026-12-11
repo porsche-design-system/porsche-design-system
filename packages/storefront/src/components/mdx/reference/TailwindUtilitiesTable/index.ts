@@ -1,1 +1,0 @@
-export { TailwindUtilitiesTable } from './TailwindUtilitiesTable';

@@ -1,1 +1,0 @@
-export { FrameworkTabs } from './FrameworkTabs';

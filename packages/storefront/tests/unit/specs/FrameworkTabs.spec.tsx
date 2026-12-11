@@ -1,7 +1,7 @@
 import { PorscheDesignSystemProvider } from '@porsche-design-system/components-react/ssr';
+import { FrameworkTabs } from '@porsche-design-system/docs-components/framework/FrameworkTabs';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { FrameworkTabs } from '@/components/mdx/framework/FrameworkTabs';
 import { StorefrontFrameworkProvider } from '@/components/providers/StorefrontFrameworkProvider';
 import { useStorefrontFramework } from '@/hooks/useStorefrontFramework';
 

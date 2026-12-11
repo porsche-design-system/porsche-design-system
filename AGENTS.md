@@ -32,7 +32,7 @@ packages/
 ├── components-react/   # React wrapper + Next.js/React Router integrations
 ├── components-vue/     # Vue wrapper
 ├── storefront/         # Next.js documentation site
-│   └── projects/       # Agent skills generator, StackBlitz projects
+│   └── projects/       # MDX components, agent skills generator, StackBlitz projects
 ├── examples/           # Every example, one project per kind
 │   └── projects/       # Pages (patterns, templates), framework examples, stories
 ├── tokens/             # Design tokens (colors, spacing, typography)
@@ -352,13 +352,13 @@ Each major package has its own `AGENTS.md` with detailed guidance. Its rules add
 - [`packages/shared/AGENTS.md`](packages/shared/AGENTS.md) — Internal shared utilities and generated lookups
   - [`packages/shared/projects/testing/AGENTS.md`](packages/shared/projects/testing/AGENTS.md) — Test helpers that
     more than one package uses
-  - [`packages/shared/projects/docs-components/AGENTS.md`](packages/shared/projects/docs-components/AGENTS.md) — MDX to
-    Markdown for the Storefront's `.md` pages
 - [`packages/styles/AGENTS.md`](packages/styles/AGENTS.md) — Style libraries and preview app
 - [`packages/tokens/AGENTS.md`](packages/tokens/AGENTS.md) — Design tokens
 - [`packages/assets/AGENTS.md`](packages/assets/AGENTS.md) — Icons, fonts, flags and the local CDN
 - [`packages/utilities/AGENTS.md`](packages/utilities/AGENTS.md) — Utility packages such as AG Grid theme
 - [`packages/storefront/AGENTS.md`](packages/storefront/AGENTS.md) — Next.js documentation site
+  - [`packages/storefront/projects/docs-components/AGENTS.md`](packages/storefront/projects/docs-components/AGENTS.md) —
+    The components MDX uses, in React and in Markdown, and MDX to Markdown for the Storefront's `.md` pages
 - [`packages/examples/AGENTS.md`](packages/examples/AGENTS.md) — Every example: projects, ids and build order
 - [`packages/examples/projects/pages/AGENTS.md`](packages/examples/projects/pages/AGENTS.md) — Patterns and templates
   (TSX, rendered to plain HTML)
