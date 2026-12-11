@@ -1,5 +1,5 @@
 import type { InputSearchInputEventDetail } from '@porsche-design-system/components-react';
-import { PButtonPure, PIcon, PInputSearch } from '@porsche-design-system/components-react/ssr';
+import { PButton, PInputSearch } from '@porsche-design-system/components-react/ssr';
 import { forwardRef, useLayoutEffect, useState } from 'react';
 
 type SearchInputProps = {
@@ -41,6 +41,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
       <form action="" role="search" noValidate={true} onSubmit={(event) => event.preventDefault()}>
         <PInputSearch
           clear={true}
+          indicator={true}
           name="search-input"
           label="Search"
           hideLabel={true}
@@ -53,25 +54,17 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
             setQuery(((event as CustomEvent<InputSearchInputEventDetail>).detail.target as HTMLInputElement).value);
           }}
         >
-          {/* Mouse and keyboard close with Escape or the backdrop. Touch has neither, so there a back arrow takes the
-              search icon's place, which keeps the clear button at the end the only cross. */}
-          <PIcon
-            slot="start"
-            className="pointer-coarse:hidden"
-            name="search"
-            color="contrast-medium"
-            aria-hidden="true"
-          />
-          <PButtonPure
-            slot="start"
-            className="hidden pointer-coarse:block [padding:var(--ref-p-input-slotted-padding)] [margin:var(--ref-p-input-slotted-margin)]"
+          {/* Mouse and keyboard close with Escape or the backdrop. Touch has neither, so there Cancel does. */}
+          <PButton
+            slot="end"
+            className="hidden pointer-coarse:block p-(--ref-p-input-slotted-padding) m-(--ref-p-input-slotted-margin)"
             type="button"
-            icon="arrow-left"
-            hideLabel={true}
+            variant="secondary"
+            compact={true}
             onClick={onDismiss}
           >
-            Close search
-          </PButtonPure>
+            Cancel
+          </PButton>
           <span slot="end" aria-hidden="true" className="flex pointer-coarse:hidden">
             {/* Trims the line box to the x-height, so the lowercase letters sit in the middle. */}
             <kbd className="inline-grid place-items-center h-6 px-2 pb-px rounded-md border border-contrast-lower font-sans text-xs leading-none [text-box:trim-both_ex_alphabetic] text-contrast-medium">

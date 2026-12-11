@@ -7,6 +7,7 @@ import {
   PButton,
   PCanvas,
   PHeading,
+  PIcon,
   PLink,
   PLinkPure,
 } from '@porsche-design-system/components-react/ssr';
@@ -133,19 +134,25 @@ export const Canvas = ({ children }: PropsWithChildren) => {
         </div>
       </PBanner>
 
-      <PButton
+      {/* Built by hand, as no PDS component is a button that looks like a field: the colors, border and hover of
+          p-input-search, fully rounded. Below `sm` only an icon shows, as with the other header buttons. */}
+      <button
         slot="header-end"
-        icon="search"
-        variant="secondary"
         type="button"
-        compact={true}
-        hideLabel={{ base: true, s: false }}
         onClick={onOpenSearch}
-        aria={{ 'aria-haspopup': 'dialog', 'aria-label': 'Search' }}
+        aria-haspopup="dialog"
+        aria-label="Search"
+        className="flex items-center justify-center gap-3 size-9 sm:w-auto sm:ps-3 sm:pe-1.5 rounded-full border border-contrast-lower bg-frosted text-xs text-contrast-medium cursor-pointer transition-colors hover:border-primary focus-visible:outline outline-focus outline-offset-2"
       >
-        Search
-        {searchShortcutKeys && <kbd className="ms-2 font-sans">{searchShortcutKeys}</kbd>}
-      </PButton>
+        <PIcon className="sm:hidden" name="search" size="xs" color="contrast-medium" aria-hidden="true" />
+        <span className="hidden sm:inline">Search</span>
+        {/* Trimmed to the cap height, so ⌘ and K sit in the middle. */}
+        {searchShortcutKeys && (
+          <kbd className="hidden sm:inline-grid place-items-center h-5 px-1.5 rounded-full border border-contrast-lower font-sans text-2xs leading-none [text-box:trim-both_cap_alphabetic] text-contrast-medium">
+            {searchShortcutKeys}
+          </kbd>
+        )}
+      </button>
       <PLink
         slot="header-end"
         iconSource={withBasePath('/assets/github.svg')}
