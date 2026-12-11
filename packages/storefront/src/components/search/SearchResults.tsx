@@ -16,8 +16,6 @@ type SearchResultsProps = {
   status: SearchStatus;
   categories: SearchCategory[];
   onResultClick: () => void;
-  // TODO(search-variant) PREVIEW ONLY, remove before merge: frames each page with its matches.
-  isOutlined?: boolean;
 };
 
 type ResultRowProps = {
@@ -153,107 +151,7 @@ const PageResult = ({ entry: { page, url }, query, openTabs, onClick }: PageResu
   );
 };
 
-// TODO(search-variant) PREVIEW ONLY, remove before merge: the framed card of the Outline switch, with its own rows.
-type CardRowProps = {
-  url: string;
-  title: string;
-  query: string;
-  context?: string;
-  icon?: React.ReactNode;
-  padding?: string;
-  titleClassName?: string;
-  onClick: () => void;
-};
-
-const CardRow = ({
-  url,
-  title,
-  query,
-  context,
-  icon,
-  padding = 'px-3 py-2',
-  titleClassName = '',
-  onClick,
-}: CardRowProps) => (
-  <DocsLink
-    href={toDocsHref(url)}
-    onClick={onClick}
-    className={`group flex items-center gap-3 ${padding} rounded-md hover:bg-surface focus-visible:bg-surface scroll-my-2 focus-visible:outline outline-focus outline-offset-2`}
-  >
-    {icon && (
-      <span aria-hidden="true" className="grid place-items-center shrink-0">
-        {icon}
-      </span>
-    )}
-    <span className={`flex-1 min-w-0 truncate text-sm ${markClass} ${titleClassName}`}>
-      {context && <span className="sr-only">{context} </span>}
-      {markTitle(withoutEmoji(title), query)}
-    </span>
-    <OpenHint />
-    <PIcon
-      className="group-focus-visible:hidden"
-      name="arrow-head-right"
-      size="xs"
-      color="contrast-medium"
-      aria-hidden="true"
-    />
-  </DocsLink>
-);
-
-// More sections of a tab are reached through the tab's own row.
-const maxSectionsPerTab = 3;
-
-const PageCard = ({ entry: { page, url }, query, openTabs, onClick }: PageResultProps) => (
-  <li className="flex flex-col gap-0.5 p-1 rounded-lg border border-contrast-lower">
-    <CardRow
-      url={url}
-      title={page}
-      query={query}
-      icon={<span className="grid place-items-center size-8 rounded-md bg-frosted-soft">#</span>}
-      padding="p-1 pe-3"
-      onClick={onClick}
-    />
-    {openTabs.length > 0 && (
-      <ul className="flex flex-col gap-0.5">
-        {openTabs.flatMap(({ tab, url: tabUrl, sections }) => [
-          ...(tab
-            ? [
-                <li key={tabUrl}>
-                  <CardRow
-                    url={tabUrl}
-                    title={tab}
-                    query={query}
-                    context={page}
-                    titleClassName="font-semibold"
-                    onClick={onClick}
-                  />
-                </li>,
-              ]
-            : []),
-          ...sections
-            // A section named like its tab, as `Usage` in Usage, would repeat the tab's row.
-            .filter((section) => section.title !== tab)
-            .slice(0, maxSectionsPerTab)
-            .map((section) => (
-              <li key={section.url}>
-                <CardRow
-                  url={section.url}
-                  title={section.title}
-                  query={query}
-                  context={tab ? `${page} ${tab}` : page}
-                  icon={<span className="w-6 text-contrast-medium">↳</span>}
-                  padding="py-2 ps-5 pe-3"
-                  onClick={onClick}
-                />
-              </li>
-            )),
-        ])}
-      </ul>
-    )}
-  </li>
-);
-
-export const SearchResults = ({ query, status, categories, onResultClick, isOutlined = false }: SearchResultsProps) => {
+export const SearchResults = ({ query, status, categories, onResultClick }: SearchResultsProps) => {
   if (!query) {
     return <SearchRecommendations onRecommendationClick={onResultClick} />;
   }
@@ -278,20 +176,17 @@ export const SearchResults = ({ query, status, categories, onResultClick, isOutl
     <div className="h-full flex flex-col gap-fluid-sm">
       {categories.map(({ category, pages }, categoryIndex) => (
         <div key={category}>
-          <h3 className={isOutlined ? 'mb-2 text-sm' : 'mb-1 px-2 text-xs text-contrast-medium'}>{category}</h3>
-          <ol className={`flex flex-col ${isOutlined ? 'gap-2' : 'gap-1'}`}>
-            {pages.map((entry, pageIndex) => {
-              const Result = isOutlined ? PageCard : PageResult;
-              return (
-                <Result
-                  key={entry.page}
-                  entry={entry}
-                  query={query}
-                  openTabs={getOpenTabs(entry, categoryIndex === 0 && pageIndex === 0)}
-                  onClick={onResultClick}
-                />
-              );
-            })}
+          <h3 className="mb-1 px-2 text-xs text-contrast-medium">{category}</h3>
+          <ol className="flex flex-col gap-1">
+            {pages.map((entry, pageIndex) => (
+              <PageResult
+                key={entry.page}
+                entry={entry}
+                query={query}
+                openTabs={getOpenTabs(entry, categoryIndex === 0 && pageIndex === 0)}
+                onClick={onResultClick}
+              />
+            ))}
           </ol>
         </div>
       ))}

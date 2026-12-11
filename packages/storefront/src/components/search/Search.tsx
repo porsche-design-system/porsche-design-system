@@ -1,7 +1,7 @@
 'use client';
 
-import type { SwitchUpdateEventDetail, TabsBarUpdateEventDetail } from '@porsche-design-system/components-react';
-import { PHeading, PModal, PSpinner, PSwitch, PTabsBar } from '@porsche-design-system/components-react/ssr';
+import type { TabsBarUpdateEventDetail } from '@porsche-design-system/components-react';
+import { PHeading, PModal, PSpinner, PTabsBar } from '@porsche-design-system/components-react/ssr';
 import type React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
@@ -31,8 +31,6 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const [status, setStatus] = useState<SearchStatus>('idle');
   const [categories, setCategories] = useState<SearchCategory[]>([]);
   const [total, setTotal] = useState(0);
-  // TODO(search-variant) PREVIEW ONLY, remove before merge, with the switch in the footer.
-  const [isOutlined, setIsOutlined] = useState(false);
   const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
   const resultsRef = useRef<HTMLDivElement | null>(null);
 
@@ -168,13 +166,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
               'aria-labelledby': `search-filter-${category ? filterNames.indexOf(category) : 0}`,
             })}
           >
-            <SearchResults
-              query={query}
-              status={status}
-              categories={categories}
-              onResultClick={onDismissSearch}
-              isOutlined={isOutlined}
-            />
+            <SearchResults query={query} status={status} categories={categories} onResultClick={onDismissSearch} />
           </div>
           {status === 'searching' && (
             // Fades in late, so a quick search never shows it.
@@ -192,16 +184,8 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
               to open
             </span>
           </p>
-          <PSwitch
-            className="ms-auto"
-            compact={true}
-            checked={isOutlined}
-            onUpdate={(event) => setIsOutlined((event as CustomEvent<SwitchUpdateEventDetail>).detail.checked)}
-          >
-            Outline
-          </PSwitch>
           {hasCount && (
-            <p className="shrink-0 leading-5">
+            <p className="ms-auto shrink-0 leading-5">
               {total} {total === 1 ? 'result' : 'results'}
             </p>
           )}
