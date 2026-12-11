@@ -68,16 +68,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   + <p-carousel controls-layout="bar" pagination="true">…</p-carousel>
   ```
 
-- `Carousel`: `controls` slot and `align-controls` prop. Render custom controls outside of the carousel instead.
-  Controls that navigate set the `active-slide-index` prop and follow the `update` event.
-  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: `controls` slot and `align-controls` prop. Render custom controls outside of the carousel instead and set
+  `controls-layout` to `bar` or `rail`, which moves the previous and next buttons from the header they shared with the
+  slot to the bar below the slides. Controls that navigate set the `active-slide-index` prop and follow the `update`
+  event. ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
   ```diff
   - <p-carousel align-controls="center">
   -   <div slot="controls">…</div>
   -   <div>Slide 1</div>
   - </p-carousel>
-  + <p-carousel>
+  + <p-carousel controls-layout="bar">
   +   <div>Slide 1</div>
   + </p-carousel>
   + <div>…</div>
