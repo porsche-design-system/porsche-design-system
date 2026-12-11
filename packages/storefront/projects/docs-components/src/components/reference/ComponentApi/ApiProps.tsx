@@ -3,10 +3,25 @@ import { kebabCase } from 'change-case';
 import { getFlags } from '@/utils/getFlags';
 import { H2 } from '../../elements/Typography';
 import { MetaTable } from '../MetaTable';
+import { type ControlledProp, getControlledNote } from './ComponentApi.contract';
 import { formatDescription, formatPropDefaultValue, formatPropType } from './formatting';
 
 type ApiPropsProps = {
   propsMeta: NonNullable<ComponentMeta['propsMeta']>;
+  /** The controlled props, by their name: each is marked, and its description ends with what it asks for. */
+  controlledProps: Record<string, ControlledProp>;
+};
+
+const ControlledNote = ({ controlled }: { controlled: ControlledProp }) => {
+  const [before, event, after] = getControlledNote(controlled);
+  return (
+    <>
+      {' '}
+      {before}
+      <code>{event}</code>
+      {after}
+    </>
+  );
 };
 
 const breakpointCustomizableType = `type BreakpointCustomizable<T> = {
@@ -19,7 +34,7 @@ const breakpointCustomizableType = `type BreakpointCustomizable<T> = {
   xxl?: T;
 };`;
 
-export const ApiProps = ({ propsMeta }: ApiPropsProps) => {
+export const ApiProps = ({ propsMeta, controlledProps }: ApiPropsProps) => {
   const sortedPropsMeta = Object.entries(propsMeta).sort(([keyA], [keyB]) => keyA.localeCompare(keyB));
   const hasBreakpointCustomizable = Object.values(propsMeta).some((propMeta) => propMeta.isBreakpointCustomizable);
 
@@ -39,6 +54,11 @@ export const ApiProps = ({ propsMeta }: ApiPropsProps) => {
             cell: ([propName, propMeta]) => (
               <code>
                 {propName} {getFlags(propMeta)}
+                {propName in controlledProps && (
+                  <span role="img" aria-label="controlled">
+                    🔁
+                  </span>
+                )}
               </code>
             ),
           },
@@ -47,7 +67,12 @@ export const ApiProps = ({ propsMeta }: ApiPropsProps) => {
             label: 'Description',
             className: 'min-w-40 align-top',
             multiline: true,
-            cell: ([, propMeta]) => <span dangerouslySetInnerHTML={{ __html: formatDescription(propMeta) }} />,
+            cell: ([propName, propMeta]) => (
+              <>
+                <span dangerouslySetInnerHTML={{ __html: formatDescription(propMeta) }} />
+                {propName in controlledProps && <ControlledNote controlled={controlledProps[propName]} />}
+              </>
+            ),
           },
           {
             label: 'Type',

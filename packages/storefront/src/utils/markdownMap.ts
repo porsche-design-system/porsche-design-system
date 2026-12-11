@@ -64,10 +64,12 @@ export const markdownLinks =
  * The line of a sitemap page in `llms.txt`: its name, linking its first tab, its description and the keys of its tabs,
  * which are their paths. A tab or page that differs per framework is marked, so an agent knows where
  * `<route>.<framework>.md` exists. The documents the page brings along are linked, so an agent reaches them without
- * reading the page.
+ * reading the page. The status of a page follows its name, so an agent knows that a component is deprecated or
+ * experimental before it fetches it.
  *
  * @example
  * - [Select](…/components/select/configurator.md): … Tabs: `configurator` (per framework), `usage`, `api`.
+ * - [Display](…/components/display/configurator.md) (deprecated): … Tabs: `configurator` (per framework), `usage`, `api`.
  * - [Header](…/patterns/header.md): … Code: [Header: Overlay](…/examples/patterns/header/overlay.md).
  */
 export const llmsTxtEntry = (baseUrl: string, title: string, sitemapRoute: string, pages: readonly Page[]): string => {
@@ -85,5 +87,6 @@ export const llmsTxtEntry = (baseUrl: string, title: string, sitemapRoute: strin
       ? `Code: ${documents.map((document) => `[${document.title}](${baseUrl}/${documentFile(document)})`).join(', ')}.`
       : undefined,
   ].filter(Boolean);
-  return `- [${title}](${baseUrl}/${markdownFile(first)})${notes.length > 0 ? `: ${notes.join(' ')}` : ''}`;
+  const { status } = first.place.sitemapPage;
+  return `- [${title}](${baseUrl}/${markdownFile(first)})${status ? ` (${status})` : ''}${notes.length > 0 ? `: ${notes.join(' ')}` : ''}`;
 };

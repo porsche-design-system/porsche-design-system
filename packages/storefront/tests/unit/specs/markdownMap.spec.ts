@@ -140,6 +140,18 @@ describe('llmsTxtEntry', () => {
     );
   });
 
+  it('marks a page with a status, such as a deprecated component', () => {
+    const display = withTab('components/display/configurator', 'switchable', 'Configurator', 'Explore Display.');
+    const deprecated = {
+      ...display,
+      place: { ...display.place, sitemapPage: { ...display.place.sitemapPage, status: 'deprecated' } },
+    };
+
+    expect(llmsTxtEntry(base, 'Display', 'components/display', [deprecated])).toBe(
+      `- [Display](${base}/components/display/configurator.md) (deprecated): Explore Display. Tabs: \`configurator\` (per framework).`
+    );
+  });
+
   it('marks a page without tabs that differs per framework', () => {
     const changelog = { ...page('news/changelog', 'switchable'), metadata: { description: 'Every release.' } };
 

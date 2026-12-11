@@ -17,12 +17,14 @@ version: <version>
 As of Porsche Design System **v4**, global styles are **required**. When you import the main package CSS file, all styles are included:
 
 ```css
-/* Replace {js|angular|react|vue} with your framework, e.g. components-react */
-@import '@porsche-design-system/components-{js|angular|react|vue}';
+/* Replace {js|react|vue} with your framework, e.g. components-react */
+@import '@porsche-design-system/components-{js|react|vue}';
 
-/* Alternative: If your bundler requires an explicit .css extension, use this path instead */
+/* Angular, or a bundler that requires an explicit .css extension */
 @import '@porsche-design-system/components-{js|angular|react|vue}/index.css';
 ```
+
+The Angular package has no import without a path, so it takes the one with `/index.css`.
 
 This includes:
 

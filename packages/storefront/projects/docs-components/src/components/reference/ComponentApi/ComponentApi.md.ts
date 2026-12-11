@@ -10,12 +10,19 @@ import type { PhrasingContent, RootContent } from 'mdast';
 import { defineMarkdownComponent, subheading } from '../../../renderer/define';
 import { tableOfContents } from '../../structure/TableOfContents/TableOfContents.md';
 import { code, inlineMarkdown, metaTable } from '../metaTable.md';
-import type { ComponentApiProps } from './ComponentApi.contract';
+import {
+  type ComponentApiProps,
+  type ControlledProp,
+  getControlledNote,
+  getControlledProps,
+  getRequiredParents,
+} from './ComponentApi.contract';
 
 type Flags = {
   isRequired?: boolean;
   isDeprecated?: boolean;
   isBreakpointCustomizable?: boolean;
+  isControlled?: boolean;
   isExperimental?: boolean;
 };
 
@@ -24,11 +31,18 @@ const text = (value: string): PhrasingContent => ({ type: 'text', value });
 const lineBreak: PhrasingContent = { type: 'html', value: '<br>' };
 
 /** What the Storefront marks with an icon next to a name, in words, and that a prop is required. */
-const flags = ({ isRequired, isDeprecated, isBreakpointCustomizable, isExperimental }: Flags): PhrasingContent[] => {
+const flags = ({
+  isRequired,
+  isDeprecated,
+  isBreakpointCustomizable,
+  isControlled,
+  isExperimental,
+}: Flags): PhrasingContent[] => {
   const names = [
     isRequired && 'required',
     isDeprecated && 'deprecated',
     isBreakpointCustomizable && 'breakpoint customizable',
+    isControlled && 'controlled',
     isExperimental && 'experimental',
   ].filter(Boolean);
   return names.length > 0 ? [text(' '), { type: 'emphasis', children: [text(`(${names.join(', ')})`)] }] : [];
@@ -166,7 +180,19 @@ const BREAKPOINT_CUSTOMIZABLE = `type BreakpointCustomizable<T> = {
 
 const section = (title: string, ...content: RootContent[]): RootContent[] => [subheading([text(title)]), ...content];
 
-const properties = (propsMeta: NonNullable<ComponentMeta['propsMeta']>): RootContent[] => {
+/** What a controlled prop asks of the code that uses it, after its description. */
+const controlledNote = (controlled: ControlledProp | undefined): PhrasingContent[] => {
+  if (!controlled) {
+    return [];
+  }
+  const [before, event, after] = getControlledNote(controlled);
+  return [text(` ${before}`), ...code(event), text(after)];
+};
+
+const properties = (
+  propsMeta: NonNullable<ComponentMeta['propsMeta']>,
+  controlled: Record<string, ControlledProp>
+): RootContent[] => {
   const props = Object.entries(propsMeta).sort(([a], [b]) => a.localeCompare(b));
   const longUnions: LongUnions = [];
   return section(
@@ -175,9 +201,15 @@ const properties = (propsMeta: NonNullable<ComponentMeta['propsMeta']>): RootCon
       ? [{ type: 'code', lang: 'ts', value: BREAKPOINT_CUSTOMIZABLE } as const]
       : []),
     ...metaTable<[string, PropMeta]>(props, [
-      { label: 'Property', cell: ([name, meta]) => [...code(name), ...flags(meta)] },
+      {
+        label: 'Property',
+        cell: ([name, meta]) => [...code(name), ...flags({ ...meta, isControlled: name in controlled })],
+      },
       { label: 'Attribute', cell: ([name]) => code(kebabCase(name)) },
-      { label: 'Description', cell: ([, meta]) => description(meta.description) },
+      {
+        label: 'Description',
+        cell: ([name, meta]) => [...description(meta.description), ...controlledNote(controlled[name])],
+      },
       { label: 'Type', cell: ([, meta]) => propType(meta, longUnions) },
       { label: 'Default', cell: ([, meta]) => defaultValue(meta) },
     ]),
@@ -232,14 +264,35 @@ const cssVariables = (cssVariablesMeta: NonNullable<ComponentMeta['cssVariablesM
     ])
   );
 
+/** The components a child component is only valid in: "Only valid inside `p-select` or `p-optgroup`." */
+const requiredParents = (parents: string[]): RootContent[] =>
+  parents.length > 0
+    ? [
+        {
+          type: 'paragraph',
+          children: [
+            text('Only valid inside '),
+            ...parents.flatMap((parent, index) => [
+              ...(index > 0 ? [text(index === parents.length - 1 ? ' or ' : ', ')] : []),
+              ...code(parent),
+            ]),
+            text('.'),
+          ],
+        },
+      ]
+    : [];
+
 /**
  * Props, events, slots and CSS variables of a component.
  *
  * In Markdown, a table per section, each under its heading one level below the heading before it, and the table of
  * contents of the sections above them unless `showTableOfContents` is off. A name is followed by what the Storefront
- * marks with an icon, in words: deprecated, breakpoint customizable, experimental; a required prop is marked as well. A
- * type names the values it accepts, the deprecated ones apart; a prop whose values are types is written as its type. A union of more than 30 values is listed below its table, as one long cell widens every
- * row; one with every icon name refers to the API of `p-icon`, which lists them.
+ * marks with an icon, in words: deprecated, breakpoint customizable, controlled, experimental; a required prop is
+ * marked as well. The description of a controlled prop ends with what it asks of the code that uses it: whether to set
+ * it on its event. A type names the values it accepts, the deprecated ones apart; a prop whose values are types is
+ * written as its type. A union of more than 30 values is listed below its table, as one long cell widens every row; one
+ * with every icon name refers to the API of `p-icon`, which lists them. The API of a child component starts with the
+ * components it is only valid in.
  *
  * @example
  * ## Properties
@@ -250,18 +303,22 @@ const cssVariables = (cssVariablesMeta: NonNullable<ComponentMeta['cssVariablesM
  */
 export const ComponentApi = defineMarkdownComponent<ComponentApiProps>(
   'ComponentApi',
-  ({ api: { propsMeta, eventsMeta, slotsMeta, cssVariablesMeta }, showTableOfContents = true }) => [
-    ...(showTableOfContents
-      ? tableOfContents([
-          ...(propsMeta ? ['Properties'] : []),
-          ...(eventsMeta ? ['Events'] : []),
-          ...(slotsMeta ? ['Slots'] : []),
-          ...(cssVariablesMeta ? ['CSS Variables'] : []),
-        ])
-      : []),
-    ...(propsMeta ? properties(propsMeta) : []),
-    ...(eventsMeta ? events(eventsMeta) : []),
-    ...(slotsMeta ? slots(slotsMeta) : []),
-    ...(cssVariablesMeta ? cssVariables(cssVariablesMeta) : []),
-  ]
+  ({ api, showTableOfContents = true }) => {
+    const { propsMeta, eventsMeta, slotsMeta, cssVariablesMeta } = api;
+    return [
+      ...requiredParents(getRequiredParents(api)),
+      ...(showTableOfContents
+        ? tableOfContents([
+            ...(propsMeta ? ['Properties'] : []),
+            ...(eventsMeta ? ['Events'] : []),
+            ...(slotsMeta ? ['Slots'] : []),
+            ...(cssVariablesMeta ? ['CSS Variables'] : []),
+          ])
+        : []),
+      ...(propsMeta ? properties(propsMeta, getControlledProps(api)) : []),
+      ...(eventsMeta ? events(eventsMeta) : []),
+      ...(slotsMeta ? slots(slotsMeta) : []),
+      ...(cssVariablesMeta ? cssVariables(cssVariablesMeta) : []),
+    ];
+  }
 );

@@ -1,30 +1,44 @@
-import type { ComponentMeta } from '@porsche-design-system/component-meta';
 import type { ReactProps } from '../../../react';
+import { P } from '../../elements/Typography';
 import { TableOfContents } from '../../structure/TableOfContents/TableOfContents';
 import { ApiCssVariables } from './ApiCssVariables';
 import { ApiEvents } from './ApiEvents';
 import { ApiProps } from './ApiProps';
 import { ApiSlots } from './ApiSlots';
-import type { ComponentApiProps } from './ComponentApi.contract';
+import { type ComponentApiProps, getControlledProps, getRequiredParents } from './ComponentApi.contract';
 
-export const ComponentApi = ({
-  api: { propsMeta, eventsMeta, slotsMeta, cssVariablesMeta },
-  showTableOfContents = true,
-}: ReactProps<ComponentApiProps>) => (
-  <>
-    {showTableOfContents && (
-      <TableOfContents
-        headings={[
-          ...(propsMeta ? ['Properties'] : []),
-          ...(eventsMeta ? ['Events'] : []),
-          ...(slotsMeta ? ['Slots'] : []),
-          ...(cssVariablesMeta ? ['CSS Variables'] : []),
-        ]}
-      />
-    )}
-    {propsMeta && <ApiProps propsMeta={propsMeta} />}
-    {eventsMeta && <ApiEvents eventsMeta={eventsMeta} />}
-    {slotsMeta && <ApiSlots slotsMeta={slotsMeta} />}
-    {cssVariablesMeta && <ApiCssVariables cssVariablesMeta={cssVariablesMeta} />}
-  </>
-);
+export const ComponentApi = ({ api, showTableOfContents = true }: ReactProps<ComponentApiProps>) => {
+  const { propsMeta, eventsMeta, slotsMeta, cssVariablesMeta } = api;
+  const requiredParents = getRequiredParents(api);
+
+  return (
+    <>
+      {requiredParents.length > 0 && (
+        <P>
+          Only valid inside{' '}
+          {requiredParents.map((parent, index) => (
+            <span key={parent}>
+              {index > 0 && (index === requiredParents.length - 1 ? ' or ' : ', ')}
+              <code>{parent}</code>
+            </span>
+          ))}
+          .
+        </P>
+      )}
+      {showTableOfContents && (
+        <TableOfContents
+          headings={[
+            ...(propsMeta ? ['Properties'] : []),
+            ...(eventsMeta ? ['Events'] : []),
+            ...(slotsMeta ? ['Slots'] : []),
+            ...(cssVariablesMeta ? ['CSS Variables'] : []),
+          ]}
+        />
+      )}
+      {propsMeta && <ApiProps propsMeta={propsMeta} controlledProps={getControlledProps(api)} />}
+      {eventsMeta && <ApiEvents eventsMeta={eventsMeta} />}
+      {slotsMeta && <ApiSlots slotsMeta={slotsMeta} />}
+      {cssVariablesMeta && <ApiCssVariables cssVariablesMeta={cssVariablesMeta} />}
+    </>
+  );
+};

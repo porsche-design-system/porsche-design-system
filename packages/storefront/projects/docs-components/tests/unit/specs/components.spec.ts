@@ -718,8 +718,8 @@ describe('ComponentApi', () => {
     jsx(Fragment, { children: [jsx('h1', { children: 'Button' }), jsx(ComponentApi, { api })] }),
     react
   );
-  const rows = (name: string) =>
-    markdown
+  const rowsOf = (source: string, name: string) =>
+    source
       .split('\n')
       .filter((line) => line.startsWith(`| \`${name}`))
       .map((line) =>
@@ -728,6 +728,7 @@ describe('ComponentApi', () => {
           .map((cell) => cell.trim())
           .slice(1, -1)
       );
+  const rows = (name: string) => rowsOf(markdown, name);
 
   it('lists its sections, each under a heading below the one of the page', () => {
     expect(markdown).toContain(
@@ -790,6 +791,51 @@ describe('ComponentApi', () => {
     expect(rows('value')[0][2]).toBe(
       'The value. Only [phrasing content](https://developer.mozilla.org/phrasing) and **text**.'
     );
+  });
+
+  it('marks a controlled prop and says whether to set it on its event', () => {
+    const controlled = renderToMarkdown(
+      jsx(ComponentApi, {
+        api: {
+          propsMeta: {
+            open: { description: 'Opens it.', type: 'boolean', defaultValue: false, allowedValues: 'boolean' },
+            value: { description: 'The value.', type: 'string', defaultValue: '', allowedValues: 'string' },
+            label: { description: 'The label.', type: 'string', defaultValue: '', allowedValues: 'string' },
+          },
+          controlledMeta: [
+            { props: ['open'], event: 'dismiss' },
+            { props: ['value'], event: 'change', isInternallyMutated: true },
+          ],
+        } as never,
+        showTableOfContents: false,
+      }),
+      react
+    );
+
+    expect(rowsOf(controlled, 'open')[0].slice(0, 3)).toEqual([
+      '`open` *(controlled)*',
+      '`open`',
+      'Opens it. The component does not change it itself: handle the `dismiss` event and set it yourself.',
+    ]);
+    expect(rowsOf(controlled, 'value')[0].slice(0, 3)).toEqual([
+      '`value` *(controlled)*',
+      '`value`',
+      'The value. The component also changes it itself and reports that with the `change` event, so you do not have to set it.',
+    ]);
+    expect(rowsOf(controlled, 'label')[0].slice(0, 3)).toEqual(['`label`', '`label`', 'The label.']);
+  });
+
+  it('starts the API of a child component with the components it is only valid in', () => {
+    const child = (requiredParent: unknown) =>
+      renderToMarkdown(
+        jsx(ComponentApi, { api: { requiredParent, slotsMeta: { '': { description: 'The label.' } } } as never }),
+        react
+      );
+
+    expect(child('p-tabs')).toMatch(/^Only valid inside `p-tabs`\.\n\n\*\*Table of Contents\*\*/);
+    expect(child(['p-select', 'p-optgroup'])).toMatch(/^Only valid inside `p-select` or `p-optgroup`\.\n/);
+    expect(child(['p-a', 'p-b', 'p-c'])).toMatch(/^Only valid inside `p-a`, `p-b` or `p-c`\.\n/);
+    expect(markdown).not.toContain('Only valid inside');
   });
 
   it('lists a long union of deprecated values below the table as well', () => {
