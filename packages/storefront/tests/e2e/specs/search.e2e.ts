@@ -6,31 +6,43 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => (window as any).componentsReady());
 });
 
-// Every row links its title by an id SearchResults writes, `search-result-<category>-<page>` then `-tab-<n>` and `-section-<n>`.
-const ROW = 'a[aria-labelledby^="search-result-"]';
-const PAGE_ROW = `${ROW}:not([aria-labelledby*="-tab-"], [aria-labelledby*="-section-"])`;
-const TAB_ROW = `${ROW}[aria-labelledby*="-tab-"]:not([aria-labelledby*="-section-"])`;
-const SECTION_ROW = `${ROW}[aria-labelledby*="-section-"]`;
+// A row is a link in the list of a category, so the recommended links of the same area are none.
+const ROW = '#search-results ol a';
+// A page's own row is the link of its list item, and its matches are the links of the list below it.
+const PAGE_ROW = '#search-results ol > li > a';
+const MATCH_ROW = '#search-results ol > li > ul a';
+// A row holds its icon, then its text, then the Open hint. The text is the title and a second line below it.
+const TITLE = ':scope > span:nth-child(2) > span:first-child';
+const SECOND_LINE = ':scope > span:nth-child(2) > span:nth-child(2)';
 
 const getOpenSearchButton = (page: Page) => page.getByRole('button', { name: 'Search' });
-// The label is slotted into p-button, so the text sits on the host and not in the button of its shadow root.
-const getOpenSearchButtonHost = (page: Page) => page.locator('p-button', { has: getOpenSearchButton(page) });
 const getSearchModal = (page: Page) => page.getByRole('dialog', { name: 'Search' });
 const getSearchInput = (page: Page) => page.getByPlaceholder('What are you looking for?');
 const getResultsArea = (page: Page) => page.locator('#search-results');
-const getRows = (page: Page) => getResultsArea(page).locator(ROW);
-const getPageRows = (page: Page) => getResultsArea(page).locator(PAGE_ROW);
-const getTabRows = (page: Page) => getResultsArea(page).locator(TAB_ROW);
-const getSectionRows = (page: Page) => getResultsArea(page).locator(SECTION_ROW);
-const getPageRow = (page: Page, name: string) => getPageRows(page).and(page.getByRole('link', { name, exact: true }));
-const getSectionRow = (page: Page, name: string) =>
-  getSectionRows(page).and(page.getByRole('link', { name, exact: true }));
+const getRows = (page: Page) => page.locator(ROW);
+const getPageRows = (page: Page) => page.locator(PAGE_ROW);
+const getMatchRows = (page: Page) => page.locator(MATCH_ROW);
+const getPageRow = (page: Page, name: string) =>
+  getPageRows(page).filter({ has: page.locator(TITLE, { hasText: new RegExp(`^${name}$`) }) });
+// A match is told apart by its address, as its title also holds its page and tab.
+const getMatchRow = (page: Page, address: string) => page.locator(`${MATCH_ROW}[href$="${address}"]`);
+// The page and tab before a match title and the tab after it are spans, the title itself is text and marks.
+const getMatchTitles = (page: Page) =>
+  getMatchRows(page).evaluateAll((links) =>
+    links.map((link) =>
+      [...(link.querySelector(':scope > span:nth-child(2) > span')?.childNodes ?? [])]
+        .filter((node) => !(node instanceof HTMLSpanElement))
+        .map((node) => node.textContent)
+        .join('')
+        .trim()
+    )
+  );
 // A category is its heading followed by the list of its pages.
 const getCategoryPageRows = (page: Page, category: string) =>
   getResultsArea(page)
     .locator(':scope > div > div')
-    .filter({ has: page.locator(':scope > p-heading', { hasText: new RegExp(`^\\s*${category}\\s*$`) }) })
-    .locator(PAGE_ROW);
+    .filter({ has: page.locator(':scope > h3', { hasText: new RegExp(`^\\s*${category}\\s*$`) }) })
+    .locator(':scope > ol > li > a');
 const getRecommendationsHeading = (page: Page) => page.getByRole('heading', { name: 'Recommended links' });
 const getCount = (page: Page) => page.locator('p-modal p').filter({ hasText: /^\d+ results?$/ });
 const getFilter = (page: Page) => page.getByRole('tablist', { name: 'Filter by category' });
@@ -38,8 +50,7 @@ const getFilter = (page: Page) => page.getByRole('tablist', { name: 'Filter by c
 const getFilterHost = (page: Page) => page.locator('p-modal p-tabs-bar');
 const getFilterTab = (page: Page, name: string) => getFilterHost(page).getByRole('tab', { name, exact: true });
 const getSelectedFilterTabs = (page: Page) => getFilterHost(page).getByRole('tab', { selected: true });
-// The heading text is slotted, so the host carries it and not the h3 in its shadow root.
-const getCategoryHeadings = (page: Page) => page.locator('p-modal p-heading', { has: page.locator('h3') });
+const getCategoryHeadings = (page: Page) => getResultsArea(page).locator(':scope > div > div > h3');
 const getEdges = (locator: Locator) =>
   locator.evaluate((element) => {
     const { top, bottom } = element.getBoundingClientRect();
@@ -146,43 +157,77 @@ test.describe('search', () => {
     await expect(getRecommendationsHeading(page)).toBeVisible();
   });
 
-  test('should list the page Button with its tabs after typing "button"', async ({ page }) => {
+  test('should list the page Button with its matches after typing "button"', async ({ page }) => {
     await searchFor(page, 'button');
 
     await expect(getPageRow(page, 'Button')).toHaveAttribute('href', /\/components\/button\/$/);
-    await expect(getTabRows(page).first()).toBeVisible();
-    // The results are slotted into p-modal, so the dialog in its shadow root does not contain them.
-    await expect(page.locator('p-modal').getByRole('heading', { name: 'Components', exact: true })).toBeVisible();
+    await expect(getMatchRows(page).first()).toBeVisible();
+    await expect(getCategoryHeadings(page).filter({ hasText: /^Components$/ })).toBeVisible();
     await expect(getCount(page)).toHaveText(/^\d+ results$/);
+  });
+
+  test('should show the address of a page below its title', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    await expect(getPageRow(page, 'Button').locator(SECOND_LINE)).toHaveText('/components/button');
+  });
+
+  test('should name a match with its page and tab', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    const match = getMatchRow(page, '/components/button/api/#properties');
+    // The page and tab come first for screen readers, and the tab follows the title in grey.
+    await expect(match).toHaveAccessibleName(/^Button API Properties/);
+    await expect(match.locator(TITLE).locator(':scope > span:not(.sr-only)')).toHaveText('API');
+  });
+
+  test('should list at most 5 matches, all of the first page', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    const addresses = await getMatchRows(page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(addresses.length).toBeGreaterThan(0);
+    expect(addresses.length).toBeLessThanOrEqual(5);
+    expect(addresses.filter((address) => !address?.includes('/components/button/'))).toEqual([]);
+  });
+
+  test('should list the matches of a typed tab on every page', async ({ page }) => {
+    await searchFor(page, 'Button API');
+
+    await expect(getMatchRow(page, '/components/button/api/#properties')).toBeVisible();
+    await expect(getMatchRow(page, '/components/button-pure/api/#properties')).toBeVisible();
+    const addresses = await getMatchRows(page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(addresses.filter((address) => !address?.includes('/api/'))).toEqual([]);
   });
 
   test('should list the page Button before Button Pure after typing "Button API"', async ({ page }) => {
     await searchFor(page, 'Button API');
 
     const pageRows = getCategoryPageRows(page, 'Components');
-    await expect(pageRows.nth(0)).toHaveAccessibleName('Button');
-    await expect(pageRows.nth(1)).toHaveAccessibleName('Button Pure');
+    await expect(pageRows.nth(0).locator(TITLE)).toHaveText('Button');
+    await expect(pageRows.nth(1).locator(TITLE)).toHaveText('Button Pure');
   });
 
-  test('should mark the searched word in a title', async ({ page }) => {
+  test('should mark and underline the searched word in a title', async ({ page }) => {
     await searchFor(page, 'button');
 
-    await expect(getPageRow(page, 'Button').locator('[id$="-title"] mark')).toHaveText(['Button']);
+    const marks = getPageRow(page, 'Button').locator(TITLE).locator('mark');
+    await expect(marks).toHaveText(['Button']);
+    await expect(marks).toHaveCSS('text-decoration-line', 'underline');
   });
 
-  test('should show matched words in mark', async ({ page }) => {
+  test('should show matched words in mark below a match', async ({ page }) => {
     await searchFor(page, 'accordion examples');
 
-    await expect(getSectionRows(page).locator('[id$="-excerpt"] mark').first()).toBeVisible();
+    await expect(getMatchRows(page).locator(SECOND_LINE).locator('mark').first()).toBeVisible();
   });
 
   test.describe('in a window 1280 px wide', () => {
     test.use({ viewport: { width: 1280, height: 900 } });
 
-    test('should show the first match of a section excerpt', async ({ page }) => {
+    test('should show the first match of the excerpt below a match', async ({ page }) => {
       await searchFor(page, 'skipLinkTarget');
 
-      const excerpt = getResultsArea(page).locator('a[href$="/components/carousel/api/#properties"] [id$="-excerpt"]');
+      const excerpt = getMatchRow(page, '/components/carousel/api/#properties').locator(SECOND_LINE);
       const mark = excerpt.locator('mark').first();
       await expect(mark).toBeAttached();
       // The excerpt is cut off at its right edge, so a mark beyond it is hidden.
@@ -190,18 +235,19 @@ test.describe('search', () => {
     });
   });
 
-  test('should not list a component heading as a section after typing "select api"', async ({ page }) => {
+  test('should not list a component heading as a match after typing "select api"', async ({ page }) => {
     await searchFor(page, 'select api');
 
-    await expect(getSectionRows(page).and(page.getByRole('link', { name: /^Select( Option)?$/ }))).toHaveCount(0);
-    await expect(getSectionRow(page, 'Select › Properties').first()).toBeVisible();
-    await expect(getSectionRow(page, 'Select Option › Properties').first()).toBeVisible();
+    const titles = await getMatchTitles(page);
+    expect(titles.filter((title) => /^Select( Option)?$/.test(title))).toEqual([]);
+    expect(titles).toContain('Select › Properties');
+    expect(titles).toContain('Select Option › Properties');
   });
 
-  test('should leave the # of the heading link out of the section excerpts', async ({ page }) => {
+  test('should leave the # of the heading link out of the excerpts', async ({ page }) => {
     await searchFor(page, 'select api');
 
-    const excerpts = await getSectionRows(page).locator('[id$="-excerpt"]').allTextContents();
+    const excerpts = await getMatchRows(page).locator(SECOND_LINE).allTextContents();
     expect(excerpts.length).toBeGreaterThan(0);
     // The link renders as a # right after the heading text, as in "Properties# Property".
     expect(excerpts.filter((excerpt) => /\S#(\s|$)/.test(excerpt))).toEqual([]);
@@ -210,7 +256,7 @@ test.describe('search', () => {
   test('should open the table of Select Option for "Select Option › Properties"', async ({ page }) => {
     await searchFor(page, 'select api');
 
-    await getSectionRow(page, 'Select Option › Properties').first().click();
+    await getMatchRow(page, '/components/select/api/#select-option-properties').click();
 
     await expect(page).toHaveURL(/\/components\/select\/api\/#select-option-properties$/);
     await expect(page.locator('p-heading#select-option-properties')).toHaveCount(1);
@@ -267,8 +313,8 @@ test.describe('search', () => {
     test.describe('on a touch screen', () => {
       test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-      test('after closing with the back arrow', async ({ page }) => {
-        await expectClearedAfterClose(page, (page) => page.getByRole('button', { name: 'Close search' }).tap());
+      test('after closing with Cancel', async ({ page }) => {
+        await expectClearedAfterClose(page, (page) => page.getByRole('button', { name: 'Cancel' }).tap());
       });
     });
   });
@@ -291,10 +337,10 @@ test.describe('search', () => {
     await expect(getSearchModal(page)).toBeHidden();
   });
 
-  test('should show the back arrow only on a touch screen', async ({ page }) => {
+  test('should show Cancel only on a touch screen', async ({ page }) => {
     await openSearchModal(page);
 
-    await expect(page.getByRole('button', { name: 'Close search' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Cancel' })).toBeHidden();
   });
 
   test('should not bring the text back from a search that was still waiting at close', async ({ page }) => {
@@ -376,7 +422,7 @@ test.describe('search', () => {
   test('should show page text that looks like markup as text', async ({ page }) => {
     await searchFor(page, 'p-button');
 
-    await expect(getSectionRows(page).first()).toBeVisible();
+    await expect(getMatchRows(page).first()).toBeVisible();
     await expect(getRows(page).locator(':is(p-button, script, template)')).toHaveCount(0);
   });
 
@@ -456,12 +502,22 @@ test.describe('search', () => {
       await expect.poll(async () => new Set(await getCategoryHeadings(page).allTextContents()).size).toBeGreaterThan(1);
     });
 
-    test('should say No results when the category has none', async ({ page }) => {
+    test('should show a tab only for a category with results', async ({ page }) => {
       await searchFor(page, 'accordion');
 
-      await getFilterTab(page, 'Help').click();
+      await expect(getFilterTab(page, 'Components')).toBeVisible();
+      await expect(getFilterTab(page, 'Help')).toHaveCount(0);
+    });
 
-      await expect(page.getByText('No results for “accordion”')).toBeVisible();
+    test('should keep the chosen category and say No results when a new text has none in it', async ({ page }) => {
+      await searchFor(page, 'form');
+      await getFilterTab(page, 'Patterns').click();
+      await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
+
+      await getSearchInput(page).fill('skipLinkTarget');
+
+      await expect(page.getByText('No results for “skipLinkTarget”')).toBeVisible();
+      await expect(getSelectedFilterTabs(page)).toHaveText(['Patterns']);
     });
 
     test('should not show the category tabs without a query', async ({ page }) => {
@@ -641,7 +697,8 @@ test.describe('search', () => {
       test.use({ viewport: { width: 1280, height: 900 } });
 
       test('should show the shortcut on the search button', async ({ page }) => {
-        await expect(getOpenSearchButtonHost(page)).toHaveText(/^Search\s*(⌘ K|Ctrl K)$/);
+        await expect(getOpenSearchButton(page)).toHaveText(/^Search\s*(⌘ K|Ctrl K)$/);
+        await expect(getOpenSearchButton(page).locator('kbd')).toBeVisible();
         await expect(getOpenSearchButton(page)).toHaveAccessibleName('Search');
       });
     });
@@ -649,13 +706,9 @@ test.describe('search', () => {
     test.describe('in a window 480 px wide', () => {
       test.use({ viewport: { width: 480, height: 900 } });
 
-      test("should hide the search button's label below 760 px", async ({ page }) => {
-        // A visually hidden label keeps a 1 px box, which Playwright counts as visible.
-        const labelWidth = await getOpenSearchButton(page)
-          .locator('.label')
-          .evaluate((element) => element.getBoundingClientRect().width);
-
-        expect(labelWidth).toBeLessThanOrEqual(1);
+      test("should hide the search button's label and shortcut below 760 px", async ({ page }) => {
+        await expect(getOpenSearchButton(page).getByText('Search', { exact: true })).toBeHidden();
+        await expect(getOpenSearchButton(page).locator('kbd')).toBeHidden();
         await expect(getOpenSearchButton(page)).toHaveAccessibleName('Search');
       });
     });
