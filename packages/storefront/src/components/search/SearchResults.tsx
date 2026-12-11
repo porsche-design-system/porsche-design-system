@@ -2,6 +2,7 @@ import { PIcon } from '@porsche-design-system/components-react/ssr';
 import type React from 'react';
 import { DocsLink } from '@/components/common/DocsLink';
 import {
+  excerptFromFirstMatch,
   type SearchCategory,
   type SearchPage,
   type SearchTab,
@@ -26,6 +27,8 @@ type ResultRowProps = {
   context?: string;
   // Grey after the title, as the tab of a match.
   meta?: string;
+  // Grey below the title, the page text around the match with its marks.
+  excerpt?: string;
   // Grey below the title, as the path of a page.
   description?: string;
   icon: React.ReactNode;
@@ -34,7 +37,7 @@ type ResultRowProps = {
   onClick: () => void;
 };
 
-const markClass = '[&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-primary';
+const markClass = '[&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-primary [&_mark]:underline';
 
 // A space in place of the emoji keeps the words around it apart, as in `✅PDS`.
 const withoutEmoji = (text: string): string =>
@@ -68,6 +71,7 @@ const ResultRow = ({
   context,
   meta,
   description,
+  excerpt,
   icon,
   padding = 'px-2 py-2',
   onClick,
@@ -87,6 +91,12 @@ const ResultRow = ({
         {meta && <span className="ms-2 text-xs text-contrast-medium">{meta}</span>}
       </span>
       {description && <span className="block truncate text-xs text-contrast-medium">{description}</span>}
+      {excerpt && (
+        <span
+          className="block truncate text-xs text-contrast-medium"
+          dangerouslySetInnerHTML={{ __html: withoutEmoji(excerptFromFirstMatch(excerpt)) }}
+        />
+      )}
     </span>
     <OpenHint />
   </DocsLink>
@@ -95,16 +105,17 @@ const ResultRow = ({
 // More matches of a page are reached on the page itself.
 const maxMatchesPerPage = 5;
 
-type Match = { url: string; title: string; tab: string };
+type Match = { url: string; title: string; tab: string; excerpt: string };
 
 // A match is a section, named with its tab in grey. A tab found without a section is a match itself.
 const getMatches = (tabs: SearchTab[]): Match[] =>
   tabs
-    .flatMap(({ tab, url, sections }): Match[] => {
+    .flatMap(({ tab, url, excerpt, sections }): Match[] => {
       // A section named like its tab, as `Usage` in Usage, is the tab itself.
       const named = sections.filter((section) => section.title !== tab);
-      if (named.length > 0) return named.map((section) => ({ url: section.url, title: section.title, tab }));
-      return tab ? [{ url, title: tab, tab: '' }] : [];
+      if (named.length > 0)
+        return named.map((section) => ({ url: section.url, title: section.title, tab, excerpt: section.excerpt }));
+      return tab ? [{ url, title: tab, tab: '', excerpt }] : [];
     })
     .slice(0, maxMatchesPerPage);
 
@@ -138,6 +149,7 @@ const PageResult = ({ entry: { page, url }, query, openTabs, onClick }: PageResu
                 query={query}
                 context={match.tab ? `${page} ${match.tab}` : page}
                 meta={match.tab}
+                excerpt={match.excerpt}
                 icon="#"
                 // Indented by padding, not margin, so the hover fills the full width. The icon sits below the page title.
                 padding="py-2 ps-10 pe-2"
