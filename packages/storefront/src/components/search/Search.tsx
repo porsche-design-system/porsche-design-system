@@ -1,7 +1,7 @@
 'use client';
 
-import type { TabsBarUpdateEventDetail } from '@porsche-design-system/components-react';
-import { PHeading, PModal, PSpinner, PTabsBar } from '@porsche-design-system/components-react/ssr';
+import type { SwitchUpdateEventDetail, TabsBarUpdateEventDetail } from '@porsche-design-system/components-react';
+import { PHeading, PModal, PSpinner, PSwitch, PTabsBar } from '@porsche-design-system/components-react/ssr';
 import type React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
@@ -16,8 +16,6 @@ import { loadPagefind, searchPagefind } from '@/lib/pagefind/client';
 import { sitemap } from '@/sitemap';
 
 const categoryNames = Object.values(sitemap).map(({ name }) => name);
-// The first tab searches every category.
-const filterNames = ['All', ...categoryNames];
 
 type SearchProps = {
   isSearchOpen: boolean;
@@ -33,6 +31,9 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const [status, setStatus] = useState<SearchStatus>('idle');
   const [categories, setCategories] = useState<SearchCategory[]>([]);
   const [total, setTotal] = useState(0);
+  // TODO(search-variant) PREVIEW ONLY, remove before merge, with the switch in the footer.
+  const [isOutlined, setIsOutlined] = useState(false);
+  const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
   const resultsRef = useRef<HTMLDivElement | null>(null);
 
   // A layout effect clears before the opened dialog is painted, so the old content never shows for a frame.
@@ -73,6 +74,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
       setSearchedQuery('');
       setCategories([]);
       setTotal(0);
+      setCategoryCounts({});
       return;
     }
 
@@ -83,6 +85,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
         if (isCurrent) {
           setCategories(pageNameFirstInCategory(tabNameFirstInPage(groupSearchResults(found.items))));
           setTotal(found.total);
+          setCategoryCounts(found.categoryCounts);
           setSearchedQuery(query);
           setStatus('done');
         }
@@ -99,13 +102,16 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const areResultsStale = status === 'searching' || typedQuery !== query;
   // Keeps the last count while a new search runs, so it does not flicker.
   const hasCount = !!query && total > 0 && status !== 'unavailable';
+  // The first tab searches every category. A category without results has no tab, unless it is the chosen one, so a
+  // new text never switches the category by itself. The counts change once a search has finished, not while typing.
+  const filterNames = ['All', ...categoryNames.filter((name) => (categoryCounts[name] ?? 0) > 0 || name === category)];
 
   return (
     <PModal
       className="[--p-modal-spacing-top:10vh] [--p-modal-spacing-bottom:10vh] [--p-modal-width:clamp(276px,45.25vw+131px,640px)]"
       open={isSearchOpen}
       // The search field has its own clear button, so a close button beside it would read as a second one. Escape and
-      // the backdrop close it, and on touch the back arrow at the start of the field does.
+      // the backdrop close it, and on touch the Cancel button at the end of the field does.
       dismissButton={false}
       onDismiss={onDismissSearch}
       onKeyDown={onDialogKeyDown}
@@ -162,7 +168,13 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
               'aria-labelledby': `search-filter-${category ? filterNames.indexOf(category) : 0}`,
             })}
           >
-            <SearchResults query={query} status={status} categories={categories} onResultClick={onDismissSearch} />
+            <SearchResults
+              query={query}
+              status={status}
+              categories={categories}
+              onResultClick={onDismissSearch}
+              isOutlined={isOutlined}
+            />
           </div>
           {status === 'searching' && (
             // Fades in late, so a quick search never shows it.
@@ -180,8 +192,16 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
               to open
             </span>
           </p>
+          <PSwitch
+            className="ms-auto"
+            compact={true}
+            checked={isOutlined}
+            onUpdate={(event) => setIsOutlined((event as CustomEvent<SwitchUpdateEventDetail>).detail.checked)}
+          >
+            Outline
+          </PSwitch>
           {hasCount && (
-            <p className="ms-auto shrink-0 leading-5">
+            <p className="shrink-0 leading-5">
               {total} {total === 1 ? 'result' : 'results'}
             </p>
           )}

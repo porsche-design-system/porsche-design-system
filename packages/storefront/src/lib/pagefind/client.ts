@@ -17,10 +17,16 @@ export type PagefindResult = {
 };
 export type SearchItem = { result: PagefindResult; data: PagefindFragment };
 
+type FilterCounts = Record<string, Record<string, number>>;
+
 type Pagefind = {
   options: (options: { baseUrl: string }) => Promise<void>;
   init: () => Promise<void>;
-  search: (query: string, options?: { filters?: Record<string, string> }) => Promise<{ results: PagefindResult[] }>;
+  filters: () => Promise<FilterCounts>;
+  search: (
+    query: string,
+    options?: { filters?: Record<string, string> }
+  ) => Promise<{ results: PagefindResult[]; filters?: FilterCounts; totalFilters?: FilterCounts }>;
 };
 
 export const SEARCH_RESULT_LIMIT = 30;
@@ -38,6 +44,8 @@ export const loadPagefind = (): Promise<Pagefind> => {
         // Next.js adds the base path to links, so result addresses must stay without it.
         await module.options({ baseUrl: '/' });
         await module.init();
+        // Without the filter index loaded, a search returns no counts per category.
+        await module.filters();
         return module;
       })
       .catch((error: unknown) => {
@@ -52,14 +60,18 @@ export const loadPagefind = (): Promise<Pagefind> => {
 export const searchPagefind = async (
   query: string,
   category?: string
-): Promise<{ items: SearchItem[]; total: number }> => {
+): Promise<{ items: SearchItem[]; total: number; categoryCounts: Record<string, number> }> => {
   const loading = loadPagefind();
   try {
-    const { results } = await (await loading).search(query, category ? { filters: { category } } : undefined);
+    const { results, filters, totalFilters } = await (await loading).search(
+      query,
+      category ? { filters: { category } } : undefined
+    );
     const items = await Promise.all(
       results.slice(0, SEARCH_RESULT_LIMIT).map(async (result) => ({ result, data: await result.data() }))
     );
-    return { items, total: results.length };
+    // `totalFilters` counts every category, also while the search is filtered to one.
+    return { items, total: results.length, categoryCounts: (totalFilters ?? filters)?.category ?? {} };
   } catch (error) {
     // Pagefind keeps a failed index load and throws it on every search. A new import gets a new instance.
     if (pagefind === loading) {
