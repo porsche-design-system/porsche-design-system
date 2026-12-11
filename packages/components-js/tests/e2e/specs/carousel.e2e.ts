@@ -2548,3 +2548,51 @@ test.describe('controls bar', () => {
     });
   });
 });
+
+test.describe('alignSlides', () => {
+  const initAlignedCarousel = (page: Page, amountOfSlides: number, alignSlides?: 'start' | 'center') => {
+    const slides = Array.from(Array(amountOfSlides), (_, i) => `<div>Slide ${i + 1}</div>`).join('');
+    return setContentWithDesignSystem(
+      page,
+      `<p-carousel slides-per-page="3"${alignSlides ? ` align-slides="${alignSlides}"` : ''}>${slides}</p-carousel>`
+    );
+  };
+
+  // the space before the first and after the last slide, measured from the edges of the carousel
+  const getSpaceAroundSlides = async (page: Page): Promise<[number, number]> => {
+    const slides = page.locator('p-carousel .splide__slide');
+    const host = await getHost(page).boundingBox();
+    const first = await slides.first().boundingBox();
+    const last = await slides.last().boundingBox();
+    assertDefined(host);
+    assertDefined(first);
+    assertDefined(last);
+
+    return [first.x - host.x, host.x + host.width - (last.x + last.width)];
+  };
+
+  test('should align slides that do not fill the carousel at the start by default', async ({ page }) => {
+    await initAlignedCarousel(page, 2);
+    const [before, after] = await getSpaceAroundSlides(page);
+
+    expect(after - before).toBeGreaterThan(100);
+  });
+
+  test('should center slides that do not fill the carousel', async ({ page }) => {
+    await initAlignedCarousel(page, 2, 'center');
+    const [before, after] = await getSpaceAroundSlides(page);
+
+    expect(Math.abs(after - before)).toBeLessThanOrEqual(1);
+  });
+
+  test('should keep slides that overflow at the start', async ({ page }) => {
+    await initAlignedCarousel(page, 4);
+    const [beforeStart] = await getSpaceAroundSlides(page);
+
+    await setProperty(getHost(page), 'alignSlides', 'center');
+    await waitForStencilLifecycle(page);
+    const [beforeCenter] = await getSpaceAroundSlides(page);
+
+    expect(beforeCenter).toBe(beforeStart);
+  });
+});
