@@ -1,9 +1,11 @@
+import { resolve } from 'node:path';
 import type { Config } from '@playwright/test';
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export const playwrightConfigE2E: Config = {
+  globalSetup: resolve(__dirname, 'playwright/snapshotRecorder.ts'),
   testDir: '../specs',
   testMatch: '**.e2e.ts',
   /* Maximum time one test can run for. */
