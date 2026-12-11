@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { componentMeta } from '@porsche-design-system/component-meta';
+import type { TagName } from '@porsche-design-system/shared';
 import { describe, expect, it } from 'vitest';
 import { appDir, getRenderedExampleIds, getStringsOf } from '../helpers/mdxDocs';
 
@@ -75,6 +76,30 @@ describe('component docs', () => {
 
     expect(childComponents.length).toBeGreaterThan(10);
     expect(missing, "Add `<ComponentApi api={componentMeta['<tag>']} />` under a heading of the page.").toEqual([]);
+  });
+
+  it('say in a notification of their introduction that they are experimental or deprecated, and what to use instead', () => {
+    const missing = components.flatMap((component) => {
+      const { isDeprecated, isExperimental, deprecationMessage = '' } = componentMeta[`p-${component}` as TagName];
+      const file = path.join(componentsDir, component, 'configurator', 'introduction.mdx');
+      const introduction = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+      const notification = (heading: string): string =>
+        new RegExp(`<Notification heading="${heading}"[^>]*>([\\s\\S]*?)</Notification>`).exec(introduction)?.[1] ?? '';
+      // The tags a deprecation message names are what to use instead: "Please use `p-heading` instead."
+      const replacements = deprecationMessage.match(/`p-[\w-]+`/g) ?? [];
+      return [
+        ...(isExperimental && !notification('Experimental Component') ? [`${component}: experimental`] : []),
+        ...(isDeprecated && !notification('Deprecated Component') ? [`${component}: deprecated`] : []),
+        ...replacements
+          .filter((replacement) => !notification('Deprecated Component').includes(replacement))
+          .map((replacement) => `${component}: deprecated, use ${replacement}`),
+      ];
+    });
+
+    expect(
+      missing,
+      'Start the introduction with `<Notification heading="Experimental Component" headingTag="h2" state="warning">`, or "Deprecated Component".'
+    ).toEqual([]);
   });
 
   it('render the default example of their meta on the configurator page', () => {

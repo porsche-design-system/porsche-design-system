@@ -263,6 +263,9 @@ import componentDefault from '@porsche-design-system/examples/components/compone
 
 - Keep `export const metadata = { ... }` in the page.
 - Keep the page heading with `ComponentStatus`.
+- A component that is experimental or deprecated starts its introduction (`configurator/introduction.mdx`) with
+  `<Notification heading="Experimental Component" headingTag="h2" state="warning">`, or `"Deprecated Component"`, which
+  names what to use instead. `componentDocs.spec.ts` fails without it, and `llms.txt` marks the component.
 - The API page lists the child components of the component, each under its own heading:
   `<ComponentApi api={componentMeta['p-select-option']} />`. `componentDocs.spec.ts` fails for a child that is on the
   API page of none of its parents.

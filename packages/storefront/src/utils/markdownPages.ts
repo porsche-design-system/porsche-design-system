@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { PagePlace, PageSource } from '@porsche-design-system/docs-components/markdown';
+import { getComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus/contract';
 import {
   type Category,
   type DocsRoute,
@@ -115,7 +116,16 @@ export const getStorefrontPages = (): {
           route,
           file,
           framework: page.framework,
-          place: { category: categoryPlace, sitemapPage: { route: pageRoute, title: page.name }, tab },
+          place: {
+            category: categoryPlace,
+            // A component that is deprecated or experimental says so in the index, before its pages are fetched.
+            sitemapPage: {
+              route: pageRoute,
+              title: page.name,
+              status: page.tagName && getComponentStatus(page.tagName),
+            },
+            tab,
+          },
         });
       }
     }
