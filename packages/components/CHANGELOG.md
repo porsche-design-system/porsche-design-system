@@ -108,6 +108,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Carousel`: the carousel moved by one slide only when a slide further back or further ahead received focus, so the
   focused slide could stay out of view
   ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
+- `Carousel`: with `focus-on-center-slide` and several slides per page, the next button was disabled before the last
+  slide was reached, or with `rewind` labelled `Go to first slide` while it still moved to the next slide
+  ([#4928](https://github.com/porsche-design-system/porsche-design-system/pull/4928))
 
 ## [4.12.0-rc.0] - 2026-11-30
 

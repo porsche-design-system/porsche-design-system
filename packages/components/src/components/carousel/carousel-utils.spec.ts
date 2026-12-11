@@ -187,7 +187,7 @@ describe('slideNext()', () => {
   );
 });
 
-const getSplide = (index = 1, length = 3): Splide =>
+const getSplide = (index = 1, length = 3, options?: Splide['options']): Splide =>
   ({
     index,
     length,
@@ -199,6 +199,7 @@ const getSplide = (index = 1, length = 3): Splide =>
         first: 'custom first',
       } as Splide['options']['i18n'],
       perPage: 1,
+      ...options,
     },
   }) as Splide;
 
@@ -244,6 +245,25 @@ describe('updatePrevNextButtons()', () => {
 
       expect(btnPrev.disabled).toBe(prevDisabled);
       expect(btnNext.disabled).toBe(nextDisabled);
+    }
+  );
+
+  // 6 slides with 3 per page are 4 pages, which the last one of starts at index 3
+  it.each<[number, Splide['options']['focus'], boolean, string]>([
+    [2, undefined, false, 'custom next'],
+    [3, undefined, true, 'custom first'],
+    [3, 'center', false, 'custom next'], // every slide is a position of its own
+    [4, 'center', false, 'custom next'],
+    [5, 'center', true, 'custom first'],
+  ])(
+    'should for splide.index: %s of 6 slides with 3 per page and focus: %s set disabled of btnNext: %s and its aria-label: %s',
+    (index, focus, nextDisabled, nextLabel) => {
+      const [btnPrev, btnNext] = getButtons();
+
+      carouselUtils.updatePrevNextButtons(btnPrev, btnNext, getSplide(index, 6, { perPage: 3, focus }));
+
+      expect(btnNext.disabled).toBe(nextDisabled);
+      expect(btnNext.aria).toEqual({ 'aria-label': nextLabel });
     }
   );
 });

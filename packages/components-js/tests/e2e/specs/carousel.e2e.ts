@@ -1410,6 +1410,22 @@ test.describe('focusOnCenterSlide', () => {
     await isElementCompletelyInViewport(slide6);
   });
 
+  test('should disable the next button on the last slide only when rewind=false', async ({ page }) => {
+    await initCarousel(page, { amountOfSlides: 6, slidesPerPage: 3, focusOnCenterSlide: true, rewind: false });
+    const buttonNext = getButtonNext(page);
+    const slides = await getSlideElements(page);
+
+    // 6 slides with 3 per page are 4 pages, but with focusOnCenterSlide every slide is a position of its own
+    for (const slide of slides.slice(1)) {
+      await expect(buttonNext).not.toHaveAttribute('aria-disabled');
+      await expect(buttonNext).toHaveAccessibleName('Next slide');
+      await buttonNext.click();
+      await waitForSlideToBeActive(slide);
+    }
+
+    await expect(buttonNext).toHaveAttribute('aria-disabled', 'true');
+  });
+
   test('should slide correctly if slides without focusable elements are tabbed for slidesPerPage=3', async ({
     page,
   }) => {

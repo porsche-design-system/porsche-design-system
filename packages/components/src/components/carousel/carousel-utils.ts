@@ -143,7 +143,9 @@ export const updatePrevNextButtons = (
   btnPrev.disabled = isFirst && !rewind;
   btnPrev.aria = { 'aria-label': i18n[isFirst ? 'last' : 'prev'] };
 
-  const isLast = isLastPage(splide, getAmountOfPages(splide.length, splide.options.perPage));
+  const { length, options } = splide;
+  // with the focus on the center slide every slide is a position of its own, as the pagination counts them
+  const isLast = isLastPage(splide, options.focus === 'center' ? length : getAmountOfPages(length, options.perPage));
   btnNext.disabled = isLast && !rewind;
   btnNext.aria = {
     'aria-label': i18n[isLast ? 'first' : 'next'],
