@@ -57,6 +57,12 @@ const getEdges = (locator: Locator) =>
     return { top, bottom };
   });
 const getRight = (locator: Locator) => locator.evaluate((element) => element.getBoundingClientRect().right);
+const scrollResultsToEnd = (page: Page) =>
+  getResultsArea(page).evaluate((area) => {
+    area.scrollTop = area.scrollHeight;
+    return area.scrollTop;
+  });
+const getResultsScrollTop = (page: Page) => getResultsArea(page).evaluate((area) => area.scrollTop);
 // The text shows only for a moment, so an observer records every time its hidden attribute is removed.
 const watchSearchingText = (page: Page) =>
   page.evaluate(() => {
@@ -395,6 +401,17 @@ test.describe('search', () => {
     await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'false');
   });
 
+  test('should show the results of a new text from the top', async ({ page }) => {
+    // A typed tab name opens the matches of every page, so both lists are longer than the results area.
+    await searchFor(page, 'button api');
+    expect(await scrollResultsToEnd(page)).toBeGreaterThan(0);
+
+    await getSearchInput(page).fill('select api');
+    await waitForNextSearch(page);
+
+    expect(await getResultsScrollTop(page)).toBe(0);
+  });
+
   test('should remove results after clearing the search', async ({ page }) => {
     await searchFor(page, 'button');
 
@@ -463,6 +480,16 @@ test.describe('search', () => {
 
       expect(await wereResultsBlocked(page)).toBe(true);
       await expect(getResultsArea(page)).not.toHaveAttribute('inert');
+    });
+
+    test('should show the results of a new category from the top', async ({ page }) => {
+      await searchFor(page, 'button api');
+      expect(await scrollResultsToEnd(page)).toBeGreaterThan(0);
+
+      await getFilterTab(page, 'Components').click();
+      await expect(getCategoryHeadings(page)).toHaveText(['Components']);
+
+      expect(await getResultsScrollTop(page)).toBe(0);
     });
 
     test('should name the category tabs and start them with All', async ({ page }) => {
