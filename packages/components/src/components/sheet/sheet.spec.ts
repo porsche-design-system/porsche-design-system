@@ -268,7 +268,7 @@ describe('swipe gesture wiring', () => {
     swipeHandle.dispatchEvent(new PointerEvent('pointerdown', { ...pointer, button: 0, buttons: 1, clientY: 100 }));
     now += 100;
     swipeHandle.dispatchEvent(new PointerEvent('pointermove', { ...pointer, buttons: 1, clientY: 220 }));
-    expect(sheet.style.transform).toBe('translate3d(0, 120px, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 120px, 0px)');
 
     swipeHandle.dispatchEvent(new PointerEvent('pointerup', { ...pointer, button: 0, clientY: 220 }));
     expect(emitMock).toHaveBeenCalledTimes(1);
