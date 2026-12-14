@@ -19,4 +19,4 @@ export type {
 } from './element';
 export * from './markup';
 export { resolveExamplePayload } from './resolveExamplePayload';
-export type { SlotState, SlotStories, Story, StoryState } from './story';
+export type { SlotState, SlotStories, Story, StoryContext, StoryState } from './story';
