@@ -6,6 +6,7 @@ import {
   appendSnapshotPath,
   findOrphans,
   readSnapshotLists,
+  removeEarlierSnapshotLists,
   type SnapshotListKey,
   snapshotListFileName,
 } from '../../../src/snapshotLists';
@@ -58,6 +59,7 @@ describe('snapshotLists', () => {
   describe('appendSnapshotPath()', () => {
     it('records a path appended twice once', () => {
       const listsDir = join(dir, 'lists');
+      removeEarlierSnapshotLists(listsDir, key);
       appendSnapshotPath(listsDir, key, 'x/__screenshots__/a.png');
       appendSnapshotPath(listsDir, key, 'x/__screenshots__/a.png');
       const { paths, files } = readSnapshotLists(listsDir);
@@ -72,20 +74,36 @@ describe('snapshotLists', () => {
         },
       ]);
     });
+  });
 
+  describe('removeEarlierSnapshotLists()', () => {
     it('removes the lists of another run with the same suite, project and shard', () => {
       const listsDir = join(dir, 'lists');
       const staleRun = snapshotListFileName({ ...key, runId: '1', workerIndex: 1 });
       const otherProject = snapshotListFileName({ ...key, project: 'safari', runId: '1' });
-      const otherShard = snapshotListFileName({ ...key, shard: '1-2', runId: '1' });
       mkdirSync(listsDir);
-      for (const fileName of [staleRun, otherProject, otherShard]) {
+      for (const fileName of [staleRun, otherProject]) {
         writeFileSync(join(listsDir, fileName), 'x/__screenshots__/b.png\n');
       }
-      appendSnapshotPath(listsDir, key, 'x/__screenshots__/a.png');
+      removeEarlierSnapshotLists(listsDir, key);
       expect(existsSync(join(listsDir, staleRun))).toBe(false);
       expect(existsSync(join(listsDir, otherProject))).toBe(true);
-      expect(existsSync(join(listsDir, otherShard))).toBe(true);
+    });
+
+    it.each<[string, string, boolean]>([
+      ['all', 'all', false],
+      ['all', '1-2', false],
+      ['2-3', 'all', false],
+      ['2-3', '2-3', false],
+      ['2-3', '1-6', false],
+      ['2-3', '1-3', true],
+    ])('a run with shard %s keeps the list of an earlier run with shard %s: %s', (shard, earlierShard, kept) => {
+      const listsDir = join(dir, 'lists');
+      const earlierList = snapshotListFileName({ ...key, shard: earlierShard, runId: '1' });
+      mkdirSync(listsDir);
+      writeFileSync(join(listsDir, earlierList), 'x/__screenshots__/b.png\n');
+      removeEarlierSnapshotLists(listsDir, { ...key, shard });
+      expect(existsSync(join(listsDir, earlierList))).toBe(kept);
     });
 
     it('does not throw when a stale list is already gone', () => {
@@ -95,7 +113,7 @@ describe('snapshotLists', () => {
       vi.mocked(rmSync).mockImplementationOnce(() => {
         throw Object.assign(new Error('ENOENT: no such file or directory'), { code: 'ENOENT' });
       });
-      expect(() => appendSnapshotPath(listsDir, key, 'x/__screenshots__/a.png')).not.toThrow();
+      expect(() => removeEarlierSnapshotLists(listsDir, key)).not.toThrow();
     });
   });
 

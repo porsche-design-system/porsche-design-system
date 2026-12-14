@@ -1,10 +1,15 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, resolve } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
-import { recordSnapshotPaths } from '../../../src/playwright/snapshotRecorder';
-import { readSnapshotLists, snapshotListsFolder } from '../../../src/snapshotLists';
+import { dirname, join, relative, resolve } from 'node:path';
+import type { TestInfo } from '@playwright/test';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  recordSnapshotPaths,
+  snapshotRecorderFixture,
+  snapshotRunIdEnv,
+} from '../../../src/playwright/snapshotRecorder';
+import { readSnapshotLists, snapshotListFileName, snapshotListsFolder } from '../../../src/snapshotLists';
 
 const localRequire = createRequire(import.meta.url);
 const playwrightVersion = (localRequire('@playwright/test/package.json') as { version: string }).version;
@@ -47,12 +52,43 @@ describe('recordSnapshotPaths()', () => {
 
 describe('snapshotRecorder fixture', () => {
   const fixtureLists = () => readSnapshotLists(listsDir).files.filter(({ suite }) => suite === fixtureSuite);
+  const configFile = join(fixtureDir, 'no-matcher', 'playwright.config.ts');
+  const earlierList = join(
+    listsDir,
+    snapshotListFileName({
+      suite: relative(repoRoot, dirname(configFile)),
+      project: 'chrome',
+      shard: 'all',
+      runId: '1',
+      workerIndex: 0,
+    })
+  );
+
+  afterEach(() => {
+    rmSync(earlierList, { force: true });
+    vi.unstubAllEnvs();
+  });
 
   afterAll(() => {
     for (const { fileName } of fixtureLists()) {
       rmSync(join(listsDir, fileName));
     }
     rmSync(join(fixtureDir, 'results'), { recursive: true, force: true });
+  });
+
+  it('removes the list of an earlier run when the test records no path', async () => {
+    mkdirSync(listsDir, { recursive: true });
+    writeFileSync(earlierList, 'x/__screenshots__/a.png\n');
+    vi.stubEnv(snapshotRunIdEnv, '2');
+    const testInfo = {
+      config: { configFile, shard: null },
+      project: { name: 'chrome' },
+      workerIndex: 0,
+      _resolveSnapshotPaths: () => ({ absoluteSnapshotPath: '', relativeOutputPath: '' }),
+    };
+
+    await snapshotRecorderFixture({}, async () => {}, testInfo as unknown as TestInfo);
+    expect(existsSync(earlierList)).toBe(false);
   });
 
   it('records the path a real matcher compares against and not a plain snapshotPath() lookup', () => {
