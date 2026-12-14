@@ -138,6 +138,11 @@ describe('snapshotLists', () => {
       expect(findOrphans(dir, 'x/specs', new Set())).toEqual(['x/specs/d.e2e.ts-snapshots/a.txt']);
     });
 
+    it('counts the files of a -snapshots folder given as the folder', () => {
+      writeFiles(['x/specs/d.e2e.ts-snapshots/a.txt']);
+      expect(findOrphans(dir, 'x/specs/d.e2e.ts-snapshots', new Set())).toEqual(['x/specs/d.e2e.ts-snapshots/a.txt']);
+    });
+
     it('ignores files that are not reference files', () => {
       writeFiles(['x/__snapshots__/kept.json', 'x/__snapshots__/README.md']);
       expect(findOrphans(dir, 'x/__snapshots__', new Set())).toEqual([]);
