@@ -74,7 +74,6 @@ export const templateComponents = [
   'carousel',
   'checkbox',
   'input-search',
-  'link-tile',
   'model-signature',
   'table',
 ] as const;

@@ -4,42 +4,24 @@ import { useState } from 'react';
 export const CarouselExampleFocusOnCenterSlidePage = () => {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
-  const slideStyles = {
-    base: {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: '#00b0f4',
-      color: '#000',
-      height: '150px',
-      transition: 'background 0.3s ease',
-    },
-    active: {
-      background: '#fc4040',
-    },
-    prevNext: {
-      background: '#f7cb47',
-    },
-  };
-
-  const getSlideStyle = (index: number) => {
+  // the active slide has the strongest background, the slides next to it a weaker one
+  const getSlideBackground = (index: number) => {
     if (index === activeSlideIndex) {
-      return { ...slideStyles.base, ...slideStyles.active };
+      return 'bg-frosted-strong';
     }
     if (index === activeSlideIndex - 1 || index === activeSlideIndex + 1) {
-      return { ...slideStyles.base, ...slideStyles.prevNext };
+      return 'bg-frosted';
     }
-    return slideStyles.base;
+    return 'bg-frosted-soft';
   };
 
-  const onCarouselUpdate = (newIndex: number) => {
-    setActiveSlideIndex(newIndex);
-  };
   return (
     <PCarousel
+      aria={{ 'aria-label': 'Some carousel' }}
+      controlsLayout="rail"
+      pagination={true}
       slidesPerPage={3}
-      heading="Some Heading"
-      onUpdate={(e) => onCarouselUpdate(e.detail.activeIndex)}
+      onUpdate={(e) => setActiveSlideIndex(e.detail.activeIndex)}
       focusOnCenterSlide
       trimSpace={false}
       gradient={true}
@@ -47,8 +29,11 @@ export const CarouselExampleFocusOnCenterSlidePage = () => {
       style={{ '--p-gradient-color-width': '25%' }}
     >
       {Array.from({ length: 6 }).map((_, i) => (
-        <div style={getSlideStyle(i)} key={i}>
-          {`Slide ${i + 1}`}
+        <div
+          className={`grid place-content-center h-[150px] text-primary prose-text-sm motion-safe:transition-colors ${getSlideBackground(i)}`}
+          key={i}
+        >
+          Slide {i + 1}
         </div>
       ))}
     </PCarousel>

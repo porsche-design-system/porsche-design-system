@@ -57,6 +57,7 @@ import { CanvasSidebarEndComponent } from './generated/canvas-sidebar-end.compon
 import { CanvasSidebarStartComponent } from './generated/canvas-sidebar-start.component';
 import { CanvasTitleComponent } from './generated/canvas-title.component';
 import { CarouselComponent } from './generated/carousel.component';
+import { Carousel_2Component } from './generated/carousel-2.component';
 import { CheckboxComponent } from './generated/checkbox.component';
 import { CoreInitializerComponent } from './generated/core-initializer.component';
 import { CrestComponent } from './generated/crest.component';
@@ -279,6 +280,7 @@ export const generatedPages = [
   CanvasSidebarStartComponent,
   CanvasTitleComponent,
   CarouselComponent,
+  Carousel_2Component,
   CheckboxComponent,
   CoreInitializerComponent,
   CrestComponent,
@@ -621,6 +623,11 @@ export const generatedRoutes: ExtendedRoute[] = [
     name: 'Carousel',
     path: 'carousel',
     component: CarouselComponent,
+  },
+  {
+    name: 'Carousel 2',
+    path: 'carousel-2',
+    component: Carousel_2Component,
   },
   {
     name: 'Checkbox',
