@@ -89,4 +89,11 @@ describe('check-orphaned-snapshots', () => {
     expect(status).toBe(0);
     expect(output.trim()).toBe(`No orphaned files in ${folder}.`);
   });
+
+  it.each([`./${folder}`, `${folder}/`])('reads --folder %s as the same folder', (spelling) => {
+    writeFile(`${snapshotListsFolder}/${usedList}`, `${folder}/used.png\n`);
+    const { status, output } = run(['--folder', spelling]);
+    expect(status).toBe(0);
+    expect(output.trim()).toBe(`No orphaned files in ${folder}.`);
+  });
 });
