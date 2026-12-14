@@ -250,6 +250,14 @@ test.describe('search', () => {
     expect(titles).toContain('Select Option › Properties');
   });
 
+  test('should not list a component heading as a match after typing "text list api"', async ({ page }) => {
+    await searchFor(page, 'text list api');
+
+    const titles = await getMatchTitles(page);
+    expect(titles.filter((title) => /^Text List( Item)?$/.test(title))).toEqual([]);
+    expect(titles).toContain('Text List › Properties');
+  });
+
   test('should leave the # of the heading link out of the excerpts', async ({ page }) => {
     await searchFor(page, 'select api');
 
