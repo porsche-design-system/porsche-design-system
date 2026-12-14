@@ -40,13 +40,15 @@ export const snapshotListFileName = ({ suite, project, shard, runId, workerIndex
 
 const preparedLists = new Set<string>();
 
+/** `'6'` for `'2-6'`, `'all'` for `'all'`. */
+const shardTotal = (shard: string): string => shard.slice(shard.indexOf('-') + 1);
+
 /**
- * Appends one repo-relative path as a line. On the first call per process and list it creates the folder and removes
- * the files there that share suite, project and shard and have another runId.
+ * On the first call per process and list it creates the folder and removes the files there that share suite and
+ * project, have another runId, and have the same shard or another shard total. Another total is another shard layout.
  */
-export const appendSnapshotPath = (listsDir: string, key: SnapshotListKey, repoRelativePath: string): void => {
-  const fileName = snapshotListFileName(key);
-  const list = parseFileName(fileName);
+export const removeEarlierSnapshotLists = (listsDir: string, key: SnapshotListKey): void => {
+  const list = parseFileName(snapshotListFileName(key));
   const preparedList = join(listsDir, `${list.suite}__${list.project}__${list.shard}__${list.runId}`);
   if (!preparedLists.has(preparedList)) {
     mkdirSync(listsDir, { recursive: true });
@@ -55,7 +57,7 @@ export const appendSnapshotPath = (listsDir: string, key: SnapshotListKey, repoR
       if (
         other.suite === list.suite &&
         other.project === list.project &&
-        other.shard === list.shard &&
+        (other.shard === list.shard || shardTotal(other.shard) !== shardTotal(list.shard)) &&
         other.runId !== list.runId
       ) {
         try {
@@ -70,7 +72,11 @@ export const appendSnapshotPath = (listsDir: string, key: SnapshotListKey, repoR
     }
     preparedLists.add(preparedList);
   }
-  appendFileSync(join(listsDir, fileName), `${toPosix(repoRelativePath)}\n`);
+};
+
+/** Appends one repo-relative path as a line. Call `removeEarlierSnapshotLists` first, which creates the folder. */
+export const appendSnapshotPath = (listsDir: string, key: SnapshotListKey, repoRelativePath: string): void => {
+  appendFileSync(join(listsDir, snapshotListFileName(key)), `${toPosix(repoRelativePath)}\n`);
 };
 
 /** A missing folder gives empty results. */

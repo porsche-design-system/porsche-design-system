@@ -2,7 +2,12 @@ import { createRequire } from 'node:module';
 import { dirname, relative, resolve, sep } from 'node:path';
 import type { TestInfo } from '@playwright/test';
 import { assertDefined } from '../assertDefined';
-import { appendSnapshotPath, type SnapshotListKey, snapshotListsFolder } from '../snapshotLists';
+import {
+  appendSnapshotPath,
+  removeEarlierSnapshotLists,
+  type SnapshotListKey,
+  snapshotListsFolder,
+} from '../snapshotLists';
 
 export const snapshotRunIdEnv = 'PDS_SNAPSHOT_RUN_ID';
 
@@ -58,8 +63,9 @@ export const snapshotRecorderFixture = async (
     runId,
     workerIndex: testInfo.workerIndex,
   };
-  recordSnapshotPaths(testInfo, (absolutePath) =>
-    appendSnapshotPath(resolve(repoRoot, snapshotListsFolder), key, relative(repoRoot, absolutePath))
-  );
+  const listsDir = resolve(repoRoot, snapshotListsFolder);
+  // Before the test runs, so a run whose tests record no path still replaces the earlier lists.
+  removeEarlierSnapshotLists(listsDir, key);
+  recordSnapshotPaths(testInfo, (absolutePath) => appendSnapshotPath(listsDir, key, relative(repoRoot, absolutePath)));
   await use();
 };
