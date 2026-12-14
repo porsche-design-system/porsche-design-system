@@ -210,6 +210,16 @@ test.describe('search', () => {
     await expect(match.locator(TITLE).locator(':scope > span:not(.sr-only)')).toHaveText('API');
   });
 
+  test('should list a section named like its tab at its own address and without the tab in grey', async ({ page }) => {
+    // Button's Usage tab holds the first word in its section Usage and the second in Custom states.
+    await searchFor(page, 'frustration progressive');
+
+    const match = getMatchRow(page, '/components/button/usage/#usage');
+    await expect(match).toHaveAccessibleName(/^Button Usage /);
+    await expect(match.locator(TITLE).locator(':scope > span:not(.sr-only)')).toHaveCount(0);
+    await expect(getMatchRow(page, '/components/button/usage/#custom-states')).toBeVisible();
+  });
+
   test('should list every match of every page', async ({ page }) => {
     await searchFor(page, 'button');
 
