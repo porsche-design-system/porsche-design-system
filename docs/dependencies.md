@@ -485,17 +485,19 @@ easy to break:
    exposes a `CSS` namespace from `v30` onwards. Bumping the polyfill alone on an older jsdom makes every
    `jsdom-polyfill` test file fail to load with `TypeError: Cannot read properties of undefined (reading 'escape')`.
 2. **`jsdom` must stay hoisted.** It is declared in the **root** `package.json` (next to `vitest`) on purpose: since
-   `v30` it declares `canvas` as an optional **peer** dependency, and npm nests any workspace-level declaration instead
-   of hoisting it, after which root-level `vitest` cannot resolve the `jsdom` environment at all
-   (`Cannot find package 'jsdom'`). Never move the declaration into a workspace. After bumping, verify:
+   `v30` it declares an optional **peer** dependency (`canvas`, since `v31` `@napi-rs/canvas`), and npm nests any
+   workspace-level declaration instead of hoisting it, after which root-level `vitest` cannot resolve the `jsdom`
+   environment at all (`Cannot find package 'jsdom'`). Never move the declaration into a workspace. After bumping,
+   verify:
 
    ```bash
    ls node_modules/jsdom                                        # must exist
    find packages -maxdepth 4 -name jsdom -type d -path '*node_modules*'   # must be empty
    ```
 
-3. **jsdom's `CSS` namespace is not browser-faithful.** Its operations brand-check `this`, so consumers that cache them
-   unbound break — most notably `jss` (`var nativeEscape = typeof CSS !== 'undefined' && CSS.escape`). The single
+3. **jsdom 30's `CSS` namespace is not browser-faithful.** Its operations brand-check `this`, so consumers that cache
+   them unbound break — most notably `jss` (`var nativeEscape = typeof CSS !== 'undefined' && CSS.escape`). jsdom 31
+   exposes a real namespace, but the published polyfill still supports jsdom 30 (peer range `>=30.0.0`). The single
    `normalizeCssNamespace()` helper in `packages/shared/projects/testing/src/normalizeCssNamespace.ts` rebinds them.
    Import it via its dedicated deep export, never via the `testing` barrel (which would drag the Playwright configs and
    the W3C validator along):
@@ -509,7 +511,8 @@ easy to break:
    `packages/components-js/projects/jsdom-polyfill/src/normalizeCssNamespace.js`. That local module is a one-line
    re-export and must stay: importing the helper directly lets Rollup treeshake the call away, because it proves the
    function body pure. `jsdom-build.spec.ts` asserts that the normalization survives in the built bundle. Upstream
-   tracking issue: https://github.com/jsdom/jsdom/issues/4228.
+   issue, fixed in jsdom 31: https://github.com/jsdom/jsdom/issues/4228. Remove the helper once the peer range drops
+   jsdom 30.
 
 The polyfill is bundled into `dist/components-wrapper/jsdom-polyfill/index.cjs`, so always rebuild before testing a
 bump, then run the jsdom-based suites:
