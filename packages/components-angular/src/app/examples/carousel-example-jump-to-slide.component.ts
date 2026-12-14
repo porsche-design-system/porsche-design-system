@@ -4,10 +4,16 @@ import { CarouselUpdateEventDetail, PorscheDesignSystemModule } from '@porsche-d
 @Component({
   selector: 'page-carousel-example-jump-to-slide',
   template: `
-    <p-carousel [heading]="'Some Heading'" [activeSlideIndex]="activeSlideIndex" (update)="onUpdate($event)">
-      <div>Slide 1</div>
-      <div>Slide 2</div>
-      <div>Slide 3</div>
+    <p-carousel
+      [aria]="{ 'aria-label': 'Some carousel' }"
+      [controlsLayout]="'rail'"
+      [pagination]="true"
+      [activeSlideIndex]="activeSlideIndex"
+      (update)="onUpdate($event)"
+    >
+      <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 1</div>
+      <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 2</div>
+      <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide 3</div>
     </p-carousel>
 
     <div class="flex gap-fluid-sm mt-fluid-sm">
@@ -22,16 +28,6 @@ import { CarouselUpdateEventDetail, PorscheDesignSystemModule } from '@porsche-d
     }
     </div>
     `,
-  styles: `
-    p-carousel div {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #00b0f4;
-      height: 150px;
-      color: #000;
-    }
-  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [PorscheDesignSystemModule],

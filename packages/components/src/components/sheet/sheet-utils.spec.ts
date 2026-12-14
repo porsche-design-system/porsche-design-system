@@ -593,4 +593,142 @@ describe('createSheetSwipeController', () => {
     controller.sync();
     expect(sheet.style.transform).toBe('translate3d(0, 100%, 0)');
   });
+
+  describe('scrollable overflow of a displaced sheet', () => {
+    const flushPromises = (): Promise<void> => new Promise((resolve) => setTimeout(resolve));
+
+    const dragAndRelease = (distance: number): void => {
+      dispatchTouchOn(sheet, 'touchstart', 100);
+      advanceTime(200);
+      dispatchTouchOn(sheet, 'touchmove', 100 + distance);
+      dispatchTouchOn(sheet, 'touchend', 100 + distance);
+    };
+
+    /** A sheet that ends at the bottom edge of the scroller. Returns the `overflow-y` of each layout that is forced. */
+    const withScrollerMetrics = (scrollHeight: number): string[] => {
+      const overflowYOfLayouts: string[] = [];
+      Object.defineProperties(scroller, {
+        clientHeight: { configurable: true, value: 400 },
+        scrollHeight: { configurable: true, value: scrollHeight },
+      });
+      Object.defineProperties(sheet, {
+        offsetTop: { configurable: true, value: 160 },
+        offsetHeight: { configurable: true, value: 240 },
+      });
+      scroller.getBoundingClientRect = () => {
+        overflowYOfLayouts.push(scroller.style.overflowY);
+        return {} as DOMRect;
+      };
+      return overflowYOfLayouts;
+    };
+
+    const withSnapBackTransition = (): { end: () => void; cancel: () => void } => {
+      const { promise: finished, resolve, reject } = Promise.withResolvers<Animation>();
+      sheet.getAnimations = () => [{ finished } as Animation];
+      return { end: () => resolve({} as Animation), cancel: () => reject(new DOMException('', 'AbortError')) };
+    };
+
+    it('should lay out the scroller again after a snap-back when it still has the overflow of the displaced sheet', async () => {
+      const overflowYOfLayouts = withScrollerMetrics(420);
+      dragAndRelease(20);
+      await flushPromises();
+
+      expect(onSwipeDismiss).not.toHaveBeenCalled();
+      expect(overflowYOfLayouts).toEqual(['hidden']);
+      expect(scroller.style.overflowY).toBe('');
+    });
+
+    it('should leave the scroller alone when it has no overflow beyond the sheet', async () => {
+      // A sheet that fits
+      let overflowYOfLayouts = withScrollerMetrics(400);
+      dragAndRelease(20);
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual([]);
+
+      // A sheet that is taller than the scroller
+      overflowYOfLayouts = withScrollerMetrics(900);
+      Object.defineProperty(sheet, 'offsetHeight', { configurable: true, value: 740 });
+      dragAndRelease(20);
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual([]);
+    });
+
+    it('should wait for the snap-back transition, as a layout during it leaves overflow behind as well', async () => {
+      const overflowYOfLayouts = withScrollerMetrics(420);
+      const snapBack = withSnapBackTransition();
+      dragAndRelease(20);
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual([]);
+
+      snapBack.end();
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual(['hidden']);
+      expect(scroller.style.overflowY).toBe('');
+    });
+
+    it('should lay out the scroller again after a veto and after swipeHandle is disabled mid-drag', async () => {
+      const overflowYOfLayouts = withScrollerMetrics(420);
+      const frames: FrameRequestCallback[] = [];
+      vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+        frames.push(cb);
+        return frames.length;
+      });
+      dragAndRelease(160);
+      expect(onSwipeDismiss).toHaveBeenCalledTimes(1);
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual([]);
+
+      frames.at(-1)?.(0);
+      frames.at(-1)?.(0);
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual(['hidden']);
+
+      overflowYOfLayouts.length = 0;
+      dispatchTouchOn(sheet, 'touchstart', 100);
+      advanceTime(200);
+      dispatchTouchOn(sheet, 'touchmove', 120);
+      swipeHandleEnabled = false;
+      controller.sync();
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual(['hidden']);
+    });
+
+    it('should not lay out the scroller while the sheet is displaced again or once it is closed', async () => {
+      const overflowYOfLayouts = withScrollerMetrics(420);
+      // No veto check, the sheet stays displaced until the consumer decides
+      vi.stubGlobal('requestAnimationFrame', () => 0);
+
+      // The next drag cancels the snap-back
+      let snapBack = withSnapBackTransition();
+      dragAndRelease(20);
+      dispatchTouchOn(sheet, 'touchstart', 100);
+      advanceTime(200);
+      dispatchTouchOn(sheet, 'touchmove', 120);
+      snapBack.cancel();
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual([]);
+
+      // The sheet waits for the consumer to close it
+      snapBack = withSnapBackTransition();
+      dispatchTouchOn(sheet, 'touchcancel', 120);
+      dragAndRelease(160);
+      expect(onSwipeDismiss).toHaveBeenCalledTimes(1);
+      snapBack.cancel();
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual([]);
+
+      // The sheet closes during the snap-back
+      openState = false;
+      controller.sync();
+      openState = true;
+      controller.sync();
+      snapBack = withSnapBackTransition();
+      dragAndRelease(20);
+      openState = false;
+      controller.sync();
+      snapBack.cancel();
+      await flushPromises();
+      expect(overflowYOfLayouts).toEqual([]);
+    });
+  });
 });

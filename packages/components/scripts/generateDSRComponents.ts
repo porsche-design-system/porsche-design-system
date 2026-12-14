@@ -428,6 +428,8 @@ import { get${componentName}Css } from '${stylesBundleImportPath}';
           .replace(/this\.props\.parsedSlidesPerPage/g, 'this.props.slidesPerPage')
           .replace(/this\.props\.parsedDisablePagination/g, 'this.props.disablePagination')
           .replace(/this\.props\.parsedPagination/g, 'this.props.pagination')
+          // parseJSON got stripped and removed the entire const parsedIntl, but parsing is pointless since we always have an object
+          .replace(/parsedIntl\./g, 'this.props.intl?.')
           .replace(/private\sget\sparsed.*\{\n?.*\n?}/g, '')
           // Since slidesPerPage is BreakpointCustomizable we have to replace hasNavigation with a working serverside condition
           .replace(

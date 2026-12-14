@@ -36,8 +36,8 @@
   },
   {
     "chunkShortName": "carousel",
-    "size": 47047,
-    "gzipSize": 18607
+    "size": 56768,
+    "gzipSize": 20992
   },
   {
     "chunkShortName": "checkbox",
@@ -171,8 +171,8 @@
   },
   {
     "chunkShortName": "main",
-    "size": 88764,
-    "gzipSize": 27627
+    "size": 89103,
+    "gzipSize": 27697
   },
   {
     "chunkShortName": "modal",
@@ -231,8 +231,8 @@
   },
   {
     "chunkShortName": "sheet",
-    "size": 18167,
-    "gzipSize": 6839
+    "size": 18456,
+    "gzipSize": 6948
   },
   {
     "chunkShortName": "spinner",
