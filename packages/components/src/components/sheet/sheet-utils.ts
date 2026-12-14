@@ -190,10 +190,39 @@ export const createSheetSwipeController = (options: SheetSwipeControllerOptions)
     }
   };
 
+  /**
+   * The offset of a displaced sheet counts as scrollable overflow of the scroller. WebKit does not lay out again when
+   * the transform of a composited element changes (https://bugs.webkit.org/show_bug.cgi?id=81989), so a layout that
+   * runs while the sheet is displaced leaves that overflow behind, and the sheet at rest can be scrolled off the bottom
+   * edge. Switching `overflow-y` and back lays the scroller out again.
+   */
+  const dropDisplacementOverflow = (): void => {
+    const scroller = getScroller();
+    const sheet = getSheet();
+    if (
+      scroller &&
+      sheet &&
+      scroller.scrollHeight > Math.max(scroller.clientHeight, sheet.offsetTop + sheet.offsetHeight)
+    ) {
+      scroller.style.overflowY = 'hidden';
+      // Lays out with the switched value. A call, because the bundler drops a property that is only read.
+      scroller.getBoundingClientRect();
+      scroller.style.overflowY = '';
+    }
+  };
+
   /** Restores the still-open sheet from its drag position, which transitions the backdrop back. */
   const recoverSwipeStyles = (): void => {
     isRecovering ||= !!getDialog()?.style.backgroundColor;
     clearSwipeStyles();
+    // Empty without motion, and jsdom has no `getAnimations()`.
+    const snapBack = getSheet()?.getAnimations?.() ?? [];
+    Promise.allSettled(snapBack.map(({ finished }) => finished)).then(() => {
+      // A sheet that is displaced again ends in another recovery or in a close, and a close lays out anyway.
+      if (isOpen() && !isDragging && !pendingSwipeDismiss) {
+        dropDisplacementOverflow();
+      }
+    });
   };
 
   const endGlideOut = (): void => {
