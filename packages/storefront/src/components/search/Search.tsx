@@ -33,6 +33,9 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   const [total, setTotal] = useState(0);
   const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
   const resultsRef = useRef<HTMLDivElement | null>(null);
+  // The text and category the search has taken up. They trail a new text or category by one render.
+  const [startedSearch, setStartedSearch] = useState<{ query: string; category?: string }>({ query: '' });
+  const isSearchStarted = startedSearch.query === query && startedSearch.category === category;
 
   // A layout effect clears before the opened dialog is painted, so the old content never shows for a frame.
   useLayoutEffect(() => {
@@ -62,13 +65,20 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
     // The input and the clear button sit in the shadow root, so only the composed path tells them apart.
     if (event.nativeEvent.isComposing || !(event.nativeEvent.composedPath()[0] instanceof HTMLInputElement)) return;
 
-    if (event.key === 'Enter' && query && status === 'done' && inputRef.current?.value.trim() === query) {
+    if (
+      event.key === 'Enter' &&
+      query &&
+      isSearchStarted &&
+      status === 'done' &&
+      inputRef.current?.value.trim() === query
+    ) {
       // Until the search for the typed text has finished, the rows on screen belong to an older text.
       resultsRef.current?.querySelector('a')?.click();
     }
   };
 
   useEffect(() => {
+    setStartedSearch({ query, category });
     if (!query) {
       setStatus('idle');
       setSearchedQuery('');
@@ -104,7 +114,7 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   }, [categories]);
 
   // The rows on screen belong to an older text or category until the search for the current ones has finished.
-  const areResultsStale = status === 'searching' || typedQuery !== query;
+  const areResultsStale = status === 'searching' || typedQuery !== query || (!!query && !isSearchStarted);
   // Keeps the last count while a new search runs, so it does not flicker.
   const hasCount = !!query && total > 0 && status !== 'unavailable';
   // The first tab searches every category. A category without results has no tab, unless it is the chosen one, so a
