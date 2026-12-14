@@ -99,11 +99,14 @@ export const readSnapshotLists = (listsDir: string): SnapshotLists => {
 
 /**
  * Reference files (`*.png`, `*.txt`, `*.aria.yml`) under `folder` that are not in `usedPaths`, sorted, repo-relative.
- * When `folder` does not end in `__screenshots__` or `__snapshots__`, only files inside a `*-snapshots` folder count.
+ * When `folder` does not end in `__screenshots__`, `__snapshots__` or `-snapshots`, only files inside a `*-snapshots`
+ * folder count.
  */
 export const findOrphans = (repoRoot: string, folder: string, usedPaths: Set<string>): string[] => {
   const folderPath = join(repoRoot, folder);
-  const isSnapshotFolder = ['__screenshots__', '__snapshots__'].includes(basename(folderPath));
+  const folderName = basename(folderPath);
+  const isSnapshotFolder =
+    ['__screenshots__', '__snapshots__'].includes(folderName) || folderName.endsWith('-snapshots');
   return readdirSync(folderPath, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && /\.(?:png|txt|aria\.yml)$/.test(entry.name))
     .filter(
