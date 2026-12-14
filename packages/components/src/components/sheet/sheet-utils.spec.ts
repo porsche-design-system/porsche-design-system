@@ -30,6 +30,10 @@ describe('SHEET_BACKGROUNDS', () => {
 });
 
 describe('isScrolledToTop', () => {
+  afterEach(() => {
+    document.body.replaceChildren();
+  });
+
   it('should be false when the sheet scroller is scrolled', () => {
     const scroller = document.createElement('div');
     scroller.style.overflowY = 'auto';
@@ -46,6 +50,9 @@ describe('isScrolledToTop', () => {
     const nested = document.createElement('div');
     nested.style.overflowY = 'auto';
     withScrollMetrics(nested, 300, 100, 8);
+    // getComputedStyle() only resolves the overflow of connected elements, like in a browser
+    scroller.append(nested);
+    document.body.append(scroller);
 
     expect(isScrolledToTop([nested, scroller], scroller)).toBe(false);
   });
@@ -57,6 +64,9 @@ describe('isScrolledToTop', () => {
     const nested = document.createElement('div');
     nested.style.overflowY = 'auto';
     withScrollMetrics(nested, 300, 100, 0);
+    // getComputedStyle() only resolves the overflow of connected elements, like in a browser
+    scroller.append(nested);
+    document.body.append(scroller);
 
     expect(isScrolledToTop([nested, scroller], scroller)).toBe(true);
   });
@@ -269,7 +279,7 @@ describe('createSheetSwipeController', () => {
     const move = dispatchTouchOn(sheet, 'touchmove', 220);
 
     expect(move.defaultPrevented).toBe(true);
-    expect(sheet.style.transform).toBe('translate3d(0, 120px, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 120px, 0px)');
     expect(dialog.style.backgroundColor).toContain('color-mix');
 
     dispatchTouchOn(sheet, 'touchend', 220);
@@ -277,7 +287,7 @@ describe('createSheetSwipeController', () => {
 
     openState = false;
     controller.sync();
-    expect(sheet.style.transform).toBe('translate3d(0, 100%, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 100%, 0px)');
     expect(dialog.style.backgroundColor).toBe('');
 
     // Listeners are detached while closed
@@ -404,7 +414,7 @@ describe('createSheetSwipeController', () => {
     dispatchTouchOn(sheet, 'touchstart', 100);
     advanceTime(50);
     dispatchTouchOn(sheet, 'touchmove', 220);
-    expect(sheet.style.transform).toBe('translate3d(0, 120px, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 120px, 0px)');
     dispatchTouchOn(sheet, 'touchcancel', 220);
     expect(onSwipeDismiss).not.toHaveBeenCalled();
     expect(sheet.style.transform).toBe('');
@@ -413,7 +423,7 @@ describe('createSheetSwipeController', () => {
     dispatchPointer('pointerdown', 100);
     advanceTime(50);
     dispatchPointer('pointermove', 180);
-    expect(sheet.style.transform).toBe('translate3d(0, 80px, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 80px, 0px)');
     dispatchPointer('pointercancel', 180, 0);
     expect(sheet.style.transform).toBe('');
 
@@ -485,7 +495,7 @@ describe('createSheetSwipeController', () => {
     dispatchPointer('pointerdown', 100);
     advanceTime(50);
     dispatchPointer('pointermove', 180);
-    expect(sheet.style.transform).toBe('translate3d(0, 80px, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 80px, 0px)');
 
     swipeHandleEnabled = false;
     controller.sync();
@@ -501,7 +511,7 @@ describe('createSheetSwipeController', () => {
     dispatchTouchOn(sheet, 'touchmove', 260);
     dispatchTouchOn(sheet, 'touchend', 260);
     expect(onSwipeDismiss).toHaveBeenCalledTimes(1);
-    expect(sheet.style.transform).toBe('translate3d(0, 160px, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 160px, 0px)');
 
     swipeHandleEnabled = false;
     controller.sync();
@@ -527,7 +537,7 @@ describe('createSheetSwipeController', () => {
     dispatchTouchOn(sheet, 'touchstart', 100);
     advanceTime(50);
     dispatchTouchOn(sheet, 'touchmove', 260);
-    expect(sheet.style.transform).toBe('translate3d(0, 160px, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 160px, 0px)');
     dispatchTouchOn(sheet, 'touchstart', 100, true, true);
     expect(sheet.style.transform).toBe('');
     expect(dialog.style.backgroundColor).toBe('');
@@ -551,14 +561,14 @@ describe('createSheetSwipeController', () => {
       dispatchTouchOn(sheet, 'touchend', 260);
       openState = false;
       controller.sync();
-      expect(sheet.style.transform).toBe('translate3d(0, 100%, 0)');
+      expect(sheet.style.transform).toBe('translate3d(0px, 100%, 0px)');
     };
 
     // Only the transform transition of the sheet itself ends the glide-out
     swipeClosed();
     dispatchTransitionEnd(sheet, 'opacity');
     dispatchTransitionEnd(swipeHandle, 'transform');
-    expect(sheet.style.transform).toBe('translate3d(0, 100%, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 100%, 0px)');
     dispatchTransitionEnd(sheet, 'transform');
     expect(sheet.style.transform).toBe('');
 
@@ -587,11 +597,11 @@ describe('createSheetSwipeController', () => {
     dispatchTouchOn(sheet, 'touchend', 260);
     openState = false;
     controller.sync();
-    expect(sheet.style.transform).toBe('translate3d(0, 100%, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 100%, 0px)');
 
     swipeHandleEnabled = false;
     controller.sync();
-    expect(sheet.style.transform).toBe('translate3d(0, 100%, 0)');
+    expect(sheet.style.transform).toBe('translate3d(0px, 100%, 0px)');
   });
 
   describe('scrollable overflow of a displaced sheet', () => {

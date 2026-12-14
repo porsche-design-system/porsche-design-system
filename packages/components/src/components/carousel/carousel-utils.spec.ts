@@ -1,5 +1,5 @@
 import type { Splide } from '@splidejs/splide';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as carouselUtils from './carousel-utils';
 
 describe('getSplideBreakpoints()', () => {
@@ -567,16 +567,22 @@ describe('getColorSchemeBelowControls()', () => {
     return el;
   };
   // 3 slides of 100px with a gap of 20px, of which each slotted element has its own color scheme
-  const getSlides = (colorSchemes: string[]): [HTMLElement[], HTMLElement[]] => [
-    colorSchemes.map((_, i) => getElement(i * 120, i * 120 + 100)),
-    colorSchemes.map((colorScheme) => getElement(0, 0, colorScheme)),
-  ];
+  const getSlides = (colorSchemes: string[]): [HTMLElement[], HTMLElement[]] => {
+    const slides = colorSchemes.map((colorScheme) => getElement(0, 0, colorScheme));
+    // getComputedStyle() only resolves the color scheme of connected elements, like in a browser
+    document.body.append(...slides);
+    return [colorSchemes.map((_, i) => getElement(i * 120, i * 120 + 100)), slides];
+  };
+
+  afterEach(() => {
+    document.body.replaceChildren();
+  });
 
   it.each<[[number, number], string[], string | undefined]>([
     [[130, 210], ['light', 'dark', 'light'], 'dark'], // within the 2nd slide
     [[90, 230], ['light', 'dark', 'light'], undefined], // covers all slides
     [[90, 230], ['dark', 'dark', 'dark'], 'dark'],
-    [[90, 210], ['only dark', 'only dark', 'light'], 'only dark'], // covers 1st and 2nd slide
+    [[90, 210], ['only dark', 'only dark', 'light'], 'dark only'], // covers 1st and 2nd slide, serialized like a browser
     [[90, 210], ['dark', 'only dark', 'light'], undefined],
     [[100, 120], ['dark', 'dark', 'dark'], undefined], // within the gap, touching both slides
     [[400, 500], ['dark', 'dark', 'dark'], undefined], // next to the slides
@@ -640,7 +646,7 @@ describe('updateBulletState()', () => {
     const el = buildPagination(8);
     carouselUtils.updateBulletState(el, 8, 0);
     expect(el.classList.contains('pagination--infinite')).toBe(true);
-    expect(el.style.transform).toBe('translateX(0)');
+    expect(el.style.transform).toBe('translateX(0px)');
   });
 
   it('should offset the transform by (index - offset) column-gaps in the middle of the range', () => {
@@ -648,7 +654,7 @@ describe('updateBulletState()', () => {
     const el = buildPagination(8);
     carouselUtils.updateBulletState(el, 8, 4);
     expect(el.classList.contains('pagination--infinite')).toBe(false);
-    expect(el.style.transform).toBe('translateX(calc(-2 * 8px))');
+    expect(el.style.transform).toBe('translateX(calc(-16px))');
   });
 
   it('should clamp the transform to the last window in the end-case of the range', () => {
@@ -656,7 +662,7 @@ describe('updateBulletState()', () => {
     const el = buildPagination(8);
     carouselUtils.updateBulletState(el, 8, 7);
     expect(el.classList.contains('pagination--infinite')).toBe(false);
-    expect(el.style.transform).toBe('translateX(calc(-3 * 8px))');
+    expect(el.style.transform).toBe('translateX(calc(-24px))');
   });
 
   it('should mark an infinite bullet around the active index', () => {

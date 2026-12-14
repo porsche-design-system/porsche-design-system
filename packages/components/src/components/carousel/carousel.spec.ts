@@ -642,6 +642,7 @@ describe('controls bar', () => {
 
     afterEach(() => {
       window.IntersectionObserver = originalIntersectionObserver;
+      document.body.replaceChildren();
     });
 
     const initComponent = (): Carousel => {
@@ -650,6 +651,8 @@ describe('controls bar', () => {
       component['splide'] = { Components: { Elements: { slides: [] } } } as unknown as Splide;
       component['controlsEl'] = document.createElement('div');
       component['controlsEl'].style.bottom = '32px';
+      // getComputedStyle() only resolves the position of connected elements, like in a browser
+      document.body.append(component['controlsEl']);
       component['sentinelEl'] = document.createElement('div');
 
       return component;
