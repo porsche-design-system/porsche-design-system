@@ -859,7 +859,13 @@ describe('ComponentOverview', () => {
 
   it('lists every component with its props, events, slots and nested components', () => {
     expect(markdown).toContain(
-      '- [`p-banner`](/components/banner/api)\n  - Properties: `open`, `heading`, `headingTag`, `description`, `position`, `state`, `dismissButton`\n  - Required properties: `open`\n  - Events: `dismiss`\n'
+      '- [`p-banner`](/components/banner/api)\n  - Properties: `open` (controlled), `heading`, `headingTag`, `description`, `position`, `state`, `dismissButton`\n  - Required properties: `open` (controlled)\n  - Events: `dismiss`\n'
+    );
+  });
+
+  it('marks a controlled prop', () => {
+    expect(markdown).toContain(
+      '- [`p-accordion`](/components/accordion/api)\n  - Properties: `open` (controlled), `alignMarker`'
     );
   });
 

@@ -53,12 +53,7 @@ export const ApiProps = ({ propsMeta, controlledProps }: ApiPropsProps) => {
             className: 'align-top',
             cell: ([propName, propMeta]) => (
               <code>
-                {propName} {getFlags(propMeta)}
-                {propName in controlledProps && (
-                  <span role="img" aria-label="controlled">
-                    🔁
-                  </span>
-                )}
+                {propName} {getFlags({ ...propMeta, isControlled: propName in controlledProps })}
               </code>
             ),
           },
