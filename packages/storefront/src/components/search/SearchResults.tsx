@@ -29,7 +29,7 @@ type ResultRowProps = {
   meta?: string;
   // Grey below the title, the page text around the match with its marks.
   excerpt?: string;
-  // Grey below the title, as the path of a page.
+  // Grey below the title, as the path of a page. An excerpt takes its place.
   description?: string;
   icon: React.ReactNode;
   // Set as a whole, as two padding classes on one row would depend on the order of the generated CSS.
@@ -94,7 +94,7 @@ const ResultRow = ({
           </span>
         )}
       </span>
-      {description && <span className="block truncate text-xs text-contrast-medium">{description}</span>}
+      {description && !excerpt && <span className="block truncate text-xs text-contrast-medium">{description}</span>}
       {excerpt && (
         <span
           className="block truncate text-xs text-contrast-medium"
@@ -127,6 +127,8 @@ type PageResultProps = { entry: SearchPage; query: string; onClick: () => void }
 // Every page lists every match Pagefind returned for it. A searched tab name puts that tab's matches first.
 const PageResult = ({ entry: { page, url, tabs }, query, onClick }: PageResultProps) => {
   const matches = getMatches(tabs);
+  // A page without tabs found in its top text has no match to list, so its own row shows that text.
+  const topExcerpt = matches.length === 0 ? tabs[0].excerpt : '';
   return (
     <li className="flex flex-col gap-0.5">
       {/* Pinned while the matches of its page scroll by, until the next page pushes it out. Above the matches, so they
@@ -137,6 +139,7 @@ const PageResult = ({ entry: { page, url, tabs }, query, onClick }: PageResultPr
           title={page}
           query={query}
           description={toDocsHref(url)}
+          excerpt={topExcerpt}
           icon={<PIcon name="document" size="xs" color="contrast-medium" />}
           onClick={onClick}
         />
