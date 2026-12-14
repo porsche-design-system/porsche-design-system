@@ -124,10 +124,9 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
     >
       {/* The dialog keeps one height so the input does not move, and only the results scroll.
           A low window has no room for that, so there the whole modal scrolls. */}
-      {/* TODO(search-spacing) PREVIEW WORKAROUND, remove before merge: p-modal has no API for its padding, so the
-          negative margins pull the content from the modal's fluid-lg inline padding (and bottom radius + fluid-md) out
-          to fluid-md, and the heights grow by the bottom margin. To undo, restore the class below to:
-          flex flex-col gap-fluid-sm min-h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))] [@media(min-height:40rem)]:h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--ref-p-modal-pb))] */}
+      {/* The search sits closer to the dialog's edges than p-modal pads it, and p-modal has no setting for its padding.
+          Its read-only --ref-p-modal-* variables are documented for content that reaches into the padding, so the
+          margins pull the content out to fluid-md, and the heights grow by the bottom margin. */}
       <div className="flex flex-col gap-fluid-sm mx-[calc(var(--spacing-fluid-md)_-_var(--ref-p-modal-px))] mb-[calc(var(--spacing-fluid-md)_-_var(--ref-p-modal-pb))] min-h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--spacing-fluid-md))] [@media(min-height:40rem)]:h-[calc(100dvh_-_20vh_-_var(--ref-p-modal-pt)_-_var(--spacing-fluid-md))]">
         {/* Seen as a search by its field already, and kept for screen readers so the result headings below follow an h2. */}
         <PHeading size="md" tag="h2" className="sr-only">
