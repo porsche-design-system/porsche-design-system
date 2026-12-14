@@ -26,6 +26,12 @@ const getPageRow = (page: Page, name: string) =>
   getPageRows(page).filter({ has: page.locator(TITLE, { hasText: new RegExp(`^${name}$`) }) });
 // A match is told apart by its address, as its title also holds its page and tab.
 const getMatchRow = (page: Page, address: string) => page.locator(`${MATCH_ROW}[href$="${address}"]`);
+const getMatchAddressesPerPage = (page: Page) =>
+  page
+    .locator('#search-results ol > li')
+    .evaluateAll((items) =>
+      items.map((item) => [...item.querySelectorAll(':scope > ul a')].map((link) => link.getAttribute('href') ?? ''))
+    );
 // The page and tab before a match title and the tab after it are spans, the title itself is text and marks.
 const getMatchTitles = (page: Page) =>
   getMatchRows(page).evaluateAll((links) =>
@@ -189,22 +195,25 @@ test.describe('search', () => {
     await expect(match.locator(TITLE).locator(':scope > span:not(.sr-only)')).toHaveText('API');
   });
 
-  test('should list at most 5 matches, all of the first page', async ({ page }) => {
+  test('should list every match of every page', async ({ page }) => {
     await searchFor(page, 'button');
 
-    const addresses = await getMatchRows(page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
-    expect(addresses.length).toBeGreaterThan(0);
-    expect(addresses.length).toBeLessThanOrEqual(5);
-    expect(addresses.filter((address) => !address?.includes('/components/button/'))).toEqual([]);
+    const matchesPerPage = await getMatchAddressesPerPage(page);
+    expect(matchesPerPage.filter((addresses) => addresses.length === 0)).toEqual([]);
+    // Button has more matches than the 5 the results once stopped at.
+    expect(matchesPerPage[0].length).toBeGreaterThan(5);
   });
 
-  test('should list the matches of a typed tab on every page', async ({ page }) => {
+  test('should list the matches of a typed tab first on every page that has the tab', async ({ page }) => {
     await searchFor(page, 'Button API');
 
     await expect(getMatchRow(page, '/components/button/api/#properties')).toBeVisible();
     await expect(getMatchRow(page, '/components/button-pure/api/#properties')).toBeVisible();
-    const addresses = await getMatchRows(page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
-    expect(addresses.filter((address) => !address?.includes('/api/'))).toEqual([]);
+    for (const addresses of await getMatchAddressesPerPage(page)) {
+      if (addresses.some((address) => address.includes('/api/'))) expect(addresses[0]).toContain('/api/');
+    }
+    // Popover has no API tab, and still shows where the words were found.
+    await expect(getMatchRow(page, '/components/popover/configurator/')).toBeVisible();
   });
 
   test('should list the page Button before Button Pure after typing "Button API"', async ({ page }) => {
