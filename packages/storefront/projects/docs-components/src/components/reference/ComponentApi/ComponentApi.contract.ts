@@ -4,6 +4,11 @@ export type ComponentApiProps = {
   api: ComponentMeta;
   /** Lists the sections of the API above it. */
   showTableOfContents?: boolean;
+  /**
+   * Explains the flags of the API below it; on by default. A page with several APIs turns it off and ends with one
+   * `ComponentApiLegend` for all of them.
+   */
+  showLegend?: boolean;
 };
 
 /** How a controlled prop is kept in sync: the event that belongs to it, and whether the component sets it itself. */

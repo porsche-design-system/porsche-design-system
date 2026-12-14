@@ -41,7 +41,23 @@ const getApiPage = (tagName: string): string | undefined => {
 };
 
 /** Whether an API page renders the API of a tag: `<ComponentApi api={componentMeta['p-select-option']} />`. */
-const rendersApiOf = (page: string, tagName: string): boolean => page.includes(`componentMeta['${tagName}']`);
+const rendersApiOf = (page: string, tagName: string): boolean =>
+  page.includes(`<ComponentApi api={componentMeta['${tagName}']}`);
+
+/** The APIs a page renders with `ComponentApi`, as it writes them, and whether each leaves its legend out. */
+const getRenderedApis = (page: string): { api: string; showLegend: boolean }[] =>
+  Array.from(page.matchAll(/<ComponentApi api=\{([^}]+)\}([^>]*)\/>/g), ([, api, props]) => ({
+    api,
+    showLegend: !props.includes('showLegend={false}'),
+  }));
+
+/** The APIs the `ComponentApiLegend` of a page explains, none without one. */
+const getLegendApis = (page: string): string[] =>
+  /<ComponentApiLegend\s+apis=\{\[([^\]]*(?:\['[^']*'\][^\]]*)*)\]\}/
+    .exec(page)?.[1]
+    .split(',')
+    .map((api) => api.trim())
+    .filter(Boolean) ?? [];
 
 /** The tags that are only valid inside others, with those: `p-select-option` → `p-select`, `p-optgroup`. */
 const childComponents = Object.entries(componentMeta).flatMap(([tagName, { requiredParent }]) =>
@@ -76,6 +92,27 @@ describe('component docs', () => {
 
     expect(childComponents.length).toBeGreaterThan(10);
     expect(missing, "Add `<ComponentApi api={componentMeta['<tag>']} />` under a heading of the page.").toEqual([]);
+  });
+
+  it('explain the flags of an API page once: the API itself, or one legend for the APIs of a page with several', () => {
+    const wrong = components.flatMap((component) => {
+      const page = getApiPage(`p-${component}`);
+      if (page === undefined) {
+        return [];
+      }
+      const apis = getRenderedApis(page);
+      const legend = getLegendApis(page);
+      const expected =
+        apis.length > 1
+          ? apis.every(({ showLegend }) => !showLegend) && legend.join() === apis.map(({ api }) => api).join()
+          : apis.every(({ showLegend }) => showLegend) && legend.length === 0;
+      return expected ? [] : [component];
+    });
+
+    expect(
+      wrong,
+      'A page with several APIs passes `showLegend={false}` to each and ends with `<ComponentApiLegend apis={[…]} />`, which lists them in their order.'
+    ).toEqual([]);
   });
 
   it('say in a notification of their introduction that they are experimental or deprecated, and what to use instead', () => {

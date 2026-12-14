@@ -278,7 +278,8 @@ import componentDefault from '@porsche-design-system/examples/components/compone
   names what to use instead. `componentDocs.spec.ts` fails without it, and `llms.txt` marks the component.
 - The API page lists the child components of the component, each under its own heading:
   `<ComponentApi api={componentMeta['p-select-option']} />`. `componentDocs.spec.ts` fails for a child that is on the
-  API page of none of its parents.
+  API page of none of its parents. Such a page explains the flags once, at its end: each `ComponentApi` gets
+  `showLegend={false}`, and `<ComponentApiLegend apis={[…]} />` lists the same APIs.
 - The configurator takes the default story with its slot stories (and a controlled variant of both, if exported); for a
   component without a declarative default (e.g. `p-toast`), the default is a framework example, which it shows with its
   code. The meta's `configurator` is the same id, for the skill.
