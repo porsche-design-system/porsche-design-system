@@ -14,7 +14,7 @@ import type { ExampleProps } from './Example.contract';
  *
  * In Markdown, a story or a framework example is its description and its code for the framework being written, as one
  * code block. A pattern or template is its description and links to its built page and to its code, a document the
- * page brings along (`example-code`) and each output places, and the components it is built from.
+ * page brings along and each output places (`examples` of its definition), and the components it is built from.
  *
  * @example
  * The default `pdsTheme` with regular spacing and icon sizes.
@@ -28,7 +28,7 @@ import type { ExampleProps } from './Example.contract';
  * A header that overlays the hero of a page.
  *
  * - Live: [Header: Overlay](/examples/patterns/header/overlay/index.html)
- * - Source code: [index.html, style.css, main.js](document:example-code/patterns/header/overlay)
+ * - Source code: [index.html, style.css, main.js](document:pattern/patterns/header/overlay)
  * - Components: [`p-button`](/components/button), [`p-crest`](/components/crest)
  */
 export const Example = defineMarkdownComponent<ExampleProps>('Example', ({ example }, context) => {

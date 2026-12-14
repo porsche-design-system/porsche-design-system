@@ -15,7 +15,7 @@ This paragraph comes from a second MDX file.
 "
 `;
 
-exports[`MDX to Markdown > writes the document a page brings along once, with the link to it resolved by the output 1`] = `
+exports[`MDX to Markdown > writes the example a page brings along as a file once, with the link to it resolved by the output 1`] = `
 "# Header: Overlay
 
 - Live: [Header: Overlay](/v4/examples/patterns/header/overlay/index.html)

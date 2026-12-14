@@ -1,0 +1,592 @@
+# Output "markdown"
+
+Written for vanilla-js, angular, react, vue. 1281 files.
+
+## Pages: route → file (515)
+
+news/migration-guide/porsche-design-system → news/migration-guide/porsche-design-system.md
+news/migration-guide/tailwindcss → news/migration-guide/tailwindcss.md
+news/migration-guide/scss → news/migration-guide/scss.md
+news/migration-guide/emotion → news/migration-guide/emotion.md
+news/migration-guide/vanilla-extract → news/migration-guide/vanilla-extract.md
+news/roadmap → news/roadmap.md
+designing/introduction → designing/introduction.md
+developing/introduction → developing/introduction.md
+developing/angular/getting-started → developing/angular/getting-started.md (angular)
+developing/angular/demo → developing/angular/demo.md (angular)
+developing/angular/form → developing/angular/form.md (angular)
+developing/angular/testing → developing/angular/testing.md (angular)
+developing/angular/advanced → developing/angular/advanced.md (angular)
+developing/angular/faq → developing/angular/faq.md (angular)
+developing/astro/getting-started → developing/astro/getting-started.md (vanilla-js)
+developing/astro/demo → developing/astro/demo.md (vanilla-js)
+developing/astro/faq → developing/astro/faq.md (vanilla-js)
+developing/next-js/getting-started → developing/next-js/getting-started.md (react)
+developing/next-js/form → developing/next-js/form.md (react)
+developing/next-js/demo → developing/next-js/demo.md (react)
+developing/next-js/testing → developing/next-js/testing.md (react)
+developing/next-js/advanced → developing/next-js/advanced.md (react)
+developing/next-js/faq → developing/next-js/faq.md (react)
+developing/react/getting-started → developing/react/getting-started.md (react)
+developing/react/demo → developing/react/demo.md (react)
+developing/react/form → developing/react/form.md (react)
+developing/react/testing → developing/react/testing.md (react)
+developing/react/advanced → developing/react/advanced.md (react)
+developing/react/faq → developing/react/faq.md (react)
+developing/react-router/getting-started → developing/react-router/getting-started.md (react)
+developing/react-router/demo → developing/react-router/demo.md (react)
+developing/react-router/form → developing/react-router/form.md (react)
+developing/react-router/advanced → developing/react-router/advanced.md (react)
+developing/react-router/faq → developing/react-router/faq.md (react)
+developing/remix → developing/remix.md
+developing/vanilla-js/getting-started → developing/vanilla-js/getting-started.md (vanilla-js)
+developing/vanilla-js/demo → developing/vanilla-js/demo.md (vanilla-js)
+developing/vanilla-js/form → developing/vanilla-js/form.md (vanilla-js)
+developing/vanilla-js/advanced → developing/vanilla-js/advanced.md (vanilla-js)
+developing/vanilla-js/faq → developing/vanilla-js/faq.md (vanilla-js)
+developing/vue/getting-started → developing/vue/getting-started.md (vue)
+developing/vue/demo → developing/vue/demo.md (vue)
+developing/vue/form → developing/vue/form.md (vue)
+developing/vue/testing → developing/vue/testing.md (vue)
+developing/vue/advanced → developing/vue/advanced.md (vue)
+developing/vue/faq → developing/vue/faq.md (vue)
+developing/components-ready → developing/components-ready.md
+skills/introduction/general → skills/introduction/general.md, per framework skills/introduction/general.{vanilla-js,angular,react,vue}.md
+skills/introduction/installation → skills/introduction/installation.md, per framework skills/introduction/installation.{vanilla-js,angular,react,vue}.md
+skills/knowledge → skills/knowledge.md, per framework skills/knowledge.{vanilla-js,angular,react,vue}.md
+skills/audit-deprecations → skills/audit-deprecations.md, per framework skills/audit-deprecations.{vanilla-js,angular,react,vue}.md
+markdown/introduction → markdown/introduction.md
+components/introduction → components/introduction.md, per framework components/introduction.{vanilla-js,angular,react,vue}.md
+components/accordion/configurator → components/accordion/configurator.md, per framework components/accordion/configurator.{vanilla-js,angular,react,vue}.md
+components/accordion/examples → components/accordion/examples.md, per framework components/accordion/examples.{vanilla-js,angular,react,vue}.md
+components/accordion/usage → components/accordion/usage.md
+components/accordion/accessibility → components/accordion/accessibility.md, per framework components/accordion/accessibility.{vanilla-js,angular,react,vue}.md
+components/accordion/api → components/accordion/api.md
+components/ai-tag/configurator → components/ai-tag/configurator.md, per framework components/ai-tag/configurator.{vanilla-js,angular,react,vue}.md
+components/ai-tag/examples → components/ai-tag/examples.md, per framework components/ai-tag/examples.{vanilla-js,angular,react,vue}.md
+components/ai-tag/usage → components/ai-tag/usage.md
+components/ai-tag/accessibility → components/ai-tag/accessibility.md
+components/ai-tag/api → components/ai-tag/api.md
+components/banner/configurator → components/banner/configurator.md, per framework components/banner/configurator.{vanilla-js,angular,react,vue}.md
+components/banner/examples → components/banner/examples.md, per framework components/banner/examples.{vanilla-js,angular,react,vue}.md
+components/banner/usage → components/banner/usage.md
+components/banner/accessibility → components/banner/accessibility.md, per framework components/banner/accessibility.{vanilla-js,angular,react,vue}.md
+components/banner/api → components/banner/api.md
+components/button/configurator → components/button/configurator.md, per framework components/button/configurator.{vanilla-js,angular,react,vue}.md
+components/button/examples → components/button/examples.md, per framework components/button/examples.{vanilla-js,angular,react,vue}.md
+components/button/usage → components/button/usage.md
+components/button/accessibility → components/button/accessibility.md, per framework components/button/accessibility.{vanilla-js,angular,react,vue}.md
+components/button/api → components/button/api.md
+components/button-pure/configurator → components/button-pure/configurator.md, per framework components/button-pure/configurator.{vanilla-js,angular,react,vue}.md
+components/button-pure/examples → components/button-pure/examples.md, per framework components/button-pure/examples.{vanilla-js,angular,react,vue}.md
+components/button-pure/usage → components/button-pure/usage.md
+components/button-pure/accessibility → components/button-pure/accessibility.md, per framework components/button-pure/accessibility.{vanilla-js,angular,react,vue}.md
+components/button-pure/api → components/button-pure/api.md
+components/button-tile/configurator → components/button-tile/configurator.md, per framework components/button-tile/configurator.{vanilla-js,angular,react,vue}.md
+components/button-tile/examples → components/button-tile/examples.md, per framework components/button-tile/examples.{vanilla-js,angular,react,vue}.md
+components/button-tile/usage → components/button-tile/usage.md
+components/button-tile/accessibility → components/button-tile/accessibility.md, per framework components/button-tile/accessibility.{vanilla-js,angular,react,vue}.md
+components/button-tile/api → components/button-tile/api.md
+components/canvas/configurator → components/canvas/configurator.md, per framework components/canvas/configurator.{vanilla-js,angular,react,vue}.md
+components/canvas/usage → components/canvas/usage.md
+components/canvas/accessibility → components/canvas/accessibility.md
+components/canvas/api → components/canvas/api.md
+components/carousel/configurator → components/carousel/configurator.md, per framework components/carousel/configurator.{vanilla-js,angular,react,vue}.md
+components/carousel/examples → components/carousel/examples.md, per framework components/carousel/examples.{vanilla-js,angular,react,vue}.md
+components/carousel/usage → components/carousel/usage.md
+components/carousel/accessibility → components/carousel/accessibility.md, per framework components/carousel/accessibility.{vanilla-js,angular,react,vue}.md
+components/carousel/api → components/carousel/api.md
+components/checkbox/configurator → components/checkbox/configurator.md, per framework components/checkbox/configurator.{vanilla-js,angular,react,vue}.md
+components/checkbox/examples → components/checkbox/examples.md, per framework components/checkbox/examples.{vanilla-js,angular,react,vue}.md
+components/checkbox/usage → components/checkbox/usage.md
+components/checkbox/accessibility → components/checkbox/accessibility.md, per framework components/checkbox/accessibility.{vanilla-js,angular,react,vue}.md
+components/checkbox/api → components/checkbox/api.md
+components/crest/configurator → components/crest/configurator.md, per framework components/crest/configurator.{vanilla-js,angular,react,vue}.md
+components/crest/examples → components/crest/examples.md, per framework components/crest/examples.{vanilla-js,angular,react,vue}.md
+components/crest/usage → components/crest/usage.md
+components/crest/accessibility → components/crest/accessibility.md, per framework components/crest/accessibility.{vanilla-js,angular,react,vue}.md
+components/crest/api → components/crest/api.md
+components/divider/configurator → components/divider/configurator.md, per framework components/divider/configurator.{vanilla-js,angular,react,vue}.md
+components/divider/examples → components/divider/examples.md, per framework components/divider/examples.{vanilla-js,angular,react,vue}.md
+components/divider/usage → components/divider/usage.md
+components/divider/accessibility → components/divider/accessibility.md, per framework components/divider/accessibility.{vanilla-js,angular,react,vue}.md
+components/divider/api → components/divider/api.md
+components/drilldown/configurator → components/drilldown/configurator.md, per framework components/drilldown/configurator.{vanilla-js,angular,react,vue}.md
+components/drilldown/examples → components/drilldown/examples.md, per framework components/drilldown/examples.{vanilla-js,angular,react,vue}.md
+components/drilldown/usage → components/drilldown/usage.md
+components/drilldown/accessibility → components/drilldown/accessibility.md, per framework components/drilldown/accessibility.{vanilla-js,angular,react,vue}.md
+components/drilldown/api → components/drilldown/api.md
+components/fieldset/configurator → components/fieldset/configurator.md, per framework components/fieldset/configurator.{vanilla-js,angular,react,vue}.md
+components/fieldset/examples → components/fieldset/examples.md, per framework components/fieldset/examples.{vanilla-js,angular,react,vue}.md
+components/fieldset/usage → components/fieldset/usage.md
+components/fieldset/accessibility → components/fieldset/accessibility.md, per framework components/fieldset/accessibility.{vanilla-js,angular,react,vue}.md
+components/fieldset/api → components/fieldset/api.md
+components/flag/configurator → components/flag/configurator.md, per framework components/flag/configurator.{vanilla-js,angular,react,vue}.md
+components/flag/examples → components/flag/examples.md, per framework components/flag/examples.{vanilla-js,angular,react,vue}.md
+components/flag/usage → components/flag/usage.md
+components/flag/accessibility → components/flag/accessibility.md, per framework components/flag/accessibility.{vanilla-js,angular,react,vue}.md
+components/flag/api → components/flag/api.md
+components/flyout/configurator → components/flyout/configurator.md, per framework components/flyout/configurator.{vanilla-js,angular,react,vue}.md
+components/flyout/examples → components/flyout/examples.md, per framework components/flyout/examples.{vanilla-js,angular,react,vue}.md
+components/flyout/usage → components/flyout/usage.md
+components/flyout/accessibility → components/flyout/accessibility.md, per framework components/flyout/accessibility.{vanilla-js,angular,react,vue}.md
+components/flyout/api → components/flyout/api.md
+components/heading/configurator → components/heading/configurator.md, per framework components/heading/configurator.{vanilla-js,angular,react,vue}.md
+components/heading/examples → components/heading/examples.md, per framework components/heading/examples.{vanilla-js,angular,react,vue}.md
+components/heading/usage → components/heading/usage.md
+components/heading/accessibility → components/heading/accessibility.md, per framework components/heading/accessibility.{vanilla-js,angular,react,vue}.md
+components/heading/api → components/heading/api.md
+components/icon/configurator → components/icon/configurator.md, per framework components/icon/configurator.{vanilla-js,angular,react,vue}.md
+components/icon/examples → components/icon/examples.md, per framework components/icon/examples.{vanilla-js,angular,react,vue}.md
+components/icon/usage → components/icon/usage.md
+components/icon/accessibility → components/icon/accessibility.md, per framework components/icon/accessibility.{vanilla-js,angular,react,vue}.md
+components/icon/api → components/icon/api.md
+components/inline-notification/configurator → components/inline-notification/configurator.md, per framework components/inline-notification/configurator.{vanilla-js,angular,react,vue}.md
+components/inline-notification/examples → components/inline-notification/examples.md, per framework components/inline-notification/examples.{vanilla-js,angular,react,vue}.md
+components/inline-notification/usage → components/inline-notification/usage.md
+components/inline-notification/accessibility → components/inline-notification/accessibility.md, per framework components/inline-notification/accessibility.{vanilla-js,angular,react,vue}.md
+components/inline-notification/api → components/inline-notification/api.md
+components/input-date/configurator → components/input-date/configurator.md, per framework components/input-date/configurator.{vanilla-js,angular,react,vue}.md
+components/input-date/examples → components/input-date/examples.md, per framework components/input-date/examples.{vanilla-js,angular,react,vue}.md
+components/input-date/usage → components/input-date/usage.md
+components/input-date/accessibility → components/input-date/accessibility.md, per framework components/input-date/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-date/api → components/input-date/api.md
+components/input-email/configurator → components/input-email/configurator.md, per framework components/input-email/configurator.{vanilla-js,angular,react,vue}.md
+components/input-email/examples → components/input-email/examples.md, per framework components/input-email/examples.{vanilla-js,angular,react,vue}.md
+components/input-email/usage → components/input-email/usage.md
+components/input-email/accessibility → components/input-email/accessibility.md, per framework components/input-email/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-email/api → components/input-email/api.md
+components/input-month/configurator → components/input-month/configurator.md, per framework components/input-month/configurator.{vanilla-js,angular,react,vue}.md
+components/input-month/examples → components/input-month/examples.md, per framework components/input-month/examples.{vanilla-js,angular,react,vue}.md
+components/input-month/usage → components/input-month/usage.md
+components/input-month/accessibility → components/input-month/accessibility.md, per framework components/input-month/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-month/api → components/input-month/api.md
+components/input-number/configurator → components/input-number/configurator.md, per framework components/input-number/configurator.{vanilla-js,angular,react,vue}.md
+components/input-number/examples → components/input-number/examples.md, per framework components/input-number/examples.{vanilla-js,angular,react,vue}.md
+components/input-number/usage → components/input-number/usage.md
+components/input-number/accessibility → components/input-number/accessibility.md, per framework components/input-number/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-number/api → components/input-number/api.md
+components/input-password/configurator → components/input-password/configurator.md, per framework components/input-password/configurator.{vanilla-js,angular,react,vue}.md
+components/input-password/examples → components/input-password/examples.md, per framework components/input-password/examples.{vanilla-js,angular,react,vue}.md
+components/input-password/usage → components/input-password/usage.md
+components/input-password/accessibility → components/input-password/accessibility.md, per framework components/input-password/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-password/api → components/input-password/api.md
+components/input-search/configurator → components/input-search/configurator.md, per framework components/input-search/configurator.{vanilla-js,angular,react,vue}.md
+components/input-search/examples → components/input-search/examples.md, per framework components/input-search/examples.{vanilla-js,angular,react,vue}.md
+components/input-search/usage → components/input-search/usage.md
+components/input-search/accessibility → components/input-search/accessibility.md, per framework components/input-search/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-search/api → components/input-search/api.md
+components/input-tel/configurator → components/input-tel/configurator.md, per framework components/input-tel/configurator.{vanilla-js,angular,react,vue}.md
+components/input-tel/examples → components/input-tel/examples.md, per framework components/input-tel/examples.{vanilla-js,angular,react,vue}.md
+components/input-tel/usage → components/input-tel/usage.md
+components/input-tel/accessibility → components/input-tel/accessibility.md, per framework components/input-tel/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-tel/api → components/input-tel/api.md
+components/input-text/configurator → components/input-text/configurator.md, per framework components/input-text/configurator.{vanilla-js,angular,react,vue}.md
+components/input-text/examples → components/input-text/examples.md, per framework components/input-text/examples.{vanilla-js,angular,react,vue}.md
+components/input-text/usage → components/input-text/usage.md
+components/input-text/accessibility → components/input-text/accessibility.md, per framework components/input-text/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-text/api → components/input-text/api.md
+components/input-time/configurator → components/input-time/configurator.md, per framework components/input-time/configurator.{vanilla-js,angular,react,vue}.md
+components/input-time/examples → components/input-time/examples.md, per framework components/input-time/examples.{vanilla-js,angular,react,vue}.md
+components/input-time/usage → components/input-time/usage.md
+components/input-time/accessibility → components/input-time/accessibility.md, per framework components/input-time/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-time/api → components/input-time/api.md
+components/input-url/configurator → components/input-url/configurator.md, per framework components/input-url/configurator.{vanilla-js,angular,react,vue}.md
+components/input-url/examples → components/input-url/examples.md, per framework components/input-url/examples.{vanilla-js,angular,react,vue}.md
+components/input-url/usage → components/input-url/usage.md
+components/input-url/accessibility → components/input-url/accessibility.md, per framework components/input-url/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-url/api → components/input-url/api.md
+components/input-week/configurator → components/input-week/configurator.md, per framework components/input-week/configurator.{vanilla-js,angular,react,vue}.md
+components/input-week/examples → components/input-week/examples.md, per framework components/input-week/examples.{vanilla-js,angular,react,vue}.md
+components/input-week/usage → components/input-week/usage.md
+components/input-week/accessibility → components/input-week/accessibility.md, per framework components/input-week/accessibility.{vanilla-js,angular,react,vue}.md
+components/input-week/api → components/input-week/api.md
+components/link/configurator → components/link/configurator.md, per framework components/link/configurator.{vanilla-js,angular,react,vue}.md
+components/link/examples → components/link/examples.md, per framework components/link/examples.{vanilla-js,angular,react,vue}.md
+components/link/usage → components/link/usage.md
+components/link/accessibility → components/link/accessibility.md, per framework components/link/accessibility.{vanilla-js,angular,react,vue}.md
+components/link/api → components/link/api.md
+components/link-pure/configurator → components/link-pure/configurator.md, per framework components/link-pure/configurator.{vanilla-js,angular,react,vue}.md
+components/link-pure/examples → components/link-pure/examples.md, per framework components/link-pure/examples.{vanilla-js,angular,react,vue}.md
+components/link-pure/usage → components/link-pure/usage.md
+components/link-pure/accessibility → components/link-pure/accessibility.md, per framework components/link-pure/accessibility.{vanilla-js,angular,react,vue}.md
+components/link-pure/api → components/link-pure/api.md
+components/link-tile/configurator → components/link-tile/configurator.md, per framework components/link-tile/configurator.{vanilla-js,angular,react,vue}.md
+components/link-tile/examples → components/link-tile/examples.md, per framework components/link-tile/examples.{vanilla-js,angular,react,vue}.md
+components/link-tile/usage → components/link-tile/usage.md
+components/link-tile/accessibility → components/link-tile/accessibility.md, per framework components/link-tile/accessibility.{vanilla-js,angular,react,vue}.md
+components/link-tile/api → components/link-tile/api.md
+components/link-tile-product/configurator → components/link-tile-product/configurator.md, per framework components/link-tile-product/configurator.{vanilla-js,angular,react,vue}.md
+components/link-tile-product/examples → components/link-tile-product/examples.md, per framework components/link-tile-product/examples.{vanilla-js,angular,react,vue}.md
+components/link-tile-product/usage → components/link-tile-product/usage.md
+components/link-tile-product/accessibility → components/link-tile-product/accessibility.md
+components/link-tile-product/api → components/link-tile-product/api.md
+components/modal/configurator → components/modal/configurator.md, per framework components/modal/configurator.{vanilla-js,angular,react,vue}.md
+components/modal/examples → components/modal/examples.md, per framework components/modal/examples.{vanilla-js,angular,react,vue}.md
+components/modal/usage → components/modal/usage.md
+components/modal/accessibility → components/modal/accessibility.md, per framework components/modal/accessibility.{vanilla-js,angular,react,vue}.md
+components/modal/api → components/modal/api.md
+components/model-signature/configurator → components/model-signature/configurator.md, per framework components/model-signature/configurator.{vanilla-js,angular,react,vue}.md
+components/model-signature/examples → components/model-signature/examples.md, per framework components/model-signature/examples.{vanilla-js,angular,react,vue}.md
+components/model-signature/usage → components/model-signature/usage.md
+components/model-signature/accessibility → components/model-signature/accessibility.md
+components/model-signature/api → components/model-signature/api.md
+components/multi-select/configurator → components/multi-select/configurator.md, per framework components/multi-select/configurator.{vanilla-js,angular,react,vue}.md
+components/multi-select/examples → components/multi-select/examples.md, per framework components/multi-select/examples.{vanilla-js,angular,react,vue}.md
+components/multi-select/usage → components/multi-select/usage.md
+components/multi-select/accessibility → components/multi-select/accessibility.md, per framework components/multi-select/accessibility.{vanilla-js,angular,react,vue}.md
+components/multi-select/api → components/multi-select/api.md
+components/pagination/configurator → components/pagination/configurator.md, per framework components/pagination/configurator.{vanilla-js,angular,react,vue}.md
+components/pagination/usage → components/pagination/usage.md
+components/pagination/accessibility → components/pagination/accessibility.md, per framework components/pagination/accessibility.{vanilla-js,angular,react,vue}.md
+components/pagination/api → components/pagination/api.md
+components/pin-code/configurator → components/pin-code/configurator.md, per framework components/pin-code/configurator.{vanilla-js,angular,react,vue}.md
+components/pin-code/examples → components/pin-code/examples.md, per framework components/pin-code/examples.{vanilla-js,angular,react,vue}.md
+components/pin-code/usage → components/pin-code/usage.md
+components/pin-code/accessibility → components/pin-code/accessibility.md, per framework components/pin-code/accessibility.{vanilla-js,angular,react,vue}.md
+components/pin-code/api → components/pin-code/api.md
+components/popover/configurator → components/popover/configurator.md, per framework components/popover/configurator.{vanilla-js,angular,react,vue}.md
+components/popover/examples → components/popover/examples.md, per framework components/popover/examples.{vanilla-js,angular,react,vue}.md
+components/popover/usage → components/popover/usage.md
+components/popover/accessibility → components/popover/accessibility.md, per framework components/popover/accessibility.{vanilla-js,angular,react,vue}.md
+components/popover/api → components/popover/api.md
+components/radio-group/configurator → components/radio-group/configurator.md, per framework components/radio-group/configurator.{vanilla-js,angular,react,vue}.md
+components/radio-group/examples → components/radio-group/examples.md, per framework components/radio-group/examples.{vanilla-js,angular,react,vue}.md
+components/radio-group/usage → components/radio-group/usage.md
+components/radio-group/accessibility → components/radio-group/accessibility.md, per framework components/radio-group/accessibility.{vanilla-js,angular,react,vue}.md
+components/radio-group/api → components/radio-group/api.md
+components/scroller/configurator → components/scroller/configurator.md, per framework components/scroller/configurator.{vanilla-js,angular,react,vue}.md
+components/scroller/examples → components/scroller/examples.md, per framework components/scroller/examples.{vanilla-js,angular,react,vue}.md
+components/scroller/usage → components/scroller/usage.md
+components/scroller/accessibility → components/scroller/accessibility.md, per framework components/scroller/accessibility.{vanilla-js,angular,react,vue}.md
+components/scroller/api → components/scroller/api.md
+components/segmented-control/configurator → components/segmented-control/configurator.md, per framework components/segmented-control/configurator.{vanilla-js,angular,react,vue}.md
+components/segmented-control/examples → components/segmented-control/examples.md, per framework components/segmented-control/examples.{vanilla-js,angular,react,vue}.md
+components/segmented-control/usage → components/segmented-control/usage.md
+components/segmented-control/accessibility → components/segmented-control/accessibility.md, per framework components/segmented-control/accessibility.{vanilla-js,angular,react,vue}.md
+components/segmented-control/api → components/segmented-control/api.md
+components/select/configurator → components/select/configurator.md, per framework components/select/configurator.{vanilla-js,angular,react,vue}.md
+components/select/examples → components/select/examples.md, per framework components/select/examples.{vanilla-js,angular,react,vue}.md
+components/select/usage → components/select/usage.md
+components/select/accessibility → components/select/accessibility.md, per framework components/select/accessibility.{vanilla-js,angular,react,vue}.md
+components/select/api → components/select/api.md
+components/sheet/configurator → components/sheet/configurator.md, per framework components/sheet/configurator.{vanilla-js,angular,react,vue}.md
+components/sheet/usage → components/sheet/usage.md
+components/sheet/accessibility → components/sheet/accessibility.md, per framework components/sheet/accessibility.{vanilla-js,angular,react,vue}.md
+components/sheet/api → components/sheet/api.md
+components/spinner/configurator → components/spinner/configurator.md, per framework components/spinner/configurator.{vanilla-js,angular,react,vue}.md
+components/spinner/examples → components/spinner/examples.md, per framework components/spinner/examples.{vanilla-js,angular,react,vue}.md
+components/spinner/usage → components/spinner/usage.md
+components/spinner/accessibility → components/spinner/accessibility.md, per framework components/spinner/accessibility.{vanilla-js,angular,react,vue}.md
+components/spinner/api → components/spinner/api.md
+components/stepper-horizontal/configurator → components/stepper-horizontal/configurator.md, per framework components/stepper-horizontal/configurator.{vanilla-js,angular,react,vue}.md
+components/stepper-horizontal/examples → components/stepper-horizontal/examples.md, per framework components/stepper-horizontal/examples.{vanilla-js,angular,react,vue}.md
+components/stepper-horizontal/usage → components/stepper-horizontal/usage.md
+components/stepper-horizontal/accessibility → components/stepper-horizontal/accessibility.md, per framework components/stepper-horizontal/accessibility.{vanilla-js,angular,react,vue}.md
+components/stepper-horizontal/api → components/stepper-horizontal/api.md
+components/switch/configurator → components/switch/configurator.md, per framework components/switch/configurator.{vanilla-js,angular,react,vue}.md
+components/switch/usage → components/switch/usage.md
+components/switch/accessibility → components/switch/accessibility.md, per framework components/switch/accessibility.{vanilla-js,angular,react,vue}.md
+components/switch/api → components/switch/api.md
+components/table/configurator → components/table/configurator.md, per framework components/table/configurator.{vanilla-js,angular,react,vue}.md
+components/table/examples → components/table/examples.md, per framework components/table/examples.{vanilla-js,angular,react,vue}.md
+components/table/usage → components/table/usage.md
+components/table/accessibility → components/table/accessibility.md, per framework components/table/accessibility.{vanilla-js,angular,react,vue}.md
+components/table/api → components/table/api.md
+components/tabs/configurator → components/tabs/configurator.md, per framework components/tabs/configurator.{vanilla-js,angular,react,vue}.md
+components/tabs/examples → components/tabs/examples.md, per framework components/tabs/examples.{vanilla-js,angular,react,vue}.md
+components/tabs/usage → components/tabs/usage.md
+components/tabs/accessibility → components/tabs/accessibility.md, per framework components/tabs/accessibility.{vanilla-js,angular,react,vue}.md
+components/tabs/api → components/tabs/api.md
+components/tabs-bar/configurator → components/tabs-bar/configurator.md, per framework components/tabs-bar/configurator.{vanilla-js,angular,react,vue}.md
+components/tabs-bar/examples → components/tabs-bar/examples.md, per framework components/tabs-bar/examples.{vanilla-js,angular,react,vue}.md
+components/tabs-bar/usage → components/tabs-bar/usage.md
+components/tabs-bar/accessibility → components/tabs-bar/accessibility.md, per framework components/tabs-bar/accessibility.{vanilla-js,angular,react,vue}.md
+components/tabs-bar/api → components/tabs-bar/api.md
+components/tag/configurator → components/tag/configurator.md, per framework components/tag/configurator.{vanilla-js,angular,react,vue}.md
+components/tag/examples → components/tag/examples.md, per framework components/tag/examples.{vanilla-js,angular,react,vue}.md
+components/tag/usage → components/tag/usage.md
+components/tag/accessibility → components/tag/accessibility.md, per framework components/tag/accessibility.{vanilla-js,angular,react,vue}.md
+components/tag/api → components/tag/api.md
+components/tag-dismissible/configurator → components/tag-dismissible/configurator.md, per framework components/tag-dismissible/configurator.{vanilla-js,angular,react,vue}.md
+components/tag-dismissible/usage → components/tag-dismissible/usage.md
+components/tag-dismissible/accessibility → components/tag-dismissible/accessibility.md, per framework components/tag-dismissible/accessibility.{vanilla-js,angular,react,vue}.md
+components/tag-dismissible/api → components/tag-dismissible/api.md
+components/text/configurator → components/text/configurator.md, per framework components/text/configurator.{vanilla-js,angular,react,vue}.md
+components/text/examples → components/text/examples.md, per framework components/text/examples.{vanilla-js,angular,react,vue}.md
+components/text/usage → components/text/usage.md
+components/text/accessibility → components/text/accessibility.md, per framework components/text/accessibility.{vanilla-js,angular,react,vue}.md
+components/text/api → components/text/api.md
+components/text-list/configurator → components/text-list/configurator.md, per framework components/text-list/configurator.{vanilla-js,angular,react,vue}.md
+components/text-list/usage → components/text-list/usage.md
+components/text-list/accessibility → components/text-list/accessibility.md, per framework components/text-list/accessibility.{vanilla-js,angular,react,vue}.md
+components/text-list/api → components/text-list/api.md
+components/textarea/configurator → components/textarea/configurator.md, per framework components/textarea/configurator.{vanilla-js,angular,react,vue}.md
+components/textarea/examples → components/textarea/examples.md, per framework components/textarea/examples.{vanilla-js,angular,react,vue}.md
+components/textarea/usage → components/textarea/usage.md
+components/textarea/accessibility → components/textarea/accessibility.md, per framework components/textarea/accessibility.{vanilla-js,angular,react,vue}.md
+components/textarea/api → components/textarea/api.md
+components/toast/configurator → components/toast/configurator.md, per framework components/toast/configurator.{vanilla-js,angular,react,vue}.md
+components/toast/usage → components/toast/usage.md
+components/toast/accessibility → components/toast/accessibility.md
+components/toast/api → components/toast/api.md
+components/wordmark/configurator → components/wordmark/configurator.md, per framework components/wordmark/configurator.{vanilla-js,angular,react,vue}.md
+components/wordmark/examples → components/wordmark/examples.md, per framework components/wordmark/examples.{vanilla-js,angular,react,vue}.md
+components/wordmark/usage → components/wordmark/usage.md
+components/wordmark/accessibility → components/wordmark/accessibility.md, per framework components/wordmark/accessibility.{vanilla-js,angular,react,vue}.md
+components/wordmark/api → components/wordmark/api.md
+components/display/configurator → components/display/configurator.md, per framework components/display/configurator.{vanilla-js,angular,react,vue}.md
+components/display/examples → components/display/examples.md, per framework components/display/examples.{vanilla-js,angular,react,vue}.md
+components/display/usage → components/display/usage.md
+components/display/accessibility → components/display/accessibility.md
+components/display/api → components/display/api.md
+stylesheets/introduction → stylesheets/introduction.md
+stylesheets/css-variables/introduction → stylesheets/css-variables/introduction.md
+stylesheets/css-variables/api → stylesheets/css-variables/api.md
+stylesheets/color-scheme/introduction → stylesheets/color-scheme/introduction.md
+stylesheets/color-scheme/api → stylesheets/color-scheme/api.md
+stylesheets/font-face → stylesheets/font-face.md
+stylesheets/normalize → stylesheets/normalize.md
+partials/introduction → partials/introduction.md
+partials/component-chunk-links → partials/component-chunk-links.md, per framework partials/component-chunk-links.{vanilla-js,angular,react,vue}.md
+partials/font-links → partials/font-links.md, per framework partials/font-links.{vanilla-js,angular,react,vue}.md
+partials/icon-links → partials/icon-links.md, per framework partials/icon-links.{vanilla-js,angular,react,vue}.md
+partials/loader-script → partials/loader-script.md, per framework partials/loader-script.{vanilla-js,angular,react,vue}.md
+partials/meta-tags-and-icon-links → partials/meta-tags-and-icon-links.md, per framework partials/meta-tags-and-icon-links.{vanilla-js,angular,react,vue}.md
+patterns/header → patterns/header.md
+patterns/footer → patterns/footer.md
+patterns/tile → patterns/tile.md
+patterns/popover → patterns/popover.md
+patterns/feedback → patterns/feedback.md
+patterns/forms → patterns/forms.md
+patterns/notifications/introduction → patterns/notifications/introduction.md
+patterns/notifications/decision-tree → patterns/notifications/decision-tree.md
+templates/landing-page → templates/landing-page.md
+templates/admin-panel → templates/admin-panel.md
+templates/personalized-mailing → templates/personalized-mailing.md
+tokens/introduction → tokens/introduction.md
+tokens/blur → tokens/blur.md
+tokens/border → tokens/border.md
+tokens/breakpoint → tokens/breakpoint.md
+tokens/color → tokens/color.md
+tokens/font → tokens/font.md
+tokens/gradient → tokens/gradient.md
+tokens/motion → tokens/motion.md
+tokens/shadow → tokens/shadow.md
+tokens/spacing → tokens/spacing.md
+tailwindcss/introduction → tailwindcss/introduction.md
+tailwindcss/blur/examples → tailwindcss/blur/examples.md, per framework tailwindcss/blur/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/blur/usage → tailwindcss/blur/usage.md
+tailwindcss/blur/api → tailwindcss/blur/api.md
+tailwindcss/border/examples → tailwindcss/border/examples.md, per framework tailwindcss/border/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/border/usage → tailwindcss/border/usage.md
+tailwindcss/border/api → tailwindcss/border/api.md
+tailwindcss/color/examples → tailwindcss/color/examples.md, per framework tailwindcss/color/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/color/usage → tailwindcss/color/usage.md
+tailwindcss/color/api → tailwindcss/color/api.md
+tailwindcss/focus/usage → tailwindcss/focus/usage.md
+tailwindcss/gradient/examples → tailwindcss/gradient/examples.md, per framework tailwindcss/gradient/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/gradient/usage → tailwindcss/gradient/usage.md
+tailwindcss/gradient/api → tailwindcss/gradient/api.md
+tailwindcss/grid/examples → tailwindcss/grid/examples.md, per framework tailwindcss/grid/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/grid/usage → tailwindcss/grid/usage.md
+tailwindcss/grid/api → tailwindcss/grid/api.md
+tailwindcss/media-query/examples → tailwindcss/media-query/examples.md, per framework tailwindcss/media-query/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/media-query/usage → tailwindcss/media-query/usage.md
+tailwindcss/media-query/api → tailwindcss/media-query/api.md
+tailwindcss/motion/examples → tailwindcss/motion/examples.md, per framework tailwindcss/motion/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/motion/usage → tailwindcss/motion/usage.md
+tailwindcss/motion/api → tailwindcss/motion/api.md
+tailwindcss/shadow/examples → tailwindcss/shadow/examples.md, per framework tailwindcss/shadow/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/shadow/usage → tailwindcss/shadow/usage.md
+tailwindcss/shadow/api → tailwindcss/shadow/api.md
+tailwindcss/skeleton/examples → tailwindcss/skeleton/examples.md, per framework tailwindcss/skeleton/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/skeleton/usage → tailwindcss/skeleton/usage.md
+tailwindcss/skeleton/api → tailwindcss/skeleton/api.md
+tailwindcss/spacing/examples → tailwindcss/spacing/examples.md, per framework tailwindcss/spacing/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/spacing/usage → tailwindcss/spacing/usage.md
+tailwindcss/spacing/api → tailwindcss/spacing/api.md
+tailwindcss/typography/examples → tailwindcss/typography/examples.md, per framework tailwindcss/typography/examples.{vanilla-js,angular,react,vue}.md
+tailwindcss/typography/usage → tailwindcss/typography/usage.md
+tailwindcss/typography/api → tailwindcss/typography/api.md
+scss/introduction → scss/introduction.md
+scss/blur/usage → scss/blur/usage.md
+scss/blur/api → scss/blur/api.md
+scss/border/usage → scss/border/usage.md
+scss/border/api → scss/border/api.md
+scss/color/usage → scss/color/usage.md
+scss/color/api → scss/color/api.md
+scss/focus/usage → scss/focus/usage.md
+scss/focus/api → scss/focus/api.md
+scss/gradient/usage → scss/gradient/usage.md
+scss/gradient/api → scss/gradient/api.md
+scss/grid/examples → scss/grid/examples.md
+scss/grid/usage → scss/grid/usage.md
+scss/grid/api → scss/grid/api.md
+scss/media-query/examples → scss/media-query/examples.md
+scss/media-query/usage → scss/media-query/usage.md
+scss/media-query/api → scss/media-query/api.md
+scss/motion/usage → scss/motion/usage.md
+scss/motion/api → scss/motion/api.md
+scss/shadow/usage → scss/shadow/usage.md
+scss/shadow/api → scss/shadow/api.md
+scss/skeleton/usage → scss/skeleton/usage.md
+scss/skeleton/api → scss/skeleton/api.md
+scss/spacing/usage → scss/spacing/usage.md
+scss/spacing/api → scss/spacing/api.md
+scss/typography/usage → scss/typography/usage.md
+scss/typography/api → scss/typography/api.md
+emotion/introduction → emotion/introduction.md
+emotion/blur/usage → emotion/blur/usage.md
+emotion/blur/api → emotion/blur/api.md
+emotion/border/usage → emotion/border/usage.md
+emotion/border/api → emotion/border/api.md
+emotion/color/usage → emotion/color/usage.md
+emotion/color/api → emotion/color/api.md
+emotion/focus/usage → emotion/focus/usage.md
+emotion/focus/api → emotion/focus/api.md
+emotion/gradient/usage → emotion/gradient/usage.md
+emotion/gradient/api → emotion/gradient/api.md
+emotion/grid/examples → emotion/grid/examples.md
+emotion/grid/usage → emotion/grid/usage.md
+emotion/grid/api → emotion/grid/api.md
+emotion/media-query/examples → emotion/media-query/examples.md
+emotion/media-query/usage → emotion/media-query/usage.md
+emotion/media-query/api → emotion/media-query/api.md
+emotion/motion/usage → emotion/motion/usage.md
+emotion/motion/api → emotion/motion/api.md
+emotion/shadow/usage → emotion/shadow/usage.md
+emotion/shadow/api → emotion/shadow/api.md
+emotion/skeleton/usage → emotion/skeleton/usage.md
+emotion/skeleton/api → emotion/skeleton/api.md
+emotion/spacing/usage → emotion/spacing/usage.md
+emotion/spacing/api → emotion/spacing/api.md
+emotion/typography/usage → emotion/typography/usage.md
+emotion/typography/api → emotion/typography/api.md
+vanilla-extract/introduction → vanilla-extract/introduction.md
+vanilla-extract/blur/usage → vanilla-extract/blur/usage.md
+vanilla-extract/blur/api → vanilla-extract/blur/api.md
+vanilla-extract/border/usage → vanilla-extract/border/usage.md
+vanilla-extract/border/api → vanilla-extract/border/api.md
+vanilla-extract/color/usage → vanilla-extract/color/usage.md
+vanilla-extract/color/api → vanilla-extract/color/api.md
+vanilla-extract/focus/usage → vanilla-extract/focus/usage.md
+vanilla-extract/focus/api → vanilla-extract/focus/api.md
+vanilla-extract/gradient/usage → vanilla-extract/gradient/usage.md
+vanilla-extract/gradient/api → vanilla-extract/gradient/api.md
+vanilla-extract/grid/examples → vanilla-extract/grid/examples.md
+vanilla-extract/grid/usage → vanilla-extract/grid/usage.md
+vanilla-extract/grid/api → vanilla-extract/grid/api.md
+vanilla-extract/media-query/examples → vanilla-extract/media-query/examples.md
+vanilla-extract/media-query/usage → vanilla-extract/media-query/usage.md
+vanilla-extract/media-query/api → vanilla-extract/media-query/api.md
+vanilla-extract/motion/usage → vanilla-extract/motion/usage.md
+vanilla-extract/motion/api → vanilla-extract/motion/api.md
+vanilla-extract/shadow/usage → vanilla-extract/shadow/usage.md
+vanilla-extract/shadow/api → vanilla-extract/shadow/api.md
+vanilla-extract/skeleton/usage → vanilla-extract/skeleton/usage.md
+vanilla-extract/skeleton/api → vanilla-extract/skeleton/api.md
+vanilla-extract/spacing/usage → vanilla-extract/spacing/usage.md
+vanilla-extract/spacing/api → vanilla-extract/spacing/api.md
+vanilla-extract/typography/usage → vanilla-extract/typography/usage.md
+vanilla-extract/typography/api → vanilla-extract/typography/api.md
+ag-grid/theme → ag-grid/theme.md, per framework ag-grid/theme.{vanilla-js,angular,react,vue}.md
+must-know/initialization/introduction → must-know/initialization/introduction.md
+must-know/initialization/vanilla-js → must-know/initialization/vanilla-js.md
+must-know/initialization/angular → must-know/initialization/angular.md
+must-know/initialization/react → must-know/initialization/react.md
+must-know/initialization/vue → must-know/initialization/vue.md
+must-know/initialization/next-js → must-know/initialization/next-js.md
+must-know/initialization/remix → must-know/initialization/remix.md
+must-know/theme → must-know/theme.md
+must-know/typography → must-know/typography.md
+must-know/performance/cdn → must-know/performance/cdn.md
+must-know/performance/loading-behaviour → must-know/performance/loading-behaviour.md
+must-know/accessibility/introduction → must-know/accessibility/introduction.md
+must-know/accessibility/dos-and-donts → must-know/accessibility/dos-and-donts.md
+must-know/accessibility/ai-agent-context → must-know/accessibility/ai-agent-context.md
+must-know/accessibility/ai-accessibility-audit → must-know/accessibility/ai-accessibility-audit.md
+must-know/accessibility/statement → must-know/accessibility/statement.md, per framework must-know/accessibility/statement.{vanilla-js,angular,react,vue}.md
+must-know/security/vulnerabilities → must-know/security/vulnerabilities.md
+must-know/security/content-security-policy → must-know/security/content-security-policy.md
+must-know/browser-compatibility → must-know/browser-compatibility.md
+must-know/versioning → must-know/versioning.md
+must-know/definition-of-done → must-know/definition-of-done.md
+help/support → help/support.md
+help/faq → help/faq.md
+help/feature-request → help/feature-request.md
+help/bug-report → help/bug-report.md
+help/contribution → help/contribution.md
+license → license.md
+accessibility-statement → accessibility-statement.md
+
+## Examples as files: kind and id → file, with the page that shows it (30)
+
+pattern patterns/header/overlay → examples/patterns/header/overlay.md (patterns/header)
+pattern patterns/header/stacked → examples/patterns/header/stacked.md (patterns/header)
+pattern patterns/footer/extended → examples/patterns/footer/extended.md (patterns/footer)
+pattern patterns/footer/simple → examples/patterns/footer/simple.md (patterns/footer)
+pattern patterns/tile/image → examples/patterns/tile/image.md (patterns/tile)
+pattern patterns/tile/video → examples/patterns/tile/video.md (patterns/tile)
+pattern patterns/tile/call-to-action → examples/patterns/tile/call-to-action.md (patterns/tile)
+pattern patterns/tile/model-teaser → examples/patterns/tile/model-teaser.md (patterns/tile)
+pattern patterns/tile/category → examples/patterns/tile/category.md (patterns/tile)
+pattern patterns/tile/model-navigation → examples/patterns/tile/model-navigation.md (patterns/tile)
+pattern patterns/tile/model-selection → examples/patterns/tile/model-selection.md (patterns/tile)
+pattern patterns/tile/product → examples/patterns/tile/product.md (patterns/tile)
+pattern patterns/tile/equipment → examples/patterns/tile/equipment.md (patterns/tile)
+pattern patterns/tile/equipment-stacked → examples/patterns/tile/equipment-stacked.md (patterns/tile)
+pattern patterns/tile/disclosure → examples/patterns/tile/disclosure.md (patterns/tile)
+pattern patterns/tile/vehicle-listing → examples/patterns/tile/vehicle-listing.md (patterns/tile)
+pattern patterns/popover/local-market-switch → examples/patterns/popover/local-market-switch.md (patterns/popover)
+pattern patterns/popover/priority-navigation → examples/patterns/popover/priority-navigation.md (patterns/popover)
+pattern patterns/popover/feature-tour → examples/patterns/popover/feature-tour.md (patterns/popover)
+pattern patterns/feedback/inline → examples/patterns/feedback/inline.md (patterns/feedback)
+pattern patterns/feedback/dialog → examples/patterns/feedback/dialog.md (patterns/feedback)
+pattern patterns/forms/contact → examples/patterns/forms/contact.md (patterns/forms)
+pattern patterns/forms/personal-details → examples/patterns/forms/personal-details.md (patterns/forms)
+pattern patterns/forms/booking → examples/patterns/forms/booking.md (patterns/forms)
+pattern patterns/forms/search-combobox-option-list → examples/patterns/forms/search-combobox-option-list.md (patterns/forms)
+pattern patterns/forms/search-combobox-link-list → examples/patterns/forms/search-combobox-link-list.md (patterns/forms)
+template templates/landing-page → examples/templates/landing-page.md (templates/landing-page)
+template templates/admin-panel → examples/templates/admin-panel.md (templates/admin-panel)
+template templates/personalized-mailing/video → examples/templates/personalized-mailing/video.md (templates/personalized-mailing)
+template templates/personalized-mailing/no-video → examples/templates/personalized-mailing/no-video.md (templates/personalized-mailing)
+
+## Published elsewhere: route → URL (1)
+
+news/changelog → https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/CHANGELOG.md
+
+## Left out (31)
+
+tailwindcss/focus/examples
+scss/blur/examples
+scss/border/examples
+scss/color/examples
+scss/focus/examples
+scss/gradient/examples
+scss/motion/examples
+scss/shadow/examples
+scss/skeleton/examples
+scss/spacing/examples
+scss/typography/examples
+emotion/blur/examples
+emotion/border/examples
+emotion/color/examples
+emotion/focus/examples
+emotion/gradient/examples
+emotion/motion/examples
+emotion/shadow/examples
+emotion/skeleton/examples
+emotion/spacing/examples
+emotion/typography/examples
+vanilla-extract/blur/examples
+vanilla-extract/border/examples
+vanilla-extract/color/examples
+vanilla-extract/focus/examples
+vanilla-extract/gradient/examples
+vanilla-extract/motion/examples
+vanilla-extract/shadow/examples
+vanilla-extract/skeleton/examples
+vanilla-extract/spacing/examples
+vanilla-extract/typography/examples

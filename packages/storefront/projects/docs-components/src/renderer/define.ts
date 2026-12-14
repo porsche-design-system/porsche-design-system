@@ -12,22 +12,21 @@ export type MarkdownOptions = {
   version?: string;
   /** The page being rendered, for a component that links back to it: its route without slashes and its title. */
   page?: { route: string; title: string };
+  /**
+   * The kinds of examples the output writes as files of their own, e.g. `pattern` (`examples` of its definition). It
+   * writes an example of any other kind inline, where the page shows it.
+   */
+  exampleFiles?: readonly string[];
 };
 
 /**
- * The kinds of documents a page can bring along. A component decides what a document holds; where it is written and
- * how it is linked is up to each output, whose map has to place every kind named here.
- * - `example-code`: the code of a pattern or template, by the id of the example.
- */
-export type PageDocumentKind = 'example-code';
-
-/**
- * A document a page brings along: content a page shows that is a file of its own in Markdown, which the page links.
- * It is the same for every framework.
+ * A document a page brings along: an example the page shows that the output writes as a file of its own, which the
+ * page links. It is the same for every framework.
  */
 export type PageDocument = {
-  kind: PageDocumentKind;
-  /** Identifies the document among those of its kind, e.g. `patterns/header/overlay`. */
+  /** The kind of the example, e.g. `pattern`: an output names where it writes the examples of a kind. */
+  kind: string;
+  /** Identifies the example among those of its kind, e.g. `patterns/header/overlay`. */
   id: string;
   title: string;
   description?: string;
@@ -38,7 +37,7 @@ export type PageDocument = {
 
 const DOCUMENT_SCHEME = 'document:';
 
-/** The URL a link to a document holds until an output resolves it: `document:example-code/patterns/header/overlay`. */
+/** The URL a link to a document holds until an output resolves it: `document:pattern/patterns/header/overlay`. */
 export const documentLink = ({ kind, id }: Pick<PageDocument, 'kind' | 'id'>): string =>
   `${DOCUMENT_SCHEME}${kind}/${id}`;
 
@@ -47,8 +46,12 @@ export const isDocumentLink = (url: string): boolean => url.startsWith(DOCUMENT_
 export type MarkdownContext = MarkdownOptions & {
   /** Renders MDX children (prose, elements, nested components) to mdast block content. */
   renderChildren: (children: unknown) => RootContent[];
-  /** Brings a document along with the page being rendered, and returns the URL that links it (`documentLink`). */
-  attach: (document: PageDocument) => string;
+  /**
+   * Asks the output where it writes an example. Where it writes the examples of this kind as files, the page brings
+   * the example along as a document, built by `tree`, and this returns the URL that links it (`documentLink`). Where
+   * it writes them inline, it returns nothing, and the component writes the example itself.
+   */
+  exampleFile: (example: Omit<PageDocument, 'tree'>, tree: () => Root) => string | undefined;
 };
 
 export type MarkdownRenderer<P> = (props: P, context: MarkdownContext) => RootContent[];

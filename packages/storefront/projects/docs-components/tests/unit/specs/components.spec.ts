@@ -383,9 +383,12 @@ const OVERLAY: DocsPageExample = {
   url: '/examples/patterns/header/overlay/index.html',
 };
 
+/** An output that writes the code of a pattern as a file of its own, like the Storefront's Markdown. */
+const patternFiles = { ...react, exampleFiles: ['pattern'] };
+
 const OVERLAY_LINKS =
   '- Live: [Header: Overlay](/examples/patterns/header/overlay/index.html)\n' +
-  '- Source code: [index.html, style.css, main.js](document:example-code/patterns/header/overlay)\n' +
+  '- Source code: [index.html, style.css, main.js](document:pattern/patterns/header/overlay)\n' +
   '- Components: [`p-button`](/components/button), [`p-link-pure`](/components/link-pure)\n';
 
 describe('WebsiteViewer', () => {
@@ -407,15 +410,15 @@ describe('WebsiteViewer', () => {
   });
 
   it('links the built page, the code and the components of a pattern or template', () => {
-    expect(renderToMarkdown(jsx(WebsiteViewer, { example: OVERLAY, src: '/v4/x', mediaPath: '/v4/y' }), react)).toBe(
-      OVERLAY_LINKS
-    );
+    expect(
+      renderToMarkdown(jsx(WebsiteViewer, { example: OVERLAY, src: '/v4/x', mediaPath: '/v4/y' }), patternFiles)
+    ).toBe(OVERLAY_LINKS);
   });
 });
 
 describe('Example', () => {
   it('renders the description of a pattern or template, followed by its links', () => {
-    expect(renderToMarkdown(jsx(Example, { example: OVERLAY }), react)).toBe(
+    expect(renderToMarkdown(jsx(Example, { example: OVERLAY }), patternFiles)).toBe(
       `A header that overlays the hero.\n\n${OVERLAY_LINKS}`
     );
   });
