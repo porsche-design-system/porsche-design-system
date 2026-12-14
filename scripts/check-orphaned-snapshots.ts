@@ -1,7 +1,7 @@
 // Reports the reference files in one folder that no recorded snapshot list holds, and deletes them with --fix.
 // Its rationale is in #4826.
 import { readFileSync, rmSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import {
@@ -13,7 +13,9 @@ import {
 const { values } = parseArgs({
   options: { folder: { type: 'string' }, fix: { type: 'boolean' }, root: { type: 'string' } },
 });
-const { folder, fix } = values;
+const { fix } = values;
+// Lists hold normalized paths, so `./a/b` and `a/b/` become `a/b`.
+const folder = values.folder && posix.normalize(values.folder).replace(/\/$/, '');
 if (!folder) {
   console.error(
     'usage: tsx scripts/check-orphaned-snapshots.ts --folder <repo-relative folder> [--fix] [--root <dir>]'
