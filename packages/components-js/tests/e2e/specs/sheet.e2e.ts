@@ -707,6 +707,38 @@ test.describe('swipe handle', () => {
     return host;
   };
 
+  const snapBackWithLayoutWhileDisplaced = async (page: Page) => {
+    const handleBox = await getSwipeHandle(page).boundingBox();
+    if (!handleBox) {
+      throw new Error('swipe handle has no box');
+    }
+    const hx = handleBox.x + handleBox.width / 2;
+    const hy = handleBox.y + handleBox.height / 2;
+    await page.mouse.move(hx, hy);
+    await page.mouse.down();
+    await page.mouse.move(hx, hy + 16, { steps: 4 });
+    // Any layout does, e.g. a consumer that renders the slotted content again or a viewport that changes its size.
+    await page.locator('p-sheet > div').evaluate((content: HTMLElement) => {
+      content.style.paddingBottom = '1px';
+      return content.offsetHeight;
+    });
+    await page.mouse.up();
+    await waitForStencilLifecycle(page);
+    await waitForSheetTransition(page);
+  };
+
+  const scrollAndGetGapBelowSheet = async (page: Page) => {
+    const scrollTop = await page.locator('p-sheet .scroller').evaluate((scroller: HTMLElement) => {
+      scroller.scrollTo(0, 100);
+      return scroller.scrollTop;
+    });
+    const sheetBox = await getSheetPanel(page).boundingBox();
+    const dialogBox = await getDialog(page).boundingBox();
+    assertDefined(sheetBox);
+    assertDefined(dialogBox);
+    return { scrollTop, gap: Math.round(dialogBox.y + dialogBox.height - (sheetBox.y + sheetBox.height)) };
+  };
+
   test('should close when the swipe handle is clicked', async ({ page }) => {
     const host = await enableSwipeHandle(page);
     await getSwipeHandle(page).click();
@@ -806,6 +838,15 @@ test.describe('swipe handle', () => {
     await expect(getSheetPanel(page)).toHaveJSProperty('style.transform', '');
   });
 
+  // WebKit keeps the scrollable overflow of a layout that ran while the sheet was displaced, see `sheet-utils.ts`.
+  test('should stay on the bottom edge after a snap-back during which the content was laid out', async ({ page }) => {
+    const host = await enableSwipeHandle(page);
+    await snapBackWithLayoutWhileDisplaced(page);
+
+    expect((await getEventSummary(host, 'dismiss')).counter).toBe(0);
+    expect(await scrollAndGetGapBelowSheet(page)).toEqual({ scrollTop: 0, gap: 0 });
+  });
+
   test('should not close when the swipe handle is dragged upwards or sideways with a mouse', async ({ page }) => {
     const host = await enableSwipeHandle(page);
     const handleBox = await getSwipeHandle(page).boundingBox();
@@ -859,6 +900,17 @@ test.describe('swipe handle', () => {
       expect((await getEventSummary(host, 'dismiss')).details).toEqual([{ reason: 'swipe' }]);
       await expect(host).toHaveJSProperty('open', false);
       await expect(getSheetPanel(page)).toHaveJSProperty('style.transform', '');
+    });
+
+    test('should stay on the bottom edge after a snap-back transition during which the content was laid out', async ({
+      page,
+    }) => {
+      const host = await enableSwipeHandle(page);
+      await waitForSheetTransition(page);
+      await snapBackWithLayoutWhileDisplaced(page);
+
+      expect((await getEventSummary(host, 'dismiss')).counter).toBe(0);
+      expect(await scrollAndGetGapBelowSheet(page)).toEqual({ scrollTop: 0, gap: 0 });
     });
 
     test('should not emit motionVisibleEnd again when the backdrop transitions back after a snap-back', async ({
