@@ -37,20 +37,20 @@
     "@porsche-design-system/tokens-meta": "0.0.0",
     "@porsche-design-system/vanilla-extract": "0.0.0",
     "github-slugger": "^2.0.0",
-    "hast-util-to-mdast": "^10.1.2",
+    "hast-util-to-mdast": "^10.1.4",
     "mdast-util-gfm": "^3.1.0",
-    "mdast-util-to-markdown": "^2.2.1",
+    "mdast-util-to-markdown": "^2.2.6",
     "mdast-util-to-string": "^4.0.0",
     "remark-gfm": "^4.0.1",
-    "unist-util-visit": "^5.0.0"
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "@porsche-design-system/testing": "0.0.0",
-    "@types/hast": "^3.0.4",
+    "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   }
 }

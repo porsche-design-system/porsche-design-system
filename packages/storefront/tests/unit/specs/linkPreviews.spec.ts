@@ -77,7 +77,12 @@ describe('link previews', () => {
   });
 
   it('takes the title and the description of every page from its `<title>` and its description', () => {
+    // Next's built-in not-found page puts a `<title>` of its own ahead of the metadata, which names the page as 404.
+    const notFoundFiles = ['404.html', '404/index.html', '_not-found/index.html'];
     const differing = pageFiles.filter((file) => {
+      if (notFoundFiles.includes(file)) {
+        return false;
+      }
       const { title, description, openGraph, twitter } = readLinkPreview(file);
       return (
         !title ||
