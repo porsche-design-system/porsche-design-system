@@ -96,6 +96,11 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
     };
   }, [query, category]);
 
+  // The results area stays mounted, so a new result set would open at the scroll position of the last one.
+  useLayoutEffect(() => {
+    resultsRef.current?.scrollTo({ top: 0 });
+  }, [categories]);
+
   // The rows on screen belong to an older text or category until the search for the current ones has finished.
   const areResultsStale = status === 'searching' || typedQuery !== query;
   // Keeps the last count while a new search runs, so it does not flicker.
