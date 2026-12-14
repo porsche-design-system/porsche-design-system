@@ -349,6 +349,33 @@ test.describe('search', () => {
     await expect(page.getByRole('button', { name: 'Cancel' })).toBeHidden();
   });
 
+  test.describe('on a touch screen', () => {
+    test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+    test('should close without opening a result on Enter on Cancel', async ({ page }) => {
+      await searchFor(page, 'button');
+      await page.evaluate(() =>
+        document.addEventListener(
+          'click',
+          ({ target }) => {
+            if ((target as Element).closest('#search-results a')) {
+              (window as Window & { wasResultClicked?: boolean }).wasResultClicked = true;
+            }
+          },
+          true
+        )
+      );
+      await page.getByRole('button', { name: 'Cancel' }).focus();
+
+      await page.keyboard.press('Enter');
+
+      await expect(getSearchModal(page)).toBeHidden();
+      expect(await page.evaluate(() => (window as Window & { wasResultClicked?: boolean }).wasResultClicked)).toBe(
+        undefined
+      );
+    });
+  });
+
   test('should not bring the text back from a search that was still waiting at close', async ({ page }) => {
     await openSearchModal(page);
     // The page clock times the last input against the close, without the time Playwright needs for its commands.
