@@ -63,6 +63,8 @@ const scrollResultsToEnd = (page: Page) =>
     return area.scrollTop;
   });
 const getResultsScrollTop = (page: Page) => getResultsArea(page).evaluate((area) => area.scrollTop);
+const getSearchWorkers = (page: Page) =>
+  page.workers().filter((worker) => worker.url().includes('/pagefind/pagefind-worker.js'));
 // The text shows only for a moment, so an observer records every time its hidden attribute is removed.
 const watchSearchingText = (page: Page) =>
   page.evaluate(() => {
@@ -830,6 +832,24 @@ test.describe('search', () => {
       await input.fill('accordion');
 
       await expect(getRows(page).first()).toBeVisible();
+    });
+
+    test('should keep one search worker after failed loads of the index', async ({ page }) => {
+      await page.route('**/pagefind/pagefind-entry.json*', (route) => route.abort());
+      await openSearchModal(page);
+      const input = getSearchInput(page);
+      await input.fill('button');
+      await expect(page.getByText('The search index is not available.')).toBeVisible();
+      await input.fill('accordion');
+      await waitForNextSearch(page);
+      await expect(page.getByText('The search index is not available.')).toBeVisible();
+
+      await page.unroute('**/pagefind/pagefind-entry.json*');
+      await input.fill('form');
+      await expect(getRows(page).first()).toBeVisible();
+
+      // Every load imports its own copy of Pagefind, and every copy starts a worker.
+      await expect.poll(() => getSearchWorkers(page).length).toBe(1);
     });
   });
 });
