@@ -192,22 +192,29 @@ Routes that only redirect, such as a page with tabs, get no file; links to them 
 serves none of it. How a page is rendered is in
 [`projects/docs-components/AGENTS.md`](projects/docs-components/AGENTS.md).
 
+The Markdown mirrors the sitemap. Where it deviates is stated in one place, the definition of the output,
+[`src/outputs/markdown.ts`](src/outputs/markdown.ts): the pages it leaves out, links elsewhere or adds, where a page and
+an example are written, and how its files link. Neither the sitemap, a page nor a component decides any of it. What the
+definition resolves to, every page and example with its file, is the snapshot
+[`tests/unit/specs/__snapshots__/outputs/markdown.txt`](tests/unit/specs/__snapshots__/outputs/markdown.txt), so a
+change to the structure shows in one diff.
+
 - A new page or tab needs nothing but its sitemap entry and its `page.mdx`; the build fails for a sitemap entry without
   one. Every component MDX uses needs a Markdown implementation in `@porsche-design-system/docs-components`; the build
   fails for one without, naming it and its line.
 - The framework guides name their framework on their sitemap page (`framework: 'react'`) and get one file for it. Other
   pages get a file per framework where their Markdown differs, `<route>.<framework>.md`, and `<route>.md` is then the
   index of them. Nothing declares that: a page that starts or stops differing shows in the snapshots.
-- A page or tab whose content has no counterpart in Markdown opts out in the sitemap with `markdown: false`, e.g. an
-  Examples tab that holds nothing but previews. `llms.txt` then leaves it out, and links to it lead to its HTML page.
-- A page outside the sitemap gets Markdown by its entry in `OPTIONAL_PAGES` (`src/utils/markdownPages.ts`); `llms.txt`
-  lists those pages in its last section, `Optional`. A sitemap page whose Markdown is published elsewhere is named in
-  `LINKED_PAGES` with its URL, and `llms.txt` links it in its place in the sitemap: the changelog, at about 270,000
-  characters, links its `CHANGELOG.md` on GitHub.
-- An MDX file is written as it is. The documents pages bring along, content a page shows that is a file of its own in
-  Markdown, are placed in one place, `DOCUMENT_FILES` in `src/utils/markdownMap.ts`, by kind, with where each is
-  written. So far that is the code of a pattern or template, next to its built page
-  (`examples/patterns/header/overlay.md`). `llms.txt` links them on the line of their page.
+- A page or tab whose content has no counterpart in Markdown is named in `exclude` of the definition, by its route or a
+  pattern, e.g. an Examples tab that holds nothing but previews. `llms.txt` then leaves it out, and links to it lead to
+  its HTML page.
+- A page outside the sitemap gets Markdown by its entry in `extra`; `llms.txt` lists those pages in its last section,
+  `Optional`. A sitemap page whose Markdown is published elsewhere is named in `linked` with its URL, and `llms.txt`
+  links it in its place in the sitemap: the changelog, at about 270,000 characters, links its `CHANGELOG.md` on GitHub.
+- A rule that applies to no page fails the build, so a renamed or removed page can't leave one behind.
+- An MDX file is written as it is. An example a page shows is written inline, unless `examples` of the definition names
+  a file for its kind. So far that is the code of a pattern or template, next to its built page
+  (`examples/patterns/header/overlay.md`). The page then links the file, and so does its line in `llms.txt`.
 - Every link in the Markdown but an anchor within the same file is absolute, below the deployment's base path, and a
   broken one fails the build.
 - `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
