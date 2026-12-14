@@ -1,6 +1,3521 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: center, hasNavigation: true and alignControls: start 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: {"base":false,"m":true}, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: surface, isCompact: false, isSticky: false, controlsLayout: edges and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0px,1fr);
+}
+.stage > * {
+  grid-area: 1/1;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.control--prev {
+  justify-self: start;
+}
+.control--next {
+  justify-self: end;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: none;
+  align-items: center;
+  gap: var(--p-spacing-static-sm);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.control {
+  display: none;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  --p-button-bg: transparent;
+  background: var(--p-color-surface);
+  --p-blur-frosted: none;
+}
+.control--disabled {
+  --p-button-bg: var(--p-color-surface);
+  background: transparent;
+  --p-blur-frosted: inherit;
+}
+.pagination {
+  display: none;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+  padding: var(--p-spacing-static-md);
+  background: var(--p-color-surface);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control {
+    display: block;
+  }
+}
+
+@media(min-width:1000px) {
+  .controls {
+    display: flex;
+  }
+  .pagination {
+    display: flex;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: canvas, isCompact: true, isSticky: false, controlsLayout: rail and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-sm);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: calc(3 * var(--p-spacing-static-2xs));
+  background: var(--p-color-canvas);
+}
+.control {
+  --p-button-bg: transparent;
+  --p-button-px: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-button-py: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-blur-frosted: none;
+}
+.pagination {
+  display: none;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:480px) {
+  .pagination {
+    display: flex;
+  }
+}
+
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .pagination {
+    display: none;
+  }
+}
+
+@media(min-width:1000px) {
+  .pagination {
+    display: flex;
+  }
+}
+
+@media(min-width:1300px) {
+  .pagination {
+    display: none;
+  }
+}
+
+@media(min-width:1760px) {
+  .pagination {
+    display: flex;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .controls {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: start, hasNavigation: false, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: center 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide:not(.is-overflow) .splide__list {
+  justify-content: center;
+}
+.splide:not(.is-overflow) .splide__slide:last-child {
+  margin-inline-end: 0 !important;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: start, hasNavigation: false, alignControls: auto, controlsBackground: surface, isCompact: false, isSticky: false, controlsLayout: rail and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: var(--p-spacing-static-xs);
+  background: var(--p-color-surface);
+}
+.control {
+  --p-button-bg: transparent;
+  --p-button-px: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs));
+  --p-button-py: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs));
+  --p-blur-frosted: none;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .controls {
+    outline: 1px solid CanvasText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: canvas, isCompact: false, isSticky: false, controlsLayout: bar and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-sm);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.control {
+  --p-button-bg: transparent;
+  background: var(--p-color-canvas);
+  --p-blur-frosted: none;
+}
+.control--disabled {
+  --p-button-bg: var(--p-color-canvas);
+  background: transparent;
+  --p-blur-frosted: inherit;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+  padding: var(--p-spacing-static-md);
+  background: var(--p-color-canvas);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: bar and alignSlides: center 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide:not(.is-overflow) .splide__list {
+  justify-content: center;
+}
+.splide:not(.is-overflow) .splide__slide:last-child {
+  margin-inline-end: 0 !important;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-sm);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+  padding: var(--p-spacing-static-md);
+  background: var(--p-color-frosted-strong);
+  -webkit-backdrop-filter: var(--p-blur-frosted);
+  backdrop-filter: var(--p-blur-frosted);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: edges and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0px,1fr);
+}
+.stage > * {
+  grid-area: 1/1;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.control--prev {
+  justify-self: start;
+}
+.control--next {
+  justify-self: end;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-sm);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.control {
+  display: none;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+  padding: var(--p-spacing-static-md);
+  background: var(--p-color-frosted-strong);
+  -webkit-backdrop-filter: var(--p-blur-frosted);
+  backdrop-filter: var(--p-blur-frosted);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control {
+    display: block;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pagination-container {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  width: calc(20px + 8px * 4 + 8px * 4);
+  left: calc(50% - (calc(20px + 8px * 4 + 8px * 4)) / 2);
+  overflow-x: hidden;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: 8px;
+  gap: 8px;
+  transition: transform .4s;
+}
+.bullet {
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  width: 8px;
+  height: 8px;
+  transition: background-color .4s, width .4s;
+}
+.bullet--active {
+  background: var(--p-color-primary);
+  height: 8px;
+  width: 20px !important;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .pagination-container {
+    width: calc(20px + 8px * 4 + 16px * 4 + 2 * 8px);
+    left: calc(50% - calc(20px + 8px * 4 + 16px * 4 + 2 * 8px) / 2);
+  }
+  .pagination {
+    height: calc(8px + 2 * 8px);
+    gap: 16px;
+  }
+  .bullet {
+    position: relative;
+  }
+  .bullet::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media(hover:hover) {
+  .bullet {
+    cursor: pointer;
+  }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: rail and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: var(--p-spacing-static-xs);
+  background: var(--p-color-frosted);
+  -webkit-backdrop-filter: var(--p-blur-frosted);
+  backdrop-filter: var(--p-blur-frosted);
+}
+.control {
+  --p-button-bg: transparent;
+  --p-button-px: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs));
+  --p-button-py: calc(var(--p-spacing-static-md) - var(--p-spacing-static-xs));
+  --p-blur-frosted: none;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .controls {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: true, controlsLayout: bar and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-fluid-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+  margin-top: calc(var(--p-spacing-static-md) - var(--p-spacing-fluid-md));
+}
+.stage {
+  margin-top: calc(var(--p-spacing-fluid-md) - var(--p-spacing-static-md));
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  position: sticky;
+  bottom: var(--p-spacing-static-lg);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-sm);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+  padding: var(--p-spacing-static-md);
+  background: var(--p-color-frosted-strong);
+  -webkit-backdrop-filter: var(--p-blur-frosted);
+  backdrop-filter: var(--p-blur-frosted);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: true, controlsLayout: edges and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-fluid-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+  margin-top: calc(var(--p-spacing-static-md) - var(--p-spacing-fluid-md));
+}
+.stage {
+  margin-top: calc(var(--p-spacing-fluid-md) - var(--p-spacing-static-md));
+  display: grid;
+  grid-template-columns: minmax(0px,1fr);
+}
+.stage > * {
+  grid-area: 1/1;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.control--prev {
+  justify-self: start;
+}
+.control--next {
+  justify-self: end;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  position: sticky;
+  bottom: var(--p-spacing-static-lg);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-sm);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.control {
+  display: none;
+  align-self: center;
+  position: sticky;
+  z-index: 1;
+  top: var(--p-spacing-static-lg);
+  bottom: var(--p-spacing-static-lg);
+  margin-block: var(--p-spacing-static-md);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+  padding: var(--p-spacing-static-md);
+  background: var(--p-color-frosted-strong);
+  -webkit-backdrop-filter: var(--p-blur-frosted);
+  backdrop-filter: var(--p-blur-frosted);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control {
+    display: block;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-md));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: surface, isCompact: true, isSticky: false, controlsLayout: edges and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-sm);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0px,1fr);
+}
+.stage > * {
+  grid-area: 1/1;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.control--prev {
+  justify-self: start;
+}
+.control--next {
+  justify-self: end;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.control {
+  display: none;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  --p-button-bg: transparent;
+  background: var(--p-color-surface);
+  --p-blur-frosted: none;
+}
+.control--disabled {
+  --p-button-bg: var(--p-color-surface);
+  background: transparent;
+  --p-blur-frosted: inherit;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+  padding: calc(6 * var(--p-spacing-static-2xs));
+  background: var(--p-color-surface);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .control {
+    display: block;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: surface, isCompact: true, isSticky: true, controlsLayout: rail and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-fluid-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+  margin-top: calc(var(--p-spacing-static-sm) - var(--p-spacing-fluid-md));
+}
+.stage {
+  margin-top: calc(var(--p-spacing-fluid-md) - var(--p-spacing-static-sm));
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  position: sticky;
+  bottom: var(--p-spacing-static-lg);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: calc(3 * var(--p-spacing-static-2xs));
+  background: var(--p-color-surface);
+}
+.control {
+  --p-button-bg: transparent;
+  --p-button-px: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-button-py: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-blur-frosted: none;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .controls {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: surface, isCompact: true, isSticky: false, controlsLayout: bar and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-sm);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.control {
+  --p-button-bg: transparent;
+  background: var(--p-color-surface);
+  --p-blur-frosted: none;
+}
+.control--disabled {
+  --p-button-bg: var(--p-color-surface);
+  background: transparent;
+  --p-blur-frosted: inherit;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  border-radius: var(--p-radius-full);
+  padding: calc(6 * var(--p-spacing-static-2xs));
+  background: var(--p-color-surface);
+}
+.pagination:empty {
+  display: none;
+}
+.bullet {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-radius-full);
+  cursor: pointer;
+  transition: width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--p-radius-full);
+  background: var(--p-color-contrast-medium);
+  transition: background-color var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), width var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out), height var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
+}
+.bullet:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.bullet--active {
+  width: 36px;
+}
+.bullet--active::before {
+  width: 20px;
+  background: var(--p-color-primary);
+}
+.bullet--infinite::before {
+  width: 4px;
+  height: 4px;
+}
+.bullet--hidden {
+  width: 0px;
+  visibility: hidden;
+}
+.bullet--hidden::before {
+  width: 0px;
+  height: 0px;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bullet, .bullet::before {
+    transition: none;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .pagination {
+    outline: 1px solid CanvasText;
+  }
+  .bullet:focus-visible {
+    outline-color: Highlight;
+  }
+  .bullet::before {
+    background: ButtonText !important;
+  }
+  .bullet--active::before {
+    background: ButtonText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+  .bullet:hover::before {
+    background: var(--p-color-primary);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: false, hasControlsSlot: false, headingSize: x-large, width: wide, hasPagination: false, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: canvas, isCompact: false, isSticky: true, controlsLayout: edges and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-fluid-md);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-md));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+  margin-top: calc(var(--p-spacing-static-md) - var(--p-spacing-fluid-md));
+}
+.stage {
+  margin-top: calc(var(--p-spacing-fluid-md) - var(--p-spacing-static-md));
+  display: grid;
+  grid-template-columns: minmax(0px,1fr);
+}
+.stage > * {
+  grid-area: 1/1;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.control--prev {
+  justify-self: start;
+}
+.control--next {
+  justify-self: end;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  position: sticky;
+  bottom: var(--p-spacing-static-lg);
+  align-self: center;
+  display: none;
+  align-items: center;
+  gap: var(--p-spacing-static-sm);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+}
+.control {
+  display: none;
+  align-self: center;
+  position: sticky;
+  z-index: 1;
+  top: var(--p-spacing-static-lg);
+  bottom: var(--p-spacing-static-lg);
+  margin-block: var(--p-spacing-static-md);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  --p-button-bg: transparent;
+  background: var(--p-color-canvas);
+  --p-blur-frosted: none;
+}
+.control--disabled {
+  --p-button-bg: var(--p-color-canvas);
+  background: transparent;
+  --p-blur-frosted: inherit;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(5vw - 16px)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(5vw - 16px)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(5vw - 16px))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(5vw - 16px))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(5vw - 16px))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(5vw - 16px))) + var(--p-spacing-static-md));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(5vw - 16px))) + var(--p-spacing-static-md));
+  }
+  .control {
+    display: block;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px))));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px))));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px)))) + var(--p-spacing-static-md));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px)))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px)))) !important;
+  }
+  .control--prev {
+    margin-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px)))) + var(--p-spacing-static-md));
+  }
+  .control--next {
+    margin-inline-end: calc(var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px)))) + var(--p-spacing-static-md));
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: start, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -52,6 +3567,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -190,11 +3710,14 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -244,6 +3767,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -376,11 +3904,14 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: center, hasNavigation: true and alignControls: center 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: center, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -432,6 +3963,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -594,11 +4130,14 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -648,6 +4187,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -731,7 +4275,198 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: true, isSticky: false, controlsLayout: rail and alignSlides: start 1`] = `
+":host {
+  display: flex;
+  gap: var(--p-spacing-fluid-md) !important;
+  flex-direction: column !important;
+  box-sizing: content-box !important;
+}
+:host([hidden]) {
+  display: none !important;
+}
+:not(:defined,[data-ssr]) {
+  visibility: hidden;
+}
+::slotted(*) {
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl)) !important;
+}
+.heading,p,::slotted([slot="description"]) {
+  grid-column: 1/-1 !important;
+  color: var(--p-color-primary) !important;
+}
+.heading {
+  max-width: 56.25rem !important;
+  margin: 0 0 0 !important;
+  font: var(--p-font-weight-normal) var(--p-typescale-xl) / var(--p-leading-normal) var(--p-font-porsche-next) !important;
+}
+::slotted([slot=heading]) {
+  margin: 0 !important;
+  font: var(--p-font-weight-normal) var(--p-typescale-xl) / var(--p-leading-normal) var(--p-font-porsche-next) !important;
+}
+p,::slotted([slot="description"]) {
+  max-width: 34.375rem !important;
+  margin: var(--p-spacing-fluid-sm) 0 var(--p-spacing-fluid-md) !important;
+  font: var(--p-font-weight-normal) var(--p-typescale-sm) / var(--p-leading-normal) var(--p-font-porsche-next) !important;
+}
+.header {
+  display: grid;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px)));
+}
+.nav {
+  display: none;
+  color-scheme: var(--p-carousel-prev-next-color-scheme);
+}
+.btn {
+  padding: var(--p-spacing-static-sm);
+}
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: var(--p-spacing-static-sm);
+  inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) + var(--p-spacing-static-sm));
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  position: relative;
+  z-index: 0;
+}
+.splide {
+  overflow: hidden;
+  padding: 4px 0;
+  margin: -4px 0;
+}
+.splide__track {
+  position: relative;
+  padding-block: 0px !important;
+  padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+  padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,max(22px, 10.625vw - 12px))) !important;
+}
+.splide__list {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+}
+.splide__slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  border-radius: var(--p-carousel-border-radius,var(--p-radius-3xl));
+}
+.splide__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.splide__slide:focus-visible {
+  outline: 2px solid var(--p-color-focus);
+  outline-offset: 2px;
+}
+.splide__track--draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls {
+  order: 1;
+  z-index: 1;
+  margin-top: var(--p-spacing-fluid-md);
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: var(--p-spacing-static-xs);
+  border-radius: var(--p-radius-full);
+  color-scheme: var(--p-carousel-prev-next-color-scheme,var(--_p-carousel-a));
+  padding: calc(3 * var(--p-spacing-static-2xs));
+  background: var(--p-color-frosted);
+  -webkit-backdrop-filter: var(--p-blur-frosted);
+  backdrop-filter: var(--p-blur-frosted);
+}
+.control {
+  --p-button-bg: transparent;
+  --p-button-px: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-button-py: calc(calc(6 * var(--p-spacing-static-2xs)) - calc(3 * var(--p-spacing-static-2xs)));
+  --p-blur-frosted: none;
+}
+@media(min-width:760px) {
+  .header {
+    grid-template-columns: minmax(0px,1fr) auto;
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    column-gap: var(--p-spacing-static-md);
+  }
+  .nav {
+    grid-row-start: 3;
+    grid-column-end: -1;
+    display: flex;
+    gap: var(--p-spacing-static-xs);
+    align-self: flex-start;
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(calc(5vw - 16px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((100vw - calc(5vw - 16px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(min-width:1920px) {
+  .header {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2)));
+  }
+  .skip-link {
+    inset-inline-start: calc(var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) + var(--p-spacing-static-sm));
+  }
+  .splide__track {
+    padding-inline-start: var(--p-carousel-ps,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+    padding-inline-end: var(--p-carousel-pe,var(--p-carousel-px,calc(max(0px, 50vw - 2560px / 2) + min(50vw - 880px, 400px) + (clamp(16px, 1.25vw + 12px, 36px) + calc((min(100vw, 2560px) - min(50vw - 880px, 400px) * 2 - clamp(16px, 1.25vw + 12px, 36px) * 15) / 16)) * 2))) !important;
+  }
+}
+
+@media(forced-colors:active) {
+  .splide__slide:focus-visible {
+    outline-color: Highlight;
+  }
+  .controls {
+    outline: 1px solid CanvasText;
+  }
+}
+
+@media(hover:hover) {
+  .control:hover:not(.control--disabled) {
+    --p-button-bg: var(--p-color-frosted);
+  }
+}
+"
+`;
+
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -790,6 +4525,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -873,7 +4613,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: true, alignHeader: center, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: false, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -934,6 +4674,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -1123,11 +4868,14 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1177,6 +4925,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -1262,7 +5015,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: false, isInfinitePagination: false, alignHeader: center, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: false, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: false, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1314,6 +5067,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -1405,7 +5163,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: false, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true and alignControls: center 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: false, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: center, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1460,6 +5218,11 @@ exports[`getComponentCss() > should return correct css for gradientColor: true, 
   clip: rect(0,0,0,0);
   white-space: nowrap;
 }
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
 .splide {
   overflow: hidden;
   padding: 4px 0;
@@ -1593,11 +5356,14 @@ exports[`getComponentCss() > should return correct css for gradientColor: true, 
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: center, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: false, isInfinitePagination: false, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1658,6 +5424,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -1749,7 +5520,7 @@ p,::slotted([slot="description"]) {
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: start, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: basic, hasPagination: true, isInfinitePagination: true, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -1808,6 +5579,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -1966,11 +5742,14 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: false, alignHeader: start, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: x-large, width: extended, hasPagination: {"base":false,"xs":true,"s":false,"m":true,"l":false,"xl":true}, isInfinitePagination: false, alignHeader: start, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -2029,6 +5808,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -2190,11 +5974,14 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: false and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: basic, hasPagination: true, isInfinitePagination: false, alignHeader: start, hasNavigation: false, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -2253,6 +6040,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -2386,11 +6178,14 @@ p,::slotted([slot="description"]) {
   .bullet {
     cursor: pointer;
   }
+  .bullet:hover {
+    background: var(--p-color-primary);
+  }
 }
 "
 `;
 
-exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: true, isInfinitePagination: true, alignHeader: center, hasNavigation: true and alignControls: auto 1`] = `
+exports[`getComponentCss() > should return correct css for gradientColor: true, hasHeading: true, hasDescription: true, hasControlsSlot: false, headingSize: xx-large, width: extended, hasPagination: true, isInfinitePagination: true, alignHeader: center, hasNavigation: true, alignControls: auto, controlsBackground: frosted, isCompact: false, isSticky: false, controlsLayout: header and alignSlides: start 1`] = `
 ":host {
   display: flex;
   gap: var(--p-spacing-fluid-md) !important;
@@ -2451,6 +6246,11 @@ p,::slotted([slot="description"]) {
   overflow: hidden;
   clip: rect(0,0,0,0);
   white-space: nowrap;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 .splide {
   overflow: hidden;
@@ -2614,6 +6414,9 @@ p,::slotted([slot="description"]) {
 @media(hover:hover) {
   .bullet {
     cursor: pointer;
+  }
+  .bullet:hover {
+    background: var(--p-color-primary);
   }
 }
 "

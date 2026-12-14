@@ -1,0 +1,19 @@
+- button "Previous slide"
+- status
+- button "Go to page 3"
+- button "Go to page 4"
+- button "Go to page 5"
+- button "Go to page 6"
+- button "Go to page 7"
+- button "Next slide"
+- status
+- region:
+  - group "1 of 9": Slide 1
+  - group "2 of 9": Slide 2
+  - group "3 of 9": Slide 3
+  - group "4 of 9": Slide 4
+  - group "5 of 9": Slide 5
+  - group "6 of 9": Slide 6
+  - group "7 of 9": Slide 7
+  - group "8 of 9": Slide 8
+  - group "9 of 9": Slide 9

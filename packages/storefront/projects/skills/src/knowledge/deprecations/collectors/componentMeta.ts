@@ -94,6 +94,7 @@ export const collectComponentDeprecations = (): DeprecationSource => {
         .map(String)
         .filter((value) => !deprecatedValues.has(value));
       for (const value of deprecatedValues) {
+        const replacement = valueReplacement(value, currentValues) ?? '';
         entries.push(
           entry({
             id: `propValue/${tag}/${name}/${value}`,
@@ -101,8 +102,10 @@ export const collectComponentDeprecations = (): DeprecationSource => {
             owner: tag,
             prop: name,
             identifier: value,
-            message: '',
-            replacement: valueReplacement(value, currentValues) ?? '',
+            // A value that was not renamed has no successor to derive, e.g. `header` of `controlsLayout` of
+            // `p-carousel`: what to use instead is said by the description of the prop alone.
+            message: replacement ? '' : cleanMessage(prop.description),
+            replacement,
             reference,
           })
         );
