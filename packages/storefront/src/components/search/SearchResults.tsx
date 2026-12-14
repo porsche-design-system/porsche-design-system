@@ -102,33 +102,24 @@ const ResultRow = ({
   </DocsLink>
 );
 
-// More matches of a page are reached on the page itself.
-const maxMatchesPerPage = 5;
-
 type Match = { url: string; title: string; tab: string; excerpt: string };
 
 // A match is a section, named with its tab in grey. A tab found without a section is a match itself.
 const getMatches = (tabs: SearchTab[]): Match[] =>
-  tabs
-    .flatMap(({ tab, url, excerpt, sections }): Match[] => {
-      // A section named like its tab, as `Usage` in Usage, is the tab itself.
-      const named = sections.filter((section) => section.title !== tab);
-      if (named.length > 0)
-        return named.map((section) => ({ url: section.url, title: section.title, tab, excerpt: section.excerpt }));
-      return tab ? [{ url, title: tab, tab: '', excerpt }] : [];
-    })
-    .slice(0, maxMatchesPerPage);
+  tabs.flatMap(({ tab, url, excerpt, sections }): Match[] => {
+    // A section named like its tab, as `Usage` in Usage, is the tab itself, and its text stands in for an empty one.
+    const named = sections.filter((section) => section.title !== tab);
+    if (named.length > 0)
+      return named.map((section) => ({ url: section.url, title: section.title, tab, excerpt: section.excerpt }));
+    const tabExcerpt = excerpt || sections.find((section) => section.title === tab)?.excerpt || '';
+    return tab ? [{ url, title: tab, tab: '', excerpt: tabExcerpt }] : [];
+  });
 
-type PageResultProps = {
-  entry: SearchPage;
-  query: string;
-  // Only these tabs show their matches. None leaves the page a single row.
-  openTabs: SearchTab[];
-  onClick: () => void;
-};
+type PageResultProps = { entry: SearchPage; query: string; onClick: () => void };
 
-const PageResult = ({ entry: { page, url }, query, openTabs, onClick }: PageResultProps) => {
-  const matches = getMatches(openTabs);
+// Every page lists every match Pagefind returned for it. A searched tab name puts that tab's matches first.
+const PageResult = ({ entry: { page, url, tabs }, query, onClick }: PageResultProps) => {
+  const matches = getMatches(tabs);
   return (
     <li className="flex flex-col gap-0.5">
       {/* Pinned while the matches of its page scroll by, until the next page pushes it out. Above the matches, so they
@@ -178,30 +169,14 @@ export const SearchResults = ({ query, status, categories, onResultClick }: Sear
     return <p>No results for “{query}”</p>;
   }
 
-  // A searched tab name, as in "button api", opens that tab on every page. Otherwise only the best page opens, with all
-  // its tabs.
-  const isTabSearched = categories.some(({ pages }) =>
-    pages.some(({ tabs }) => tabs.some(({ byTabName }) => byTabName))
-  );
-  const getOpenTabs = ({ tabs }: SearchPage, isBestPage: boolean): SearchTab[] => {
-    if (isTabSearched) return tabs.filter(({ byTabName }) => byTabName);
-    return isBestPage ? tabs : [];
-  };
-
   return (
     <div className="h-full flex flex-col gap-fluid-sm">
-      {categories.map(({ category, pages }, categoryIndex) => (
+      {categories.map(({ category, pages }) => (
         <div key={category}>
           <h3 className="mb-1 px-2 text-xs text-contrast-medium">{category}</h3>
           <ol className="flex flex-col gap-1">
-            {pages.map((entry, pageIndex) => (
-              <PageResult
-                key={entry.page}
-                entry={entry}
-                query={query}
-                openTabs={getOpenTabs(entry, categoryIndex === 0 && pageIndex === 0)}
-                onClick={onResultClick}
-              />
+            {pages.map((entry) => (
+              <PageResult key={entry.page} entry={entry} query={query} onClick={onResultClick} />
             ))}
           </ol>
         </div>
