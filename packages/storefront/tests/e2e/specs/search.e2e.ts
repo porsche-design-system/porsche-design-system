@@ -97,6 +97,21 @@ const watchBlockedResults = (page: Page) =>
   });
 const wereResultsBlocked = (page: Page) =>
   page.evaluate(() => (window as Window & { wereResultsBlocked?: boolean }).wereResultsBlocked);
+// A clicked result closes the dialog and opens its page only later, so a listener records the click itself.
+const watchResultClicks = (page: Page) =>
+  page.evaluate(() =>
+    document.addEventListener(
+      'click',
+      ({ target }) => {
+        if ((target as Element).closest('#search-results a')) {
+          (window as Window & { wasResultClicked?: boolean }).wasResultClicked = true;
+        }
+      },
+      true
+    )
+  );
+const wasResultClicked = (page: Page) =>
+  page.evaluate(() => (window as Window & { wasResultClicked?: boolean }).wasResultClicked);
 // Checks every frame before it is painted, so results shown for a single frame are recorded too.
 const watchResultsInOpenModal = (page: Page) =>
   page.evaluate((row) => {
@@ -373,25 +388,13 @@ test.describe('search', () => {
 
     test('should close without opening a result on Enter on Cancel', async ({ page }) => {
       await searchFor(page, 'button');
-      await page.evaluate(() =>
-        document.addEventListener(
-          'click',
-          ({ target }) => {
-            if ((target as Element).closest('#search-results a')) {
-              (window as Window & { wasResultClicked?: boolean }).wasResultClicked = true;
-            }
-          },
-          true
-        )
-      );
+      await watchResultClicks(page);
       await page.getByRole('button', { name: 'Cancel' }).focus();
 
       await page.keyboard.press('Enter');
 
       await expect(getSearchModal(page)).toBeHidden();
-      expect(await page.evaluate(() => (window as Window & { wasResultClicked?: boolean }).wasResultClicked)).toBe(
-        undefined
-      );
+      expect(await wasResultClicked(page)).toBe(undefined);
     });
   });
 
@@ -642,6 +645,18 @@ test.describe('search', () => {
 
       await expect(getSearchModal(page)).toBeVisible();
       await expect(page).toHaveURL(url);
+    });
+
+    test('should clear the text without opening a result on Enter on Clear', async ({ page }) => {
+      await searchFor(page, 'button');
+      await watchResultClicks(page);
+      await page.getByRole('button', { name: 'Clear field' }).focus();
+
+      await page.keyboard.press('Enter');
+
+      await expect(getSearchInput(page)).toHaveValue('');
+      expect(await wasResultClicked(page)).toBe(undefined);
+      await expect(getSearchModal(page)).toBeVisible();
     });
 
     test('should do nothing on Enter without a result', async ({ page }) => {
