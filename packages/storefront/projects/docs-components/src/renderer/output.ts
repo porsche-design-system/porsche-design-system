@@ -20,9 +20,9 @@ import {
  * component and no step of the rendering decides where something is written.
  */
 
-// The routes of pages, without slashes at their ends: `scss/border/examples`. `*` stands for one segment and `{a,b}`
-// for either of them: `{scss,emotion}/*/examples`. With `except`, the routes that match one of its patterns are left.
-// (A line comment, as a pattern holds the end of a block comment.)
+// The routes of pages, without slashes at their ends: `scss/border/examples`. A segment of `*` stands for any segment
+// and `{a,b}` for either of them: `{scss,emotion}/*/examples`. With `except`, the routes that match one of its
+// patterns are left. (A line comment, as a pattern holds the end of a block comment.)
 export type RoutePattern = string | { match: string; except?: readonly string[] };
 
 export type OutputDefinition = {
@@ -109,13 +109,22 @@ export type Output = {
   toMarkdown: (file: Exclude<OutputFile, { type: 'variants' }>) => string;
 };
 
-const toRegExp = (pattern: string): RegExp =>
-  new RegExp(
-    `^${pattern
-      .replace(/[.+?^$()|[\]\\]/g, '\\$&')
-      .replace(/\{([^}]+)\}/g, (_, alternatives: string) => `(?:${alternatives.split(',').join('|')})`)
-      .replace(/\*/g, '[^/]+')}$`
-  );
+/** Whether a segment of a route matches one of a pattern: any for `*`, either of them for `{a,b}`, itself otherwise. */
+const matchesSegment = (pattern: string, segment: string): boolean => {
+  if (pattern === '*') {
+    return segment !== '';
+  }
+  return pattern.startsWith('{') && pattern.endsWith('}')
+    ? pattern.slice(1, -1).split(',').includes(segment)
+    : pattern === segment;
+};
+
+/** Segment by segment, without a regular expression, so no pattern can make matching slow. */
+const matches = (pattern: string, route: string): boolean => {
+  const patterns = pattern.split('/');
+  const segments = route.split('/');
+  return patterns.length === segments.length && patterns.every((part, index) => matchesSegment(part, segments[index]));
+};
 
 const patternsOf = (pattern: RoutePattern): { match: string; except: readonly string[] } =>
   typeof pattern === 'string' ? { match: pattern, except: [] } : { match: pattern.match, except: pattern.except ?? [] };
@@ -123,7 +132,7 @@ const patternsOf = (pattern: RoutePattern): { match: string; except: readonly st
 /** Whether a route matches a pattern, and none of its exceptions. */
 export const matchesRoute = (pattern: RoutePattern, route: string): boolean => {
   const { match, except } = patternsOf(pattern);
-  return toRegExp(match).test(route) && !except.some((exception) => toRegExp(exception).test(route));
+  return matches(match, route) && !except.some((exception) => matches(exception, route));
 };
 
 /**
@@ -136,7 +145,7 @@ const validate = ({ name, exclude = [], linked = {} }: OutputDefinition, routes:
       const { match, except } = patternsOf(pattern);
       return [match, ...except];
     })
-    .filter((pattern) => !routes.some((route) => toRegExp(pattern).test(route)));
+    .filter((pattern) => !routes.some((route) => matches(pattern, route)));
   const unknown = Object.keys(linked).filter((route) => !routes.includes(route));
   if (unmatched.length > 0 || unknown.length > 0) {
     throw new Error(

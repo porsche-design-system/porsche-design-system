@@ -24,6 +24,7 @@ describe('matchesRoute', () => {
     expect(matchesRoute('tailwindcss/focus/examples', 'tailwindcss/focus/examples/more')).toBe(false);
     expect(matchesRoute('tailwindcss/focus', 'tailwindcss/focus/examples')).toBe(false);
     expect(matchesRoute('a.b', 'axb')).toBe(false);
+    expect(matchesRoute('*', '')).toBe(false);
   });
 
   it('matches one segment for `*` and either of the alternatives in braces', () => {
