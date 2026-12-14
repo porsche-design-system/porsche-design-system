@@ -58,7 +58,9 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   };
 
   const onInputKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.nativeEvent.isComposing) return;
+    // Enter on the slotted Cancel button passes here too.
+    // The input sits in the shadow root, so its keys come from the host.
+    if (event.nativeEvent.isComposing || event.target !== event.currentTarget) return;
 
     if (event.key === 'Enter' && query && status === 'done' && inputRef.current?.value.trim() === query) {
       // Until the search for the typed text has finished, the rows on screen belong to an older text.
