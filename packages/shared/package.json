@@ -72,17 +72,17 @@
   },
   "devDependencies": {
     "@porsche-design-system/testing": "0.0.0",
-    "@rollup/plugin-commonjs": "^29.0.3",
-    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-commonjs": "^29.1.0",
+    "@rollup/plugin-json": "^6.2.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-replace": "^6.0.3",
     "@rollup/plugin-typescript": "^12.3.1",
     "@types/madge": "^5.0.3",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "change-case": "^5.4.4",
     "fast-glob": "^3.3.3",
     "madge": "^8.0.0",
-    "rollup": "^4.68.8",
+    "rollup": "^4.70.0",
     "rollup-plugin-bin": "^1.0.0",
     "rollup-plugin-copy": "^3.5.0",
     "rollup-plugin-modify": "^3.0.0",
@@ -91,7 +91,7 @@
     "spdy": "^4.0.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "volta": {
     "extends": "../../package.json"

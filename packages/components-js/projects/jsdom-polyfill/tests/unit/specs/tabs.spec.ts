@@ -65,12 +65,12 @@ it('should expose its tab buttons to shadow queries', async () => {
   document.body.innerHTML = getMarkup('p-tabs');
   await componentsReady();
 
-  // the fixture also ships two light DOM buttons named "Button 1" and "Button 2", so filter by name
-  expect(screen.queryAllByRole('button', { name: 'Some label' })).toHaveLength(0);
+  // the fixture also ships two light DOM buttons named "Button 1" and "Button 2", so filter by role and name
+  expect(screen.queryAllByRole('tab', { name: 'Some label' })).toHaveLength(0);
   // p-tabs renders its buttons into the LIGHT DOM of the nested p-tabs-bar, which then slots them
   const shadowRoot = document.querySelector('p-tabs')?.shadowRoot;
   assertDefined(shadowRoot);
   const tabsBar = shadowRoot.querySelector('p-tabs-bar');
   assertDefined(tabsBar);
-  expect(screen.getAllByShadowRole('button', { name: 'Some label' })).toEqual([...tabsBar.querySelectorAll('button')]);
+  expect(screen.getAllByShadowRole('tab', { name: 'Some label' })).toEqual([...tabsBar.querySelectorAll('button')]);
 });
