@@ -205,8 +205,8 @@ test.describe('search', () => {
     await searchFor(page, 'button');
 
     const match = getMatchRow(page, '/components/button/api/#properties');
-    // The page and tab come first for screen readers, and the tab follows the title in grey.
-    await expect(match).toHaveAccessibleName(/^Button API Properties/);
+    // The page and tab come first for screen readers. The tab in grey after the title is for the eye only.
+    await expect(match).toHaveAccessibleName(/^Button API Properties /);
     await expect(match.locator(TITLE).locator(':scope > span:not(.sr-only)')).toHaveText('API');
   });
 
