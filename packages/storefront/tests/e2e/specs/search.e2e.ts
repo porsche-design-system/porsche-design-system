@@ -423,21 +423,14 @@ test.describe('search', () => {
 
   test('should not bring the text back from a search that was still waiting at close', async ({ page }) => {
     await openSearchModal(page);
-    // The page clock times the last input against the close, without the time Playwright needs for its commands.
-    await page.evaluate(() => {
-      const win = window as Window & { inputAt?: number; closeAt?: number };
-      document.addEventListener('input', () => (win.inputAt = performance.now()), true);
-      document.addEventListener('keydown', ({ key }) => key === 'Escape' && (win.closeAt = performance.now()), true);
-    });
+    // The paused page clock holds the input's 400 ms wait, so the close comes first however slow a command is.
+    await page.clock.install();
+    await page.clock.pauseAt(Date.now() + 1000);
     await getSearchInput(page).fill('button');
     await page.keyboard.press('Escape');
-    // The input waits 400 ms before it searches, so the dialog closed while that wait was still running.
-    expect(
-      await page.evaluate(() => {
-        const { inputAt, closeAt } = window as Window & { inputAt?: number; closeAt?: number };
-        return (closeAt ?? Number.POSITIVE_INFINITY) - (inputAt ?? Number.NEGATIVE_INFINITY);
-      })
-    ).toBeLessThan(400);
+    // Past the wait. A search that the close did not stop starts here.
+    await page.clock.runFor(600);
+    await page.clock.resume();
     await expect(getSearchModal(page)).toBeHidden();
     await page.waitForTimeout(600);
     await expect(getRows(page)).toHaveCount(0);
