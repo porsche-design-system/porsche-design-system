@@ -4,9 +4,14 @@ import { PorscheDesignSystemModule } from '@porsche-design-system/components-ang
 @Component({
   selector: 'page-carousel-example-dynamic-slides',
   template: `
-    <p-carousel [slidesPerPage]="2" [heading]="'Some Heading'">
+    <p-carousel
+      [aria]="{ 'aria-label': 'Some carousel' }"
+      [controlsLayout]="'rail'"
+      [pagination]="true"
+      [slidesPerPage]="2"
+    >
       @for (_ of [].constructor(amountOfSlides); track _; let i = $index) {
-        <div>Slide {{ i + 1 }}</div>
+        <div class="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm">Slide {{ i + 1 }}</div>
       }
     </p-carousel>
     <div class="flex gap-fluid-sm mt-fluid-sm">
@@ -16,16 +21,6 @@ import { PorscheDesignSystemModule } from '@porsche-design-system/components-ang
       </p-button>
     </div>
     `,
-  styles: `
-    p-carousel div {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #00b0f4;
-      height: 150px;
-      color: #000;
-    }
-  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [PorscheDesignSystemModule],

@@ -107,6 +107,12 @@ its place in the sitemap, most specific first, and the root layout appends ` - P
 `Button: Usage - Components` for a tab and `Blur - Tokens` for a page. `tests/unit/specs/sitemap.spec.ts` fails when a
 page's title differs, and its error lists the expected one.
 
+The preview of a shared link, in Slack or Teams, shows both: the root layout names no `title` and no `description` in
+`openGraph` and `twitter`, so Next fills `og:title`, `og:description`, `twitter:title` and `twitter:description` from
+the `metadata` of the page. A page sets neither `openGraph` nor `twitter`, because Next would replace those of the root
+layout as a whole, their image included. `tests/unit/specs/linkPreviews.spec.ts` checks the tags of every page of the
+export.
+
 ### Links and anchors
 
 Every internal URL is written from the root, and the base path the Storefront is deployed under (`/v4`, `/pr-4777`, …)

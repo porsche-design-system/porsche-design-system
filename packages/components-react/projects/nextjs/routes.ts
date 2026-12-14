@@ -120,6 +120,10 @@ const generatedRoutes = {
     "path": "/carousel",
     "name": "Carousel"
   },
+  "carousel_2": {
+    "path": "/carousel-2",
+    "name": "Carousel_2"
+  },
   "checkbox": {
     "path": "/checkbox",
     "name": "Checkbox"
