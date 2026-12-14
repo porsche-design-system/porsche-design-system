@@ -2,10 +2,10 @@
   "name": "@porsche-design-system/examples-stories",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "license": "UNLICENSED",
   "scope": "@porsche-design-system",
   "sideEffects": false,
+  "type": "module",
   "exports": {
     ".": {
       "types": "./generated/index.ts",
@@ -40,11 +40,11 @@
     "@porsche-design-system/shared": "0.0.0",
     "@porsche-design-system/testing": "0.0.0",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "volta": {
     "extends": "../../../../package.json"

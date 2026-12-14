@@ -16,6 +16,6 @@
     "@tailwindcss/postcss": "^4.3.5",
     "postcss": "^8",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   }
 }
