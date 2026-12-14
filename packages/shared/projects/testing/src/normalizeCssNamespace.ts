@@ -7,7 +7,7 @@
  *   const escape = CSS.escape;
  *   escape('a.b'); // => 'a\\.b'
  *
- * jsdom >= 30 exposes a `CSS` namespace whose operations live on a prototype and *do* brand-check
+ * jsdom 30 exposes a `CSS` namespace whose operations live on a prototype and *do* brand-check
  * `this`, so the detached call throws:
  *
  *   TypeError: 'escape' called on an object that is not a valid instance of CSS.
@@ -28,12 +28,12 @@
  * `jsdom-polyfill` sub-package, which bundles this module.
  *
  * Re-binding is idempotent (the original operation is always read from the prototype) and a no-op
- * where nothing is wrong: browsers expose the operations as own properties directly on `CSS`, and
- * jsdom < 30 exposes no `CSS` namespace at all.
+ * where nothing is wrong: browsers and jsdom >= 31 expose the operations as own properties directly on
+ * `CSS`, and jsdom < 30 exposes no `CSS` namespace at all.
  *
- * This works around a jsdom deviation and should be removable once jsdom exposes `CSS` as a namespace
- * object instead of an interface (jsdom generates it with brand-checking interface code, see
- * `jsdom/lib/generated/idl/CSS.js`, tracked upstream in https://github.com/jsdom/jsdom/issues/4228):
+ * This works around a deviation of jsdom 30, fixed upstream in jsdom 31
+ * (https://github.com/jsdom/jsdom/issues/4228), and can be removed once the `jsdom` peer range of the
+ * published wrappers drops jsdom 30:
  * - CSSOM defines `CSS` as a namespace: https://drafts.csswg.org/cssom/#namespacedef-css
  * - WebIDL namespace operations have no `this` requirement: https://webidl.spec.whatwg.org/#idl-namespaces
  *
