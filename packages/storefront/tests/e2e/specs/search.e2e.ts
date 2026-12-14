@@ -470,6 +470,25 @@ test.describe('search', () => {
     await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'false');
   });
 
+  test('should keep the results busy in one stretch from a typed text to its results', async ({ page }) => {
+    await searchFor(page, 'accordion');
+    await getResultsArea(page).evaluate((area) => {
+      const win = window as Window & { busyLog?: (string | null)[] };
+      win.busyLog = [];
+      new MutationObserver(() => win.busyLog?.push(area.getAttribute('aria-busy'))).observe(area, {
+        attributeFilter: ['aria-busy'],
+      });
+    });
+
+    await getSearchInput(page).fill('pagination');
+    await expect(getPageRow(page, 'Pagination')).toBeVisible();
+
+    expect(await page.evaluate(() => (window as Window & { busyLog?: (string | null)[] }).busyLog)).toEqual([
+      'true',
+      'false',
+    ]);
+  });
+
   test('should show the results of a new text from the top', async ({ page }) => {
     // A typed tab name opens the matches of every page, so both lists are longer than the results area.
     await searchFor(page, 'button api');
@@ -665,6 +684,32 @@ test.describe('search', () => {
 
       await expect(getSearchModal(page)).toBeVisible();
       await expect(page).toHaveURL(url);
+    });
+
+    test('should not open a row of the previous text on Enter at the end of the wait for the new text', async ({
+      page,
+    }) => {
+      await searchFor(page, 'accordion');
+      await watchResultClicks(page);
+      // At the end of the wait the old rows are drawn again with the marks of the new text.
+      // An observer presses Enter at that change, as no command can aim at a moment that short.
+      await getResultsArea(page).evaluate((area) => {
+        const input = document.querySelector('p-input-search')?.shadowRoot?.querySelector('input');
+        const observer = new MutationObserver(() => {
+          observer.disconnect();
+          input?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }));
+          (window as Window & { wasEnterPressed?: boolean }).wasEnterPressed = true;
+        });
+        observer.observe(area, { childList: true, subtree: true });
+      });
+
+      await getSearchInput(page).fill('pagination');
+      await expect
+        .poll(() => page.evaluate(() => (window as Window & { wasEnterPressed?: boolean }).wasEnterPressed))
+        .toBe(true);
+
+      expect(await wasResultClicked(page)).toBe(undefined);
+      await expect(getPageRow(page, 'Pagination')).toBeVisible();
     });
 
     test('should clear the text without opening a result on Enter on Clear', async ({ page }) => {
