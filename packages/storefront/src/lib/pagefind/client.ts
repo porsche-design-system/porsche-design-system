@@ -23,6 +23,7 @@ type Pagefind = {
   options: (options: { baseUrl: string }) => Promise<void>;
   init: () => Promise<void>;
   filters: () => Promise<FilterCounts>;
+  destroy: () => Promise<void>;
   search: (
     query: string,
     options?: { filters?: Record<string, string> }
@@ -41,12 +42,18 @@ export const loadPagefind = (): Promise<Pagefind> => {
     const retry = failedLoads ? `?retry=${failedLoads}` : '';
     pagefind = import(/* webpackIgnore: true */ `${basePath}/pagefind/pagefind.js${retry}`)
       .then(async (module: Pagefind) => {
-        // Next.js adds the base path to links, so result addresses must stay without it.
-        await module.options({ baseUrl: '/' });
-        await module.init();
-        // Without the filter index loaded, a search returns no counts per category.
-        await module.filters();
-        return module;
+        try {
+          // Next.js adds the base path to links, so result addresses must stay without it.
+          await module.options({ baseUrl: '/' });
+          await module.init();
+          // Without the filter index loaded, a search returns no counts per category.
+          await module.filters();
+          return module;
+        } catch (error) {
+          // Every import starts its own worker, which keeps running after a failed start until it is destroyed.
+          void module.destroy();
+          throw error;
+        }
       })
       .catch((error: unknown) => {
         failedLoads++;
