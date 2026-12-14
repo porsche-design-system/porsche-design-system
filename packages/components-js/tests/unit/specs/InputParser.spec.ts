@@ -43,7 +43,7 @@ describe('InputParser', () => {
 
     it('should clean up "CarouselInternationalization" string type', () => {
       expect(sharedTypes).toContain(
-        'export type CarouselInternationalization = Partial<Record<"prev" | "next" | "first" | "last" | "slideLabel" | "slide", string>>'
+        'export type CarouselInternationalization = Partial<Record<"prev" | "next" | "first" | "last" | "slideLabel" | "slide" | "slideX" | "pageX", string>>'
       );
     });
 

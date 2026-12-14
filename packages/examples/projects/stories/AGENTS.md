@@ -14,6 +14,10 @@ id below `src/`:
 | `components/<component>/<slug>/`               | `story.ts` exporting one story, `meta.ts` with its `title`, and its description, `example.mdx`.                                                                        |
 | `components/<component>/accessibility/<slug>/` | `example.ts` exporting one `AccessibilityExample`, an anti-pattern and its recommendation; its `name` is its title.                                                    |
 
+A story's `generator` receives the state and, as its second argument, what the story is shown in (`StoryContext`): the
+color scheme class of the page, which the Storefront passes for the preview and the code alike. A story whose markup
+depends on it, such as an image per color scheme, reads it there; without it, the page is unknown.
+
 A story's module starts with `'use client'`, because the Storefront hands the story, functions included, to its client
 components. That is why its title lives in a `meta.ts` of its own: the server reads it from the generated index, never
 from the story. A page imports an example through `@porsche-design-system/examples/<id>`; the component's meta lists its

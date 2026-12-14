@@ -46,6 +46,17 @@ describe('StoryPreview', () => {
     expect(markup).toContain('is open</div>');
   });
 
+  it('should render a story for the given color scheme, and for an unknown page without it', () => {
+    const colorSchemeStory: Story<HTMLTagOrComponent> = {
+      generator: (_, { colorScheme } = {}) => [{ tag: 'p', children: [`Story for ${colorScheme}`] }],
+    };
+
+    expect(render(createElement(StoryPreview, { story: colorSchemeStory, colorScheme: 'scheme-dark' }))).toBe(
+      '<p>Story for scheme-dark</p>'
+    );
+    expect(render(createElement(StoryPreview, { story: colorSchemeStory }))).toBe('<p>Story for undefined</p>');
+  });
+
   const imageStory: Story<HTMLTagOrComponent> = {
     generator: () => [
       {

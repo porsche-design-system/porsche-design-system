@@ -73,6 +73,7 @@ export const ConfiguratorPlayground = <T extends HTMLTagOrComponent>({
           state={exampleState}
           onStateChange={setExampleState}
           baseUrl={withBasePath('/')}
+          colorScheme={storefrontColorScheme}
         />
       </Playground>
       <ConfiguratorControls

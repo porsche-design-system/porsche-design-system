@@ -22,3 +22,14 @@ export const isDefaultValue = (propMeta: PropMeta, currentValue: string | boolea
     return defaultValue === currentValue;
   }
 };
+
+/** Whether the value is deprecated. A prop that is not set (`null`, `undefined`) never is. */
+export const isDeprecatedValue = (propMeta: PropMeta, value: string | number | null | undefined): boolean =>
+  typeof value === 'string' && !!propMeta.deprecatedValues?.includes(value);
+
+/**
+ * Whether a select offers the value. A deprecated value is not offered, unless it is the default: the select has to
+ * show the state the component is in without the prop, which is marked as deprecated then.
+ */
+export const isOfferedValue = (propMeta: PropMeta, value: string | number | null): boolean =>
+  !isDeprecatedValue(propMeta, value) || !!isDefaultValue(propMeta, value ?? undefined);

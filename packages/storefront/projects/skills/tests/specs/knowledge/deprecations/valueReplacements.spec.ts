@@ -58,11 +58,17 @@ describe('deprecated value replacements', () => {
     // Every deprecated value in this release is a renaming, so every one of them has an answer. If a
     // future release removes a value outright, that is a deliberate decision to record here — not a
     // row that quietly goes back to costing the audit a judgement call per run.
-    expect(VALUES.filter((entry) => !entry.replacement).map((entry) => entry.id)).toStrictEqual([]);
+    // Recorded: `header` of `controlsLayout` of `p-carousel`. Which of the other layouts replaces the
+    // buttons above the slides is a decision of the project, so none is named.
+    expect(VALUES.filter((entry) => !entry.replacement).map((entry) => entry.id)).toStrictEqual([
+      'propValue/p-carousel/controlsLayout/header',
+    ]);
   });
 
   it('only ever names a spelling the prop actually offers', () => {
-    const wrong = VALUES.filter((entry) => !CURRENT_VALUES.get(entry.id)?.includes(entry.replacement as string));
+    const wrong = VALUES.filter(
+      (entry) => entry.replacement && !CURRENT_VALUES.get(entry.id)?.includes(entry.replacement)
+    );
     expect(wrong.map((entry) => [entry.id, entry.replacement])).toStrictEqual([]);
   });
 });
