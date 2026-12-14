@@ -1,6 +1,6 @@
 ---
 title: Introduction - Components
-description: How to write the components in your framework, and an overview of all available and deprecated props, slots and events of the Porsche Design System components.
+description: An overview of all available and deprecated props, slots and events of the Porsche Design System components.
 url: https://designsystem.porsche.com/components/introduction/
 version: <version>
 framework: vue
@@ -15,19 +15,17 @@ framework: vue
 
 ## Framework syntax
 
-The pages of a component name its tag, properties, events and slots as the web component defines them. How to write them depends on the framework.
+The pages of a component name its tag, properties, events and slots as the web component defines them. This is how to write them in Vue:
 
-> **Vue**
->
-> - Import a component by name and use it in PascalCase: `p-button` is `<PButton>`, `p-input-text` is `<PInputText>`.
-> - Bind a property with `:`, in camelCase: `:open="open"`, `:hideLabel="true"`, `:aria="{ 'aria-label': 'Close' }"`.
-> - Listen to an event with `@`: `@dismiss="onDismiss"`.
-> - Bind a form component in both directions with `v-model` and the name of its property, e.g. `v-model:value` or `v-model:checked`: `<PInputText v-model:value="text" />`. `v-model` without a name has no effect, because the components have no `modelValue` property.
-> - Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
+- Import a component by name and use it in PascalCase: `p-button` is `<PButton>`, `p-input-text` is `<PInputText>`.
+- Bind a property with `:`, in camelCase: `:open="open"`, `:hideLabel="true"`, `:aria="{ 'aria-label': 'Close' }"`.
+- Listen to an event with `@`: `@dismiss="onDismiss"`.
+- Bind a form component in both directions with `v-model` and the name of its property, e.g. `v-model:value` or `v-model:checked`: `<PInputText v-model:value="text" />`. `v-model` without a name has no effect, because the components have no `modelValue` property.
+- Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
 
 ## API overview
 
-The following overview lists all available and deprecated props, slots and events of the Porsche Design System components.
+Following page shows an overview of all available and deprecated props, slots and events of the Porsche Design System components.
 
 - [`p-accordion`](https://designsystem.porsche.com/components/accordion/api.md)
   - Properties: `open` (controlled), `alignMarker`, `background`, `compact`, `indent`, `size` (deprecated), `heading` (deprecated), `headingTag` (deprecated), `sticky` (experimental)

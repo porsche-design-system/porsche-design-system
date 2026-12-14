@@ -20,6 +20,7 @@ import {
   FrameworkPackage,
   FrameworkSkill,
 } from '../../../src/components/framework/FrameworkName/FrameworkName.md';
+import { FrameworkOnly } from '../../../src/components/framework/FrameworkOnly/FrameworkOnly.md';
 import { FrameworkTabs } from '../../../src/components/framework/FrameworkTabs/FrameworkTabs.md';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory/ComponentStory.md';
 import { Configurator } from '../../../src/components/playground/Configurator/Configurator.md';
@@ -38,6 +39,7 @@ import { TailwindUtilitiesTable } from '../../../src/components/reference/Tailwi
 import { TailwindVariablesTable } from '../../../src/components/reference/TailwindVariablesTable/TailwindVariablesTable.md';
 import { TokensTable } from '../../../src/components/reference/TokensTable/TokensTable.md';
 import { ComponentStatus } from '../../../src/components/structure/ComponentStatus/ComponentStatus.md';
+import { MarkdownOnly } from '../../../src/components/structure/MarkdownOnly/MarkdownOnly.md';
 import { StorefrontOnly } from '../../../src/components/structure/StorefrontOnly/StorefrontOnly.md';
 import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading/SubsectionHeading.md';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents/TableOfContents.md';
@@ -67,6 +69,24 @@ describe('Notification', () => {
 
     expect(renderToMarkdown(tree, react)).toBe('\n');
     expect(renderToMarkdown(tree, { framework: 'vue' })).toBe('> Vue only\n');
+  });
+});
+
+describe('FrameworkOnly', () => {
+  it('renders its content for its frameworks only, as it is', () => {
+    const tree = jsx(Fragment, {
+      children: [
+        jsx('p', { children: 'Before.' }),
+        jsx(FrameworkOnly, {
+          frameworks: ['vue', 'angular'],
+          children: jsx('ul', { children: jsx('li', { children: 'Bind a property.' }) }),
+        }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe('Before.\n');
+    expect(renderToMarkdown(tree, { framework: 'vue' })).toBe('Before.\n\n- Bind a property.\n');
+    expect(renderToMarkdown(tree, { framework: 'angular' })).toBe('Before.\n\n- Bind a property.\n');
   });
 });
 
@@ -976,6 +996,30 @@ describe('A11yIntegrationExamples', () => {
 
   it('renders nothing without examples', () => {
     expect(renderToMarkdown(jsx(A11yIntegrationExamples, { examples: [] }), react)).toBe('\n');
+  });
+});
+
+describe('MarkdownOnly', () => {
+  it('writes its content as it is, headings and components included', () => {
+    const tree = jsx(Fragment, {
+      children: [
+        jsx('h1', { children: 'Introduction' }),
+        jsx(MarkdownOnly, {
+          children: [
+            jsx('h2', { children: 'Framework syntax' }),
+            jsx(FrameworkOnly, { frameworks: ['react'], children: jsx('p', { children: 'Write camelCase.' }) }),
+          ],
+        }),
+        jsx('p', { children: 'An overview.' }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe(
+      '# Introduction\n\n## Framework syntax\n\nWrite camelCase.\n\nAn overview.\n'
+    );
+    expect(renderToMarkdown(tree, { framework: 'vue' })).toBe(
+      '# Introduction\n\n## Framework syntax\n\nAn overview.\n'
+    );
   });
 });
 

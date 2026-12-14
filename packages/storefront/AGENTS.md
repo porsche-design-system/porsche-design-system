@@ -166,11 +166,15 @@ the inventory: what each component is for, its Markdown output and its dependenc
 - Wrap text that only makes sense on the Storefront, because it speaks about what a reader sees there ("see the example
   below", "try it in the preview"), in `<StorefrontOnly>`: the Markdown leaves it out. It is for text, a sentence or a
   part of one; a component without a counterpart in Markdown writes nothing itself.
+- Wrap what an agent needs and a reader of the Storefront does not in `<MarkdownOnly>`: the Storefront leaves it out. So
+  far that is how the components are written in each framework (Components › Introduction), which the Storefront shows
+  with the code of every example. Use it sparingly: nobody who reviews the Storefront sees its content.
 - Write Markdown wherever it can express something: links, inline code, bold. Use an MDX component instead of a PDS
   component or raw HTML, e.g. `DependencyList` instead of a row of `PTag`s. `tests/unit/specs/mdxPages.spec.ts` checks
   this, unused imports, tables of contents (from two `##` sections) and notification heading levels.
-- Framework-aware content (`FrameworkCodeBlock`, `FrameworkLink`, `FrameworkName`, `Notification` with `frameworks`) is
-  resolved for every framework on the server; `framework/FrameworkContent` renders the selected one.
+- Framework-aware content (`FrameworkCodeBlock`, `FrameworkLink`, `FrameworkName`, `FrameworkOnly`, `Notification` with
+  `frameworks`) is resolved for every framework on the server; `framework/FrameworkContent` renders the selected one.
+  The Storefront has no global framework switch yet, so a page with such content offers `FrameworkTabs` above it.
 
 ### Markdown for agents
 

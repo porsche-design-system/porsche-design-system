@@ -1,6 +1,6 @@
 ---
 title: Introduction - Components
-description: How to write the components in your framework, and an overview of all available and deprecated props, slots and events of the Porsche Design System components.
+description: An overview of all available and deprecated props, slots and events of the Porsche Design System components.
 url: https://designsystem.porsche.com/components/introduction/
 version: <version>
 framework: vanilla-js
@@ -15,18 +15,16 @@ framework: vanilla-js
 
 ## Framework syntax
 
-The pages of a component name its tag, properties, events and slots as the web component defines them. How to write them depends on the framework.
+The pages of a component name its tag, properties, events and slots as the web component defines them. This is how to write them in Vanilla JS:
 
-> **Vanilla JS**
->
-> - Use the tags of the components in HTML: `<p-button>`, `<p-input-text>`.
-> - Set a property as an attribute, in kebab-case: `hide-label="true"`. Write an object as a string (`aria="{ 'aria-label': 'Close' }"`), or set it as a property of the element.
-> - Listen to an event with `addEventListener`: `element.addEventListener('dismiss', …)`.
-> - Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
+- Use the tags of the components in HTML: `<p-button>`, `<p-input-text>`.
+- Set a property as an attribute, in kebab-case: `hide-label="true"`. Write an object as a string (`aria="{ 'aria-label': 'Close' }"`), or set it as a property of the element.
+- Listen to an event with `addEventListener`: `element.addEventListener('dismiss', …)`.
+- Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
 
 ## API overview
 
-The following overview lists all available and deprecated props, slots and events of the Porsche Design System components.
+Following page shows an overview of all available and deprecated props, slots and events of the Porsche Design System components.
 
 - [`p-accordion`](https://designsystem.porsche.com/components/accordion/api.md)
   - Properties: `open` (controlled), `alignMarker`, `background`, `compact`, `indent`, `size` (deprecated), `heading` (deprecated), `headingTag` (deprecated), `sticky` (experimental)

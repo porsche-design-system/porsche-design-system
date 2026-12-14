@@ -125,7 +125,7 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
   knowledge of where the Markdown will be read.
 - **A component without a counterpart in Markdown writes nothing** and says so in its JSDoc (`Flag`, `Pangram`, a
   `ComponentStory` without its code). Text of a page that only makes sense on the Storefront is wrapped in
-  `StorefrontOnly` in the MDX.
+  `StorefrontOnly` in the MDX, and content for the Markdown alone in `MarkdownOnly`.
 - **Structure belongs to the output, content to the component:** an MDX file is written as it is. A component whose
   content is a file of its own in Markdown brings it along as a document (`attach` of the render context) and links it
   with the URL that returns, never with a path: the code of a pattern or template

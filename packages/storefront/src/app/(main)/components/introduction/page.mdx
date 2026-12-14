@@ -1,23 +1,27 @@
-import { Notification } from '@porsche-design-system/docs-components/content/Notification';
+import { FrameworkName } from '@porsche-design-system/docs-components/framework/FrameworkName';
+import { FrameworkOnly } from '@porsche-design-system/docs-components/framework/FrameworkOnly';
 import { ComponentOverview } from '@porsche-design-system/docs-components/reference/ComponentOverview';
+import { MarkdownOnly } from '@porsche-design-system/docs-components/structure/MarkdownOnly';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 
 export const metadata = {
   title: 'Introduction - Components',
   description:
-    'How to write the components in your framework, and an overview of all available and deprecated props, slots and events of the Porsche Design System components.',
+    'An overview of all available and deprecated props, slots and events of the Porsche Design System components.',
 };
 
 # Introduction
+
+<MarkdownOnly>
 
 <TableOfContents headings={['Framework syntax', 'API overview']} />
 
 ## Framework syntax
 
-The pages of a component name its tag, properties, events and slots as the web component defines them. How to write them
-depends on the framework.
+The pages of a component name its tag, properties, events and slots as the web component defines them. This is how to
+write them in <FrameworkName format="name" />:
 
-<Notification frameworks={['vanilla-js']} heading="Vanilla JS" headingTag="h3">
+<FrameworkOnly frameworks={['vanilla-js']}>
 
 - Use the tags of the components in HTML: `<p-button>`, `<p-input-text>`.
 - Set a property as an attribute, in kebab-case: `hide-label="true"`. Write an object as a string
@@ -25,9 +29,9 @@ depends on the framework.
 - Listen to an event with `addEventListener`: `element.addEventListener('dismiss', …)`.
 - Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
 
-</Notification>
+</FrameworkOnly>
 
-<Notification frameworks={['angular']} heading="Angular" headingTag="h3">
+<FrameworkOnly frameworks={['angular']}>
 
 - Use the tags of the components in templates: `<p-button>`, `<p-input-text>`.
 - Bind a property with `[property]`, in camelCase: `[open]="open"`, `[hideLabel]="true"`,
@@ -35,19 +39,18 @@ depends on the framework.
 - Listen to an event with `(event)`: `(dismiss)="onDismiss()"`.
 - Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
 
-</Notification>
+</FrameworkOnly>
 
-<Notification frameworks={['react']} heading="React" headingTag="h3">
+<FrameworkOnly frameworks={['react']}>
 
 - Import a component by name and use it in PascalCase: `p-button` is `<PButton>`, `p-input-text` is `<PInputText>`.
-- Write a property in camelCase: `hideLabel`, not `hide-label`. Use `className` for CSS classes and pass ARIA attributes
-  with the `aria` property: `aria={{ 'aria-label': 'Close' }}`.
-- Handle an event with its `on<Event>` property: `dismiss` is `onDismiss`, `update` is `onUpdate`.
+- Write a property in camelCase: `open={open}`, `hideLabel={true}`, `aria={{ 'aria-label': 'Close' }}`.
+- Listen to an event with `on<Event>`: `onDismiss={onDismiss}`.
 - Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
 
-</Notification>
+</FrameworkOnly>
 
-<Notification frameworks={['vue']} heading="Vue" headingTag="h3">
+<FrameworkOnly frameworks={['vue']}>
 
 - Import a component by name and use it in PascalCase: `p-button` is `<PButton>`, `p-input-text` is `<PInputText>`.
 - Bind a property with `:`, in camelCase: `:open="open"`, `:hideLabel="true"`, `:aria="{ 'aria-label': 'Close' }"`.
@@ -57,11 +60,13 @@ depends on the framework.
   components have no `modelValue` property.
 - Place an element in a named slot with the `slot` attribute: `<span slot="label">`.
 
-</Notification>
+</FrameworkOnly>
 
 ## API overview
 
-The following overview lists all available and deprecated props, slots and events of the Porsche Design System
+</MarkdownOnly>
+
+Following page shows an overview of all available and deprecated props, slots and events of the Porsche Design System
 components.
 
 <br />

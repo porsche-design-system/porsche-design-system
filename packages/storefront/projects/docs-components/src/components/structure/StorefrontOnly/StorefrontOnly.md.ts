@@ -6,6 +6,6 @@ import type { StorefrontOnlyProps } from './StorefrontOnly.contract';
  * into the example below", "(see first row in example)". Wrap the text, not a component: a component without a
  * counterpart in Markdown writes nothing itself.
  *
- * In Markdown, nothing. Its counterpart, text for the Markdown alone, is added with its first use.
+ * In Markdown, nothing. Its counterpart is `MarkdownOnly`.
  */
 export const StorefrontOnly = defineMarkdownComponent<StorefrontOnlyProps>('StorefrontOnly', () => []);
