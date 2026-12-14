@@ -111,12 +111,15 @@ type Match = { url: string; title: string; tab: string; excerpt: string };
 // A match is a section, named with its tab in grey. A tab found without a section is a match itself.
 const getMatches = (tabs: SearchTab[]): Match[] =>
   tabs.flatMap(({ tab, url, excerpt, sections }): Match[] => {
-    // A section named like its tab, as `Usage` in Usage, is the tab itself, and its text stands in for an empty one.
-    const named = sections.filter((section) => section.title !== tab);
-    if (named.length > 0)
-      return named.map((section) => ({ url: section.url, title: section.title, tab, excerpt: section.excerpt }));
-    const tabExcerpt = excerpt || sections.find((section) => section.title === tab)?.excerpt || '';
-    return tab ? [{ url, title: tab, tab: '', excerpt: tabExcerpt }] : [];
+    if (sections.length > 0)
+      return sections.map((section) => ({
+        url: section.url,
+        title: section.title,
+        // A section named like its tab, as `Usage` in Usage, would show the name twice.
+        tab: section.title === tab ? '' : tab,
+        excerpt: section.excerpt,
+      }));
+    return tab ? [{ url, title: tab, tab: '', excerpt }] : [];
   });
 
 type PageResultProps = { entry: SearchPage; query: string; onClick: () => void };
