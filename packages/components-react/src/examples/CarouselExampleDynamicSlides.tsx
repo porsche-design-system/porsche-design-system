@@ -6,20 +6,13 @@ export const CarouselExampleDynamicSlidesPage = () => {
   const onAddClick = useCallback(() => setAmountOfSlides((prev) => prev + 1), []);
   const onRemoveClick = useCallback(() => setAmountOfSlides((prev) => (prev === 0 ? 0 : prev - 1)), []);
 
-  const slideStyle = {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    background: '#00b0f4',
-    color: '#000',
-    height: '150px',
-  };
-
   return (
     <>
-      <PCarousel slidesPerPage={2} heading="Some Heading">
+      <PCarousel aria={{ 'aria-label': 'Some carousel' }} controlsLayout="rail" pagination={true} slidesPerPage={2}>
         {Array.from(Array(amountOfSlides)).map((_, i) => (
-          <div style={slideStyle} key={i} children={`Slide ${i + 1}`} />
+          <div className="grid place-content-center h-[150px] bg-surface text-primary prose-text-sm" key={i}>
+            Slide {i + 1}
+          </div>
         ))}
       </PCarousel>
 

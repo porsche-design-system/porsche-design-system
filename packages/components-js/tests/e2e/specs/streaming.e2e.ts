@@ -214,6 +214,60 @@ test.describe('server rendered host streamed after the components are defined', 
     expect(await getFirstRenderVariant(page), 'first render variant').toBe('secondary');
   });
 
+  // Stencil releases a server rendered host of its own when client code sets `s-end` on it. A host of the React SSR
+  // wrapper ignores the attribute, which nothing of PDS sets: it would start before the parser has read it.
+  test('should not start a host with an s-end attribute before its declarative shadow root is streamed', async ({
+    page,
+  }) => {
+    const { url, sendNextChunk } = await streamDocument([
+      shell,
+      // the chunk ends after the opening tag of the host
+      hostStart.replace('data-dsr', 'data-dsr s-end'),
+      templateStart + templateEnd + hostEnd,
+      '',
+    ]);
+    await gotoShell(page, url);
+
+    await sendNextChunk();
+    await expect.poll(() => getHostState(page)).toMatchObject({ hasShadowRoot: false });
+    // time for a host that started by mistake to attach its own shadow root
+    await sleep(500);
+    expect(await getHostState(page)).toMatchObject({ hasShadowRoot: false });
+
+    await sendNextChunk();
+    await expect.poll(() => isRenderedByStencil(page)).toBe(true);
+    expect(await getHostState(page)).toMatchObject({ hasShadowRoot: true, hasLeftoverTemplate: false });
+    expect(await getFirstRenderVariant(page), 'first render variant').toBe('secondary');
+
+    await sendNextChunk();
+  });
+
+  test('should not start a held host when a script sets an s-end attribute on it', async ({ page }) => {
+    const { url, sendNextChunk } = await streamDocument([
+      shell,
+      // the chunk ends in the declarative shadow root, before the children of the host
+      hostStart + templateStart,
+      templateEnd + hostEnd,
+      '',
+    ]);
+    await gotoShell(page, url);
+
+    await sendNextChunk();
+    await expect.poll(() => getHostState(page)).toMatchObject({ hasServerMarkup: true, serverText: 'Server' });
+    await page.evaluate(() => document.getElementById('host')!.setAttribute('s-end', ''));
+    // time for a host that started by mistake to render
+    await sleep(500);
+    expect(await getFirstRenderVariant(page), 'has not started').toBeUndefined();
+
+    await sendNextChunk();
+    await expect.poll(() => isRenderedByStencil(page)).toBe(true);
+    expect(await getFirstRenderVariant(page), 'first render variant').toBe('secondary');
+    // the end marker is removed when the host starts, which it would not be for a host that started before it arrived
+    expect(await getChildNodes(page)).toEqual(['#text']);
+
+    await sendNextChunk();
+  });
+
   test('should render a complete host in a shadow root while the document is still streamed, with nothing after it', async ({
     page,
   }) => {

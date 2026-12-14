@@ -1,0 +1,49 @@
+import type { PropMeta } from '@porsche-design-system/component-meta';
+import { describe, expect, it } from 'vitest';
+import { isDeprecatedValue, isOfferedValue } from '@/components/mdx/playground/Configurator/configuratorUtils';
+
+const withDeprecatedValues: PropMeta = {
+  type: 'HeadingSize',
+  defaultValue: '2xl',
+  allowedValues: ['sm', '2xl', 'small'],
+  deprecatedValues: ['small'],
+};
+const withDeprecatedDefault: PropMeta = {
+  type: 'CarouselControlsLayout',
+  defaultValue: 'header',
+  allowedValues: ['bar', 'rail', 'edges', 'header'],
+  deprecatedValues: ['header'],
+};
+// as component-meta has them, where `null` stands for the prop that is not set
+const withoutDeprecatedValues: PropMeta = { type: 'HeadingTag', defaultValue: null, allowedValues: [null, 'h1', 'h2'] };
+
+describe('isDeprecatedValue()', () => {
+  it('should tell a deprecated value from a current one', () => {
+    expect(isDeprecatedValue(withDeprecatedValues, 'small')).toBe(true);
+    expect(isDeprecatedValue(withDeprecatedValues, 'sm')).toBe(false);
+    expect(isDeprecatedValue(withoutDeprecatedValues, 'h1')).toBe(false);
+  });
+
+  it('should not take the prop that is not set for deprecated', () => {
+    expect(isDeprecatedValue(withDeprecatedValues, null)).toBe(false);
+    expect(isDeprecatedValue(withDeprecatedValues, undefined)).toBe(false);
+    expect(isDeprecatedValue(withoutDeprecatedValues, null)).toBe(false);
+  });
+});
+
+describe('isOfferedValue()', () => {
+  it('should offer every current value', () => {
+    expect(isOfferedValue(withDeprecatedValues, 'sm')).toBe(true);
+    expect(isOfferedValue(withDeprecatedValues, '2xl')).toBe(true);
+    expect(isOfferedValue(withoutDeprecatedValues, null)).toBe(true);
+  });
+
+  it('should not offer a deprecated value', () => {
+    expect(isOfferedValue(withDeprecatedValues, 'small')).toBe(false);
+  });
+
+  it('should offer a deprecated value that is the default', () => {
+    expect(isOfferedValue(withDeprecatedDefault, 'header')).toBe(true);
+    expect(isOfferedValue(withDeprecatedDefault, 'bar')).toBe(true);
+  });
+});
