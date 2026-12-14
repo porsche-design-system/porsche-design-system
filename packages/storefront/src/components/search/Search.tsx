@@ -159,13 +159,15 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
             ))}
           </PTabsBar>
         )}
-        {/* The padding keeps a row's focus ring from being cut off at the edge of the scroll area. */}
+        {/* The padding keeps a row's focus ring from being cut off at the edge of the scroll area. There is none on top,
+            where a row scrolling by would show above the pinned page row. */}
         <div className="relative flex-1 min-h-0 flex flex-col">
-          {/* Positioned, so a row's text for screen readers scrolls and is cut off with its row. */}
+          {/* Positioned, so a row's text for screen readers scrolls and is cut off with its row. The scroll padding keeps
+              a row focused by Shift+Tab below the pinned page row. */}
           <div
             ref={resultsRef}
             id="search-results"
-            className="relative flex-1 min-h-0 overflow-y-auto p-1 -m-1"
+            className="relative flex-1 min-h-0 overflow-y-auto px-1 pb-1 -mx-1 -mb-1 scroll-pt-17"
             inert={areResultsStale}
             aria-busy={areResultsStale}
             {...(query && {

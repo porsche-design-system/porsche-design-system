@@ -131,14 +131,18 @@ const PageResult = ({ entry: { page, url }, query, openTabs, onClick }: PageResu
   const matches = getMatches(openTabs);
   return (
     <li className="flex flex-col gap-0.5">
-      <ResultRow
-        url={url}
-        title={page}
-        query={query}
-        description={toDocsHref(url)}
-        icon={<PIcon name="document" size="xs" color="contrast-medium" />}
-        onClick={onClick}
-      />
+      {/* Pinned while the matches of its page scroll by, until the next page pushes it out. Above the matches, so they
+          slide under it. The top padding keeps its focus ring in view. */}
+      <div className="sticky top-0 z-1 pt-1 bg-canvas">
+        <ResultRow
+          url={url}
+          title={page}
+          query={query}
+          description={toDocsHref(url)}
+          icon={<PIcon name="document" size="xs" color="contrast-medium" />}
+          onClick={onClick}
+        />
+      </div>
       {matches.length > 0 && (
         <ul className="flex flex-col gap-0.5">
           {matches.map((match) => (
