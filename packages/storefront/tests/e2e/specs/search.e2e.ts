@@ -8,8 +8,8 @@ test.beforeEach(async ({ page }) => {
 
 // A row is a link in the list of a category, so the recommended links of the same area are none.
 const ROW = '#search-results ol a';
-// A page's own row is the link of its list item, and its matches are the links of the list below it.
-const PAGE_ROW = '#search-results ol > li > a';
+// A page's own row is the link in the pinned box of its list item, and its matches are the links of the list below it.
+const PAGE_ROW = '#search-results ol > li > div > a';
 const MATCH_ROW = '#search-results ol > li > ul a';
 // A row holds its icon, then its text, then the Open hint. The text is the title and a second line below it.
 const TITLE = ':scope > span:nth-child(2) > span:first-child';
@@ -42,7 +42,7 @@ const getCategoryPageRows = (page: Page, category: string) =>
   getResultsArea(page)
     .locator(':scope > div > div')
     .filter({ has: page.locator(':scope > h3', { hasText: new RegExp(`^\\s*${category}\\s*$`) }) })
-    .locator(':scope > ol > li > a');
+    .locator(':scope > ol > li > div > a');
 const getRecommendationsHeading = (page: Page) => page.getByRole('heading', { name: 'Recommended links' });
 const getCount = (page: Page) => page.locator('p-modal p').filter({ hasText: /^\d+ results?$/ });
 const getFilter = (page: Page) => page.getByRole('tablist', { name: 'Filter by category' });
@@ -655,6 +655,20 @@ test.describe('search', () => {
       await getRows(page).last().scrollIntoViewIfNeeded();
 
       await expect(getSearchInput(page)).toBeInViewport();
+    });
+
+    test('should pin the page row while its matches scroll', async ({ page }) => {
+      await searchFor(page, 'button');
+      const { top: areaTop } = await getEdges(getResultsArea(page));
+
+      // The matches of the first page reach further down than this.
+      await getResultsArea(page).evaluate((area) => {
+        area.scrollTop = 150;
+      });
+
+      // The pinned box keeps 4 px above the row for its focus ring.
+      const { top } = await getEdges(getPageRows(page).first());
+      expect(top - areaTop).toBeCloseTo(4, 0);
     });
 
     test('should leave the dialog nothing to scroll when only the results scroll', async ({ page }) => {
