@@ -144,9 +144,12 @@ const searchFor = async (page: Page, query: string) => {
   await expect(getRows(page).first()).toBeVisible();
 };
 
-// The count keeps its number while the next search runs, so the busy results area marks the end of a search.
-const waitForNextSearch = async (page: Page) => {
-  await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'true');
+// Waits until the text typed by the action is searched. The observer is in place before the action, so a search that
+// is over before the next command is seen too.
+const waitForSearchAfter = async (page: Page, type: () => Promise<void>) => {
+  await watchSearchingText(page);
+  await type();
+  await expect.poll(() => wasSearchingTextShown(page)).toBe(true);
   await expect(getResultsArea(page)).toHaveAttribute('aria-busy', 'false');
 };
 
@@ -494,8 +497,7 @@ test.describe('search', () => {
     await searchFor(page, 'button api');
     expect(await scrollResultsToEnd(page)).toBeGreaterThan(0);
 
-    await getSearchInput(page).fill('select api');
-    await waitForNextSearch(page);
+    await waitForSearchAfter(page, () => getSearchInput(page).fill('select api'));
 
     expect(await getResultsScrollTop(page)).toBe(0);
   });
@@ -604,8 +606,7 @@ test.describe('search', () => {
       await getFilterTab(page, 'Patterns').click();
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
 
-      await getSearchInput(page).fill('input');
-      await waitForNextSearch(page);
+      await waitForSearchAfter(page, () => getSearchInput(page).fill('input'));
       await expect(getCategoryHeadings(page)).toHaveText(['Patterns']);
       await expect(getSelectedFilterTabs(page)).toHaveText(['Patterns']);
 
@@ -678,9 +679,10 @@ test.describe('search', () => {
       const url = page.url();
 
       // Enter comes before the delayed search for the new text has started.
-      await input.pressSequentially('s');
-      await input.press('Enter');
-      await waitForNextSearch(page);
+      await waitForSearchAfter(page, async () => {
+        await input.pressSequentially('s');
+        await input.press('Enter');
+      });
 
       await expect(getSearchModal(page)).toBeVisible();
       await expect(page).toHaveURL(url);
@@ -763,8 +765,7 @@ test.describe('search', () => {
     test('should leave the dialog nothing to scroll when only the results scroll', async ({ page }) => {
       await openSearchModal(page);
       // A typed tab name opens the matches of every page, so rows far down the list hold text for screen readers.
-      await getSearchInput(page).fill('button api');
-      await waitForNextSearch(page);
+      await waitForSearchAfter(page, () => getSearchInput(page).fill('button api'));
 
       const scrollable = await page
         .locator('p-modal dialog > .scroller')
@@ -943,8 +944,7 @@ test.describe('search', () => {
       const input = getSearchInput(page);
       await input.fill('button');
       await expect(page.getByText('The search index is not available.')).toBeVisible();
-      await input.fill('accordion');
-      await waitForNextSearch(page);
+      await waitForSearchAfter(page, () => input.fill('accordion'));
       await expect(page.getByText('The search index is not available.')).toBeVisible();
 
       await page.unroute('**/pagefind/pagefind-entry.json*');
