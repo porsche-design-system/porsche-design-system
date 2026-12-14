@@ -25,7 +25,7 @@ type ResultRowProps = {
   query: string;
   // Read before the title, as the page row above is not part of the name of a match.
   context?: string;
-  // Grey after the title, as the tab of a match.
+  // Grey after the title, as the tab of a match. Not read out, as the context holds it.
   meta?: string;
   // Grey below the title, the page text around the match with its marks.
   excerpt?: string;
@@ -88,7 +88,11 @@ const ResultRow = ({
       <span className="block truncate text-sm">
         {context && <span className="sr-only">{context} </span>}
         {markTitle(withoutEmoji(title), query)}
-        {meta && <span className="ms-2 text-xs text-contrast-medium">{meta}</span>}
+        {meta && (
+          <span aria-hidden="true" className="ms-2 text-xs text-contrast-medium">
+            {meta}
+          </span>
+        )}
       </span>
       {description && <span className="block truncate text-xs text-contrast-medium">{description}</span>}
       {excerpt && (
