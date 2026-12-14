@@ -201,6 +201,16 @@ test.describe('search', () => {
     await expect(getPageRow(page, 'Button').locator(SECOND_LINE)).toHaveText('/components/button');
   });
 
+  test('should show the text around the match below a page that has no matches to list', async ({ page }) => {
+    // Roadmap has no tabs, and only its first paragraph holds both words.
+    await searchFor(page, 'chronological prioritization');
+
+    await expect(getMatchRows(page)).toHaveCount(0);
+    const secondLine = getPageRow(page, 'Roadmap').locator(SECOND_LINE);
+    await expect(secondLine).toContainText('chronological prioritization');
+    await expect(secondLine.locator('mark').first()).toHaveText('chronological');
+  });
+
   test('should name a match with its page and tab', async ({ page }) => {
     await searchFor(page, 'button');
 
