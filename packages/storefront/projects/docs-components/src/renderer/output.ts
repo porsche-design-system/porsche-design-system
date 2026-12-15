@@ -56,8 +56,11 @@ export type OutputDefinition = {
   examples?: Readonly<Record<string, (id: string) => string>>;
   /** How a file of the output links what a Storefront route, written in its MDX, names. */
   links: {
-    /** Another file of the output, by its path. */
-    file: (path: string) => string;
+    /**
+     * Another file of the output, by its path. `from` is the path of the file that holds the link, for an output
+     * whose files link each other relatively.
+     */
+    file: (path: string, from: string) => string;
     /** A page of the site the output has no file for, by its route. */
     page: (route: string) => string;
     /** A file the site serves, by its path, e.g. `assets/pds-architecture.png`. */
@@ -222,7 +225,7 @@ export const resolveOutput = async (
       return links.asset(route);
     }
     const own = source.document ? examplePathOf(source.document) : pathOf(source.page, source.framework);
-    const fileLink = (path: string): string => (hash && path === own ? hash : `${links.file(path)}${hash}`);
+    const fileLink = (path: string): string => (hash && path === own ? hash : `${links.file(path, own)}${hash}`);
     if (kind === 'document') {
       return fileLink(examplePathOf(document));
     }

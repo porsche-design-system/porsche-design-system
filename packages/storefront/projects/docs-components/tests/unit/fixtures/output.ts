@@ -52,15 +52,20 @@ const web: OutputDefinition = {
   },
 };
 
-/** Like a skill: one framework, so one file per page, and the pages of the site it leaves out linked on the web. */
+/**
+ * Like a skill: one framework, so one file per page, its files linked relatively, so it is read without the web, and
+ * the pages of the site it leaves out linked on the web.
+ */
 const skill: OutputDefinition = {
   name: 'skill',
   frameworks: ['vue'],
   exclude: ['page', 'changelog'],
+  // A page two folders below those it links.
+  extra: [source('guide/more/links', 'redirects')],
   path: ({ route }) => `references/${route}.md`,
   examples: { pattern: (id) => `references/code/${id}.md` },
   links: {
-    file: (file) => file,
+    file: (file, from) => path.posix.relative(path.posix.dirname(from), file),
     page: (route) => `https://example.com/${route}/`,
     asset: (file) => `https://example.com/${file}`,
   },

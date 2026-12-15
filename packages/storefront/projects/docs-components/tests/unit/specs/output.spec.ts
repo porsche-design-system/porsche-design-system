@@ -109,15 +109,16 @@ describe('resolveOutput', () => {
       [
         '# Output "skill"',
         '',
-        'Written for vue. 6 files.',
+        'Written for vue. 7 files.',
         '',
-        '## Pages: route → file (5)',
+        '## Pages: route → file (6)',
         '',
         'guide/examples → references/guide/examples.md',
         'guide/usage → references/guide/usage.md',
         'styles/examples → references/styles/examples.md',
         'patterns → references/patterns.md',
         'redirects → references/redirects.md',
+        'guide/more/links → references/guide/more/links.md',
         '',
         '## Examples as files: kind and id → file, with the page that shows it (1)',
         '',
@@ -139,8 +140,27 @@ describe('resolveOutput', () => {
       [
         '# Redirects',
         '',
-        '- [Guide](references/guide/examples.md)',
-        '- [Guide: Usage](references/guide/usage.md#usage)',
+        '- [Guide](guide/examples.md)',
+        '- [Guide: Usage](guide/usage.md#usage)',
+        '- [Changelog](https://example.com/changelog/)',
+        '- [Specific](https://example.com/specific/)',
+        '',
+      ].join('\n')
+    );
+  });
+
+  it('passes the file that holds a link, so the files of an output can link each other relatively', async () => {
+    const { files } = await resolveFixture('skill');
+
+    expect(files['references/patterns.md']).toContain(
+      '[index.html, style.css, main.js](code/patterns/header/overlay.md)'
+    );
+    expect(files['references/guide/more/links.md']).toBe(
+      [
+        '# Redirects',
+        '',
+        '- [Guide](../examples.md)',
+        '- [Guide: Usage](../usage.md#usage)',
         '- [Changelog](https://example.com/changelog/)',
         '- [Specific](https://example.com/specific/)',
         '',

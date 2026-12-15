@@ -1,4 +1,5 @@
 import type { Output, OutputDefinition, Page } from '@porsche-design-system/docs-components/markdown';
+import { MARKDOWN_INDEX } from './markdown';
 
 /**
  * The line of a sitemap page in `llms.txt`, the index of the Storefront's Markdown: its name, linking its first tab,
@@ -36,9 +37,9 @@ export const llmsTxtEntry = (
         ? 'Per framework.'
         : undefined,
     documents.length > 0
-      ? `Code: ${documents.map((document) => `[${document.title}](${links.file(examplePathOf(document))})`).join(', ')}.`
+      ? `Code: ${documents.map((document) => `[${document.title}](${links.file(examplePathOf(document), MARKDOWN_INDEX)})`).join(', ')}.`
       : undefined,
   ].filter(Boolean);
   const { status } = first.place.sitemapPage;
-  return `- [${title}](${links.file(pathOf(first))})${status ? ` (${status})` : ''}${notes.length > 0 ? `: ${notes.join(' ')}` : ''}`;
+  return `- [${title}](${links.file(pathOf(first), MARKDOWN_INDEX)})${status ? ` (${status})` : ''}${notes.length > 0 ? `: ${notes.join(' ')}` : ''}`;
 };
