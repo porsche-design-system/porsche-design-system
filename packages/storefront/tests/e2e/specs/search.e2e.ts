@@ -8,8 +8,9 @@ test.beforeEach(async ({ page }) => {
 
 // A row is a link in the list of a category, so the recommended links of the same area are none.
 const ROW = '#search-results ol a';
-// A page's own row is the link in the pinned box of its list item, and its matches are the links of the list below it.
-const PAGE_ROW = '#search-results ol > li > div > a';
+// A tab's own row is the link in the pinned box of its list item, and its matches are the links of the list below it.
+// A page without tabs has such a row too.
+const TAB_ROW = '#search-results ol > li > div > a';
 const MATCH_ROW = '#search-results ol > li > ul a';
 // A row holds its icon, then its text, then the Open hint. The text is the title and a second line below it.
 const TITLE = ':scope > span:nth-child(2) > span:first-child';
@@ -20,19 +21,15 @@ const getSearchModal = (page: Page) => page.getByRole('dialog', { name: 'Search'
 const getSearchInput = (page: Page) => page.getByPlaceholder('What are you looking for?');
 const getResultsArea = (page: Page) => page.locator('#search-results');
 const getRows = (page: Page) => page.locator(ROW);
-const getPageRows = (page: Page) => page.locator(PAGE_ROW);
+const getTabRows = (page: Page) => page.locator(TAB_ROW);
 const getMatchRows = (page: Page) => page.locator(MATCH_ROW);
-const getPageRow = (page: Page, name: string) =>
-  getPageRows(page).filter({ has: page.locator(TITLE, { hasText: new RegExp(`^${name}$`) }) });
+const getTabRow = (page: Page, name: string) =>
+  getTabRows(page).filter({ has: page.locator(TITLE, { hasText: new RegExp(`^${name}$`) }) });
+const getTabAddresses = (page: Page) =>
+  getTabRows(page).evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
 // A match is told apart by its address, as its title also holds its page and tab.
 const getMatchRow = (page: Page, address: string) => page.locator(`${MATCH_ROW}[href$="${address}"]`);
-const getMatchAddressesPerPage = (page: Page) =>
-  page
-    .locator('#search-results ol > li')
-    .evaluateAll((items) =>
-      items.map((item) => [...item.querySelectorAll(':scope > ul a')].map((link) => link.getAttribute('href') ?? ''))
-    );
-// The page and tab before a match title and the tab after it are spans, the title itself is text and marks.
+// The page and tab before a match title are a span, the title itself is text and marks.
 const getMatchTitles = (page: Page) =>
   getMatchRows(page).evaluateAll((links) =>
     links.map((link) =>
@@ -43,12 +40,6 @@ const getMatchTitles = (page: Page) =>
         .trim()
     )
   );
-// A category is its heading followed by the list of its pages.
-const getCategoryPageRows = (page: Page, category: string) =>
-  getResultsArea(page)
-    .locator(':scope > div > div')
-    .filter({ has: page.locator(':scope > h3', { hasText: new RegExp(`^\\s*${category}\\s*$`) }) })
-    .locator(':scope > ol > li > div > a');
 const getRecommendationsHeading = (page: Page) => page.getByRole('heading', { name: 'Recommended links' });
 const getCount = (page: Page) => page.locator('p-modal p').filter({ hasText: /^\d+ results?$/ });
 const getFilter = (page: Page) => page.getByRole('tablist', { name: 'Filter by category' });
@@ -189,83 +180,124 @@ test.describe('search', () => {
     await expect(getRecommendationsHeading(page)).toBeVisible();
   });
 
-  test('should list the page Button with its matches after typing "button"', async ({ page }) => {
+  test('should list the tabs of Button with their matches after typing "button"', async ({ page }) => {
     await searchFor(page, 'button');
 
-    await expect(getPageRow(page, 'Button')).toHaveAttribute('href', /\/components\/button\/$/);
+    await expect(getTabRow(page, 'Button API')).toHaveAttribute('href', /\/components\/button\/api\/$/);
+    await expect(getTabRow(page, 'Button Usage')).toHaveAttribute('href', /\/components\/button\/usage\/$/);
     await expect(getMatchRows(page).first()).toBeVisible();
     await expect(getCategoryHeadings(page).filter({ hasText: /^Components$/ })).toBeVisible();
     await expect(getCount(page)).toHaveText(/^\d+ results$/);
   });
 
-  test('should show the address of a page below its title', async ({ page }) => {
+  test('should not list a page that only leads on to its first tab', async ({ page }) => {
     await searchFor(page, 'button');
 
-    await expect(getPageRow(page, 'Button').locator(SECOND_LINE)).toHaveText('/components/button');
+    await expect(getTabRow(page, 'Button')).toHaveCount(0);
+    expect((await getTabAddresses(page)).filter((address) => /\/components\/button\/$/.test(address))).toEqual([]);
   });
 
-  test('should show the text around the match below a page that has no matches to list', async ({ page }) => {
+  test('should show the address of a tab below its title', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    await expect(getTabRow(page, 'Button API').locator(SECOND_LINE)).toHaveText('/components/button/api');
+  });
+
+  test('should show the tab of a row in grey after its page', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    const title = getTabRow(page, 'Button API').locator(TITLE);
+    await expect(title.locator(':scope > span')).toHaveText('API');
+    const [tabColor, pageColor] = await title.evaluate((element) => [
+      getComputedStyle(element.querySelector(':scope > span') as Element).color,
+      getComputedStyle(element).color,
+    ]);
+    expect(tabColor).not.toBe(pageColor);
+    // The row is read out with a space between the two.
+    await expect(getTabRow(page, 'Button API')).toHaveAccessibleName(/^Button API /);
+  });
+
+  test('should show the text around the match below a row that has no matches to list', async ({ page }) => {
     // Roadmap has no tabs, and only its first paragraph holds both words.
     await searchFor(page, 'chronological prioritization');
 
     await expect(getMatchRows(page)).toHaveCount(0);
-    const secondLine = getPageRow(page, 'Roadmap').locator(SECOND_LINE);
+    const secondLine = getTabRow(page, 'Roadmap').locator(SECOND_LINE);
     await expect(secondLine).toContainText('chronological prioritization');
     await expect(secondLine.locator('mark').first()).toHaveText('chronological');
+  });
+
+  test('should list the matches of a tab below its row', async ({ page }) => {
+    await searchFor(page, 'button');
+
+    const matches = page
+      .locator('#search-results ol > li', { has: page.locator(':scope > div > a[href$="/components/button/api/"]') })
+      .locator('ul a');
+    await expect(matches.first()).toHaveAttribute('href', /\/components\/button\/api\/#properties$/);
+    expect(
+      (await matches.evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))).filter(
+        (address) => !address.includes('/components/button/api/#')
+      )
+    ).toEqual([]);
   });
 
   test('should name a match with its page and tab', async ({ page }) => {
     await searchFor(page, 'button');
 
     const match = getMatchRow(page, '/components/button/api/#properties');
-    // The page and tab come first for screen readers. The tab in grey after the title is for the eye only.
+    // The page and tab come first for screen readers, as the row of the tab above is not part of the name.
     await expect(match).toHaveAccessibleName(/^Button API Properties /);
-    await expect(match.locator(TITLE).locator(':scope > span:not(.sr-only)')).toHaveText('API');
+    await expect(match.locator(TITLE)).toHaveText('Button API Properties');
   });
 
-  test('should list a section named like its tab at its own address and without the tab in grey', async ({ page }) => {
+  test('should list a section named like its tab at its own address and name the tab once', async ({ page }) => {
     // Button's Usage tab holds the first word in its section Usage and the second in Custom states.
     await searchFor(page, 'frustration progressive');
 
     const match = getMatchRow(page, '/components/button/usage/#usage');
-    await expect(match).toHaveAccessibleName(/^Button Usage /);
-    await expect(match.locator(TITLE).locator(':scope > span:not(.sr-only)')).toHaveCount(0);
+    await expect(match).toHaveAccessibleName(/^Button Usage (?!Usage )/);
     await expect(getMatchRow(page, '/components/button/usage/#custom-states')).toBeVisible();
   });
 
-  test('should list every match of every page', async ({ page }) => {
+  test('should list every match of every tab', async ({ page }) => {
     await searchFor(page, 'button');
 
-    const matchesPerPage = await getMatchAddressesPerPage(page);
-    expect(matchesPerPage.filter((addresses) => addresses.length === 0)).toEqual([]);
+    const addresses = await getMatchRows(page).evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href') ?? '')
+    );
     // Button has more matches than the 5 the results once stopped at.
-    expect(matchesPerPage[0].length).toBeGreaterThan(5);
+    expect(addresses.filter((address) => address.includes('/components/button/')).length).toBeGreaterThan(5);
   });
 
-  test('should list the matches of a typed tab first on every page that has the tab', async ({ page }) => {
+  test('should list a typed tab first on every page that has the tab', async ({ page }) => {
     await searchFor(page, 'Button API');
 
     await expect(getMatchRow(page, '/components/button/api/#properties')).toBeVisible();
     await expect(getMatchRow(page, '/components/button-pure/api/#properties')).toBeVisible();
-    for (const addresses of await getMatchAddressesPerPage(page)) {
-      if (addresses.some((address) => address.includes('/api/'))) expect(addresses[0]).toContain('/api/');
+    const addresses = await getTabAddresses(page);
+    const toPage = (address: string) => address.split('/').slice(0, 3).join('/');
+    for (const address of addresses.filter((address) => address.endsWith('/api/'))) {
+      expect(addresses.find((candidate) => toPage(candidate) === toPage(address))).toBe(address);
     }
     // Popover has no API tab, and still shows where the words were found.
-    await expect(getMatchRow(page, '/components/popover/configurator/')).toBeVisible();
+    await expect(getTabRow(page, 'Popover Configurator')).toBeVisible();
   });
 
-  test('should list the page Button before Button Pure after typing "Button API"', async ({ page }) => {
+  test('should list the tabs of Button before those of Button Pure after typing "Button API"', async ({ page }) => {
     await searchFor(page, 'Button API');
 
-    const pageRows = getCategoryPageRows(page, 'Components');
-    await expect(pageRows.nth(0).locator(TITLE)).toHaveText('Button');
-    await expect(pageRows.nth(1).locator(TITLE)).toHaveText('Button Pure');
+    // A category is its heading followed by the list of its tabs.
+    const pages = await getResultsArea(page)
+      .locator(':scope > div > div', { has: page.locator(':scope > h3', { hasText: /^\s*Components\s*$/ }) })
+      .locator(':scope > ol > li > div > a')
+      .evaluateAll((links) => links.map((link) => (link.getAttribute('href') ?? '').split('/')[2]));
+    expect(pages.filter((name, index) => name !== pages[index - 1]).slice(0, 2)).toEqual(['button', 'button-pure']);
   });
 
   test('should mark and underline the searched word in a title', async ({ page }) => {
     await searchFor(page, 'button');
 
-    const marks = getPageRow(page, 'Button').locator(TITLE).locator('mark');
+    const marks = getTabRow(page, 'Button API').locator(TITLE).locator('mark');
     await expect(marks).toHaveText(['Button']);
     await expect(marks).toHaveCSS('text-decoration-line', 'underline');
   });
@@ -353,10 +385,10 @@ test.describe('search', () => {
   test('should close the dialog and open the page after clicking on a result', async ({ page }) => {
     await searchFor(page, 'button');
 
-    await getPageRow(page, 'Button').click();
+    await getTabRow(page, 'Button API').click();
 
     await expect(getSearchModal(page)).toBeHidden();
-    await expect(page).toHaveURL(/\/components\/button\//);
+    await expect(page).toHaveURL(/\/components\/button\/api\//);
   });
 
   test.describe('should clear the query and the category after closing and reopening', () => {
@@ -453,8 +485,8 @@ test.describe('search', () => {
 
   test('should block the rows of the previous text until the new text is searched', async ({ page }) => {
     await searchFor(page, 'accordion');
-    // Only the new text lists this page, so its row shows that the new search has finished.
-    const newRow = getPageRow(page, 'Pagination');
+    // Only the new text lists this tab, so its row shows that the new search has finished.
+    const newRow = getTabRow(page, 'Pagination API');
     await expect(newRow).toHaveCount(0);
     await watchBlockedResults(page);
 
@@ -477,7 +509,7 @@ test.describe('search', () => {
     });
 
     await getSearchInput(page).fill('pagination');
-    await expect(getPageRow(page, 'Pagination')).toBeVisible();
+    await expect(getTabRow(page, 'Pagination API')).toBeVisible();
 
     expect(await page.evaluate(() => (window as Window & { busyLog?: (string | null)[] }).busyLog)).toEqual([
       'true',
@@ -704,7 +736,7 @@ test.describe('search', () => {
         .toBe(true);
 
       expect(await wasResultClicked(page)).toBe(undefined);
-      await expect(getPageRow(page, 'Pagination')).toBeVisible();
+      await expect(getTabRow(page, 'Pagination API')).toBeVisible();
     });
 
     test('should clear the text without opening a result on Enter on Clear', async ({ page }) => {
@@ -741,17 +773,17 @@ test.describe('search', () => {
       await expect(getSearchInput(page)).toBeInViewport();
     });
 
-    test('should pin the page row while its matches scroll', async ({ page }) => {
+    test('should pin the row of a tab while its matches scroll', async ({ page }) => {
       await searchFor(page, 'button');
       const { top: areaTop } = await getEdges(getResultsArea(page));
 
-      // The matches of the first page reach further down than this.
+      // The matches of the first tab reach further down than this.
       await getResultsArea(page).evaluate((area) => {
-        area.scrollTop = 150;
+        area.scrollTop = 80;
       });
 
       // The pinned box keeps 4 px above the row for its focus ring.
-      const { top } = await getEdges(getPageRows(page).first());
+      const { top } = await getEdges(getTabRows(page).first());
       expect(top - areaTop).toBeCloseTo(4, 0);
     });
 

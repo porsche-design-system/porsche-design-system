@@ -65,13 +65,6 @@ describe('groupSearchResults()', () => {
     ]);
   });
 
-  test('should give a page the address without its tab segment', () => {
-    const [components, news] = groupSearchResults(items);
-
-    expect(components.pages[0].url).toBe('/components/accordion/');
-    expect(news.pages[0].url).toBe('/news/changelog/');
-  });
-
   test('should give a page without a tab one tab with an empty name', () => {
     const [news] = groupSearchResults([item('/news/changelog/', { category: 'News', page: 'Changelog' })]);
 
