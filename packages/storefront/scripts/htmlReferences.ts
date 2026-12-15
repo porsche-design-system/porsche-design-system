@@ -82,20 +82,23 @@ export const findBrokenReferences = (outDir: string, basePath: string): BrokenRe
           continue;
         }
         const url = new URL(reference, resolveAgainst);
+        // `next/link` drops the trailing slash of a path whose last segment looks like a file, so in a release
+        // (`/v4.12.0-rc.1`) it writes the root without one. The host redirects it to the root.
+        const pathname = basePath && url.pathname === `/${basePath}` ? prefix : url.pathname;
         const isAbsolute = /^[a-z][a-z\d+.-]*:/i.test(reference);
-        const isOtherDeployment = DEPLOYMENT.test(url.pathname) && (!basePath || !url.pathname.startsWith(prefix));
+        const isOtherDeployment = DEPLOYMENT.test(pathname) && (!basePath || !pathname.startsWith(prefix));
         if (
           url.origin !== ORIGIN ||
-          (isAbsolute && (url.pathname === '/' || isOtherDeployment)) ||
+          (isAbsolute && (pathname === '/' || isOtherDeployment)) ||
           LEAVES_THE_DEPLOYMENT.has(reference) ||
-          broken.has(url.pathname)
+          broken.has(pathname)
         ) {
           continue;
         }
-        if (!url.pathname.startsWith(prefix)) {
-          broken.set(url.pathname, { reference, file, reason: `resolves to ${url.pathname}, outside ${prefix}` });
-        } else if (!isServed(url.pathname.slice(prefix.length))) {
-          broken.set(url.pathname, { reference, file, reason: `resolves to ${url.pathname}, which the export lacks` });
+        if (!pathname.startsWith(prefix)) {
+          broken.set(pathname, { reference, file, reason: `resolves to ${pathname}, outside ${prefix}` });
+        } else if (!isServed(pathname.slice(prefix.length))) {
+          broken.set(pathname, { reference, file, reason: `resolves to ${pathname}, which the export lacks` });
         }
       }
     }
