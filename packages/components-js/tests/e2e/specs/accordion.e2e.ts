@@ -55,7 +55,7 @@ const getCollapsibleHeight = async (page: Page): Promise<number | undefined> => 
     .then((box) => box?.height);
 };
 
-test('should set "gridTemplateRows: 1fr" and "visibility: visible" on collapsible on initial open', async ({
+test('should set "gridTemplateRows: 1fr" and "contentVisibility: visible" on collapsible on initial open', async ({
   page,
 }) => {
   await initAccordion(page, { isOpen: true });
@@ -64,7 +64,7 @@ test('should set "gridTemplateRows: 1fr" and "visibility: visible" on collapsibl
   await expect(getCollapsible(page)).toBeVisible();
 });
 
-test('should set "gridTemplateRows: 0fr" (0px) and "visibility: hidden" on collapsible on initial close', async ({
+test('should set "gridTemplateRows: 0fr" (0px) and "contentVisibility: hidden" on collapsible on initial close', async ({
   page,
 }) => {
   await initAccordion(page);
@@ -73,7 +73,7 @@ test('should set "gridTemplateRows: 0fr" (0px) and "visibility: hidden" on colla
   await expect(getCollapsible(page)).toBeHidden();
 });
 
-test('should set correct gridTemplateRows and visibility on collapsible on open change', async ({ page }) => {
+test('should set correct gridTemplateRows and contentVisibility on collapsible on open change', async ({ page }) => {
   await initAccordion(page);
   const host = getHost(page);
 
@@ -93,7 +93,9 @@ test('should set correct gridTemplateRows and visibility on collapsible on open 
   await expect(getCollapsible(page)).toBeHidden();
 });
 
-test('should have correct gridTemplateRows and visibility after fast open/close re-trigger', async ({ page }) => {
+test('should have correct gridTemplateRows and contentVisibility after fast open/close re-trigger', async ({
+  page,
+}) => {
   await initAccordion(page, { otherPostMarkup: clickHandlerScript });
   const summary = getSummary(page);
 
@@ -107,7 +109,9 @@ test('should have correct gridTemplateRows and visibility after fast open/close 
   await expect(getCollapsible(page)).toBeVisible();
 });
 
-test('should have correct gridTemplateRows and visibility after fast close/open re-trigger', async ({ page }) => {
+test('should have correct gridTemplateRows and contentVisibility after fast close/open re-trigger', async ({
+  page,
+}) => {
   await initAccordion(page, { isOpen: true, otherPostMarkup: clickHandlerScript });
   const summary = getSummary(page);
 
@@ -142,22 +146,26 @@ test('should not cause scrollbar on outer scroll container when closed with posi
   expect(hasVerticalScrollbar).toBe(false);
 });
 
-test('should add attribute "open" when opened', async ({ page }) => {
+test('should add attribute "open" and remove "inert" when opened', async ({ page }) => {
   await initAccordion(page, { otherPostMarkup: clickHandlerScript });
   const details = getDetails(page);
   const summary = getSummary(page);
+  const collapsible = getCollapsible(page);
 
   await expect(details, 'initial when closed').not.toHaveAttribute('open', '');
+  await expect(collapsible, 'initial when closed').toHaveAttribute('inert', '');
 
   await summary.click();
   await waitForStencilLifecycle(page);
 
   await expect(details, 'after click to open').toHaveAttribute('open', '');
+  await expect(collapsible, 'after click to open').not.toHaveAttribute('inert', '');
 
   await summary.click();
   await waitForStencilLifecycle(page);
 
   await expect(details, 'after click to close').not.toHaveAttribute('open', '');
+  await expect(collapsible, 'after click to close').toHaveAttribute('inert', '');
 });
 
 test.describe('after dynamic slot change', () => {
@@ -360,6 +368,56 @@ test.describe('click on content of a scrolled accordion', () => {
 
     await expect(page.locator('#last')).toBeFocused();
     expect(await getScrollY(page)).toBe(scrollY);
+  });
+});
+
+test.describe('accessibility tree', () => {
+  skipInBrowsers(['firefox', 'webkit']);
+
+  test('should expose slotted shadow DOM content in Chromium AXTree after opening when AXTree was built while closed', async ({
+    page,
+  }) => {
+    await setContentWithDesignSystem(
+      page,
+      `<p-accordion>
+        <p-heading slot="summary" tag="h3" size="small">Some summary</p-heading>
+        <div>
+          <p-text>Some details</p-text>
+          <p-text>More details</p-text>
+        </div>
+      </p-accordion>${clickHandlerScript}`
+    );
+
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Accessibility.enable');
+
+    const getExposedText = async (text: string): Promise<boolean> => {
+      const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+      return nodes.some((n) => n.role?.value === 'StaticText' && n.name?.value === text && !n.ignored);
+    };
+
+    // Build AXTree while closed (mirrors JAWS / NVDA active on page load)
+    expect(await getExposedText('Some details'), 'closed initially').toBe(false);
+    expect(await getExposedText('More details'), 'closed initially').toBe(false);
+
+    const summary = getSummary(page);
+    await summary.click();
+    await waitForStencilLifecycle(page);
+
+    expect(await getExposedText('Some details'), 'after opening').toBe(true);
+    expect(await getExposedText('More details'), 'after opening').toBe(true);
+
+    await summary.click();
+    await waitForStencilLifecycle(page);
+
+    expect(await getExposedText('Some details'), 'after closing').toBe(false);
+    expect(await getExposedText('More details'), 'after closing').toBe(false);
+
+    await summary.click();
+    await waitForStencilLifecycle(page);
+
+    expect(await getExposedText('Some details'), 'after reopening').toBe(true);
+    expect(await getExposedText('More details'), 'after reopening').toBe(true);
   });
 });
 

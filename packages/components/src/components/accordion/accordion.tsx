@@ -161,7 +161,8 @@ export class Accordion {
         </summary>
         {this.hasSummaryBefore && <slot name="summary-before" />}
         {this.hasSummaryAfter && <slot name="summary-after" />}
-        <div>
+        {/* `inert` removes collapsed content from the a11y tree and focus order immediately (including during the collapse transition). */}
+        <div inert={!this.open}>
           <slot />
         </div>
       </details>
