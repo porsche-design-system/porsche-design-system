@@ -1,5 +1,4 @@
 import type { ColorSchemeClassesTable as ColorSchemeClassesTableContract } from '@porsche-design-system/docs-components/reference/ColorSchemeClassesTable';
-import type { ColorSchemeClassMeta } from '@porsche-design-system/stylesheets/meta';
 import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';
