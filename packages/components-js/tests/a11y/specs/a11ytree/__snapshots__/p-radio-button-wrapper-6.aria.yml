@@ -1,4 +1,0 @@
-- text: Some label
-- radio "Some label. Some error validation message." [checked]
-- alert: Some error validation message.
-- status

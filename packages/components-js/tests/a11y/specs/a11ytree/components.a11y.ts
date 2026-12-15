@@ -34,7 +34,7 @@ for (const component of components) {
           const locator = isIframe ? element.frameLocator('iframe').locator(getComponentTagName) : element;
 
           await expect(locator).toMatchAriaSnapshot({
-            name: `p-${pageName}-${index++}.aria.yml`,
+            name: `${pageName}-${index++}.aria.yml`,
           });
         }
       });

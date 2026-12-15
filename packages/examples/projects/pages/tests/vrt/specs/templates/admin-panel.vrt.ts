@@ -1,3 +1,4 @@
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { getDevice, getExampleUrl, setupExamplePage, waitForStablePosition } from '../../../helpers/index.ts';
 import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
@@ -26,7 +27,7 @@ test('settings sidebar open', async ({ page }) => {
     .toBe(true);
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--settings-open--${device}.png`);
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-settings-open`, viewport: device }));
 });
 
 test('search dialog open', async ({ page }) => {
@@ -39,5 +40,5 @@ test('search dialog open', async ({ page }) => {
   await waitForStablePosition(page.locator('#search-dialog dialog'));
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--search-open--${device}.png`);
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-search-open`, viewport: device }));
 });

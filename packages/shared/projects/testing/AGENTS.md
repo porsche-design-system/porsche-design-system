@@ -7,14 +7,16 @@
 
 `@porsche-design-system/testing` holds what used to be `shared`'s `src/testing` (the Playwright base configs with their
 viewport and theme constants, the W3C CSS validator, `assertDefined` and `normalizeCssNamespace`) and the test helpers
-that more than one package uses: the Playwright helpers that `src/playwright/index.ts` exports, the axe fixture and
-`testCoverage`. It is private, never published, and ships TypeScript source: there is no build and no `dist`. Playwright
-compiles it because Node resolves the workspace link to its real path outside `node_modules`, and Vitest compiles every
-`.ts` file whatever its path. Consumers declare it in `devDependencies` as `"@porsche-design-system/testing": "0.0.0"`.
+that more than one package uses: the Playwright helpers that `src/playwright/index.ts` exports, the axe fixture,
+`testCoverage`, and `screenshotName` and `vrtSnapshotPathTemplate`, which name VRT screenshots. It is private, never
+published, and ships TypeScript source: there is no build and no `dist`. Playwright compiles it because Node resolves
+the workspace link to its real path outside `node_modules`, and Vitest compiles every `.ts` file whatever its path.
+Consumers declare it in `devDependencies` as `"@porsche-design-system/testing": "0.0.0"`.
 
 ```text
 src/
-├── index.ts                    # `.`: the Playwright base configs, viewport and theme constants, validateCssWithW3C, testCoverage
+├── index.ts                    # `.`: the Playwright base configs, viewport and theme constants, vrtSnapshotPathTemplate, screenshotName, validateCssWithW3C, testCoverage
+├── screenshotName.ts           # screenshotName and the two snapshot file-name patterns, exported from `.`
 ├── assertDefined.ts            # `./assert-defined`
 ├── normalizeCssNamespace.ts    # `./normalize-css-namespace`
 ├── axe.ts                      # `./axe`: createAxeTest, built on the shared test
@@ -26,7 +28,7 @@ src/
 │   └── harnessPageConsole.ts   # messages the components-js harness pages log on purpose
 ├── vitest.ts                   # `./vitest`: vitestConfig, the base every Vitest config merges
 └── vitestConsoleGuard.ts       # `./vitest-console-guard`: the setup file vitestConfig adds
-tests/unit/                     # the specs of assertDefined, normalizeCssNamespace, testCoverage, validateCssWithW3C, consoleGuard and externalRequests, the Vitest base config and its console guard
+tests/unit/                     # the specs of assertDefined, normalizeCssNamespace, testCoverage, validateCssWithW3C, consoleGuard, externalRequests, screenshotName and vrtSnapshotPathTemplate, the Vitest base config and its console guard, and snapshotFileNames.spec.ts, the name check
 biome-plugins/                  # the lint rules that require this package's Playwright test and vitestConfig
 ```
 
@@ -185,6 +187,29 @@ fails on a request to that origin.
   `route.continue()` sends them straight to the network.
 - **`browser.newContext()` bypasses all three fixtures.** They are attached to the test's `context`, so a context a spec
   creates itself is not routed, not guarded and keeps its motion.
+
+## Screenshot names
+
+The naming convention for VRT screenshots and Playwright text snapshots is written in
+[`docs/snapshot-naming.md`](../../../../docs/snapshot-naming.md). Two functions from `.` apply it.
+
+- **`screenshotName()` builds every VRT screenshot name.** A spec passes the parts by name, and their types allow only
+  the documented values. It throws on a subject that is not lowercase words joined by single dashes. Pass its result
+  straight to `toHaveScreenshot` or `toMatchSnapshot`.
+- **It returns a one-element list, not a string.** When Playwright writes the `-actual.png` into the results folder, it
+  shortens a name passed as text to 60 characters with a hash in the middle, and `prepare-vrt-snapshots` cannot map such
+  a name back to its baseline. A name passed as a list is not shortened. Playwright does not document that, so a later
+  version can change it.
+- `vrtSnapshotPathTemplate()` returns the `snapshotPathTemplate` of every VRT config and appends `--` and the project to
+  the name. Without an argument it is `{testDir}/__screenshots__/{arg}--{projectName}{ext}`, the template of
+  `playwrightConfigVRT`. `baselinesFrom` points a suite at another package's baselines: Angular, React and Vue at
+  `components-js`, React Router at `nextjs`. `project` fixes the ending where the project name is not the engine. The
+  examples projects are named `vrt-desktop-chrome` and `vrt-mobile-safari`, so their config passes `chrome` or `safari`.
+- `prepare-vrt-snapshots` (`packages/shared/src/scripts/vrt/prepareVRTSnapshots.ts`) writes the same `--chrome.png` or
+  `--safari.png` ending when it turns a failed run's `-actual.png` into a baseline. It cannot import the template
+  function, because this package depends on `shared`. Change both together.
+- `screenshotFileNamePattern` and `textSnapshotFileNamePattern` are exported next to the helper.
+  `tests/unit/specs/snapshotFileNames.spec.ts` tests every tracked file in the seven snapshot folders against them.
 
 ## W3C CSS validator
 

@@ -1,3 +1,4 @@
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 
 import { getDevice, getExampleUrl, setupExamplePage } from '../../../helpers/index.ts';
@@ -27,5 +28,5 @@ test('navigation drilldown open', async ({ page }) => {
   await expect(page.locator('#nav-drilldown dialog')).toBeVisible();
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--drilldown-open--${device}.png`);
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-drilldown-open`, viewport: device }));
 });

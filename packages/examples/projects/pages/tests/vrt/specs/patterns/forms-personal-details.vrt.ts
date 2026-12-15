@@ -1,3 +1,4 @@
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { getDevice, getExampleUrl, setupExamplePage } from '../../../helpers/index.ts';
 import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
@@ -26,5 +27,7 @@ test('validation errors', async ({ page }) => {
   await expect(page.locator('p-input-text[name="city"]')).toHaveJSProperty('state', 'error');
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--errors--${device}.png`, { fullPage: true });
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-errors`, viewport: device }), {
+    fullPage: true,
+  });
 });

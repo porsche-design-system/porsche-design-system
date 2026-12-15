@@ -1,4 +1,4 @@
-import { schemes, viewportWidthM } from '@porsche-design-system/testing';
+import { schemes, screenshotName, viewportWidthM } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { setupScenario } from '../helpers';
 
@@ -27,7 +27,9 @@ test.describe(component, () => {
       for (const scheme of schemes) {
         test(`should have no visual regression for ag-grid ${name} with color-scheme "${scheme}"`, async ({ page }) => {
           await setupScenario(page, `/${examplePage}?scheme=${scheme}`, viewportWidthM);
-          await expect(page.locator('#app')).toHaveScreenshot(`${component}-${name}-${viewportWidthM}-${scheme}.png`);
+          await expect(page.locator('#app')).toHaveScreenshot(
+            screenshotName({ subject: `${component}-${name}`, viewport: viewportWidthM, scheme })
+          );
         });
       }
     });
