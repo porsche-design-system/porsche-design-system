@@ -4,7 +4,6 @@ import { DocsLink } from '@/components/common/DocsLink';
 import {
   excerptFromFirstMatch,
   type SearchCategory,
-  type SearchPage,
   type SearchTab,
   toDocsHref,
 } from '@/components/search/groupSearchResults';
@@ -23,13 +22,13 @@ type ResultRowProps = {
   url: string;
   title: string;
   query: string;
-  // Read before the title, as the page row above is not part of the name of a match.
+  // Read before the title, as the row of the tab above is not part of the name of a match.
   context?: string;
-  // Grey after the title, as the tab of a match. Not read out, as the context holds it.
+  // Grey after the title, as the tab of a page.
   meta?: string;
   // Grey below the title, the page text around the match with its marks.
   excerpt?: string;
-  // Grey below the title, as the path of a page. An excerpt takes its place.
+  // Grey below the title, as the path of a tab. An excerpt takes its place.
   description?: string;
   icon: React.ReactNode;
   // Set as a whole, as two padding classes on one row would depend on the order of the generated CSS.
@@ -88,10 +87,13 @@ const ResultRow = ({
       <span className="block truncate text-sm">
         {context && <span className="sr-only">{context} </span>}
         {markTitle(withoutEmoji(title), query)}
+        {/* The space keeps the title and the tab apart when the row is read out. It is 3.61 px wide, so the margin
+            fills the gap up to 8 px. */}
         {meta && (
-          <span aria-hidden="true" className="ms-2 text-xs text-contrast-medium">
-            {meta}
-          </span>
+          <>
+            {' '}
+            <span className="ms-[4.39px] text-xs text-contrast-medium">{meta}</span>
+          </>
         )}
       </span>
       {description && !excerpt && <span className="block truncate text-xs text-contrast-medium">{description}</span>}
@@ -106,57 +108,42 @@ const ResultRow = ({
   </DocsLink>
 );
 
-type Match = { url: string; title: string; tab: string; excerpt: string };
+type TabResultProps = { page: string; entry: SearchTab; query: string; onClick: () => void };
 
-// A match is a section, named with its tab in grey. A tab found without a section is a match itself.
-const getMatches = (tabs: SearchTab[]): Match[] =>
-  tabs.flatMap(({ tab, url, excerpt, sections }): Match[] => {
-    if (sections.length > 0)
-      return sections.map((section) => ({
-        url: section.url,
-        title: section.title,
-        // A section named like its tab, as `Usage` in Usage, would show the name twice.
-        tab: section.title === tab ? '' : tab,
-        excerpt: section.excerpt,
-      }));
-    return tab ? [{ url, title: tab, tab: '', excerpt }] : [];
-  });
-
-type PageResultProps = { entry: SearchPage; query: string; onClick: () => void };
-
-// Every page lists every match Pagefind returned for it. A searched tab name puts that tab's matches first.
-const PageResult = ({ entry: { page, url, tabs }, query, onClick }: PageResultProps) => {
-  const matches = getMatches(tabs);
-  // A page without tabs found in its top text has no match to list, so its own row shows that text.
-  const topExcerpt = matches.length === 0 ? tabs[0].excerpt : '';
+// A tab is a row named with its page and, in grey, itself. It lists every section Pagefind returned for it. A page
+// without tabs is one such row. The page itself has no row, as its address only leads on to its first tab.
+const TabResult = ({ page, entry: { tab, url, excerpt, sections }, query, onClick }: TabResultProps) => {
+  const name = tab ? `${page} ${tab}` : page;
   return (
     <li className="flex flex-col gap-0.5">
-      {/* Pinned while the matches of its page scroll by, until the next page pushes it out. Above the matches, so they
+      {/* Pinned while the matches of its tab scroll by, until the next tab pushes it out. Above the matches, so they
           slide under it. The top padding keeps its focus ring in view. */}
       <div className="sticky top-0 z-1 pt-1 bg-canvas">
         <ResultRow
           url={url}
           title={page}
+          meta={tab}
           query={query}
           description={toDocsHref(url)}
-          excerpt={topExcerpt}
+          // Found in its top text only, a tab has no match to list, so its own row shows that text.
+          excerpt={sections.length === 0 ? excerpt : ''}
           icon={<PIcon name="document" size="xs" color="contrast-medium" />}
           onClick={onClick}
         />
       </div>
-      {matches.length > 0 && (
+      {sections.length > 0 && (
         <ul className="flex flex-col gap-0.5">
-          {matches.map((match) => (
-            <li key={match.url}>
+          {sections.map((section) => (
+            <li key={section.url}>
               <ResultRow
-                url={match.url}
-                title={match.title}
+                url={section.url}
+                title={section.title}
                 query={query}
-                context={match.tab ? `${page} ${match.tab}` : page}
-                meta={match.tab}
-                excerpt={match.excerpt}
+                // A section named like its tab, as `Usage` in Usage, would be read with the name twice.
+                context={section.title === tab ? page : name}
+                excerpt={section.excerpt}
                 icon="#"
-                // Indented by padding, not margin, so the hover fills the full width. The icon sits below the page title.
+                // Indented by padding, not margin, so the hover fills the full width. The icon sits below the tab's title.
                 padding="py-2 ps-10 pe-2"
                 onClick={onClick}
               />
@@ -185,9 +172,11 @@ export const SearchResults = ({ query, status, categories, onResultClick }: Sear
         <div key={category}>
           <h3 className="mb-1 px-2 text-xs text-contrast-medium">{category}</h3>
           <ol className="flex flex-col gap-1">
-            {pages.map((entry) => (
-              <PageResult key={entry.page} entry={entry} query={query} onClick={onResultClick} />
-            ))}
+            {pages.flatMap(({ page, tabs }) =>
+              tabs.map((entry) => (
+                <TabResult key={entry.url} page={page} entry={entry} query={query} onClick={onResultClick} />
+              ))
+            )}
           </ol>
         </div>
       ))}

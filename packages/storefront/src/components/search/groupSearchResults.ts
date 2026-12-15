@@ -10,7 +10,7 @@ export type SearchTab = {
   excerpt: string;
   sections: PagefindSubResult[];
 };
-export type SearchPage = { page: string; url: string; tabs: SearchTab[] };
+export type SearchPage = { page: string; tabs: SearchTab[] };
 export type SearchCategory = { category: string; pages: SearchPage[] };
 
 const isFoundByTabName = (result: PagefindResult): boolean => (result.matchedMetaFields ?? []).includes('tab');
@@ -49,8 +49,7 @@ export const groupSearchResults = (items: SearchItem[]): SearchCategory[] => {
 
     let entry = group.pages.find((candidate) => candidate.page === page);
     if (!entry) {
-      // A tab's address ends in its own segment. Without it the address is the page, leading to its first tab.
-      entry = { page, url: tab ? data.url.replace(/[^/]+\/$/, '') : data.url, tabs: [] };
+      entry = { page, tabs: [] };
       group.pages.push(entry);
     }
 
