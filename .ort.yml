@@ -89,9 +89,9 @@ excludes:
       reason: BUILD_TOOL_OF
       comment: "Build orchestration of the utilities; the utilities in `packages/utilities/projects` are analyzed."
 
-    - pattern: "packages/storefront/projects/stackblitz/**"
-      reason: BUILD_TOOL_OF
-      comment: "Templates the Storefront sends to StackBlitz, which installs their dependencies from npm; not part of any distributed artifact."
+    - pattern: "packages/storefront/projects/stackblitz/src/**"
+      reason: OTHER
+      comment: "Project templates the Storefront sends to StackBlitz, which installs their dependencies from npm; not part of any distributed artifact."
 
     # -----------------------------
     # test tools
