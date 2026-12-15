@@ -5,8 +5,8 @@ import {
   type PageDocument,
 } from '@porsche-design-system/docs-components/markdown';
 import { describe, expect, it } from 'vitest';
-import { llmsTxtEntry } from '@/outputs/llmsTxt';
 import { htmlLink, markdownOutput } from '@/outputs/markdown';
+import { indexEntry, indexSections } from '@/outputs/outputIndex';
 import { getSitemapSources } from '@/outputs/sitemapSources';
 
 /**
@@ -84,6 +84,10 @@ describe('markdownOutput', () => {
     );
   });
 
+  it('names `llms.txt` as its index', () => {
+    expect(definition.index).toEqual({ path: 'llms.txt' });
+  });
+
   it('links a file of the Markdown, the HTML page of a route without Markdown and a file by their URLs', () => {
     expect(definition.links.file('components/button/usage.md')).toBe(`${base}/components/button/usage.md`);
     expect(definition.links.page('components/button/api')).toBe(`${base}/components/button/api/`);
@@ -99,12 +103,14 @@ describe('htmlLink', () => {
   });
 });
 
-describe('llmsTxtEntry', () => {
+describe('indexEntry', () => {
   const withTab = (route: string, differs: boolean, tab: string, description?: string): Page => ({
     ...page(route, differs),
     metadata: { description },
     place: { ...page(route).place, tab },
   });
+  const BUTTON = { route: 'components/button', title: 'Button' };
+  const CHANGELOG = { route: 'news/changelog', title: 'Changelog' };
 
   it('links the first tab and names the tabs, marking those that differ per framework', () => {
     const tabs = [
@@ -112,7 +118,7 @@ describe('llmsTxtEntry', () => {
       withTab('components/button/usage', false, 'Usage'),
     ];
 
-    expect(llmsTxtEntry(output, 'Button', 'components/button', tabs)).toBe(
+    expect(indexEntry(output, { sitemapPage: BUTTON, pages: tabs })).toBe(
       `- [Button](${base}/components/button/configurator.md): Explore the Button component. ` +
         'Tabs: `configurator` (per framework), `usage`.'
     );
@@ -120,12 +126,9 @@ describe('llmsTxtEntry', () => {
 
   it('marks a page with a status, such as a deprecated component', () => {
     const display = withTab('components/display/configurator', true, 'Configurator', 'Explore Display.');
-    const deprecated = {
-      ...display,
-      place: { ...display.place, sitemapPage: { ...display.place.sitemapPage, status: 'deprecated' } },
-    };
+    const sitemapPage = { route: 'components/display', title: 'Display', status: 'deprecated' };
 
-    expect(llmsTxtEntry(output, 'Display', 'components/display', [deprecated])).toBe(
+    expect(indexEntry(output, { sitemapPage, pages: [display] })).toBe(
       `- [Display](${base}/components/display/configurator.md) (deprecated): Explore Display. Tabs: \`configurator\` (per framework).`
     );
   });
@@ -133,10 +136,10 @@ describe('llmsTxtEntry', () => {
   it('marks a page without tabs that differs per framework', () => {
     const changelog = { ...page('news/changelog', true), metadata: { description: 'Every release.' } };
 
-    expect(llmsTxtEntry(output, 'Changelog', 'news/changelog', [changelog])).toBe(
+    expect(indexEntry(output, { sitemapPage: CHANGELOG, pages: [changelog] })).toBe(
       `- [Changelog](${base}/news/changelog.md): Every release. Per framework.`
     );
-    expect(llmsTxtEntry(output, 'Changelog', 'news/changelog', [{ ...changelog, differs: false }])).toBe(
+    expect(indexEntry(output, { sitemapPage: CHANGELOG, pages: [{ ...changelog, differs: false }] })).toBe(
       `- [Changelog](${base}/news/changelog.md): Every release.`
     );
   });
@@ -148,9 +151,62 @@ describe('llmsTxtEntry', () => {
       documents: [OVERLAY],
     };
 
-    expect(llmsTxtEntry(output, 'Header', 'patterns/header', [header])).toBe(
+    expect(indexEntry(output, { sitemapPage: { route: 'patterns/header', title: 'Header' }, pages: [header] })).toBe(
       `- [Header](${base}/patterns/header.md): Design a header. ` +
         `Code: [Header: Overlay](${base}/examples/patterns/header/overlay.md).`
     );
+  });
+
+  it('fails for an output that names no index', () => {
+    const { index: _index, ...withoutIndex } = definition;
+
+    expect(() => indexEntry({ ...output, definition: withoutIndex }, { sitemapPage: BUTTON, pages: [USAGE] })).toThrow(
+      'Output "markdown": names no `index`, which the links of its entries are written from.'
+    );
+  });
+
+  it('links a page that is published elsewhere there, with what it holds', () => {
+    const linked = { url: 'https://example.com/CHANGELOG.md', description: 'Every release.' };
+
+    expect(indexEntry(output, { sitemapPage: CHANGELOG, linked })).toBe(
+      '- [Changelog](https://example.com/CHANGELOG.md): Every release.'
+    );
+  });
+});
+
+describe('indexSections', () => {
+  const index = [
+    {
+      category: { route: 'components', title: 'Components', description: 'Every component.' },
+      entries: [{ sitemapPage: { route: 'components/button', title: 'Button' }, pages: [USAGE] }],
+    },
+    {
+      category: { route: 'news', title: 'News' },
+      entries: [
+        {
+          sitemapPage: { route: 'news/changelog', title: 'Changelog' },
+          linked: { url: 'https://example.com/CHANGELOG.md', description: 'Every release.' },
+        },
+      ],
+    },
+  ];
+
+  it('writes a section per category, with its description and the line of each of its pages', () => {
+    expect(indexSections({ ...output, index })).toEqual([
+      '',
+      '## Components',
+      '',
+      'Every component.',
+      '',
+      `- [Button](${base}/components/button/usage.md)`,
+      '',
+      '## News',
+      '',
+      '- [Changelog](https://example.com/CHANGELOG.md): Every release.',
+    ]);
+  });
+
+  it('writes the heading of a category at the level its index gives it', () => {
+    expect(indexSections({ ...output, index }, 3)).toContain('### Components');
   });
 });
