@@ -13,6 +13,10 @@ describe('vitestConfig', () => {
     });
   });
 
+  it('should provide the obsolete snapshots plugin', () => {
+    expect(vitestConfig.plugins).toEqual([expect.objectContaining({ name: 'pds-obsolete-snapshots' })]);
+  });
+
   it.each([{ value: 'a string value longer than the forty characters Vitest keeps by default' }])(
     'should keep $value whole in a test title',
     ({ value }) => {

@@ -43,6 +43,7 @@ export const vrtSnapshotPathTemplate = ({
  * See https://playwright.dev/docs/test-configuration.
  */
 export const playwrightConfigVRT: Config = {
+  globalSetup: resolve(__dirname, 'playwright/snapshotRecorder.ts'),
   testDir: '../specs',
   testMatch: '**.vrt.ts',
   /* Maximum time one test can run for. */

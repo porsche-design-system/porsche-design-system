@@ -11,6 +11,7 @@ import {
   externalUrlPattern,
   resolveExternalRequest,
 } from './externalRequests';
+import { snapshotRecorderFixture } from './snapshotRecorder';
 
 export type TestOptions = {
   /** `false` switches request routing off. Only the smoke suite does. Default `{}`. */
@@ -21,7 +22,9 @@ export type TestOptions = {
   motion: 'off' | 'on';
 };
 
-export const test = base.extend<TestOptions & { requestRouting: void; consoleGuard: void; motionSwitch: void }>({
+export const test = base.extend<
+  TestOptions & { requestRouting: void; consoleGuard: void; motionSwitch: void; snapshotRecorder: void }
+>({
   externalRequests: [{}, { option: true }],
   expectedConsole: [[], { option: true }],
   motion: ['off', { option: true }],
@@ -109,4 +112,5 @@ export const test = base.extend<TestOptions & { requestRouting: void; consoleGua
     },
     { auto: true },
   ],
+  snapshotRecorder: [snapshotRecorderFixture, { auto: true }],
 });
