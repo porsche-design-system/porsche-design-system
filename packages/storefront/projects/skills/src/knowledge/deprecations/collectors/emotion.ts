@@ -1,4 +1,5 @@
 import { emotionDeprecations } from '@porsche-design-system/emotion/meta';
+import { skillReference } from '@/outputs/knowledgeSkill';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 
@@ -17,6 +18,6 @@ export const collectEmotionDeprecations = (): DeprecationSource =>
   publishedSource({
     category: 'emotion',
     origin: (framework) => `the Emotion API exposed by ${publicWrapperExport(framework, '/emotion')}`,
-    reference: 'references/styles/emotion.md',
+    reference: skillReference('emotion/introduction'),
     deprecations: emotionDeprecations,
   });

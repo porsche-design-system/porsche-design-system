@@ -11,7 +11,7 @@ import { renderFrontmatter } from '../shared/frontmatter';
 import type { SkillTree } from '../shared/skillTree';
 import { localPorscheDesignSystemVersion } from '../shared/version';
 import { collectDeprecations } from './deprecations/collect';
-import { withOutputReferences } from './deprecations/outputReferences';
+import { assertOutputReferences } from './deprecations/outputReferences';
 import { renderDeprecationsReference } from './deprecations/reference';
 import { ACTIVATION_DESCRIPTION, DEPRECATIONS_REFERENCE, renderDeprecationsSection, skillName } from './skillMd';
 
@@ -95,9 +95,11 @@ export const writeKnowledgeSkill = async (tree: SkillTree, sources: OutputSource
   for (const file of output.files) {
     tree.write(file.path, outputFile(output, file, { storefrontUrl: getReleaseStorefrontUrl(version), version }));
   }
+  const deprecations = collectDeprecations();
+  assertOutputReferences(deprecations, output);
   tree.write(
     DEPRECATIONS_REFERENCE,
-    renderDeprecationsReference(withOutputReferences(collectDeprecations(), output), tree.framework, (reference) =>
+    renderDeprecationsReference(deprecations, tree.framework, (reference) =>
       definition.links.file(reference, DEPRECATIONS_REFERENCE)
     )
   );

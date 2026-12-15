@@ -1,4 +1,5 @@
 import { scssDeprecations } from '@porsche-design-system/scss';
+import { skillReference } from '@/outputs/knowledgeSkill';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 
@@ -15,6 +16,6 @@ export const collectScssDeprecations = (): DeprecationSource =>
   publishedSource({
     category: 'scss',
     origin: (framework) => `the SCSS API exposed by ${publicWrapperExport(framework, '/scss')}`,
-    reference: 'references/styles/scss.md',
+    reference: skillReference('scss/introduction'),
     deprecations: scssDeprecations,
   });

@@ -53,35 +53,35 @@ const METADATA_SOURCES: {
   {
     category: 'scss',
     deprecations: scssDeprecations,
-    reference: 'references/styles/scss.md',
+    reference: 'references/scss/introduction.md',
     collector: 'scss.ts',
     specifier: '@porsche-design-system/scss',
   },
   {
     category: 'emotion',
     deprecations: emotionDeprecations,
-    reference: 'references/styles/emotion.md',
+    reference: 'references/emotion/introduction.md',
     collector: 'emotion.ts',
     specifier: '@porsche-design-system/emotion/meta',
   },
   {
     category: 'vanillaExtract',
     deprecations: vanillaExtractDeprecations,
-    reference: 'references/styles/vanilla-extract.md',
+    reference: 'references/vanilla-extract/introduction.md',
     collector: 'vanillaExtract.ts',
     specifier: '@porsche-design-system/vanilla-extract/meta',
   },
   {
     category: 'tailwindcss',
     deprecations: tailwindDeprecations,
-    reference: 'references/styles/tailwindcss.md',
+    reference: 'references/tailwindcss/introduction.md',
     collector: 'tailwindcss.ts',
     specifier: '@porsche-design-system/tailwindcss',
   },
   {
     category: 'tokens',
     deprecations: tokenDeprecations,
-    reference: 'references/tokens.md',
+    reference: 'references/tokens/introduction.md',
     collector: 'tokens.ts',
     specifier: '@porsche-design-system/tokens-meta',
     expectedEmpty: true,
@@ -89,7 +89,7 @@ const METADATA_SOURCES: {
   {
     category: 'stylesheets',
     deprecations: stylesheetsDeprecations,
-    reference: 'references/stylesheets.md',
+    reference: 'references/stylesheets/introduction.md',
     collector: 'stylesheets.ts',
     specifier: '@porsche-design-system/stylesheets/meta',
     expectedEmpty: true,
@@ -225,7 +225,8 @@ describe('deprecation index completeness', () => {
       it('derives the entries from package metadata rather than the filesystem', () => {
         const source = collectorSource(collector);
         expect(source).toContain(`from '${specifier}'`);
-        expect(source).toContain(reference);
+        // The collector names the page that documents the package, which the skill has a file for.
+        expect(source).toContain(`skillReference('${reference.slice('references/'.length, -'.md'.length)}')`);
         expect(source).not.toMatch(/from 'node:(fs|path)'/);
       });
 

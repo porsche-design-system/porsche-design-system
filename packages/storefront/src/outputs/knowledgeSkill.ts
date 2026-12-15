@@ -21,6 +21,13 @@ export const getReleaseStorefrontUrl = (version: string): string => getStorefron
 /** The index of a skill, which an agent reads when the skill is activated: its instructions, then its references. */
 export const SKILL_INDEX = 'SKILL.md';
 
+/**
+ * The file of a page in a knowledge skill, from the root of the skill: `references/components/button/api.md` for
+ * `components/button/api`. What is derived from data and names a page of the skill, as its index of deprecated APIs
+ * does, names it by this.
+ */
+export const skillReference = (route: string): string => `references/${route}.md`;
+
 /** The changelog of the package a skill ships in, from the root of the skill: `<package>/skills/<skill>/`. */
 const PACKAGE_CHANGELOG = '../../CHANGELOG.md';
 
@@ -36,7 +43,7 @@ export const knowledgeSkillOutput = (framework: Framework, version: string, inst
 
     // One framework, so every page is one file, and the guides written for another framework are left out.
     frameworks: [framework],
-    path: ({ route }) => `references/${route}.md`,
+    path: ({ route }) => skillReference(route),
 
     // What has no counterpart in Markdown has none in a skill either.
     exclude: storefront.exclude,

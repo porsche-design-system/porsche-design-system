@@ -22,8 +22,8 @@ const CATEGORY_LABEL: Record<DeprecationSource['category'], string> = {
 };
 
 /**
- * How the index links a reference, which an entry names from the root of the skill: as it is, where the files of a
- * skill name each other from its root, or relative to the index, where they link each other relatively.
+ * How the index links a reference, which an entry names from the root of the skill: relative to the index, as the
+ * files of the skill link each other.
  */
 export type ReferenceLink = (reference: string) => string;
 
@@ -153,7 +153,7 @@ const renderIntro = (): string =>
 export const renderDeprecationsReference = (
   sources: DeprecationSource[],
   framework: Framework,
-  linkOf: ReferenceLink = (reference) => reference
+  linkOf: ReferenceLink
 ): string =>
   [
     '# Deprecated API',

@@ -1,4 +1,5 @@
 import { tailwindDeprecations } from '@porsche-design-system/tailwindcss';
+import { skillReference } from '@/outputs/knowledgeSkill';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 
@@ -19,6 +20,6 @@ export const collectTailwindcssDeprecations = (): DeprecationSource =>
   publishedSource({
     category: 'tailwindcss',
     origin: (framework) => `the Tailwind theme exposed by ${publicWrapperExport(framework, '/tailwindcss')}`,
-    reference: 'references/styles/tailwindcss.md',
+    reference: skillReference('tailwindcss/introduction'),
     deprecations: tailwindDeprecations,
   });

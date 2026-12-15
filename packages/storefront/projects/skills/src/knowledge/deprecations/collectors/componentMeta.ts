@@ -1,4 +1,5 @@
 import { componentMeta } from '@porsche-design-system/component-meta';
+import { skillReference } from '@/outputs/knowledgeSkill';
 import { type DeprecationEntry, type DeprecationSource, publicWrapperExport } from '../types';
 import { valueReplacement } from '../valueReplacements';
 
@@ -18,8 +19,22 @@ import { valueReplacement } from '../valueReplacements';
  * effort. A shape that fails to parse therefore grades every finding built on it one level dearer.
  */
 
-/** The component reference documenting a tag, relative to the skill root. */
-const componentReference = (tag: string): string => `references/components/${tag}/${tag}.md`;
+type Parents = Record<string, { requiredParent?: string | string[] } | undefined>;
+
+/**
+ * The component whose API page documents a tag: itself, or, for one that is only valid in another, that one.
+ * `p-table-cell` is only valid in `p-table-row`, which is only valid in `p-table`; `p-drilldown-item` is valid in
+ * `p-drilldown` and in itself.
+ */
+const documentedTag = (tag: string, seen = new Set([tag])): string => {
+  const parents = [(componentMeta as Parents)[tag]?.requiredParent ?? []].flat().filter((parent) => !seen.has(parent));
+  const [parent] = parents;
+  return parent ? documentedTag(parent, seen.add(parent)) : tag;
+};
+
+/** The reference documenting a tag, relative to the skill root: the API page of the component that documents it. */
+const componentReference = (tag: string): string =>
+  skillReference(`components/${documentedTag(tag).replace(/^p-/, '')}/api`);
 
 /**
  * The replacement an `@deprecated` message names, if it names one in a shape we recognise.
