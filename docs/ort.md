@@ -20,11 +20,13 @@ after a scheduled run failed, tick **Send the result to OSO Jenkins** or add `-f
 
 Everything the monorepo delivers, as the one OSO project `porsche_design_system`: the root `package.json`, the four
 published packages (`packages/components-{js,angular,react,vue}/dist/*-wrapper`), every workspace whose code is built or
-copied into them (e.g. `components`, `tokens`, `styles/projects/*`, `jsdom-polyfill`, and `assets` for the CDN) and the
-Storefront. The examples are part of the Storefront and are analyzed through its `dependencies`.
+copied into them (e.g. `components`, `shared`, `tokens`, `styles/projects/*`, `jsdom-polyfill`, and `assets` for the
+CDN), and the Storefront with everything built into it (`examples`, `docs-components`, `story-generator`, `stackblitz`).
 
 The path excludes in `.ort.yml` list only the workspaces that deliver nothing, such as demo apps, build tools and test
-helpers. A new workspace is therefore analyzed until it is added there.
+helpers. A new workspace is therefore analyzed until it is added there. Never exclude a workspace that a delivered
+workspace lists in its `dependencies`: ORT then drops it from the dependency tree together with all of its own
+dependencies, so their licenses go missing from the result.
 
 ### Where does the OSS notice of OSO go?
 
