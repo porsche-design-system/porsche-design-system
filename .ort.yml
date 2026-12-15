@@ -6,6 +6,7 @@ analyzer:
   # runs afterwards. `npm ci` then skips packages that are installed solely as a
   # peer of an optional package, and `npm list` reports them as `missing: …`.
 
+# `docs/ort.md` explains what the analysis has to cover, how ORT reads the monorepo and how to check a change here.
 excludes:
   # -----------------------------
   # Path-based excludes
@@ -24,7 +25,7 @@ excludes:
     # ORT skips a workspace whose directory matches a pattern, and excludes a project whose `package.json` matches one,
     # so a pattern for a single workspace names both. An excluded workspace is also cut from the dependency tree of
     # every project that depends on it, together with all of its own dependencies, so never exclude a workspace that a
-    # delivered workspace lists in `dependencies`.
+    # delivered workspace lists in `dependencies` or `devDependencies`. The test helpers below are the one exception.
     - pattern: "packages/shared/projects/testing/**"
       reason: TEST_TOOL_OF
       comment: "Playwright and Vitest helpers for the tests of the monorepo; not part of any distributed artifact."
