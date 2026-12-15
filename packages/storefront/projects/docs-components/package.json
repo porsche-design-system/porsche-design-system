@@ -83,14 +83,14 @@
     "unist-util-visit": "^5.2.0"
   },
   "peerDependencies": {
-    "@porsche-design-system/components-react": "4.12.0-rc.1",
+    "@porsche-design-system/components-react": "4.12.0",
     "@porsche-design-system/examples": "0.0.0",
     "@porsche-design-system/stackblitz": "0.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@porsche-design-system/components-react": "4.12.0-rc.1",
+    "@porsche-design-system/components-react": "4.12.0",
     "@porsche-design-system/testing": "0.0.0",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
