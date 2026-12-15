@@ -6,25 +6,21 @@ import { WRAPPER_REQUESTS_PREFIX } from '../../helpers/recordWrapperRequests';
 
 /**
  * `build:skills` runs before the framework wrappers are built, so nothing it loads may request one. It reads the
- * component docs meta, the catalogue of the examples and the generators under the runtime of `build:skills`, in a
- * process of its own, and fails on any request for `@porsche-design-system/components-{js,angular,react,vue}`.
+ * component docs meta, the catalogue of the examples and the generators under the runtime of `build:skillTrees`, and
+ * every page of the Storefront under the runtime of `build:knowledgePreview`, each in a process of its own, and fails
+ * on any request for `@porsche-design-system/components-{js,angular,react,vue}`.
  */
 const SKILLS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
-/** Runs `code` under the runtime of `build:skills` and returns the wrapper requests it made. */
-const getWrapperRequests = (code: string): string[] => {
+/** The hook each step of `build:skills` registers for the MDX it loads. */
+const SKILL_TREES_HOOK = './scripts/skill-mdx-loader.mjs';
+const KNOWLEDGE_PREVIEW_HOOK = '@porsche-design-system/docs-components/register';
+
+/** Runs `code` under the runtime of a step of `build:skills` and returns the wrapper requests it made. */
+const getWrapperRequests = (code: string, hook = SKILL_TREES_HOOK): string[] => {
   const output = execFileSync(
     process.execPath,
-    [
-      '--import',
-      'tsx',
-      '--import',
-      './scripts/skill-mdx-loader.mjs',
-      '--import',
-      './tests/helpers/recordWrapperRequests.ts',
-      '--eval',
-      code,
-    ],
+    ['--import', 'tsx', '--import', hook, '--import', './tests/helpers/recordWrapperRequests.ts', '--eval', code],
     { cwd: SKILLS_DIR, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
   );
   const line = output.split('\n').find((entry) => entry.startsWith(WRAPPER_REQUESTS_PREFIX));
@@ -45,6 +41,21 @@ describe('build:skills', () => {
           "import('./src/generators'),",
           '])',
         ].join('')
+      )
+    ).toEqual([]);
+  }, 120_000);
+
+  it('renders every page of the Storefront for a knowledge skill without requesting a framework wrapper', () => {
+    expect(
+      getWrapperRequests(
+        [
+          "const { resolveOutput } = require('@porsche-design-system/docs-components/markdown');",
+          "const { knowledgeSkillOutput } = require('../../src/outputs/knowledgeSkill');",
+          "const { getKnowledgeSources } = require('./src/knowledge/references');",
+          "resolveOutput(knowledgeSkillOutput('react', '0.0.0'), getKnowledgeSources(), { version: '0.0.0' })",
+          '.catch((error) => { console.error(error); process.exit(1); });',
+        ].join('\n'),
+        KNOWLEDGE_PREVIEW_HOOK
       )
     ).toEqual([]);
   }, 120_000);

@@ -16,6 +16,19 @@ export const stagedSkillDir = (skillId: SkillId, framework: Framework): string =
 export const stagedSkillDirs = (skillId: SkillId): Record<Framework, string> =>
   Object.fromEntries(FRAMEWORKS.map((fw) => [fw, stagedSkillDir(skillId, fw)])) as Record<Framework, string>;
 
+/**
+ * Where a skill built from the Storefront's Markdown is staged until it replaces today's (#4941): outside the trees
+ * the wrappers copy, so no package ships it.
+ */
+export const SKILL_PREVIEW_DIR = `${SKILL_STAGING_DIR}/preview`;
+
+export const previewSkillDir = (skillId: SkillId, framework: Framework): string =>
+  `${SKILL_PREVIEW_DIR}/${getSkillName(skillId, framework)}`;
+
+/** What the definition of a previewed skill resolved to, which the tests compare with their snapshot. */
+export const previewOutputDescription = (skillId: SkillId, framework: Framework): string =>
+  `${SKILL_PREVIEW_DIR}/outputs/${getSkillName(skillId, framework)}.txt`;
+
 /** Built wrapper roots used to validate references to sibling package artifacts. */
 export const WRAPPER_DIST_DIRS: Record<Framework, string> = {
   'vanilla-js': 'packages/components-js/dist/components-wrapper',

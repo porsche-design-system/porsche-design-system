@@ -222,6 +222,24 @@ change to the structure shows in one diff.
   for one over 50,000 not listed in its `LARGE_FILES` with a reason, because fetch tools truncate or summarize larger
   files.
 
+The knowledge skills are the second output of the same pages.
+[`src/outputs/knowledgeSkill.ts`](src/outputs/knowledgeSkill.ts) defines the skill of a framework: the Markdown for that
+framework alone, below `references/`, leaving out and linking elsewhere what the Storefront's Markdown does. Its files
+link each other relative to the file that holds the link, so the skill is read without the web, and what it has no file
+for leads to the Storefront of the release it describes. What a file holds is the same in both outputs
+(`src/outputs/files.ts`).
+
+- `build:skills` writes it (`projects/skills/src/knowledge/references.ts`), and the snapshots in
+  `projects/skills/tests/specs/knowledge/__snapshots__/outputs/` list the files it resolves to for each framework. Until
+  it replaces the skill the wrappers ship (#4941), it is staged next to that one, in
+  `projects/skills/generated/preview/`, which no wrapper copies.
+- `build:skills` runs before the wrappers are built, and so before the Storefront. A page therefore imports nothing that
+  is built later: a style package instead of the subpath of a wrapper (`@porsche-design-system/emotion`, not
+  `@porsche-design-system/components-react/emotion`), and no file the Storefront's `prebuild` writes.
+  `wrapperFree.spec.ts` of the skills project fails for a page that requests a wrapper.
+- The link check of a skill takes the files the Storefront serves from their sources (`getKnowledgeSources`): the
+  tracked files of `public/` and the built pages of the examples by the catalogue, which `prebuild` copies later.
+
 ## File Structure
 
 ```
