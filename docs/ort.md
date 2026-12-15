@@ -29,7 +29,9 @@ when the step `Send` succeeded:
 gh run view <run-id> --json jobs --jq '.jobs[0].steps[] | select(.name == "Send") | .conclusion'  # success or skipped
 ```
 
-Check this before you answer OSO. Do not assume that the monthly run happened.
+Check this before you answer OSO. Do not assume that the monthly run happened: after 2026-09-01 none started on October
+1, November 1 or December 1. This is not specific to ORT. Code Scanning, due every Monday, started on 4 of 13 Mondays
+between September 21 and December 14. The cause is not known.
 
 ### Which projects does the analysis contain?
 
@@ -82,8 +84,8 @@ the upstream source.
   `NPM:@porsche-design-system:<name>:<version>`. A private workspace has the version `0.0.0`. These entries are our own
   code, not third-party packages and not dev dependencies.
 - Third-party code is listed as **packages** (`analyzer.result.packages`), e.g. `NPM::jss:10.10.0`.
-- A `package.json` that is no workspace, such as the wrapper templates in `packages/components-*/projects/*-wrapper`,
-  never becomes a project.
+- A `package.json` that is no workspace is no project: the wrapper templates in
+  `packages/components-*/projects/*-wrapper` were not in the result while no pattern excluded them.
 
 ### Path excludes
 
@@ -92,8 +94,8 @@ the upstream source.
 - A workspace leaves the result only when a pattern matches its **directory**. A pattern that matches nothing but its
   `package.json` keeps the project in the result: until December 2026 `packages/components-react/package.json` was
   excluded that way, and the project `react:0.0.0` was still listed.
-- So exclude a workspace with all below it by `dir/**`, and a workspace without its sub-projects by both `dir` and
-  `dir/package.json`.
+- So exclude a workspace with all below it by `dir/**`, and a workspace without its sub-projects by `dir`. `.ort.yml`
+  names `dir/package.json` next to each `dir` as well. No run has shown that this second pattern is needed.
 - **An excluded workspace is cut from the dependency tree of every project that depends on it, together with all of its
   own dependencies.** While `packages/examples/**` and `packages/shared/**` were excluded, the tree of the Storefront
   held neither the examples nor `docs-components`, and `hast-util-to-mdast` was missing from the whole result. Never
@@ -161,8 +163,9 @@ The entries OSO listed were, among others, `emotion`, `examples`, `examples-fram
 
 - They are projects, not dependencies: each one is a private workspace of the monorepo, see
   [Projects and packages](#projects-and-packages).
-- We then excluded every workspace that delivers nothing, 47 projects became 38. Of the entries above, that removed
-  `figma-code-connect` and `js`.
+- We then excluded every workspace that delivers nothing. That removed 12 projects, among them `figma-code-connect` and
+  `js` from the entries above. 3 delivered workspaces that had been excluded came in: `shared`, `docs-components` and
+  `story-generator`. 47 projects became 38.
 - The others stay on purpose, because their code is delivered: `emotion` and `jsdom-polyfill` are subpackages of the npm
   packages, `flags`, `font-face`, `fonts`, `icons`, `marque` and `meta-icons` are the assets, and the `examples`
   workspaces are part of the Storefront. Without them their third-party dependencies would be missing from the result.
