@@ -19,22 +19,79 @@ excludes:
     # -----------------------------
     # private workspaces
     # -----------------------------
-    # Only the four npm packages `@porsche-design-system/components-{js,angular,react,vue}` are distributed. Their
-    # workspaces are the build output `packages/components-{js,angular,react,vue}/dist/*-wrapper`, which none of the
-    # patterns below match. Every other workspace is private (`0.0.0`) and lives in `packages/<name>` or below
-    # `packages/<name>/projects/`. ORT skips a workspace whose directory matches a pattern, and excludes a project whose
-    # `package.json` matches one, so each pattern covers both.
-    - pattern: "packages/*"
+    # Everything the monorepo delivers is analyzed: the four npm packages, whose workspaces are the build output
+    # `packages/components-{js,angular,react,vue}/dist/*-wrapper`, every workspace whose code is built or copied into
+    # them (e.g. `components`, `tokens`, `styles/projects/*`, `assets` for the CDN), and the Storefront deployed to
+    # https://designsystem.porsche.com. Only workspaces that deliver nothing are excluded here, so a new workspace is
+    # analyzed until it is listed. ORT skips a workspace whose directory matches a pattern, and excludes a project whose
+    # `package.json` matches one, so a pattern for a single workspace names both.
+    - pattern: "packages/examples/**"
       reason: OTHER
-      comment: "Private workspace for development, build, documentation or tests; not published and not part of any distributed artifact."
+      comment: "Examples bundled into the Storefront; analyzed through the `dependencies` of the Storefront project."
 
-    - pattern: "packages/*/package.json"
-      reason: OTHER
-      comment: "Project definition of a private workspace; not published and not part of any distributed artifact."
+    - pattern: "packages/components-*"
+      reason: BUILD_TOOL_OF
+      comment: "Workspaces that build the `dist/*-wrapper` packages and run their demo apps; the published packages are analyzed as projects of their own."
 
-    - pattern: "packages/*/projects/**"
-      reason: OTHER
-      comment: "Private sub-projects (tools, examples, documentation, wrapper sources that are built into `dist`); not published and not part of any distributed artifact."
+    - pattern: "packages/components-*/package.json"
+      reason: BUILD_TOOL_OF
+      comment: "Workspaces that build the `dist/*-wrapper` packages and run their demo apps; the published packages are analyzed as projects of their own."
+
+    - pattern: "packages/components-js/projects/components-wrapper/**"
+      reason: BUILD_TOOL_OF
+      comment: "Sources of a `dist/*-wrapper` package, including the template of its `package.json`; the published package is analyzed as a project of its own."
+
+    - pattern: "packages/components-angular/projects/angular-wrapper/**"
+      reason: BUILD_TOOL_OF
+      comment: "Sources of a `dist/*-wrapper` package, including the template of its `package.json`; the published package is analyzed as a project of its own."
+
+    - pattern: "packages/components-react/projects/react-wrapper/**"
+      reason: BUILD_TOOL_OF
+      comment: "Sources of a `dist/*-wrapper` package, including the template of its `package.json`; the published package is analyzed as a project of its own."
+
+    - pattern: "packages/components-vue/projects/vue-wrapper/**"
+      reason: BUILD_TOOL_OF
+      comment: "Sources of a `dist/*-wrapper` package, including the template of its `package.json`; the published package is analyzed as a project of its own."
+
+    - pattern: "packages/components-js/projects/components-manager-cli/**"
+      reason: BUILD_TOOL_OF
+      comment: "CLI that bundles the components at build time; not part of any distributed artifact."
+
+    - pattern: "packages/components-react/projects/nextjs/**"
+      reason: EXAMPLE_OF
+      comment: "Example integration project demonstrating framework usage; not included in any distributed artifacts."
+
+    - pattern: "packages/components-react/projects/react-router/**"
+      reason: EXAMPLE_OF
+      comment: "Example integration project demonstrating framework usage; not included in any distributed artifacts."
+
+    - pattern: "packages/components/projects/figma-code-connect/**"
+      reason: BUILD_TOOL_OF
+      comment: "Figma Code Connect templates published to Figma; not part of any distributed artifact."
+
+    - pattern: "packages/styles"
+      reason: BUILD_TOOL_OF
+      comment: "Preview app of the style libraries; the libraries in `packages/styles/projects` are analyzed."
+
+    - pattern: "packages/styles/package.json"
+      reason: BUILD_TOOL_OF
+      comment: "Preview app of the style libraries; the libraries in `packages/styles/projects` are analyzed."
+
+    - pattern: "packages/tokens/projects/tokens-meta/**"
+      reason: BUILD_TOOL_OF
+      comment: "Token metadata used at build time; not part of any distributed artifact."
+
+    - pattern: "packages/utilities"
+      reason: BUILD_TOOL_OF
+      comment: "Build orchestration of the utilities; the utilities in `packages/utilities/projects` are analyzed."
+
+    - pattern: "packages/utilities/package.json"
+      reason: BUILD_TOOL_OF
+      comment: "Build orchestration of the utilities; the utilities in `packages/utilities/projects` are analyzed."
+
+    - pattern: "packages/storefront/projects/stackblitz/**"
+      reason: BUILD_TOOL_OF
+      comment: "Templates the Storefront sends to StackBlitz, which installs their dependencies from npm; not part of any distributed artifact."
 
     # -----------------------------
     # test tools

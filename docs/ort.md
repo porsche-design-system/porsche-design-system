@@ -18,10 +18,13 @@ after a scheduled run failed, tick **Send the result to OSO Jenkins** or add `-f
 
 ### Which projects does the analysis contain?
 
-The root `package.json` and the four published packages, whose workspaces are
-`packages/components-{js,angular,react,vue}/dist/*-wrapper`. The path excludes in `.ort.yml` leave out every private
-workspace (`packages/*`, `packages/*/projects/**`), so a new private workspace in one of those places needs no change. A
-workspace placed anywhere else shows up in the result until it gets its own exclude.
+Everything the monorepo delivers, as the one OSO project `porsche_design_system`: the root `package.json`, the four
+published packages (`packages/components-{js,angular,react,vue}/dist/*-wrapper`), every workspace whose code is built or
+copied into them (e.g. `components`, `tokens`, `styles/projects/*`, `jsdom-polyfill`, and `assets` for the CDN) and the
+Storefront. The examples are part of the Storefront and are analyzed through its `dependencies`.
+
+The path excludes in `.ort.yml` list only the workspaces that deliver nothing, such as demo apps, build tools and test
+helpers. A new workspace is therefore analyzed until it is added there.
 
 ### Where does the OSS notice of OSO go?
 
