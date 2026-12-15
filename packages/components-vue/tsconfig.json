@@ -1,5 +1,5 @@
 {
-  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "include": ["env.d.ts", "projects/vue-wrapper/src"],
   "exclude": [
     "projects/vue-wrapper/src/emotion/index.ts",
@@ -15,8 +15,7 @@
     "paths": {
       "@/*": ["./projects/vue-wrapper/src/public-api.ts"]
     },
-    "types": ["node"],
-    "noEmit": false
+    "types": ["node"]
   },
   "references": [
     {

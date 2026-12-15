@@ -1,9 +1,11 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
+    // With true, TypeScript emits @Prop and @State defaults as class fields instead of constructor assignments.
+    // Stencil then flags those components to rewire their getters and setters at runtime, which changes the build output.
     "useDefineForClassFields": false,
+    // Strict mode reports 759 errors in 121 files of src and scripts.
     "strict": false,
-    "verbatimModuleSyntax": false,
     "declaration": false,
     "experimentalDecorators": true,
     "jsx": "react",

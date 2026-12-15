@@ -1,4 +1,4 @@
-import { Components } from '@porsche-design-system/components';
+import type { Components } from '@porsche-design-system/components';
 import { assertDefined } from '@porsche-design-system/testing/assert-defined';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import type { Page } from 'playwright';
