@@ -1,3 +1,4 @@
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { getDevice, getExampleUrl, setupExamplePage } from '../../../helpers/index.ts';
 import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
@@ -21,7 +22,7 @@ test('rating chosen', async ({ page }) => {
   await expect(page.locator('#feedback-submit')).toBeVisible();
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--rated--${device}.png`, { fullPage: true });
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-rated`, viewport: device }), { fullPage: true });
 });
 
 test('confirmation', async ({ page }) => {
@@ -34,5 +35,7 @@ test('confirmation', async ({ page }) => {
   await expect(page.locator('#feedback-thanks')).toBeVisible();
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--confirmation--${device}.png`, { fullPage: true });
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-confirmation`, viewport: device }), {
+    fullPage: true,
+  });
 });

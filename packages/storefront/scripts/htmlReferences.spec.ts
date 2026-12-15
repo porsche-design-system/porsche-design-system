@@ -179,4 +179,12 @@ describe('findBrokenReferences', () => {
       'resolves to /v4/components/missing/, which the export lacks',
     ]);
   });
+
+  it('accepts the base path without its trailing slash as the root, as next/link writes it for a release', () => {
+    const body = '<a href="/v4.12.0-rc.1">Porsche Design System</a><a href="/v4.12.0-rc.10/">Another release</a>';
+
+    expect(
+      findBrokenReferences(createExport({ 'index.html': { body } }), 'v4.12.0-rc.1').map(({ reason }) => reason)
+    ).toEqual(['resolves to /v4.12.0-rc.10/, outside /v4.12.0-rc.1/']);
+  });
 });

@@ -1,5 +1,0 @@
-- text: Type password
-- textbox "Type password": some password
-- button "Toggle password visibility"
-- status
-- alert

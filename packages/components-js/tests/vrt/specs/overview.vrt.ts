@@ -1,4 +1,4 @@
-import { schemes, viewportWidthXXL } from '@porsche-design-system/testing';
+import { schemes, screenshotName, viewportWidthXXL } from '@porsche-design-system/testing';
 import { expect, harnessPageConsole, test } from '@porsche-design-system/testing/playwright';
 import { setupScenario } from '../helpers';
 
@@ -15,7 +15,9 @@ test.describe('overview', () => {
     test('components', async ({ page }) => {
       await setupScenario(page, '/overview-components', viewportWidthXXL);
       await page.mouse.click(0, 0);
-      await expect(page.locator('#app')).toHaveScreenshot(`overview-components-${viewportWidthXXL}.png`);
+      await expect(page.locator('#app')).toHaveScreenshot(
+        screenshotName({ subject: 'overview-components', viewport: viewportWidthXXL })
+      );
     });
   });
 
@@ -23,7 +25,9 @@ test.describe('overview', () => {
     for (const scheme of schemes) {
       test(`color-scheme ${scheme}`, async ({ page }) => {
         await setupScenario(page, `/overview-forms?scheme=${scheme}`, viewportWidthXXL);
-        await expect(page.locator('#app')).toHaveScreenshot(`overview-forms-${viewportWidthXXL}-${scheme}.png`);
+        await expect(page.locator('#app')).toHaveScreenshot(
+          screenshotName({ subject: 'overview-forms', viewport: viewportWidthXXL, scheme })
+        );
       });
 
       // TODO: it runs into a timeout because of select and multi-select, somehow forcePseudoState helper runs into an error with its selector
@@ -31,14 +35,18 @@ test.describe('overview', () => {
         await setupScenario(page, `/overview-forms?scheme=${scheme}`, viewportWidthXXL, {
           forcePseudoState: 'focus',
         });
-        await expect(page.locator('#app')).toHaveScreenshot(`overview-forms-${viewportWidthXXL}-${scheme}-focus.png`);
+        await expect(page.locator('#app')).toHaveScreenshot(
+          screenshotName({ subject: 'overview-forms', viewport: viewportWidthXXL, state: 'focus', scheme })
+        );
       });
 
       test(`color-scheme "${scheme}" with ":hover"`, async ({ page }) => {
         await setupScenario(page, `/overview-forms?scheme=${scheme}`, viewportWidthXXL, {
           forcePseudoState: 'hover',
         });
-        await expect(page.locator('#app')).toHaveScreenshot(`overview-forms-${viewportWidthXXL}-${scheme}-hover.png`);
+        await expect(page.locator('#app')).toHaveScreenshot(
+          screenshotName({ subject: 'overview-forms', viewport: viewportWidthXXL, state: 'hover', scheme })
+        );
       });
     }
   });
@@ -46,6 +54,8 @@ test.describe('overview', () => {
   test('typescale', async ({ page }) => {
     await setupScenario(page, '/overview-typescale', viewportWidthXXL);
     await page.mouse.click(0, 0);
-    await expect(page.locator('#app')).toHaveScreenshot(`overview-typescale-${viewportWidthXXL}.png`);
+    await expect(page.locator('#app')).toHaveScreenshot(
+      screenshotName({ subject: 'overview-typescale', viewport: viewportWidthXXL })
+    );
   });
 });
