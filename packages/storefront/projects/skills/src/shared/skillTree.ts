@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FRAMEWORKS, type Framework, frameworkSuffixMap } from '@porsche-design-system/shared';
 import { getSkillName, type SkillId } from '../registry';
-import { resolveFrameworkPlaceholder } from './links';
+import { resolveFrameworkPlaceholder } from './frameworkPlaceholder';
 
 export const SKILL_STAGING_DIR = 'packages/storefront/projects/skills/generated';
 
@@ -64,9 +64,5 @@ export class SkillTree {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, resolved.endsWith('\n') ? resolved : `${resolved}\n`, 'utf-8');
     return relativePath;
-  }
-
-  public writeReference(relativePath: string, content: string): string {
-    return this.write(path.posix.join('references', relativePath), content);
   }
 }

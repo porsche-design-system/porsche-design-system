@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["node", "mdx"]
+    "types": ["node"]
   },
   "include": ["tests/**/*.ts", "src/**/*.ts", "scripts/**/*.ts"],
   "exclude": ["node_modules", "generated"]
