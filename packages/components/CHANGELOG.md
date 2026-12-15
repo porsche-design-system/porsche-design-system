@@ -14,6 +14,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Added
+
+- `Knowledge Skill`: the getting-started guides of the framework, the partials, the AG Grid theme, the Must Know and
+  Help pages and the migration guide from v3 to v4, so the skill holds the whole documentation of the installed version
+  for its framework ([#4968](https://github.com/porsche-design-system/porsche-design-system/pull/4968))
+
+### Changed
+
+- `Knowledge Skill`: the references follow the pages of the documentation. A component has a file per topic –
+  `references/components/<name>/configurator.md`, `examples.md`, `usage.md`, `accessibility.md` and `api.md` – instead
+  of `references/components/<tag>/<tag>.md` and a file per example, and the styling, token and stylesheet references are
+  split the same way, e.g. `references/scss/introduction.md`. `SKILL.md` lists every file.
+  ([#4968](https://github.com/porsche-design-system/porsche-design-system/pull/4968))
+- `Knowledge Skill`: `references/deprecations.md` names the references of the new layout, e.g.
+  `references/components/accordion/api.md`, which the reports of the `Audit Deprecations Skill` cite as their sources
+  ([#4968](https://github.com/porsche-design-system/porsche-design-system/pull/4968))
+
 ## [4.12.0] - 2026-12-14
 
 ## [4.12.0-rc.1] - 2026-12-14
