@@ -1,3 +1,0 @@
-<div class="root">
-  <slot> </slot>
-</div>

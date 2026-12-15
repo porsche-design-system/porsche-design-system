@@ -1,5 +1,6 @@
 import {
   schemes,
+  screenshotName,
   viewportWidth3XL,
   viewportWidth4XL,
   viewportWidthM,
@@ -55,7 +56,9 @@ for (const [name, url] of Object.entries(urls)) {
         });
 
         const screenshot = await page.screenshot({ fullPage: true });
-        expect(screenshot).toMatchSnapshot(`views-${name}-${viewportWidthM}-scheme-${scheme}.png`);
+        expect(screenshot).toMatchSnapshot(
+          screenshotName({ subject: `views-${name}`, viewport: viewportWidthM, scheme })
+        );
       });
     });
 
@@ -102,7 +105,7 @@ for (const [name, url] of Object.entries(urls)) {
         await closeSidebars(page);
 
         const screenshot = await page.screenshot({ fullPage: true });
-        expect(screenshot).toMatchSnapshot(`views-${name}-${viewportWidth}.png`);
+        expect(screenshot).toMatchSnapshot(screenshotName({ subject: `views-${name}`, viewport: viewportWidth }));
       });
     });
   });
