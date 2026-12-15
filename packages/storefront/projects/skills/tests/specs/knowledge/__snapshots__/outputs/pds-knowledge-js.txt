@@ -524,7 +524,7 @@ template templates/personalized-mailing/no-video → references/examples/templat
 
 ## Published elsewhere: route → URL (1)
 
-news/changelog → https://github.com/porsche-design-system/porsche-design-system/blob/main/packages/components/CHANGELOG.md
+news/changelog → ../../CHANGELOG.md
 
 ## Left out (31)
 

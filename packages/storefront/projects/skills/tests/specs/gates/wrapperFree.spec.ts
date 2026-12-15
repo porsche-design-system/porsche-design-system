@@ -45,14 +45,15 @@ describe('build:skills', () => {
     ).toEqual([]);
   }, 120_000);
 
-  it('renders every page of the Storefront for a knowledge skill without requesting a framework wrapper', () => {
+  it('renders every page of the Storefront and the instructions of a knowledge skill without requesting a framework wrapper', () => {
     expect(
       getWrapperRequests(
         [
           "const { resolveOutput } = require('@porsche-design-system/docs-components/markdown');",
           "const { knowledgeSkillOutput } = require('../../src/outputs/knowledgeSkill');",
-          "const { getKnowledgeSources } = require('./src/knowledge/references');",
-          "resolveOutput(knowledgeSkillOutput('react', '0.0.0'), getKnowledgeSources(), { version: '0.0.0' })",
+          "const { getKnowledgeSources } = require('./src/knowledge/write');",
+          "const instructions = require('node:path').resolve('src/knowledge/SKILL.mdx');",
+          "resolveOutput(knowledgeSkillOutput('react', '0.0.0', instructions), getKnowledgeSources(), { version: '0.0.0' })",
           '.catch((error) => { console.error(error); process.exit(1); });',
         ].join('\n'),
         KNOWLEDGE_PREVIEW_HOOK

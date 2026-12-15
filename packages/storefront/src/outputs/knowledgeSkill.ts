@@ -18,8 +18,17 @@ import { markdownOutput } from './markdown';
  */
 export const getReleaseStorefrontUrl = (version: string): string => getStorefrontUrl('', `v${version}`);
 
-/** @param version the release the skill describes, e.g. `4.12.0`. */
-export const knowledgeSkillOutput = (framework: Framework, version: string) => {
+/** The index of a skill, which an agent reads when the skill is activated: its instructions, then its references. */
+export const SKILL_INDEX = 'SKILL.md';
+
+/** The changelog of the package a skill ships in, from the root of the skill: `<package>/skills/<skill>/`. */
+const PACKAGE_CHANGELOG = '../../CHANGELOG.md';
+
+/**
+ * @param version the release the skill describes, e.g. `4.12.0`.
+ * @param instructions the MDX its `SKILL.md` starts with; the skills project holds it.
+ */
+export const knowledgeSkillOutput = (framework: Framework, version: string, instructions?: string) => {
   const storefront = markdownOutput(getReleaseStorefrontUrl(version));
 
   return {
@@ -29,14 +38,26 @@ export const knowledgeSkillOutput = (framework: Framework, version: string) => {
     frameworks: [framework],
     path: ({ route }) => `references/${route}.md`,
 
-    // What has no counterpart in Markdown, or is too long for one file, has none in a skill either.
+    // What has no counterpart in Markdown has none in a skill either.
     exclude: storefront.exclude,
-    linked: storefront.linked,
+
+    // The changelog is too long for one file here too, but it ships with the package the skill is in, up to the
+    // release that is installed.
+    linked: {
+      'news/changelog': {
+        url: PACKAGE_CHANGELOG,
+        description:
+          'What every release up to the installed one added, changed, fixed, deprecated and removed, newest first: ' +
+          'the `CHANGELOG.md` of the installed package.',
+      },
+    },
 
     examples: {
       pattern: (id) => `references/examples/${id}.md`,
       template: (id) => `references/examples/${id}.md`,
     },
+
+    index: { path: SKILL_INDEX, introduction: instructions },
 
     links: {
       file: (file, from) => path.posix.relative(path.posix.dirname(from), file),

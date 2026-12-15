@@ -229,10 +229,24 @@ link each other relative to the file that holds the link, so the skill is read w
 for leads to the Storefront of the release it describes. What a file holds is the same in both outputs
 (`src/outputs/files.ts`).
 
-- `build:skills` writes it (`projects/skills/src/knowledge/references.ts`), and the snapshots in
+- `build:skills` writes it (`projects/skills/src/knowledge/write.ts`), and the snapshots in
   `projects/skills/tests/specs/knowledge/__snapshots__/outputs/` list the files it resolves to for each framework. Until
   it replaces the skill the wrappers ship (#4941), it is staged next to that one, in
   `projects/skills/generated/preview/`, which no wrapper copies.
+- Its `SKILL.md` is the index of the output, as `llms.txt` is the one of the Storefront's Markdown: both list the same
+  pages in the same way (`src/outputs/outputIndex.ts`), from what the definition resolved to. It starts with the
+  instructions of the skill, [`projects/skills/src/knowledge/SKILL.mdx`](projects/skills/src/knowledge/SKILL.mdx),
+  rendered for the framework of the skill like a page:
+  - They link a page by its Storefront route (`/components/introduction`), so the link is checked and written relative
+    to `SKILL.md` where the skill has a file for the page. A file of the installed package is named as code
+    (`../../tokens`), not linked.
+  - What differs per framework is a `FrameworkOnly` block. The package of the framework is written
+    `@porsche-design-system/components-{js|angular|react|vue}`, which the skill resolves when it is written.
+  - A component stays out of flowing text: Prettier breaks a paragraph at a line that starts with one, and it rewrites a
+    comment that spans lines.
+- The index of deprecated APIs (`references/deprecations.md`) is derived from the meta packages, not from a page. It
+  names the page that documents a replacement by its route, and the output says which file that is
+  (`projects/skills/src/knowledge/deprecations/outputReferences.ts`).
 - `build:skills` runs before the wrappers are built, and so before the Storefront. A page therefore imports nothing that
   is built later: a style package instead of the subpath of a wrapper (`@porsche-design-system/emotion`, not
   `@porsche-design-system/components-react/emotion`), and no file the Storefront's `prebuild` writes.

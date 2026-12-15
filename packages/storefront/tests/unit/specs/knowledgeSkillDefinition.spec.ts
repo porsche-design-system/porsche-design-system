@@ -56,15 +56,27 @@ describe('knowledgeSkillOutput', () => {
     expect(knowledgeSkillOutput('vanilla-js', '4.12.0').name).toBe('pds-knowledge-js');
   });
 
-  it('leaves out and links elsewhere what the Markdown of the Storefront does, and adds no page', () => {
+  it('leaves out what the Markdown of the Storefront does, and adds no page', () => {
     const web = markdownOutput(storefront);
     const routes = getSitemapSources().pages.map(({ route }) => route);
     const excluded = (patterns: typeof web.exclude): string[] =>
       routes.filter((route) => patterns.some((pattern) => matchesRoute(pattern, route)));
 
     expect(excluded(definition.exclude)).toEqual(excluded(web.exclude));
-    expect(definition.linked).toEqual(web.linked);
     expect(definition).not.toHaveProperty('extra');
+  });
+
+  it('links the changelog of the package it ships in, where the Markdown of the Storefront links the one on GitHub', () => {
+    expect(Object.keys(definition.linked)).toEqual(Object.keys(markdownOutput(storefront).linked));
+    expect(definition.linked['news/changelog'].url).toBe('../../CHANGELOG.md');
+  });
+
+  it('names `SKILL.md` as its index, which starts with the instructions it is given', () => {
+    expect(definition.index).toEqual({ path: 'SKILL.md', introduction: undefined });
+    expect(knowledgeSkillOutput('react', '4.12.0', '/skills/SKILL.mdx').index).toEqual({
+      path: 'SKILL.md',
+      introduction: '/skills/SKILL.mdx',
+    });
   });
 
   it('places every page and every example below `references`, one file per page', () => {
