@@ -17,34 +17,24 @@ excludes:
       comment: "The path only contains tools and dependencies used as devDependencies in other packages which is not included in any distributed artifacts."
 
     # -----------------------------
-    # components-react
+    # private workspaces
     # -----------------------------
-    - pattern: "packages/components-react/package.json"
+    # Only the four npm packages `@porsche-design-system/components-{js,angular,react,vue}` are distributed. Their
+    # workspaces are the build output `packages/components-{js,angular,react,vue}/dist/*-wrapper`, which none of the
+    # patterns below match. Every other workspace is private (`0.0.0`) and lives in `packages/<name>` or below
+    # `packages/<name>/projects/`. ORT skips a workspace whose directory matches a pattern, and excludes a project whose
+    # `package.json` matches one, so each pattern covers both.
+    - pattern: "packages/*"
       reason: OTHER
-      comment: "Excluded project definition for React components; not part of distributed artifacts."
+      comment: "Private workspace for development, build, documentation or tests; not published and not part of any distributed artifact."
 
-    - pattern: "packages/components-react/projects/nextjs/**"
-      reason: EXAMPLE_OF
-      comment: "Example integration project demonstrating framework usage; not included in any distributed artifacts."
-
-    - pattern: "packages/components-react/projects/react-router/**"
-      reason: EXAMPLE_OF
-      comment: "Example integration project demonstrating framework usage; not included in any distributed artifacts."
-
-
-    # -----------------------------
-    # components-angular
-    # -----------------------------
-    - pattern: "packages/components-angular/package.json"
+    - pattern: "packages/*/package.json"
       reason: OTHER
-      comment: "Excluded project definition for Angular components; not part of distributed artifacts."
+      comment: "Project definition of a private workspace; not published and not part of any distributed artifact."
 
-    # -----------------------------
-    # components-vue
-    # -----------------------------
-    - pattern: "packages/components-vue/package.json"
+    - pattern: "packages/*/projects/**"
       reason: OTHER
-      comment: "Excluded project definition for Vue components; not part of distributed artifacts."
+      comment: "Private sub-projects (tools, examples, documentation, wrapper sources that are built into `dist`); not published and not part of any distributed artifact."
 
     # -----------------------------
     # test tools

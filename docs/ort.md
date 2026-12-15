@@ -16,6 +16,13 @@ Start the `OSS Review Toolkit` workflow with **Run workflow** or `gh workflow ru
 analyzes and uploads the result as the artifact `ort-analysis`, but does not send it to OSO. To send it as well, e.g.
 after a scheduled run failed, tick **Send the result to OSO Jenkins** or add `-f send=true`.
 
+### Which projects does the analysis contain?
+
+The root `package.json` and the four published packages, whose workspaces are
+`packages/components-{js,angular,react,vue}/dist/*-wrapper`. The path excludes in `.ort.yml` leave out every private
+workspace (`packages/*`, `packages/*/projects/**`), so a new private workspace in one of those places needs no change. A
+workspace placed anywhere else shows up in the result until it gets its own exclude.
+
 ### Where does the OSS notice of OSO go?
 
 Into `OSS_NOTICE` in the repository root, which is the only copy. Every npm package ships that file, and the `prebuild`
