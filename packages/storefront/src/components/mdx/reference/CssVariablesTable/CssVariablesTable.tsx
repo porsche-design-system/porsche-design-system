@@ -1,5 +1,4 @@
 import type { CssVariablesTable as CssVariablesTableContract } from '@porsche-design-system/docs-components/reference/CssVariablesTable';
-import type { CssVariableMeta } from '@porsche-design-system/stylesheets/meta';
 import type { ReactComponentOf } from '@/models/docsComponents';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';

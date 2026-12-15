@@ -1,6 +1,8 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    // The Playwright suite runs in Node.
+    // It imports the @porsche-design-system/testing barrel, which carries the Playwright configs.
     "types": ["node"]
   },
   "include": ["tests/a11y"],

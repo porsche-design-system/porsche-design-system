@@ -1,4 +1,3 @@
-import type { ComponentMeta } from '@porsche-design-system/component-meta';
 import type { ComponentApi as ComponentApiContract } from '@porsche-design-system/docs-components/reference/ComponentApi';
 import type { ReactComponentOf } from '@/models/docsComponents';
 import { TableOfContents } from '../../structure/TableOfContents/TableOfContents';

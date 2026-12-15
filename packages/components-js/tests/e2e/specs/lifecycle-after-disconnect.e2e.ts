@@ -1,6 +1,6 @@
 import { harnessPageConsole, test } from '@porsche-design-system/testing/playwright';
 import { buildDefaultComponentMarkup, goto, sleep } from '../helpers';
-import { INTERNAL_TAG_NAMES, TAG_NAMES, TagName } from '@porsche-design-system/shared';
+import { INTERNAL_TAG_NAMES, TAG_NAMES, type TagName } from '@porsche-design-system/shared';
 
 /**
  * When stencil web components are unmounted directly, their lifecycle hooks are invoked after disconnectedCallback.

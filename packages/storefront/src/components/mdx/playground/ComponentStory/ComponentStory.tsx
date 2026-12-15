@@ -4,7 +4,7 @@ import type { ComponentStory as ComponentStoryContract } from '@porsche-design-s
 import { getFrameworkProject, openInStackblitz } from '@porsche-design-system/stackblitz';
 import { getStoryMarkup } from '@porsche-design-system/story-generator';
 import { StoryPreview } from '@porsche-design-system/story-generator/react';
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
 import { useStorefrontFramework } from '@/hooks/useStorefrontFramework';
 import type { ReactComponentOf } from '@/models/docsComponents';

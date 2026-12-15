@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, type PropsWithChildren, useEffect, useState } from 'react';
+import { createContext, type PropsWithChildren, useEffect, useState } from 'react';
 import { STOREFRONT_TEXT_ZOOM_TYPES, type StorefrontTextZoom } from '@/models/textZoom';
 
 interface StorefrontTextZoomContextProps {

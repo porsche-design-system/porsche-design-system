@@ -1,7 +1,6 @@
 {
   "extends": ["./tsconfig.json", "@porsche-design-system/shared/tsconfig.paths.json"],
   "compilerOptions": {
-    "types": ["node"],
     "noEmit": true
   },
   "include": ["./scripts"]
