@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { schemes } from '@porsche-design-system/testing';
+import { schemes, screenshotName } from '@porsche-design-system/testing';
 import { expect, test, waitForComponentsHydrated } from '@porsche-design-system/testing/playwright';
 import {
   getDevice,
@@ -98,7 +98,7 @@ export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: Init
     const device = getDevice();
     await setupExamplePage(page, url);
     await hideDateOfEmptyDateInputs(page);
-    await expect(page).toHaveScreenshot(`${id}--${device}.png`, { fullPage: true });
+    await expect(page).toHaveScreenshot(screenshotName({ subject: id, viewport: device }), { fullPage: true });
   });
 
   // executed in Chrome only
@@ -108,7 +108,9 @@ export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: Init
     test('prefers-color-scheme dark', async ({ page }) => {
       const device = getDevice();
       await setupExamplePage(page, url, { prefersColorScheme: 'dark' });
-      await expect(page).toHaveScreenshot(`${id}--${device}-dark.png`, { fullPage: true });
+      await expect(page).toHaveScreenshot(screenshotName({ subject: id, viewport: device, scheme: 'dark' }), {
+        fullPage: true,
+      });
     });
 
     test.describe(() => {
@@ -119,7 +121,9 @@ export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: Init
           const device = getDevice();
           await setupExamplePage(page, url, { forcedColorsEnabled: true, prefersColorScheme: scheme });
           await fitViewportToPage(page);
-          await expect(page).toHaveScreenshot(`${id}--${device}-hcm-${scheme}.png`, { fullPage: true });
+          await expect(page).toHaveScreenshot(screenshotName({ subject: id, viewport: device, mode: 'hcm', scheme }), {
+            fullPage: true,
+          });
         });
       }
     });
@@ -133,14 +137,19 @@ export const testInitialStates = (id: string, { skipFontSize200, skipHcm }: Init
         await setupExamplePage(page, url);
         // The full chromium the font size needs does not antialias text the same in every run – a few hundred pixels
         // at most, where a layout that breaks at 200% changes thousands.
-        await expect(page).toHaveScreenshot(`${id}--${device}-fs200.png`, { fullPage: true, maxDiffPixels: 200 });
+        await expect(page).toHaveScreenshot(screenshotName({ subject: id, viewport: device, fontScale: 'fs200' }), {
+          fullPage: true,
+          maxDiffPixels: 200,
+        });
       });
     });
 
     test('rtl (right-to-left)', async ({ page }) => {
       const device = getDevice();
       await setupExamplePage(page, url, { rtl: true });
-      await expect(page).toHaveScreenshot(`${id}--${device}-rtl.png`, { fullPage: true });
+      await expect(page).toHaveScreenshot(screenshotName({ subject: id, viewport: device, direction: 'rtl' }), {
+        fullPage: true,
+      });
     });
   });
 };

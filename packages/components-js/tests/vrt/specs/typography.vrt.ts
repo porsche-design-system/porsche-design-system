@@ -1,4 +1,4 @@
-import { viewportWidthXXL } from '@porsche-design-system/testing';
+import { screenshotName, viewportWidthXXL } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { setupScenario } from '../helpers';
 
@@ -11,7 +11,9 @@ test.describe('typography', () => {
 
     test(`should have no visual regression for ${charset}`, async ({ page }) => {
       await setupScenario(page, `/typography-${charset}`, viewportWidthXXL);
-      await expect(page.locator('#app')).toHaveScreenshot(`typography-${viewportWidthXXL}-${charset}.png`);
+      await expect(page.locator('#app')).toHaveScreenshot(
+        screenshotName({ subject: `typography-${charset}`, viewport: viewportWidthXXL })
+      );
     });
   }
 });
