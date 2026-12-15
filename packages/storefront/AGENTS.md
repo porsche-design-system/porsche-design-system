@@ -211,6 +211,10 @@ change to the structure shows in one diff.
 - A page outside the sitemap gets Markdown by its entry in `extra`; `llms.txt` lists those pages in its last section,
   `Optional`. A sitemap page whose Markdown is published elsewhere is named in `linked` with its URL, and `llms.txt`
   links it in its place in the sitemap: the changelog, at about 270,000 characters, links its `CHANGELOG.md` on GitHub.
+- A line of `llms.txt` holds the `description` of its page's `metadata`, unless that says the same of another page of
+  its category but for their names, as "Learn how to use the Porsche Design System's Button component. …" does: the line
+  is then the name of the page and its tabs (`src/outputs/outputIndex.ts`). A description that tells what its page holds
+  is what an agent picks the page by.
 - A rule that applies to no page fails the build, so a renamed or removed page can't leave one behind.
 - An MDX file is written as it is. An example a page shows is written inline, unless `examples` of the definition names
   a file for its kind. So far that is the code of a pattern or template, next to its built page

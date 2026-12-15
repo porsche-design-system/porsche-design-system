@@ -206,6 +206,32 @@ describe('indexSections', () => {
     ]);
   });
 
+  it('leaves out a description that says the same of another page of the category but for their names', () => {
+    const entry = (name: string, description: string) => ({
+      sitemapPage: { route: `components/${name.toLowerCase()}`, title: name },
+      pages: [{ ...page(`components/${name.toLowerCase()}`), metadata: { description } }],
+    });
+    const components = {
+      category: { route: 'components', title: 'Components' },
+      entries: [
+        entry('Introduction', 'An overview of every component.'),
+        entry('Button', "Learn how to use the Porsche Design System's Button component."),
+        entry('Link', "Learn how to use the Porsche Design System's link component."),
+      ],
+    };
+    const tokens = {
+      category: { route: 'tokens', title: 'Tokens' },
+      entries: [entry('Button', "Learn how to use the Porsche Design System's Button component.")],
+    };
+
+    expect(indexSections({ ...output, index: [components, tokens] }).filter((line) => line.startsWith('- '))).toEqual([
+      `- [Introduction](${base}/components/introduction.md): An overview of every component.`,
+      `- [Button](${base}/components/button.md)`,
+      `- [Link](${base}/components/link.md)`,
+      `- [Button](${base}/components/button.md): Learn how to use the Porsche Design System's Button component.`,
+    ]);
+  });
+
   it('writes the heading of a category at the level its index gives it', () => {
     expect(indexSections({ ...output, index }, 3)).toContain('### Components');
   });
