@@ -312,14 +312,14 @@ reaches through interaction**.
   at viewport size – the page behind it is the initial capture already – and an in-page state in full. Before a state is
   captured, `waitForStableState()` parks the pointer, so the hover style of the trigger that opened it is not part of
   the baseline. `coverage.vrt.ts` fails for a page without a spec.
-- **Baselines are named so a page's captures sort together**, with `--` between the parts – the page id itself contains
-  single dashes:
+- **Baselines are named with `--` around the device part**, because the page id itself contains single dashes.
+  [`docs/snapshot-naming.md`](../../../../docs/snapshot-naming.md) has the convention:
 
-  | capture                    | name                                      | example                                                       |
-  | -------------------------- | ----------------------------------------- | ------------------------------------------------------------- |
-  | initial state              | `<page>--<device>-<engine>.png`           | `patterns-header-overlay--mobile-safari.png`                  |
-  | variant of the initial one | `<page>--<device>-<variant>-<engine>.png` | `patterns-header-overlay--desktop-hcm-dark-chrome.png`        |
-  | state reached by a test    | `<page>--<state>--<device>-<engine>.png`  | `patterns-header-overlay--drilldown-open--desktop-chrome.png` |
+  | capture                    | name                                       | example                                                       |
+  | -------------------------- | ------------------------------------------ | ------------------------------------------------------------- |
+  | initial state              | `<page>--<device>--<engine>.png`           | `patterns-header-overlay--mobile--safari.png`                 |
+  | variant of the initial one | `<page>--<device>-<variant>--<engine>.png` | `patterns-header-overlay--desktop-hcm-dark--chrome.png`       |
+  | state reached by a test    | `<page>-<state>--<device>--<engine>.png`   | `patterns-header-overlay-drilldown-open--desktop--chrome.png` |
 
   The engine suffix is fixed per project in `playwright.config.ts`; `prepare-vrt-snapshots` relies on nothing but it.
 
