@@ -1,6 +1,6 @@
 import { getComponentMeta } from '@porsche-design-system/component-meta';
 import { TAG_NAMES, type TagName } from '@porsche-design-system/shared';
-import { viewportWidthL, viewportWidthXS } from '@porsche-design-system/testing';
+import { screenshotName, viewportWidthL, viewportWidthXS } from '@porsche-design-system/testing';
 import { expect, harnessPageConsole, test } from '@porsche-design-system/testing/playwright';
 import * as globby from 'fast-glob';
 import path from 'path';
@@ -68,9 +68,12 @@ for (const component of components) {
           height: await page.evaluate(() => document.body.clientHeight),
         });
         await page.mouse.click(0, 0); // click top left corner of the page to remove autofocus
-        await expect(page.locator('#app')).toHaveScreenshot(`${component}-${viewportWidth}.png`, {
-          maxDiffPixels: maxDiffPixels[`${component}-${viewportWidth}`],
-        });
+        await expect(page.locator('#app')).toHaveScreenshot(
+          screenshotName({ subject: component, viewport: viewportWidth }),
+          {
+            maxDiffPixels: maxDiffPixels[`${component}-${viewportWidth}`],
+          }
+        );
       });
     }
   });

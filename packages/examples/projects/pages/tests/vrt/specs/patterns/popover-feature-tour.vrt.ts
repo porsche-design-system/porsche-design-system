@@ -1,3 +1,4 @@
+import { screenshotName } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import { getDevice, getExampleUrl, setupExamplePage, waitForStablePosition } from '../../../helpers/index.ts';
 import { testInitialStates, waitForStableState } from '../../helpers/index.ts';
@@ -27,5 +28,5 @@ test('second step', async ({ page }) => {
   await waitForStablePosition(back);
   await waitForStableState(page);
 
-  await expect(page).toHaveScreenshot(`${id}--step-2--${device}.png`);
+  await expect(page).toHaveScreenshot(screenshotName({ subject: `${id}-step-2`, viewport: device }));
 });

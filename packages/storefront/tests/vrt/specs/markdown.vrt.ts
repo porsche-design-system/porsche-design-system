@@ -1,5 +1,6 @@
 import {
   schemes,
+  screenshotName,
   viewportWidthL,
   viewportWidthM,
   viewportWidths,
@@ -30,7 +31,7 @@ test.describe('markdown', async () => {
       await page.locator('p-select[name="versions"]').evaluate((el) => (el.style.display = 'none'));
       await page.getByText('Use Latest Release').evaluate((el) => (el.style.display = 'none'));
       const screenshot = await page.screenshot({ fullPage: true });
-      expect(screenshot).toMatchSnapshot(`markdown-${viewportWidthM}-scheme-${scheme}.png`);
+      expect(screenshot).toMatchSnapshot(screenshotName({ subject: 'markdown', viewport: viewportWidthM, scheme }));
     });
   });
 
@@ -53,7 +54,7 @@ test.describe('markdown', async () => {
         await closeSidebars(page);
 
         const screenshot = await page.screenshot({ fullPage: true });
-        expect(screenshot).toMatchSnapshot(`markdown-${viewportWidth}.png`);
+        expect(screenshot).toMatchSnapshot(screenshotName({ subject: 'markdown', viewport: viewportWidth }));
       });
     });
 });

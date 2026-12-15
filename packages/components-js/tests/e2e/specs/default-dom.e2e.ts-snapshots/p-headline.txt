@@ -1,3 +1,0 @@
-<h1 class="root">
-  <slot> </slot>
-</h1>

@@ -1,10 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
-import { playwrightConfigVRT } from '@porsche-design-system/testing';
+import { playwrightConfigVRT, vrtSnapshotPathTemplate } from '@porsche-design-system/testing';
 import type { TestOptions } from '@porsche-design-system/testing/playwright';
 
 export default defineConfig<TestOptions>({
   ...playwrightConfigVRT,
-  snapshotPathTemplate: '{testDir}/../../../../components-js/tests/vrt/specs/__screenshots__/{arg}-{projectName}{ext}',
+  snapshotPathTemplate: vrtSnapshotPathTemplate({ baselinesFrom: 'components-js' }),
   projects: [
     {
       name: 'chrome',
