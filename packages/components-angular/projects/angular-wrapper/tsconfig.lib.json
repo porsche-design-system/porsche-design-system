@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "../../dist/angular-wrapper",
+    // ng-packagr forces declaration on in ng build whatever this file says, so this value does not change the build.
     "declaration": true,
     "declarationMap": true,
     "inlineSources": true

@@ -1,57 +1,51 @@
 {
   "compilerOptions": {
-    // As long as you are using a build tool, we recommend you to author and ship in ES modules.
-    // Even if you are targeting Node.js, because
-    //  - `CommonJS` is too outdated
-    //  - the ecosystem hasn't fully caught up with `Node16`/`NodeNext`
-    // This recommendation includes environments like Vitest, Vite Config File, Vite SSR, etc.
+    // Output keeps ES module syntax. components-manager-cli/tsconfig.json switches to CommonJS. The components-js
+    // environment build and the second tsc pass of the components-manager-core build do so on the command line.
+    // Equals TypeScript 6's default for target ESNext.
     "module": "ESNext",
 
-    // We expect users to use bundlers.
-    // So here we enable some resolution features that are only available in bundlers.
+    // Reads the exports map of each workspace package, such as @porsche-design-system/testing/playwright.
+    // Equals TypeScript 6's default for module ESNext.
     "moduleResolution": "bundler",
+    // The components-js environment build imports a package.json for its version.
+    // Equals TypeScript 6's default for bundler resolution.
     "resolveJsonModule": true,
-    // `allowImportingTsExtensions` can only be used when `noEmit` or `emitDeclarationOnly` is set.
-    // But `noEmit` may cause problems with solution-style tsconfigs:
-    // <https://github.com/microsoft/TypeScript/issues/49844>
-    // And `emitDeclarationOnly` is not always wanted.
-    // Considering it's not likely to be commonly used in Vue codebases, we don't enable it here.
 
-    // `"noImplicitThis": true` is part of `strict`
-    // Added again here in case some users decide to disable `strict`.
-    // This enables stricter inference for data properties on `this`.
+    // Stated apart from strict, so a config that turns strict off still keeps both.
+    // Both equal TypeScript 6's default while strict is on.
     "noImplicitThis": true,
     "noImplicitAny": true,
+    // Added by the "Extend TSConfig" item of the #3086 checklist.
+    // TypeScript 6 leaves it off, and strict does not include it.
     "noImplicitReturns": true,
+    // Came from @vue/tsconfig, which #2274 copied to create this base. Equals TypeScript 6's default.
     "strict": true,
 
-    // <https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/#verbatimmodulesyntax>
-    // Any imports or exports without a type modifier are left around. This is important for `<script setup>`.
-    // Anything that uses the type modifier is dropped entirely.
+    // A type-only import has to say import type, so tools that compile one file at a time can drop it.
+    // tsx and Vite are such tools. TypeScript 6 leaves it off.
     "verbatimModuleSyntax": true,
 
-    // A few notes:
-    // - Vue 3 supports ES2016+
-    // - For Vite, the actual compilation target is determined by the
-    //   `build.target` option in the Vite config.
-    //   So don't change the `target` field here. It has to be
-    //   at least `ES2020` for dynamic `import()`s and `import.meta` to work correctly.
-    // - If you are not using Vite, feel free to overwrite the `target` field.
+    // TypeScript lowers no syntax at this target.
+    // A config that sets no lib also gets the newest ECMAScript and DOM types. TypeScript 6 defaults to ES2025.
     "target": "ESNext",
-    // For spec compilance.
-    // `true` by default if the `target` is `ES2020` or higher.
-    // Explicitly set it to `true` here in case some users want to overwrite the `target`.
+    // Came from @vue/tsconfig, which #2274 copied to create this base.
+    // Equals TypeScript 6's default for target ESNext, which every config resolves to, so it changes no config today.
     "useDefineForClassFields": true,
 
-    // Recommended
+    // Changes the output only where a config compiles to CommonJS. components-manager-cli, the components-js
+    // environment build and the second tsc pass of the components-manager-core build do. Equals TypeScript 6's default.
     "esModuleInterop": true,
+    // An import whose casing differs from the file name fails the type check.
+    // It would fail to resolve on the Linux CI runners. Equals TypeScript 6's default.
     "forceConsistentCasingInFileNames": true,
-    // See <https://github.com/vuejs/vue-cli/pull/5688>
+    // Checking declaration files reports errors in packages/components/dist and in packages such as vitest.
+    // Those errors would fail the typecheck scripts. TypeScript 6 checks every declaration file by default.
     "skipLibCheck": true,
 
-    // PDS custom options
+    // Added under the heading PDS custom options when #2274 created this base.
+    // TypeScript 6 leaves both off, and strict does not include them.
     "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "jsx": "react-jsx",
+    "noUnusedParameters": true
   }
 }

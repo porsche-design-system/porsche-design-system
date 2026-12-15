@@ -1,4 +1,4 @@
-import { type Locator, Page } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import type { BannerState } from '@porsche-design-system/components';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import {

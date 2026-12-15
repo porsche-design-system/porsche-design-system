@@ -3,7 +3,6 @@ import type { InputTextInputEventDetail } from '@porsche-design-system/component
 import { PHeading, PInputText, PPopover, PTag } from '@porsche-design-system/components-react/ssr';
 import type { TagName } from '@porsche-design-system/shared';
 import type { ConfiguratorTagNames, ElementConfig } from '@porsche-design-system/story-generator';
-import React from 'react';
 import { getFlags } from '@/utils/getFlags';
 
 type ConfigureCssVariablesProps<T extends ConfiguratorTagNames> = {
