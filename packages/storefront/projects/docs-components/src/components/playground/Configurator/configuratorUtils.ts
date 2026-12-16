@@ -21,6 +21,8 @@ export const isDefaultValue = (propMeta: PropMeta, currentValue: string | boolea
   if (typeof defaultValue === 'number') {
     return defaultValue === currentValue;
   }
+
+  return undefined;
 };
 
 /** Whether the value is deprecated. A prop that is not set (`null`, `undefined`) never is. */

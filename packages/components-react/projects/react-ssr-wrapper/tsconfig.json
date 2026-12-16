@@ -1,7 +1,10 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "strict": false, // 🙈 too many errors
+    // Strict mode reports 60 errors in 27 files, 26 of them generated into src/lib.
+    "strict": false,
+    // packages/components/scripts/generateDSRComponents.ts writes src/lib/dsr-components from the Stencil components.
+    // That output has 865 unused locals and imports in 84 files.
     "noUnusedLocals": false,
     "jsx": "react-jsx",
     "types": ["node"]

@@ -1,5 +1,5 @@
-import { type CDPSession, type Page } from '@playwright/test';
-import { type Protocol } from 'devtools-protocol';
+import type { CDPSession, Page } from '@playwright/test';
+import type { Protocol } from 'devtools-protocol';
 
 type NodeId = Protocol.DOM.NodeId;
 type BackendNodeId = Protocol.DOM.BackendNodeId;

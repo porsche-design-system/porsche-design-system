@@ -5,7 +5,6 @@ import { camelCase, pascalCase } from 'change-case';
 
 const selectMarkupFramework = async (page: Page, framework: Framework) => {
   const playground = page.locator('.playground');
-  const tabs = playground.locator('p-tabs-bar');
   await expect(playground.locator('p-tabs-bar.framework-select')).toBeVisible();
   // await tabs.evaluate(
   //   (el, { frameworkNameMap, framework }) =>

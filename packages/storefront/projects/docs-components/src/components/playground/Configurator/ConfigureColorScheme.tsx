@@ -5,7 +5,7 @@ import {
   type SelectChangeEventDetail,
 } from '@porsche-design-system/components-react/ssr';
 
-import React, { type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 
 type ConfigureCssClassesProps = {
   style: CSSProperties;
