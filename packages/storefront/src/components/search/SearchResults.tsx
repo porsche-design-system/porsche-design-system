@@ -1,5 +1,6 @@
 import { PIcon } from '@porsche-design-system/components-react/ssr';
 import type React from 'react';
+import { useId } from 'react';
 import { DocsLink } from '@/components/common/DocsLink';
 import {
   excerptFromFirstMatch,
@@ -74,39 +75,46 @@ const ResultRow = ({
   icon,
   padding = 'px-2 py-2',
   onClick,
-}: ResultRowProps) => (
-  <DocsLink
-    href={toDocsHref(url)}
-    onClick={onClick}
-    className={`group flex items-center gap-3 ${padding} rounded-md hover:bg-surface focus-visible:bg-surface scroll-my-2 focus-visible:outline outline-focus outline-offset-2`}
-  >
-    <span aria-hidden="true" className="grid place-items-center shrink-0 size-5 text-sm text-contrast-medium">
-      {icon}
-    </span>
-    <span className={`flex-1 min-w-0 ${markClass}`}>
-      <span className="block truncate text-sm">
-        {context && <span className="sr-only">{context} </span>}
-        {markTitle(withoutEmoji(title), query)}
-        {/* The space keeps the title and the tab apart when the row is read out. It is 3.61 px wide, so the margin
-            fills the gap up to 8 px. */}
-        {meta && (
-          <>
-            {' '}
-            <span className="ms-[4.39px] text-xs text-contrast-medium">{meta}</span>
-          </>
+}: ResultRowProps) => {
+  const id = useId();
+  return (
+    <DocsLink
+      href={toDocsHref(url)}
+      onClick={onClick}
+      // Named by its first line alone, as the whole row is too long a name. The text around the match describes it.
+      aria-labelledby={`${id}-title`}
+      aria-describedby={excerpt ? `${id}-excerpt` : undefined}
+      className={`group flex items-center gap-3 ${padding} rounded-md hover:bg-surface focus-visible:bg-surface scroll-my-2 focus-visible:outline outline-focus outline-offset-2`}
+    >
+      <span aria-hidden="true" className="grid place-items-center shrink-0 size-5 text-sm text-contrast-medium">
+        {icon}
+      </span>
+      <span className={`flex-1 min-w-0 ${markClass}`}>
+        <span id={`${id}-title`} className="block truncate text-sm">
+          {context && <span className="sr-only">{context} </span>}
+          {markTitle(withoutEmoji(title), query)}
+          {/* The space keeps the title and the tab apart when the row is read out. It is 3.61 px wide, so the margin
+              fills the gap up to 8 px. */}
+          {meta && (
+            <>
+              {' '}
+              <span className="ms-[4.39px] text-xs text-contrast-medium">{meta}</span>
+            </>
+          )}
+        </span>
+        {description && !excerpt && <span className="block truncate text-xs text-contrast-medium">{description}</span>}
+        {excerpt && (
+          <span
+            id={`${id}-excerpt`}
+            className="block truncate text-xs text-contrast-medium"
+            dangerouslySetInnerHTML={{ __html: withoutEmoji(excerptFromFirstMatch(excerpt)) }}
+          />
         )}
       </span>
-      {description && !excerpt && <span className="block truncate text-xs text-contrast-medium">{description}</span>}
-      {excerpt && (
-        <span
-          className="block truncate text-xs text-contrast-medium"
-          dangerouslySetInnerHTML={{ __html: withoutEmoji(excerptFromFirstMatch(excerpt)) }}
-        />
-      )}
-    </span>
-    <OpenHint />
-  </DocsLink>
-);
+      <OpenHint />
+    </DocsLink>
+  );
+};
 
 type TabResultProps = { page: string; entry: SearchTab; query: string; onClick: () => void };
 
