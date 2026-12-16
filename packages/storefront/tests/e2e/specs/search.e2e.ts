@@ -220,7 +220,20 @@ test.describe('search', () => {
     ]);
     expect(tabColor).not.toBe(pageColor);
     // The row is read out with a space between the two.
-    await expect(getTabRow(page, 'Button API')).toHaveAccessibleName(/^Button API /);
+    await expect(getTabRow(page, 'Button API')).toHaveAccessibleName('Button API');
+  });
+
+  test('should describe a row by the text around its match and not by its address', async ({ page }) => {
+    await searchFor(page, 'button');
+    // The second line of this row is its address, as its matches are listed below it.
+    await expect(getTabRow(page, 'Button API')).toHaveAccessibleDescription('');
+    const match = getMatchRow(page, '/components/button/api/#properties');
+    await expect(match).toHaveAccessibleDescription((await match.locator(SECOND_LINE).innerText()).trim());
+
+    // Roadmap has no tabs, and only its first paragraph holds both words.
+    await waitForSearchAfter(page, () => getSearchInput(page).fill('chronological prioritization'));
+    await expect(getTabRow(page, 'Roadmap')).toHaveAccessibleName('Roadmap');
+    await expect(getTabRow(page, 'Roadmap')).toHaveAccessibleDescription(/chronological prioritization/);
   });
 
   test('should show the text around the match below a row that has no matches to list', async ({ page }) => {
@@ -252,7 +265,7 @@ test.describe('search', () => {
 
     const match = getMatchRow(page, '/components/button/api/#properties');
     // The page and tab come first for screen readers, as the row of the tab above is not part of the name.
-    await expect(match).toHaveAccessibleName(/^Button API Properties /);
+    await expect(match).toHaveAccessibleName('Button API Properties');
     await expect(match.locator(TITLE)).toHaveText('Button API Properties');
   });
 
@@ -261,7 +274,7 @@ test.describe('search', () => {
     await searchFor(page, 'frustration progressive');
 
     const match = getMatchRow(page, '/components/button/usage/#usage');
-    await expect(match).toHaveAccessibleName(/^Button Usage (?!Usage )/);
+    await expect(match).toHaveAccessibleName('Button Usage');
     await expect(getMatchRow(page, '/components/button/usage/#custom-states')).toBeVisible();
   });
 
