@@ -398,9 +398,9 @@ const Page = () => (
       canvas.addEventListener('sidebarEndDismiss', () => setSettingsOpen(false));
       settingsButton.addEventListener('click', () => setSettingsOpen(!canvas.sidebarEndOpen));
 
-      // The navigation starts out beside the content where there is room for it, and collapsed below that, where the
-      // canvas turns it into a flyout on top of the page.
-      canvas.sidebarStartOpen = window.matchMedia('(min-width: 760px)').matches;
+      // The navigation starts out beside the content in the desktop layout of the canvas, and collapsed below that,
+      // where an open sidebar pushes the page aside and locks it.
+      canvas.sidebarStartOpen = window.matchMedia('(min-width: 1000px)').matches;
 
       for (const accordion of sidebarNav.querySelectorAll('p-accordion')) {
         accordion.addEventListener('update', (e) => {

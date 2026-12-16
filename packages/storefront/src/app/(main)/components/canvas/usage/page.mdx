@@ -24,6 +24,8 @@ The following section provides guidance for designers and developers on how to u
 - Customize layout widths via CSS variables like --p-canvas-sidebar-start-width and --p-canvas-sidebar-end-width to match your design needs.
 - Use slot="background" for decorative media like images or videos that sit below the main content, enhancing visual appeal.
 - Consider keyboard and focus management when using dynamic flyouts or sidebars, especially on mobile.
+- Write the state back whenever sidebarStartUpdate or sidebarEndDismiss is emitted. Below a viewport width of 1000px an open sidebar pushes the page aside, which is dimmed and can't be operated meanwhile, and a click on the dimmed page or the Escape key emits these events as well.
+- Open the start sidebar initially from a viewport width of 1000px on only, so that the page is not locked when it loads on a smaller viewport.
 
 ### Don’t:
 
