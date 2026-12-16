@@ -2,7 +2,6 @@
 
 import { PHeading, PModal } from '@porsche-design-system/components-react/ssr';
 import type { SearchOptions, SearchResponses } from 'algoliasearch-helper/types/algoliasearch';
-import type React from 'react';
 import { useEffect, useRef } from 'react';
 import { InstantSearch } from 'react-instantsearch';
 import { SearchInput } from '@/components/search/SearchInput';

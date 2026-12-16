@@ -1,6 +1,7 @@
 {
   "extends": ["./tsconfig.json"],
   "compilerOptions": {
+    // The specs read files with Node APIs, and tests/unit/config/vitest.setup.ts loads the jest-dom matchers.
     "types": ["node", "@testing-library/jest-dom/vitest"]
   },
   "exclude": ["node_modules", "generated", "projects"],

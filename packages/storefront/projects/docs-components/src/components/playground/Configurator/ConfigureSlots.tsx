@@ -8,7 +8,6 @@ import type {
   StoryState,
 } from '@porsche-design-system/story-generator';
 import { capitalCase } from 'change-case';
-import React from 'react';
 
 type ConfigureSlotsProps<Tag extends HTMLTagOrComponent> = {
   tagName: Tag;

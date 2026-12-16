@@ -2,6 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
+    // ng test compiles the Karma specs with this file, and they run under Jasmine instead of Vitest.
     "types": ["jasmine", "node"]
   },
   "files": ["src/test.ts"],
