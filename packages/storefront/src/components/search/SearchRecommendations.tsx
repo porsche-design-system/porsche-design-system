@@ -20,7 +20,8 @@ export const SearchRecommendations = ({ onRecommendationClick }: SearchRecommend
   ];
 
   return (
-    <div className="flex flex-col gap-fluid-xs">
+    // The scroll area has no padding on top, so this one keeps the focus ring of the first links inside it.
+    <div className="flex flex-col gap-fluid-xs pt-1">
       <PHeading size="sm" tag="h3" className="sr-only">
         Recommended links
       </PHeading>

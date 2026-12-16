@@ -115,7 +115,8 @@ type TabResultProps = { page: string; entry: SearchTab; query: string; onClick: 
 const TabResult = ({ page, entry: { tab, url, excerpt, sections }, query, onClick }: TabResultProps) => {
   const name = tab ? `${page} ${tab}` : page;
   return (
-    <li className="flex flex-col gap-0.5">
+    // The gap is as wide as a focus ring, as the pinned box would paint over the ring of the first match.
+    <li className="flex flex-col gap-1">
       {/* Pinned while the matches of its tab scroll by, until the next tab pushes it out. Above the matches, so they
           slide under it. The top padding keeps its focus ring in view. */}
       <div className="sticky top-0 z-1 pt-1 bg-canvas">
@@ -167,7 +168,8 @@ export const SearchResults = ({ query, status, categories, onResultClick }: Sear
   }
 
   return (
-    <div className="h-full flex flex-col gap-fluid-sm">
+    // No fixed height, as the bottom padding of the scroll area comes after this box and not after rows that overflow it.
+    <div className="flex flex-col gap-fluid-sm">
       {categories.map(({ category, pages }) => (
         <div key={category}>
           <h3 className="mb-1 px-2 text-xs text-contrast-medium">{category}</h3>
