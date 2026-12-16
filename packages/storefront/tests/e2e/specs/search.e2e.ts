@@ -54,6 +54,12 @@ const getEdges = (locator: Locator) =>
     return { top, bottom };
   });
 const getRight = (locator: Locator) => locator.evaluate((element) => element.getBoundingClientRect().right);
+// How far the focus ring of a focused link reaches outside it.
+const getRing = (locator: Locator) =>
+  locator.evaluate((element) => {
+    const { outlineWidth, outlineOffset } = getComputedStyle(element);
+    return Number.parseFloat(outlineWidth) + Number.parseFloat(outlineOffset);
+  });
 const scrollResultsToEnd = (page: Page) =>
   getResultsArea(page).evaluate((area) => {
     area.scrollTop = area.scrollHeight;
@@ -785,6 +791,54 @@ test.describe('search', () => {
       // The pinned box keeps 4 px above the row for its focus ring.
       const { top } = await getEdges(getTabRows(page).first());
       expect(top - areaTop).toBeCloseTo(4, 0);
+    });
+
+    test('should keep the focus ring of a match below the pinned row of its tab', async ({ page }) => {
+      await searchFor(page, 'button');
+      const match = getMatchRows(page).first();
+
+      // Reached by key, as a row focused by script shows no ring.
+      await getTabRows(page).first().focus();
+      await page.keyboard.press('Tab');
+      await expect(match).toBeFocused();
+
+      const ring = await getRing(match);
+      expect(ring).toBeGreaterThan(0);
+      // The pinned box paints over what lies under it.
+      const { bottom: pinnedBottom } = await getEdges(getTabRows(page).first().locator('xpath=..'));
+      const { top } = await getEdges(match);
+      expect(top - pinnedBottom).toBeGreaterThanOrEqual(ring);
+    });
+
+    test('should keep the focus ring of the last row inside the results area', async ({ page }) => {
+      await searchFor(page, 'button');
+      const lastRow = getRows(page).last();
+
+      // Reached by key, as a row focused by script shows no ring.
+      await getRows(page).nth(-2).focus();
+      await page.keyboard.press('Tab');
+      await expect(lastRow).toBeFocused();
+
+      const ring = await getRing(lastRow);
+      expect(ring).toBeGreaterThan(0);
+      const { bottom: areaBottom } = await getEdges(getResultsArea(page));
+      const { bottom } = await getEdges(lastRow);
+      expect(areaBottom - bottom).toBeGreaterThanOrEqual(ring);
+    });
+
+    test('should keep the focus ring of the first recommended link inside the results area', async ({ page }) => {
+      await openSearchModal(page);
+      const firstLink = getResultsArea(page).getByRole('link').first();
+
+      // Reached by key, as a link focused by script shows no ring.
+      await page.keyboard.press('Tab');
+      await expect(firstLink).toBeFocused();
+
+      const ring = await getRing(firstLink);
+      expect(ring).toBeGreaterThan(0);
+      const { top: areaTop } = await getEdges(getResultsArea(page));
+      const { top } = await getEdges(firstLink);
+      expect(top - areaTop).toBeGreaterThanOrEqual(ring);
     });
 
     test('should leave the dialog nothing to scroll when only the results scroll', async ({ page }) => {
