@@ -14,6 +14,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Added
+
+- `Canvas`: below a viewport width of 1000px a click on the dimmed page or the `Escape` key asks to close the open
+  sidebar: `sidebarStartUpdate` is emitted with `open: false`, or `sidebarEndDismiss` for the end sidebar
+  ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+
+### Changed
+
+- `Canvas`: below a viewport width of 1000px the page that an open sidebar pushes aside is dimmed and can't be operated
+  until the sidebar is closed. With both sidebars open only the end sidebar is shown, and the start sidebar can't be
+  operated either. ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+- `Canvas`: below a viewport width of 1000px focus moves into the sidebar that opens, and back to the element that had
+  it before once the sidebar is closed
+  ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+
 ### Fixed
 
 - `Canvas`: a closed sidebar slid into view and out again when the viewport width crossed 1000px
