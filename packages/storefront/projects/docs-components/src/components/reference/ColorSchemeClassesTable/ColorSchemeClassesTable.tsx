@@ -1,4 +1,3 @@
-import type { ColorSchemeClassMeta } from '@porsche-design-system/stylesheets/meta';
 import type { ReactProps } from '../../../react';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';

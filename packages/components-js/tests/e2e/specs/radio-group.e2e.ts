@@ -1,4 +1,4 @@
-import { Locator } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 import type { Components } from '@porsche-design-system/components';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import type { Page } from 'playwright';

@@ -1,7 +1,6 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "moduleResolution": "bundler",
     "jsx": "react-jsx",
     // `skill/skill.ts` is published as raw source (`exports["./skill"]`) and imports `node:fs`/`node:path`,
     // matching the scss and tailwindcss flavours which already declare this for the same reason.
