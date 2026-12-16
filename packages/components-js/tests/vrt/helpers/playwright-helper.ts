@@ -116,11 +116,11 @@ export const setupScenario = async (
                       ? ['hover']
                       : [],
               });
-            } catch (e) {
+            } catch {
               // Element might not support pseudo-states
             }
           }
-        } catch (e) {
+        } catch {
           // Selector might not be valid in this context
         }
       }

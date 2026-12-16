@@ -153,7 +153,7 @@ export const getActiveElementTagNameInShadowRoot = async (element: Locator): Pro
       const activeElement = el.shadowRoot?.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.tagName;
-    } catch (e) {
+    } catch {
       throw new Error(
         `Could not get "tagName" from ${el.tagName}.shadowRoot.activeElement (${el.shadowRoot?.activeElement}) `
       );
@@ -167,7 +167,7 @@ export const getActiveElementClassNameInShadowRoot = (element: Locator): Promise
       const activeElement = el.shadowRoot?.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.className;
-    } catch (e) {
+    } catch {
       throw new Error(
         `Could not get "className" from ${el.tagName}.shadowRoot.activeElement (${el.shadowRoot?.activeElement}) `
       );
@@ -181,7 +181,7 @@ export const getActiveElementIdInShadowRoot = (element: Locator): Promise<string
       const activeElement = el.shadowRoot?.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.id;
-    } catch (e) {
+    } catch {
       throw new Error(
         `Could not get "id" from ${el.tagName}.shadowRoot.activeElement (${el.shadowRoot?.activeElement}) `
       );
@@ -195,7 +195,7 @@ export const getActiveElementId = (page: Page): Promise<string> => {
       const activeElement = document.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.id;
-    } catch (e) {
+    } catch {
       throw new Error(`Could not get "id" from document.activeElement (${document.activeElement}) `);
     }
   });
@@ -207,7 +207,7 @@ export const getActiveElementTagName = (page: Page): Promise<string> => {
       const activeElement = document.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.tagName;
-    } catch (e) {
+    } catch {
       throw new Error(`Could not get "tagName" from document.activeElement (${document.activeElement}) `);
     }
   });
@@ -217,7 +217,7 @@ export const getActiveElementProp = (page: Page, prop: string): Promise<string> 
   return page.evaluate((prop) => {
     try {
       return (document.activeElement as unknown as Record<string, string>)[prop];
-    } catch (e) {
+    } catch {
       throw new Error(`Could not get "${prop}" from document.activeElement (${document.activeElement}) `);
     }
   }, prop);
