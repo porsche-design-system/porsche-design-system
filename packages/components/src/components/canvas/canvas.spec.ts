@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Canvas } from './canvas';
+import * as canvasUtils from './canvas-utils';
 
 const initComponent = (): Canvas => {
   const component = new Canvas();
@@ -33,5 +34,39 @@ describe('sidebar end dismiss', () => {
     component['onDismissSidebarEnd']();
 
     expect(emitSpy).toHaveBeenCalledWith();
+  });
+});
+
+describe('layout switch at breakpoint m', () => {
+  it('should observe the media query while connected', () => {
+    const component = initComponent();
+    const { addEventListener, removeEventListener } = component['matchMediaQueryM'];
+
+    expect(component['matchMediaQueryM'].media).toBe('(min-width: 1000px)');
+
+    component.connectedCallback();
+    expect(addEventListener).toHaveBeenCalledWith('change', component['onMediaQueryMChange']);
+    expect(removeEventListener).not.toHaveBeenCalled();
+
+    component.disconnectedCallback();
+    expect(removeEventListener).toHaveBeenCalledWith('change', component['onMediaQueryMChange']);
+  });
+
+  it('should not throw when the media query list cannot be observed, as in jsdom-polyfill', () => {
+    const component = initComponent();
+    component['matchMediaQueryM'] = { matches: false } as MediaQueryList;
+
+    expect(() => component.connectedCallback()).not.toThrow();
+    expect(() => component.disconnectedCallback()).not.toThrow();
+  });
+
+  it('should skip the transition of the root element when the media query changes', () => {
+    const component = initComponent();
+    component['root'] = document.createElement('div');
+    const skipTransitionSpy = vi.spyOn(canvasUtils, 'skipTransition');
+
+    component['onMediaQueryMChange']();
+
+    expect(skipTransitionSpy).toHaveBeenCalledWith(component['root']);
   });
 });
