@@ -40,7 +40,7 @@ describe('optional container as first argument', () => {
   });
 
   it('should scope getByTextShadowed to the given container', async () => {
-    document.body.innerHTML = `<div id="a"><p-accordion><h3 slot="summary">Only here</h3><p>x</p></p-accordion></div><div id="b"></div>`;
+    document.body.innerHTML = `<div id="a"><p-accordion><span slot="summary">Only here</span><p>x</p></p-accordion></div><div id="b"></div>`;
     await componentsReady();
 
     const containerA = document.getElementById('a') as HTMLElement;
@@ -128,12 +128,12 @@ describe('getByTextShadowed()', () => {
   });
 
   it('should work for p-accordion', async () => {
-    document.body.innerHTML = `<p-accordion><h3 slot="summary">Some summary</h3><p>Some details</p></p-accordion>`;
+    document.body.innerHTML = `<p-accordion><span slot="summary">Some summary</span><p>Some details</p></p-accordion>`;
     await componentsReady();
 
     const el = getByTextShadowed('Some summary');
     expect(el).toBeInTheDocument();
-    expect(el.tagName).toBe('H3');
+    expect(el.tagName).toBe('SPAN');
   });
 });
 

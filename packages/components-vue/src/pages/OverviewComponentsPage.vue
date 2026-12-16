@@ -236,7 +236,7 @@ import {
 
       <div class="playground" title="should render default accordion">
         <PAccordion>
-          <PHeading slot="summary" tag="h3" size="small">Some summary</PHeading>
+          <PText slot="summary" tag="span" size="sm">Some summary</PText>
           <PText>Some details</PText>
         </PAccordion>
       </div>
@@ -558,7 +558,7 @@ import {
 
         <div class="playground" title="should render default accordion with custom prefix">
           <PAccordion>
-            <PHeading slot="summary" tag="h3" size="small">Some summary</PHeading>
+            <PText slot="summary" tag="span" size="sm">Some summary</PText>
             <PText>Some details</PText>
           </PAccordion>
         </div>
