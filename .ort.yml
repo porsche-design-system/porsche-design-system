@@ -6,22 +6,60 @@ analyzer:
   # runs afterwards. `npm ci` then skips packages that are installed solely as a
   # peer of an optional package, and `npm list` reports them as `missing: …`.
 
+# `docs/ort.md` explains what the analysis has to cover, how ORT reads the monorepo and how to check a change here.
 excludes:
   # -----------------------------
   # Path-based excludes
   # -----------------------------
   paths:
 
-    - pattern: "packages/shared/**"
-      reason: OTHER
-      comment: "The path only contains tools and dependencies used as devDependencies in other packages which is not included in any distributed artifacts."
+    # -----------------------------
+    # private workspaces
+    # -----------------------------
+    # Everything the monorepo delivers is analyzed: the four npm packages, whose workspaces are the build output
+    # `packages/components-{js,angular,react,vue}/dist/*-wrapper`, every workspace whose code is built or copied into
+    # them (e.g. `components`, `shared`, `tokens`, `styles/projects/*`, `assets` for the CDN), and the Storefront
+    # deployed to https://designsystem.porsche.com together with everything built into it (`examples`,
+    # `shared/projects/docs-components`, `shared/projects/story-generator`, `storefront/projects/stackblitz`).
+    # Only workspaces that deliver nothing are excluded here, so a new workspace is analyzed until it is listed.
+    # A workspace leaves the result when a pattern matches its directory. Where a pattern names a single workspace,
+    # `dir/package.json` is listed next to `dir` as a safeguard only: on its own it keeps the project in the result, and
+    # no run has shown that it is needed. An excluded workspace is also cut from the dependency tree of every project
+    # that depends on it, together with all of its own dependencies, so never exclude a workspace that a delivered
+    # workspace lists in `dependencies` or `devDependencies`. The test helpers below are the one exception.
+    - pattern: "packages/shared/projects/testing/**"
+      reason: TEST_TOOL_OF
+      comment: "Playwright and Vitest helpers for the tests of the monorepo; not part of any distributed artifact."
 
-    # -----------------------------
-    # components-react
-    # -----------------------------
-    - pattern: "packages/components-react/package.json"
-      reason: OTHER
-      comment: "Excluded project definition for React components; not part of distributed artifacts."
+    - pattern: "packages/components-*"
+      reason: BUILD_TOOL_OF
+      comment: "Workspaces that build the `dist/*-wrapper` packages and run their demo apps; the published packages are analyzed as projects of their own."
+
+    - pattern: "packages/components-*/package.json"
+      reason: BUILD_TOOL_OF
+      comment: "Workspaces that build the `dist/*-wrapper` packages and run their demo apps; the published packages are analyzed as projects of their own."
+
+    # The four `*-wrapper` folders are no workspaces, and ORT made no projects of them before they were listed here.
+    # They are excluded as a safeguard only.
+    - pattern: "packages/components-js/projects/components-wrapper/**"
+      reason: BUILD_TOOL_OF
+      comment: "Sources of a `dist/*-wrapper` package, including the template of its `package.json`; the published package is analyzed as a project of its own."
+
+    - pattern: "packages/components-angular/projects/angular-wrapper/**"
+      reason: BUILD_TOOL_OF
+      comment: "Sources of a `dist/*-wrapper` package, including the template of its `package.json`; the published package is analyzed as a project of its own."
+
+    - pattern: "packages/components-react/projects/react-wrapper/**"
+      reason: BUILD_TOOL_OF
+      comment: "Sources of a `dist/*-wrapper` package, including the template of its `package.json`; the published package is analyzed as a project of its own."
+
+    - pattern: "packages/components-vue/projects/vue-wrapper/**"
+      reason: BUILD_TOOL_OF
+      comment: "Sources of a `dist/*-wrapper` package, including the template of its `package.json`; the published package is analyzed as a project of its own."
+
+    - pattern: "packages/components-js/projects/components-manager-cli/**"
+      reason: BUILD_TOOL_OF
+      comment: "CLI that bundles the components at build time; not part of any distributed artifact."
 
     - pattern: "packages/components-react/projects/nextjs/**"
       reason: EXAMPLE_OF
@@ -31,20 +69,29 @@ excludes:
       reason: EXAMPLE_OF
       comment: "Example integration project demonstrating framework usage; not included in any distributed artifacts."
 
+    - pattern: "packages/components/projects/figma-code-connect/**"
+      reason: BUILD_TOOL_OF
+      comment: "Figma Code Connect templates published to Figma; not part of any distributed artifact."
 
-    # -----------------------------
-    # components-angular
-    # -----------------------------
-    - pattern: "packages/components-angular/package.json"
-      reason: OTHER
-      comment: "Excluded project definition for Angular components; not part of distributed artifacts."
+    - pattern: "packages/styles"
+      reason: BUILD_TOOL_OF
+      comment: "Preview app of the style libraries; the libraries in `packages/styles/projects` are analyzed."
 
-    # -----------------------------
-    # components-vue
-    # -----------------------------
-    - pattern: "packages/components-vue/package.json"
+    - pattern: "packages/styles/package.json"
+      reason: BUILD_TOOL_OF
+      comment: "Preview app of the style libraries; the libraries in `packages/styles/projects` are analyzed."
+
+    - pattern: "packages/utilities"
+      reason: BUILD_TOOL_OF
+      comment: "Build orchestration of the utilities; the utilities in `packages/utilities/projects` are analyzed."
+
+    - pattern: "packages/utilities/package.json"
+      reason: BUILD_TOOL_OF
+      comment: "Build orchestration of the utilities; the utilities in `packages/utilities/projects` are analyzed."
+
+    - pattern: "packages/storefront/projects/stackblitz/src/**"
       reason: OTHER
-      comment: "Excluded project definition for Vue components; not part of distributed artifacts."
+      comment: "Project templates the Storefront sends to StackBlitz, which installs their dependencies from npm; not part of any distributed artifact."
 
     # -----------------------------
     # test tools

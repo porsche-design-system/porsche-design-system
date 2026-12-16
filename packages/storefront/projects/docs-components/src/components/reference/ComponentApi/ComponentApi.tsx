@@ -1,4 +1,3 @@
-import type { ComponentMeta } from '@porsche-design-system/component-meta';
 import type { ReactProps } from '../../../react';
 import { TableOfContents } from '../../structure/TableOfContents/TableOfContents';
 import { ApiCssVariables } from './ApiCssVariables';

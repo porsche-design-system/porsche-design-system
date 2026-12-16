@@ -1,4 +1,3 @@
-import type { ScssMixin } from '@porsche-design-system/scss';
 import type { ReactProps } from '../../../react';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';
