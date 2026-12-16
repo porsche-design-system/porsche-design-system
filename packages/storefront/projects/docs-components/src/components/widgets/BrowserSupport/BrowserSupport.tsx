@@ -10,7 +10,7 @@ import {
   PTableRow,
 } from '@porsche-design-system/components-react/ssr';
 import type { ReactProps } from '../../../react';
-import type { BrowserSupportProps, BrowserSupportStatus as Status } from './BrowserSupport.contract';
+import type { BrowserSupportProps } from './BrowserSupport.contract';
 
 export const BrowserSupport = ({ support }: ReactProps<BrowserSupportProps>) => {
   return (

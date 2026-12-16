@@ -1,11 +1,11 @@
 {
   "extends": "./tsconfig.json",
-  // Emitting – which `allowImportingTsExtensions` rules out. The generated export imports nothing but types, for which
-  // the `.ts` extension is allowed regardless.
   "compilerOptions": {
+    // @rollup/plugin-typescript and rollup-plugin-dts both force emit, so this value does not change the bundles.
     "noEmit": false,
-    "allowImportingTsExtensions": false,
-    "types": []
+    // @rollup/plugin-typescript compiles this file with JavaScript emit, where TypeScript rejects the option
+    // unless rewriteRelativeImportExtensions is set. The generated export imports only types, which may keep .ts.
+    "allowImportingTsExtensions": false
   },
   "include": ["generated/examples.ts"]
 }

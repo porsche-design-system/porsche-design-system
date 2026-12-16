@@ -92,6 +92,12 @@ package has no root entry. Its parent's `typecheck` fans out to it when both are
    the test script that runs those files, and add it to the `typecheck:{package}:tests` entry of the top-level
    package that owns it. A new top-level package also needs that entry, chained into `typecheck:all:tests`.
 
+Each new config extends `@porsche-design-system/shared/tsconfig.base.json` or its package's config. The base holds
+only what every package shares, so an option only some configs need, such as `jsx` or `types`, is stated by the
+configs that need it. Never repeat a value the config inherits. Set a different value only with a `//` comment
+above it that gives the reason. Turn off an option the base added only for a real need, and name that need in the
+comment.
+
 ## Traps
 
 - **`exclude` replaces, it does not merge.** A child's `exclude` discards the parent's and TypeScript's
@@ -103,9 +109,10 @@ package has no root entry. Its parent's `typecheck` fans out to it when both are
 - **Declaration emit covers the whole program too.** A bundler with `declaration: true` writes a `.d.ts` for
   every file its `tsconfig` includes. Widening that `tsconfig` publishes declarations for the new files.
 - **Nothing gets `@types/node` implicitly.** TypeScript 6 defaults `types` to `[]`, and a child's `types` replaces
-  the parent's rather than merging. Every config that touches Node APIs declares `"types": ["node"]`.
-- **TypeScript 6 defaults `strict` to `true`.** A config that never sets it is strict. The Angular package's
-  configs and every test scope are subject to this.
+  the parent's rather than merging. Every config that touches Node APIs declares `"types": ["node"]` or extends
+  a config that does.
+- **TypeScript 6 defaults `strict` to `true`.** A config that never sets it is strict. The shared base sets it
+  as well, so a config is lenient only where it, or a config it extends, sets `strict: false`.
 - **Relative paths resolve against the file that declares them**, not the file that extends it. A shared
   base cannot carry a relative `extends` on behalf of its children, and mappings in `tsconfig.paths.json`
   are relative to that file.
@@ -125,7 +132,7 @@ built packages and test utilities, so these scopes belong to pass two. Root `typ
 `typecheck` and `typecheck:all` cover source only.
 
 A test scope extends the config its workspace already compiles with and adds the `types` the runner
-provides. Nothing a bundler reads extends a test scope.
+provides, unless that config already lists them. Nothing a bundler reads extends a test scope.
 
 Angular's karma spec is compiled by `@angular/build:karma`, which type checks on its own. Only the
 Angular vitest specs need `typecheck:tests`.

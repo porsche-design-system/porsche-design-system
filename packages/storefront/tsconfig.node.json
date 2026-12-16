@@ -1,3 +1,6 @@
 {
-  "extends": "@porsche-design-system/shared/tsconfig.base.json"
+  "extends": "@porsche-design-system/shared/tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  }
 }

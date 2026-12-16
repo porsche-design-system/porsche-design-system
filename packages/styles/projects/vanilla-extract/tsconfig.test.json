@@ -1,6 +1,7 @@
 {
   "extends": ["./tsconfig.json"],
   "compilerOptions": {
+    // The specs run in Vitest under jsdom, and tests/unit/specs/dependency-tree.spec.ts uses Node APIs.
     "types": ["vitest/jsdom", "@testing-library/jest-dom/vitest", "node"]
   },
   "include": ["tests/unit/**/*", "**/*.spec.ts"],

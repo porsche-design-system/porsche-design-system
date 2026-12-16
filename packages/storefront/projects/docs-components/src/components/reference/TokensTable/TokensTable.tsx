@@ -1,4 +1,3 @@
-import type { TokenMeta } from '@porsche-design-system/tokens-meta';
 import type { ReactProps } from '../../../react';
 import { Code } from '../../content/Code/Code';
 import { InlineMarkdown } from '../InlineMarkdown';

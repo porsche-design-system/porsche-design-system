@@ -1,4 +1,3 @@
-import type { TailwindThemeVariable } from '@porsche-design-system/tailwindcss';
 import { Fragment } from 'react';
 import type { ReactProps } from '../../../react';
 import { Code } from '../../content/Code/Code';

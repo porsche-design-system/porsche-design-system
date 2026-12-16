@@ -564,7 +564,7 @@ describe('pds-skill bin', () => {
   });
 
   it('should support the short -s option for --skill', () => {
-    const { projectDir, skillsDir, skillNames, run } = createFixtureWithTwoSkills();
+    const { projectDir, skillNames, run } = createFixtureWithTwoSkills();
 
     run(['--package', DEFAULT_PACKAGE_NAME, '--location', DEST, '-s', skillNames[1]]);
 
