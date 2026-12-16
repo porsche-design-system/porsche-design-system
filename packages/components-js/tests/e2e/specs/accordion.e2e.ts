@@ -380,7 +380,7 @@ test.describe('accessibility tree', () => {
     await setContentWithDesignSystem(
       page,
       `<p-accordion>
-        <p-heading slot="summary" tag="h3" size="small">Some summary</p-heading>
+        <p-text slot="summary" tag="span" size="sm" weight="semibold">Some summary</p-text>
         <div>
           <p-text>Some details</p-text>
           <p-text>More details</p-text>

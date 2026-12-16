@@ -116,13 +116,13 @@ The equipment tile with its two panels stacked rather than beside one another, e
 
 ### Disclosure
 
-This one reveals more of itself on demand: its heading is the summary of an accordion that holds the details, and the photograph behind the text dims while they are open. Nothing leaves the tile, so nothing has to be a link.
+This one reveals more of itself on demand: its subject is the summary of an accordion that holds the details, and the photograph behind the text dims while they are open. Nothing leaves the tile, so nothing has to be a link.
 
-A disclosure tile presents a subject with a mood image and reveals further details on demand, e.g. a feature within a model page of porsche.com. The image covers the whole tile, and a dark gradient at the bottom ensures the legibility of the heading, which is the accordion summary itself. The tile opens nothing – what it has to say stays in it, which is why it is no link, and the image dims while the details are read.
+A disclosure tile presents a subject with a mood image and reveals further details on demand, e.g. a feature within a model page of porsche.com. The image covers the whole tile, and a dark gradient at the bottom ensures the legibility of the subject, which is the accordion summary itself. The tile opens nothing – what it has to say stays in it, which is why it is no link, and the image dims while the details are read.
 
 - Live: [Tile: Disclosure](https://designsystem.porsche.com/examples/patterns/tile/disclosure/index.html)
 - Source code: [index.html, style.css, main.js](https://designsystem.porsche.com/examples/patterns/tile/disclosure.md)
-- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
+- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 
 ### Vehicle Listing
 

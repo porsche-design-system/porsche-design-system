@@ -13,7 +13,7 @@ export const accordionMeta = {
   accessibility: {
     overview: AccessibilityOverview,
     examples: [
-      'components/accordion/accessibility/accordion-summary-without-semantic-heading',
+      'components/accordion/accessibility/heading-inside-accordion-summary',
       'components/accordion/accessibility/skipped-heading-level',
     ],
     tests: AccessibilityTests,

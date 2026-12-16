@@ -1,7 +1,7 @@
 import type { AccessibilityExample } from '@porsche-design-system/story-generator';
 
-export const accordionSummaryWithoutSemanticHeadingA11yExample = {
-  name: 'Accordion summary without semantic heading',
+export const headingInsideAccordionSummaryA11yExample = {
+  name: 'Heading element inside accordion summary',
   antiPattern: {
     kind: 'story',
     story: {
@@ -10,8 +10,8 @@ export const accordionSummaryWithoutSemanticHeadingA11yExample = {
           tag: 'p-accordion',
           children: [
             {
-              tag: 'span',
-              properties: { slot: 'summary' },
+              tag: 'p-heading',
+              properties: { slot: 'summary', tag: 'h2', size: 'sm' },
               children: ['Delivery options'],
             },
             {
@@ -28,11 +28,16 @@ export const accordionSummaryWithoutSemanticHeadingA11yExample = {
     story: {
       generator: () => [
         {
+          tag: 'p-heading',
+          properties: { tag: 'h2', size: 'md' },
+          children: ['Shipping'],
+        },
+        {
           tag: 'p-accordion',
           children: [
             {
-              tag: 'p-heading',
-              properties: { slot: 'summary', tag: 'h2', size: 'sm' },
+              tag: 'p-text',
+              properties: { slot: 'summary', tag: 'span', size: 'sm', weight: 'semibold' },
               children: ['Delivery options'],
             },
             {

@@ -65,10 +65,10 @@ export const accordionSlotStories: SlotStories<'p-accordion'> = {
       name: 'Basic',
       generator: () => [
         {
-          tag: 'p-heading',
+          tag: 'p-text',
           properties: {
             slot: 'summary',
-            tag: 'h2',
+            tag: 'span',
             size: 'sm',
             weight: 'semibold',
           },

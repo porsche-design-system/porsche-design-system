@@ -1,5 +1,15 @@
+import { Notification } from '@porsche-design-system/docs-components/content/Notification';
+
 The `p-accordion` is a component that reveals or hides associated sections of content. Accordions are flexible in the
 context and can include other components of the Porsche Design System.
 
 It is a controlled component. This means it does not contain any internal state, and you got full control over its
 behavior.
+
+<Notification heading="Updated recommendation for slot=&quot;summary&quot;" headingTag="h2" state="warning">
+  Use inline phrasing content such as `<span>` or `<p-text tag="span">` in the `summary` slot instead of heading
+  elements (`p-heading`, `<h1>`–`<h6>`) or block-level `<p-text>` (default `tag="p"`). Because `p-accordion` is built on
+  native `<details>` and `<summary>`, headings inside `<summary>` break Browse Mode `Enter`/`Space` activation in
+  Microsoft Edge with NVDA and lose their heading role in JAWS and TalkBack. Place a semantic heading above the
+  accordion group instead — see [Accessibility](/components/accordion/accessibility) for details.
+</Notification>

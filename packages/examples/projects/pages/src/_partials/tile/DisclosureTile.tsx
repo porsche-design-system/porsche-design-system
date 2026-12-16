@@ -2,12 +2,11 @@ import { Comment } from '../Comment.tsx';
 import { Script } from '../Script.tsx';
 import { tileComments } from './blocks/comments.ts';
 import { GradientMedia } from './blocks/GradientMedia.tsx';
-import { joinClasses, type TileHeadingTag, type TileImageSource, type TileProps } from './blocks/shared.ts';
+import { joinClasses, type TileImageSource, type TileProps } from './blocks/shared.ts';
 
 type DisclosureTileProps = TileProps & {
   /** The subject of the tile, which is the summary of its accordion. */
   heading: string;
-  tag?: TileHeadingTag;
   /** The details the tile reveals on demand. */
   text: string;
   /** What qualifies the heading or the text, e.g. the note a marker refers to. */
@@ -17,7 +16,7 @@ type DisclosureTileProps = TileProps & {
 };
 
 /**
- * A subject with details on demand: a mood image covers the tile, the heading is the summary of an accordion – with
+ * A subject with details on demand: a mood image covers the tile, the subject is the summary of an accordion – with
  * the script that keeps the accordion and the tile in the state it asks for.
  *
  * The tile opens nothing, so it is no link. The ids the script looks up stay in this file, and make it one disclosure
@@ -28,7 +27,6 @@ export const DisclosureTile = ({
   class: placement,
   aspect = 'aspect-4/3',
   heading,
-  tag = 'h2',
   text,
   note,
   image,
@@ -60,13 +58,13 @@ export const DisclosureTile = ({
       </GradientMedia>
       <div class="col-start-1 row-start-2 p-fluid-md">
         <Comment>
-          The heading is the summary, so subject and control are one element and the accordion carries a semantic
-          heading.
+          The subject is the accordion summary, using phrasing markup rather than a heading so screen readers can toggle
+          it reliably.
         </Comment>
         <p-accordion id="disclosure-accordion" align-marker="start" compact={true}>
-          <p-heading slot="summary" tag={tag} size="lg">
+          <p-text slot="summary" tag="span" size="lg">
             {heading}
-          </p-heading>
+          </p-text>
           <div class="grid gap-static-sm">
             <p-text>{text}</p-text>
             {note && (

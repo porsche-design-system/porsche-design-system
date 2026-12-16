@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type AccordionUpdateEventDetail, PAccordion, PHeading, PText } from '@porsche-design-system/components-vue';
+import { type AccordionUpdateEventDetail, PAccordion, PText } from '@porsche-design-system/components-vue';
 import { ref } from 'vue';
 
 const isOpen1 = ref(false);
@@ -20,11 +20,11 @@ const content =
 
 <template>
   <PAccordion :open="isOpen1" @update="onUpdate1">
-    <PHeading slot="summary" tag="h3" size="small">{{ summary }}</PHeading>
+    <PText slot="summary" tag="span" size="sm" weight="semibold">{{ summary }}</PText>
     <PText>{{ content }}</PText>
   </PAccordion>
   <PAccordion :open="isOpen2" @update="onUpdate2">
-    <PHeading slot="summary" tag="h3" size="small">{{ summary }}</PHeading>
+    <PText slot="summary" tag="span" size="sm" weight="semibold">{{ summary }}</PText>
     <PText>{{ content }}</PText>
   </PAccordion>
 </template>
