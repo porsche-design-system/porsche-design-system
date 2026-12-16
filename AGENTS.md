@@ -341,6 +341,9 @@ Human-readable integration examples and a pre-merge checklist:
   cloud agents performing the recurring weekly npm dependency update.
 - [`docs/figma-code-connect.md`](docs/figma-code-connect.md) — pull, generate, preview and publish
   the Figma Code Connect templates, the vocabulary, and the decisions behind the loop between code and design.
+- [`docs/ort.md`](docs/ort.md) — the ORT license analysis that goes to OSO: what it has to cover, how `.ort.yml` scopes
+  it, how to check a change, and what OSO has asked. Read it before you add, move or exclude a workspace, and before you
+  answer OSO.
 
 ## Package-Specific Instructions
 

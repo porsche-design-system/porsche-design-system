@@ -1,9 +1,9 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "moduleResolution": "node",
-    "ignoreDeprecations": "6.0",
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    // The scripts and the tests of this package, whose configs extend this one, use Node APIs.
+    "types": ["node"]
   },
   "include": ["./src", "./emotionMeta"],
   "exclude": ["**/*.spec.ts"]

@@ -1,7 +1,6 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "moduleResolution": "bundler",
     "types": ["node"]
   }
 }

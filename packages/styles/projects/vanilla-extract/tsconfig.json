@@ -1,8 +1,9 @@
 {
   "extends": "@porsche-design-system/shared/tsconfig.base.json",
   "compilerOptions": {
-    "moduleResolution": "bundler",
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    // The scripts and the tests of this package, whose configs extend this one, use Node APIs.
+    "types": ["node"]
   },
   "include": ["./src", "./vanillaExtractMeta"],
   "exclude": ["**/*.spec.ts"]
