@@ -1,6 +1,5 @@
 // @ts-check
 import typescript from '@rollup/plugin-typescript';
-import generatePackageJson from 'rollup-plugin-generate-package-json';
 
 const input = 'src/index.ts';
 const outputDir = 'meta';
