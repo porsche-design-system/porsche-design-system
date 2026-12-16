@@ -2,6 +2,7 @@
   "extends": "./tsconfig.json",
   "include": ["./tests", "**/*.spec.ts", "src/components.d.ts"],
   "compilerOptions": {
+    // The specs run in Vitest under jsdom (tests/unit/config/vitest.config.ts).
     "types": ["vitest/jsdom", "node"]
   },
   "exclude": ["node_modules", "projects"]

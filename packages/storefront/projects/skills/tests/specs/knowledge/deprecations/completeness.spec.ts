@@ -101,9 +101,6 @@ const ENTRIES = SOURCES.flatMap((source) => source.entries);
 const IDENTIFIERS = new Set(ENTRIES.map((entry) => entry.identifier));
 const IDS = ENTRIES.map((entry) => entry.id);
 
-const entriesOf = (category: (typeof SOURCE_CATEGORIES)[number]): Set<string> =>
-  new Set(SOURCES.find((source) => source.category === category)?.entries.map((entry) => entry.identifier) ?? []);
-
 /** The collected entries of a metadata-driven source, in collected order — order is part of the contract, so no `Set`. */
 const entriesInOrder = (category: (typeof SOURCE_CATEGORIES)[number]): DeprecationEntry[] =>
   SOURCES.find((source) => source.category === category)?.entries ?? [];
