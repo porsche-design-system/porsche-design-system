@@ -42,6 +42,8 @@ const getMatchTitles = (page: Page) =>
   );
 const getRecommendationsHeading = (page: Page) => page.getByRole('heading', { name: 'Recommended links' });
 const getCount = (page: Page) => page.locator('p-modal p').filter({ hasText: /^\d+ results?$/ });
+// The text a screen reader is told when it changes.
+const getAnnouncement = (page: Page) => page.locator('#search-status');
 const getFilter = (page: Page) => page.getByRole('tablist', { name: 'Filter by category' });
 // The tablist sits in the shadow root of p-tabs-bar and the tabs are slotted, so they are found through the host.
 const getFilterHost = (page: Page) => page.locator('p-modal p-tabs-bar');
@@ -194,6 +196,29 @@ test.describe('search', () => {
     await expect(getMatchRows(page).first()).toBeVisible();
     await expect(getCategoryHeadings(page).filter({ hasText: /^Components$/ })).toBeVisible();
     await expect(getCount(page)).toHaveText(/^\d+ results$/);
+  });
+
+  test('should announce the number of results of a search', async ({ page }) => {
+    await openSearchModal(page);
+    // In the page before a search, as a screen reader is told only a change of the text.
+    await expect(getAnnouncement(page)).toHaveAttribute('aria-live', 'polite');
+    await expect(getAnnouncement(page)).toHaveText('');
+    // The results area is inert while a search runs.
+    await expect(getResultsArea(page).locator('#search-status')).toHaveCount(0);
+
+    await getSearchInput(page).fill('button');
+    await expect(getRows(page).first()).toBeVisible();
+
+    const count = (await getCount(page).innerText()).match(/\d+/)?.[0];
+    await expect(getAnnouncement(page)).toHaveText(`${count} results for button`);
+  });
+
+  test('should announce that a search found nothing', async ({ page }) => {
+    await openSearchModal(page);
+
+    await getSearchInput(page).fill('zzqqxxyy');
+
+    await expect(getAnnouncement(page)).toHaveText('No results for “zzqqxxyy”');
   });
 
   test('should not list a page that only leads on to its first tab', async ({ page }) => {
@@ -567,7 +592,7 @@ test.describe('search', () => {
     await openSearchModal(page);
     await getSearchInput(page).fill('zzqqxxyy');
 
-    await expect(page.getByText('No results for “zzqqxxyy”')).toBeVisible();
+    await expect(getResultsArea(page).getByText('No results for “zzqqxxyy”')).toBeVisible();
   });
 
   test('should show page text that looks like markup as text', async ({ page }) => {
@@ -676,7 +701,7 @@ test.describe('search', () => {
 
       await getSearchInput(page).fill('skipLinkTarget');
 
-      await expect(page.getByText('No results for “skipLinkTarget”')).toBeVisible();
+      await expect(getResultsArea(page).getByText('No results for “skipLinkTarget”')).toBeVisible();
       await expect(getSelectedFilterTabs(page)).toHaveText(['Patterns']);
     });
 
@@ -774,7 +799,7 @@ test.describe('search', () => {
       await openSearchModal(page);
       const input = getSearchInput(page);
       await input.fill('zzqqxxyy');
-      await expect(page.getByText('No results for “zzqqxxyy”')).toBeVisible();
+      await expect(getResultsArea(page).getByText('No results for “zzqqxxyy”')).toBeVisible();
 
       await input.press('Enter');
       // A reload would close the dialog, so a second search only succeeds without one.
@@ -888,7 +913,7 @@ test.describe('search', () => {
       const results = await measure(page);
 
       await getSearchInput(page).fill('zzqqxxyy');
-      await expect(page.getByText('No results for “zzqqxxyy”')).toBeVisible();
+      await expect(getResultsArea(page).getByText('No results for “zzqqxxyy”')).toBeVisible();
       const noResults = await measure(page);
 
       return { recommendations, results, noResults };
