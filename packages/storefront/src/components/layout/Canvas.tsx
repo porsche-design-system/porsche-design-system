@@ -50,7 +50,8 @@ export const Canvas = ({ children }: PropsWithChildren) => {
   const [isSidebarStartOpen, setIsSidebarStartOpen] = useState(false);
   const [isSidebarEndOpen, setIsSidebarEndOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState<boolean>(false);
-  const [searchShortcutKeys, setSearchShortcutKeys] = useState<string>('');
+  // The keys as shown on the button, and as named to screen readers by aria-keyshortcuts.
+  const [searchShortcut, setSearchShortcut] = useState<{ keys: string; aria: string }>();
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const isDesktop = typeof window !== 'undefined' && window.matchMedia(`(min-width: ${breakpointMd}px)`).matches;
 
@@ -86,7 +87,11 @@ export const Canvas = ({ children }: PropsWithChildren) => {
 
   useEffect(() => {
     // Decided after mount, so the static HTML never shows the keys of the wrong platform.
-    setSearchShortcutKeys(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K');
+    setSearchShortcut(
+      /Mac|iPhone|iPad/.test(navigator.platform)
+        ? { keys: '⌘ K', aria: 'Meta+K' }
+        : { keys: 'Ctrl K', aria: 'Control+K' }
+    );
 
     const onKeyDown = (event: KeyboardEvent) => {
       // Shift and Alt make other shortcuts, such as the web console in Firefox.
@@ -141,14 +146,15 @@ export const Canvas = ({ children }: PropsWithChildren) => {
         onClick={onOpenSearch}
         aria-haspopup="dialog"
         aria-label="Search"
+        aria-keyshortcuts={searchShortcut?.aria}
         className="flex items-center justify-center gap-3 size-9 sm:w-auto sm:ps-3 sm:pe-1.5 rounded-full border border-contrast-lower bg-frosted text-xs text-contrast-medium cursor-pointer transition-colors hover:border-primary focus-visible:outline outline-focus outline-offset-2"
       >
         <PIcon className="sm:hidden" name="search" size="xs" color="contrast-medium" aria-hidden="true" />
         <span className="hidden sm:inline">Search</span>
         {/* Trimmed to the cap height, so ⌘ and K sit in the middle. */}
-        {searchShortcutKeys && (
+        {searchShortcut && (
           <kbd className="hidden sm:inline-grid place-items-center h-5 px-1.5 rounded-full border border-contrast-lower font-sans text-2xs leading-none [text-box:trim-both_cap_alphabetic] text-contrast-medium">
-            {searchShortcutKeys}
+            {searchShortcut.keys}
           </kbd>
         )}
       </button>
