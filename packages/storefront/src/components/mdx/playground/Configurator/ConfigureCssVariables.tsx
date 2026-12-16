@@ -1,6 +1,6 @@
 import type { ComponentMeta } from '@porsche-design-system/component-meta';
 import type { InputTextInputEventDetail } from '@porsche-design-system/components-react';
-import { PHeading, PInputText, PPopover, PTag } from '@porsche-design-system/components-react/ssr';
+import { PInputText, PPopover, PTag, PText } from '@porsche-design-system/components-react/ssr';
 import type { TagName } from '@porsche-design-system/shared';
 import type { ConfiguratorTagNames, ElementConfig } from '@porsche-design-system/story-generator';
 import { getFlags } from '@/utils/getFlags';
@@ -28,9 +28,9 @@ export const ConfigureCssVariables = <T extends ConfiguratorTagNames>({
 
   return (
     <>
-      <PHeading slot="summary" tag="h2" size="sm" weight="semibold">
+      <PText slot="summary" tag="span" size="sm" weight="semibold">
         CSS Variables
-      </PHeading>
+      </PText>
       {amountOfConfiguredCssVariables > 0 && (
         <>
           <PTag slot="summary-after" variant="secondary" compact={true}>

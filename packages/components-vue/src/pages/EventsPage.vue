@@ -48,7 +48,6 @@ import {
   PAccordion,
   PBanner,
   PCarousel,
-  PHeading,
   PInputDate,
   PInputEmail,
   PInputMonth,
@@ -70,6 +69,7 @@ import {
   PTabs,
   PTabsBar,
   PTabsItem,
+  PText,
   PTextarea,
 } from '@porsche-design-system/components-vue';
 import { ref } from 'vue';
@@ -243,7 +243,7 @@ const onTextareaChange = (_: CustomEvent<TextareaChangeEventDetail>) => textarea
 <template>
   <div class="playground">
     <PAccordion @update="onAccordionUpdate">
-      <PHeading slot="summary" tag="h3" size="small">Some summary</PHeading>
+      <PText slot="summary" tag="span" size="sm">Some summary</PText>
     </PAccordion>
     <p>{{ accordionUpdateEventCounter }}</p>
   </div>

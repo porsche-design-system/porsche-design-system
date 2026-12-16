@@ -26,10 +26,10 @@ export const accordionStoryStickySummary: Story<'p-accordion'> = {
       },
       children: [
         {
-          tag: 'p-heading',
+          tag: 'p-text',
           properties: {
             slot: 'summary',
-            tag: 'h3',
+            tag: 'span',
             size: 'sm',
             weight: 'semibold',
           },

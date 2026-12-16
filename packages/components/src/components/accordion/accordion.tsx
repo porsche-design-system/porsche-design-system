@@ -45,7 +45,7 @@ const propTypes: PropTypes<typeof Accordion> = {
 };
 
 /**
- * @slot {"name": "summary", "description": "Content for the accordion's summary section. Clicking toggles the accordion open and closed." }
+ * @slot {"name": "summary", "description": "Content for the accordion's summary section. Use inline phrasing content such as `<span>` or `<p-text tag=\"span\">` — avoid heading elements (`p-heading`, `<h1>`–`<h6>`) or block elements (`<p>`), which break browse-mode keyboard activation in Edge with NVDA and lose heading semantics in JAWS/TalkBack. Clicking toggles the accordion open and closed." }
  * @slot {"name": "summary-before", "description": "Content or interactive elements placed before the accordion's summary section." }
  * @slot {"name": "summary-after", "description": "Content or interactive elements placed after the accordion's summary section." }
  * @slot {"name": "heading", "description": "Content for the accordion's heading section. Clicking toggles the accordion open and closed.", "isDeprecated": true }
@@ -161,7 +161,8 @@ export class Accordion {
         </summary>
         {this.hasSummaryBefore && <slot name="summary-before" />}
         {this.hasSummaryAfter && <slot name="summary-after" />}
-        <div>
+        {/* `inert` removes collapsed content from the a11y tree and focus order immediately (including during the collapse transition). */}
+        <div inert={!this.open}>
           <slot />
         </div>
       </details>

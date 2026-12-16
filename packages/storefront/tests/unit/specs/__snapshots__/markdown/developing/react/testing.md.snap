@@ -258,17 +258,17 @@ import { getByTextShadowed } from '@porsche-design-system/components-react/testi
 it('should work for PAccordion', async () => {
   render(
     <PAccordion>
-      <PHeading slot="summary" tag="h3" size="sm">
-        Heading
-      </PHeading>
+      <PText slot="summary" tag="span" size="sm" weight="semibold">
+        Summary
+      </PText>
       Content
     </PAccordion>
   );
   await componentsReady();
 
-  const el = getByTextShadowed('Heading');
+  const el = getByTextShadowed('Summary');
   expect(el).toBeInTheDocument();
-  expect(el.tagName).toBe('P-HEADING');
+  expect(el.tagName).toBe('P-TEXT');
 });
 ```
 

@@ -1,5 +1,5 @@
 import type { SlotMeta } from '@porsche-design-system/component-meta';
-import { PHeading, PPopover, PSelect, PSelectOption, PSwitch } from '@porsche-design-system/components-react/ssr';
+import { PPopover, PSelect, PSelectOption, PSwitch, PText } from '@porsche-design-system/components-react/ssr';
 import type {
   HTMLTagOrComponent,
   SlotState,
@@ -28,9 +28,9 @@ export const ConfigureSlots = <T extends HTMLTagOrComponent>({
 }: ConfigureSlotsProps<T>) => {
   return (
     <>
-      <PHeading slot="summary" tag="h2" size="sm" weight="semibold">
+      <PText slot="summary" tag="span" size="sm" weight="semibold">
         Slots
-      </PHeading>
+      </PText>
       <div className="flex flex-col gap-fluid-sm">
         {Object.entries(slotStories ?? {}).map(([slotName, slotExamples]) => {
           return (

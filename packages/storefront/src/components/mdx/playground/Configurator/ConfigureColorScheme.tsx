@@ -1,7 +1,7 @@
 import {
-  PHeading,
   PSelect,
   PSelectOption,
+  PText,
   type SelectChangeEventDetail,
 } from '@porsche-design-system/components-react/ssr';
 
@@ -26,9 +26,9 @@ export const ConfigureColorScheme = ({ style, handleUpdateColorScheme }: Configu
 
   return (
     <>
-      <PHeading slot="summary" tag="h2" size="sm" weight="semibold">
+      <PText slot="summary" tag="span" size="sm" weight="semibold">
         Color Scheme
-      </PHeading>
+      </PText>
       <div className="flex flex-col gap-fluid-sm">
         <PSelect name="theme" value={style.colorScheme} onChange={onChange} label="Color Scheme" compact={true}>
           <PSelectOption></PSelectOption>

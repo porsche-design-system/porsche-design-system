@@ -171,9 +171,10 @@ export const getComponentCss = (
           opacity: 0,
           marginTop: '0px',
           gridTemplateRows: '0fr',
-          visibility: 'hidden', // since `::details-content` and `allow-discrete` transition doesn't work in Safari we need to take care ourselves for visibility state to be a11y compliant
-          // as soon as all browsers are supporting `allow-discrete` reliable, visibility transition shouldn't be necessary anymore
-          transition: `visibility 0s linear ${ref(cssVariableTransitionDuration, motionDurationMap[duration])}, ${getTransition('grid-template-rows', duration, easing)}, ${getTransition('padding-top', duration, easing)}, ${getTransition('opacity', duration, easing)}`,
+          // Use `content-visibility` instead of `visibility: hidden`: in Chromium/Edge, transitioning `visibility` on a
+          // Shadow DOM container fails to invalidate cached `notVisible` ignored AXNodes of nested Shadow DOM children (e.g. `p-text`).
+          contentVisibility: 'hidden',
+          transition: `${getTransition('content-visibility', duration, easing)} allow-discrete, ${getTransition('grid-template-rows', duration, easing)}, ${getTransition('padding-top', duration, easing)}, ${getTransition('opacity', duration, easing)}`,
         },
         '&[open]': {
           '& > div': {
@@ -184,9 +185,8 @@ export const getComponentCss = (
             marginInline: `calc(-1 * ${ref(cssVarPaddingInline, background === 'none' ? '0' : paddingInline)})`,
             // as soon as all browsers support calc-size(auto) to be transitionable, we can remove the grid-template-rows rule and animation
             gridTemplateRows: '1fr',
-            visibility: 'inherit', // since `::details-content` and `allow-discrete` transition doesn't work in Safari we need to take care ourselves for visibility state to be a11y compliant
-            // as soon as all browsers are supporting `allow-discrete` reliable, visibility transition shouldn't be necessary anymore
-            transition: `visibility 0s linear 0s, ${getTransition('grid-template-rows', duration, easing)}, ${getTransition('margin-top', duration, easing)}, ${getTransition('opacity', duration, easing)}`,
+            contentVisibility: 'visible',
+            transition: `${getTransition('content-visibility', duration, easing)} allow-discrete, ${getTransition('grid-template-rows', duration, easing)}, ${getTransition('padding-top', duration, easing)}, ${getTransition('opacity', duration, easing)}`,
           },
         },
       },

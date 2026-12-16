@@ -12,6 +12,10 @@ The `p-accordion` is a component that reveals or hides associated sections of co
 
 It is a controlled component. This means it does not contain any internal state, and you got full control over its behavior.
 
+> **Updated recommendation for slot="summary"**
+>
+> Use inline phrasing content such as `<span>` or `<p-text tag="span">` in the `summary` slot instead of heading elements (`p-heading`, `<h1>`–`<h6>`) or block-level `<p-text>` (default `tag="p"`). Because `p-accordion` is built on native `<details>` and `<summary>`, headings inside `<summary>` break Browse Mode `Enter`/`Space` activation in Microsoft Edge with NVDA and lose their heading role in JAWS and TalkBack. Place a semantic heading above the accordion group instead — see [Accessibility](https://designsystem.porsche.com/components/accordion/accessibility.angular.md) for details.
+
 ```ts
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PorscheDesignSystemModule, type AccordionUpdateEventDetail } from '@porsche-design-system/components-angular';
@@ -20,9 +24,9 @@ import { PorscheDesignSystemModule, type AccordionUpdateEventDetail } from '@por
   selector: 'porsche-design-system-app',
   template: `
       <p-accordion [open]="open" (update)="onUpdate($event)">
-        <p-heading slot="summary" tag="h2" size="sm" weight="semibold">
+        <p-text slot="summary" tag="span" size="sm" weight="semibold">
           Some summary
-        </p-heading>
+        </p-text>
         <p-text>
           Some details. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore agna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.
         </p-text>

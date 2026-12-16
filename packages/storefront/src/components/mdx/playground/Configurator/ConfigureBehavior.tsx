@@ -1,4 +1,4 @@
-import { PHeading, PPopover, PSelect, PSelectOption } from '@porsche-design-system/components-react/ssr';
+import { PPopover, PSelect, PSelectOption, PText } from '@porsche-design-system/components-react/ssr';
 
 export type ConfiguratorMode = 'uncontrolled' | 'controlled';
 
@@ -14,9 +14,9 @@ type ConfigureBehaviorProps = {
 export const ConfigureBehavior = ({ mode, onUpdateMode }: ConfigureBehaviorProps) => {
   return (
     <>
-      <PHeading slot="summary" tag="h2" size="sm" weight="semibold">
+      <PText slot="summary" tag="span" size="sm" weight="semibold">
         Behavior
-      </PHeading>
+      </PText>
       <div className="flex flex-col gap-fluid-sm">
         <PSelect
           name="state-management"

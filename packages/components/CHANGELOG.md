@@ -14,6 +14,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Changed
+
+- `Accordion`: updated the `summary` slot recommendation (component metadata and `pds-skill`) to use inline phrasing
+  content such as `<span>` or `<p-text tag="span">` instead of heading elements (`p-heading`, `<h1>`–`<h6>`) or
+  block-level `<p-text>`, which break Browse Mode activation in Edge with NVDA and lose heading semantics in JAWS and
+  TalkBack. Place semantic headings above the accordion group instead.
+  ([#4966](https://github.com/porsche-design-system/porsche-design-system/pull/4966))
+
+### Fixed
+
+- `Accordion`: expanded slotted content (such as `p-text`) was not exposed to screen readers in Chromium-based browsers
+  when the accessibility tree was initialized while the accordion was closed
+  ([#4966](https://github.com/porsche-design-system/porsche-design-system/pull/4966))
+
 ## [4.12.0] - 2026-12-14
 
 ## [4.12.0-rc.1] - 2026-12-14

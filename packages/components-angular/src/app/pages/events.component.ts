@@ -50,7 +50,7 @@ import type {
   template: `
     <div class="playground light">
       <p-accordion (update)="onAccordionUpdate($event)">
-        <p-heading slot="summary" tag="h3" size="small">Some summary</p-heading>
+        <p-text slot="summary" tag="span" size="sm">Some summary</p-text>
         Test content Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut
         labore et dolore magna aliquyam erat, sed diam voluptua.
       </p-accordion>

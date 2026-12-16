@@ -1,4 +1,4 @@
-import { type AccordionUpdateEventDetail, PAccordion, PHeading, PText } from '@porsche-design-system/components-react';
+import { type AccordionUpdateEventDetail, PAccordion, PText } from '@porsche-design-system/components-react';
 import { useCallback, useState } from 'react';
 
 export const AccordionExamplePage = () => {
@@ -20,15 +20,15 @@ export const AccordionExamplePage = () => {
   return (
     <>
       <PAccordion open={isOpen1} onUpdate={onUpdate1}>
-        <PHeading slot="summary" tag="h3" size="small">
+        <PText slot="summary" tag="span" size="sm" weight="semibold">
           {summary}
-        </PHeading>
+        </PText>
         <PText>{details}</PText>
       </PAccordion>
       <PAccordion open={isOpen2} onUpdate={onUpdate2}>
-        <PHeading slot="summary" tag="h3" size="small">
+        <PText slot="summary" tag="span" size="sm" weight="semibold">
           {summary}
-        </PHeading>
+        </PText>
         <PText>{details}</PText>
       </PAccordion>
     </>
