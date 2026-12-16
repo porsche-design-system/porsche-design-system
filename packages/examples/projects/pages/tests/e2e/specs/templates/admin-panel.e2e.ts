@@ -1,5 +1,11 @@
 import { expect, test } from '@porsche-design-system/testing/playwright';
-import { getExampleUrl, getTriggerControl, setupExamplePage, waitForStablePosition } from '../../helpers/index.ts';
+import {
+  getDevice,
+  getExampleUrl,
+  getTriggerControl,
+  setupExamplePage,
+  waitForStablePosition,
+} from '../../helpers/index.ts';
 
 /**
  * `src/templates/admin-panel` – a canvas whose settings sidebar is controlled by the page, and a search dialog.
@@ -29,7 +35,13 @@ test('mirrors the settings sidebar onto its trigger', async ({ page }) => {
   await expect(settingsTrigger).toHaveAttribute('aria-expanded', 'true');
   await expect.poll(isSidebarEndOpen).toBe(true);
 
-  await page.locator('#settings-button').click();
+  if (getDevice() === 'mobile') {
+    // Below 1000px the open sidebar pushes the page aside and locks it, trigger included. A tap on what is left of the
+    // dimmed page closes the sidebar.
+    await page.mouse.click(20, 300);
+  } else {
+    await page.locator('#settings-button').click();
+  }
 
   await expect(settingsTrigger).toHaveAttribute('aria-expanded', 'false');
   await expect.poll(isSidebarEndOpen).toBe(false);

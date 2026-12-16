@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Canvas } from './canvas';
 import * as canvasUtils from './canvas-utils';
 
@@ -6,6 +6,29 @@ const initComponent = (): Canvas => {
   const component = new Canvas();
   component.host = document.createElement('p-canvas');
   component.host.attachShadow({ mode: 'open' });
+  return component;
+};
+
+afterEach(() => {
+  document.body.innerHTML = '';
+});
+
+// narrow layout with the given sidebars open, as after the first render
+const initNarrowComponent = (sidebarStartOpen: boolean, sidebarEndOpen: boolean): Canvas => {
+  const component = initComponent();
+  component['isNarrowLayout'] = true;
+  component.sidebarStartOpen = sidebarStartOpen;
+  component.sidebarEndOpen = sidebarEndOpen;
+  component.sidebarStartUpdate = { emit: vi.fn() } as any;
+  component.sidebarEndDismiss = { emit: vi.fn() } as any;
+  component['header'] = document.createElement('header');
+  component['sidebarStart'] = document.createElement('aside');
+  component['sidebarStartToggle'] = document.createElement('button');
+  component['sidebarEnd'] = document.createElement('aside');
+  // a slot, since an element that is not rendered does not take the focus
+  component.host.shadowRoot.append(document.createElement('slot'));
+  document.body.append(component.host);
+  component.componentDidLoad();
   return component;
 };
 
@@ -68,5 +91,212 @@ describe('layout switch at breakpoint m', () => {
     component['onMediaQueryMChange']();
 
     expect(skipTransitionSpy).toHaveBeenCalledWith(component['root']);
+  });
+
+  it.each([
+    [true, false],
+    [false, true],
+  ])('should for a media query with matches=%s set isNarrowLayout=%s on connect and on change', (matches, expected) => {
+    const component = initComponent();
+    component['matchMediaQueryM'] = { matches } as MediaQueryList;
+
+    component.connectedCallback();
+    expect(component['isNarrowLayout']).toBe(expected);
+
+    component['matchMediaQueryM'] = { matches: !matches } as MediaQueryList;
+    component['onMediaQueryMChange']();
+    expect(component['isNarrowLayout']).toBe(!expected);
+  });
+});
+
+describe('sidebar that pushes the page aside in the narrow layout', () => {
+  describe('closing by a click on the dimmed page', () => {
+    it('should emit sidebarStartUpdate with open=false for the start sidebar', () => {
+      const component = initNarrowComponent(true, false);
+
+      component['closePushingSidebar']();
+
+      expect(component.sidebarStartUpdate.emit).toHaveBeenCalledWith({ open: false });
+      expect(component.sidebarEndDismiss.emit).not.toHaveBeenCalled();
+    });
+
+    it('should emit sidebarEndDismiss for the end sidebar, also while the start sidebar is open', () => {
+      const component = initNarrowComponent(true, true);
+
+      component['closePushingSidebar']();
+
+      expect(component.sidebarEndDismiss.emit).toHaveBeenCalledWith();
+      expect(component.sidebarStartUpdate.emit).not.toHaveBeenCalled();
+    });
+
+    it('should emit nothing in the desktop layout', () => {
+      const component = initNarrowComponent(true, true);
+      component['isNarrowLayout'] = false;
+
+      component['closePushingSidebar']();
+
+      expect(component.sidebarStartUpdate.emit).not.toHaveBeenCalled();
+      expect(component.sidebarEndDismiss.emit).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('closing by Escape', () => {
+    const pressKey = (target: Element, key = 'Escape'): KeyboardEvent => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, composed: true, cancelable: true });
+      target.dispatchEvent(event);
+      return event;
+    };
+
+    it('should listen on the document only while a sidebar pushes the page aside', () => {
+      const addSpy = vi.spyOn(document, 'addEventListener');
+      const removeSpy = vi.spyOn(document, 'removeEventListener');
+      const component = initNarrowComponent(true, false);
+      expect(addSpy).toHaveBeenCalledExactlyOnceWith('keydown', component['onKeydown']);
+
+      component.sidebarStartOpen = false;
+      component.componentDidUpdate();
+      expect(removeSpy).toHaveBeenCalledExactlyOnceWith('keydown', component['onKeydown']);
+
+      component.sidebarStartOpen = true;
+      component.componentDidUpdate();
+      component.disconnectedCallback();
+      expect(removeSpy).toHaveBeenCalledTimes(2);
+
+      component.connectedCallback();
+      expect(addSpy).toHaveBeenCalledTimes(3);
+      component.disconnectedCallback();
+    });
+
+    it('should not listen on the document without a sidebar pushing the page aside', () => {
+      const addSpy = vi.spyOn(document, 'addEventListener');
+
+      initNarrowComponent(false, false);
+
+      expect(addSpy).not.toHaveBeenCalledWith('keydown', expect.anything());
+    });
+
+    it('should close the sidebar on Escape from within it and while nothing is focused', () => {
+      const component = initNarrowComponent(true, false);
+      const link = document.createElement('a');
+      component['sidebarStart'].append(link);
+      document.body.append(component['sidebarStart']);
+
+      pressKey(link);
+      pressKey(document.body);
+
+      expect(component.sidebarStartUpdate.emit).toHaveBeenCalledTimes(2);
+      component.disconnectedCallback();
+    });
+
+    it('should not close the sidebar on another key, a handled Escape or an Escape from elsewhere', () => {
+      const component = initNarrowComponent(true, false);
+      const link = document.createElement('a');
+      const modal = document.createElement('dialog');
+      component['sidebarStart'].append(link);
+      document.body.append(component['sidebarStart'], modal);
+      link.addEventListener('keydown', (e) => e.key === 'Escape' && e.preventDefault(), { once: true });
+
+      pressKey(link);
+      pressKey(link, 'Enter');
+      pressKey(modal);
+
+      expect(component.sidebarStartUpdate.emit).not.toHaveBeenCalled();
+      component.disconnectedCallback();
+    });
+  });
+
+  describe('focus', () => {
+    const update = (component: Canvas, change: () => void): void => {
+      change();
+      component.componentWillUpdate();
+      component.componentDidUpdate();
+    };
+
+    it('should move into the sidebar that opens and back to what was focused before once it closes', () => {
+      const component = initNarrowComponent(false, false);
+      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
+      const trigger = document.createElement('button');
+      component.host.append(trigger);
+      trigger.focus();
+
+      update(component, () => (component.sidebarEndOpen = true));
+      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([component['sidebarEnd']]);
+
+      update(component, () => (component.sidebarEndOpen = false));
+      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, undefined, component['header']]);
+      expect(focusFirstPossibleSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it('should fall back to the toggle in the header when the start sidebar closes', () => {
+      const component = initNarrowComponent(false, false);
+      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
+
+      update(component, () => (component.sidebarStartOpen = true));
+      update(component, () => (component.sidebarStartOpen = false));
+
+      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([
+        null,
+        component['sidebarStartToggle'],
+        component['header'],
+      ]);
+    });
+
+    it('should keep what was focused before when the end sidebar takes over from the start sidebar', () => {
+      const component = initNarrowComponent(false, false);
+      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
+      const trigger = document.createElement('button');
+      component.host.append(trigger);
+      trigger.focus();
+
+      update(component, () => (component.sidebarStartOpen = true));
+      trigger.blur();
+      update(component, () => (component.sidebarEndOpen = true));
+      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([component['sidebarEnd']]);
+
+      update(component, () => {
+        component.sidebarStartOpen = false;
+        component.sidebarEndOpen = false;
+      });
+      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, undefined, component['header']]);
+    });
+
+    it('should not move when an element outside the canvas is focused', () => {
+      const component = initNarrowComponent(false, false);
+      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
+      const outside = document.createElement('button');
+      document.body.append(outside);
+      outside.focus();
+
+      update(component, () => (component.sidebarStartOpen = true));
+      update(component, () => (component.sidebarStartOpen = false));
+
+      expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
+    });
+
+    it('should not move when the open sidebar already has the focus or the layout switches to desktop', () => {
+      const component = initNarrowComponent(true, false);
+      component['isNarrowLayout'] = false;
+      component.componentDidLoad();
+      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
+      const link = document.createElement('a');
+      link.href = '#';
+      component['sidebarStart'].append(link);
+      component.host.shadowRoot.append(component['sidebarStart']);
+      link.focus();
+
+      update(component, () => (component['isNarrowLayout'] = true));
+      update(component, () => (component['isNarrowLayout'] = false));
+
+      expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
+    });
+
+    it('should not move on an update that leaves the sidebars as they are', () => {
+      const component = initNarrowComponent(true, false);
+      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
+
+      update(component, () => (component.background = 'surface'));
+
+      expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
+    });
   });
 });
