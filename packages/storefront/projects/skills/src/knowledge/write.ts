@@ -76,7 +76,7 @@ export const renderSkillMd = (output: Output, framework: Framework): string => {
     '## References',
     '',
     ...describeReferences(output),
-    ...indexSections(output, 3),
+    ...indexSections(output, { depth: 3 }),
     '',
   ].join('\n');
 };

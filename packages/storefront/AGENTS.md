@@ -211,6 +211,10 @@ change to the structure shows in one diff.
 - A page outside the sitemap gets Markdown by its entry in `extra`; `llms.txt` lists those pages in its last section,
   `Optional`. A sitemap page whose Markdown is published elsewhere is named in `linked` with its URL, and `llms.txt`
   links it in its place in the sitemap: the changelog, at about 270,000 characters, links its `CHANGELOG.md` on GitHub.
+- `llms.txt` links every tab of a page, not only the first: an agent on the web may only open an address it was given,
+  so a tab that is named but not linked can't be reached from the index. The variants of a page that differs per
+  framework are one step further, linked by its `<route>.md`; listing them too would take the index above 100,000
+  characters. The `SKILL.md` of a skill names the tabs, as its files are next to each other.
 - A line of `llms.txt` holds the `description` of its page's `metadata`, unless that says the same of another page of
   its category but for their names, as "Learn how to use the Porsche Design System's Button component. …" does: the line
   is then the name of the page and its tabs (`src/outputs/outputIndex.ts`). A description that tells what its page holds
