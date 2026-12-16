@@ -120,6 +120,13 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
   // The first tab searches every category. A category without results has no tab, unless it is the chosen one, so a
   // new text never switches the category by itself. The counts change once a search has finished, not while typing.
   const filterNames = ['All', ...categoryNames.filter((name) => (categoryCounts[name] ?? 0) > 0 || name === category)];
+  // Told to screen readers once a search has finished. It names the text, so a new text with the same count is told too.
+  const announcement =
+    !searchedQuery || status === 'unavailable'
+      ? ''
+      : total > 0
+        ? `${total} ${total === 1 ? 'result' : 'results'} for ${searchedQuery}`
+        : `No results for “${searchedQuery}”`;
 
   return (
     <PModal
@@ -209,6 +216,11 @@ export const Search = ({ isSearchOpen, onDismissSearch }: SearchProps) => {
             </p>
           )}
         </div>
+        {/* Always in the page, as a screen reader is told only a change of the text. Outside the results, which are
+            inert while a search runs. */}
+        <p id="search-status" className="sr-only" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </p>
       </div>
     </PModal>
   );
