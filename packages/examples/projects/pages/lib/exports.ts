@@ -7,7 +7,7 @@ import { examplesPath, mediaPath } from './projects.ts';
  * generated project, and the paths the built pages and their media are served at.
  *
  * ```text
- * generated/examples.ts   # scripts/build.ts – the source, imported as it is by the scripts and the knowledge skill
+ * generated/examples.ts   # scripts/build.ts – the source, imported as it is by the scripts
  * dist/examples.js        # rollup.config.mjs – the source bundled, what a consumer imports
  * dist/examples.d.ts      # rollup.config.mjs – its declarations, bundled
  * ```

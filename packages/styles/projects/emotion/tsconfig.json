@@ -3,11 +3,8 @@
   "compilerOptions": {
     "moduleResolution": "node",
     "ignoreDeprecations": "6.0",
-    "jsx": "react-jsx",
-    // `skill/skill.ts` is published as raw source (`exports["./skill"]`) and imports `node:fs`/`node:path`,
-    // matching the scss and tailwindcss flavours which already declare this for the same reason.
-    "types": ["node"]
+    "jsx": "react-jsx"
   },
-  "include": ["./src", "./emotionMeta", "./skill"],
+  "include": ["./src", "./emotionMeta"],
   "exclude": ["**/*.spec.ts"]
 }

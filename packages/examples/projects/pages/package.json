@@ -14,10 +14,6 @@
     "./examples/*": {
       "types": "./generated/examples/*.ts",
       "default": "./generated/examples/*.ts"
-    },
-    "./skill": {
-      "types": "./skill/skill.ts",
-      "default": "./skill/skill.ts"
     }
   },
   "scripts": {
