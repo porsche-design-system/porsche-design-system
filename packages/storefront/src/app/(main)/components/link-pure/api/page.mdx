@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { linkPureMeta } from '@/app/(main)/components/link-pure/link-pure.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Link Pure: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Link Pure <ComponentStatus tagName="p-link-pure"></ComponentStatus>
 
-<ComponentApi api={linkPureMeta.api} />
+<ComponentApi api={componentMeta['p-link-pure']} />

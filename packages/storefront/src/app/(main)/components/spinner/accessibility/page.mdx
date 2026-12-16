@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { spinnerMeta } from '@/app/(main)/components/spinner/spinner.meta';
+import AccessibilityOverview from '@/app/(main)/components/spinner/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/spinner/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,13 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<spinnerMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(spinnerMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/spinner/accessibility/spinner-mounted-only-when-loading-starts',
+    'components/spinner/accessibility/spinner-without-loading-message',
+  ])}
+/>
 
-<spinnerMeta.accessibility.tests />
+<AccessibilityTests />

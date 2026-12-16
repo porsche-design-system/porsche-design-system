@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { tagMeta } from '@/app/(main)/components/tag/tag.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Tag: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Tag <ComponentStatus tagName="p-tag"></ComponentStatus>
 
-<ComponentApi api={tagMeta.api} />
+<ComponentApi api={componentMeta['p-tag']} />

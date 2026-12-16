@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from '@porsche-design-system/docs-components/reference/ComponentApi';
-import { flagMeta } from '@/app/(main)/components/flag/flag.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Flag: API - Components',
@@ -10,4 +10,4 @@ export const metadata = {
 
 # Flag <ComponentStatus tagName="p-flag"></ComponentStatus>
 
-<ComponentApi api={flagMeta.api} />
+<ComponentApi api={componentMeta['p-flag']} />

@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { buttonMeta } from '@/app/(main)/components/button/button.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Button: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Button <ComponentStatus tagName="p-button"></ComponentStatus>
 
-<ComponentApi api={buttonMeta.api} />
+<ComponentApi api={componentMeta['p-button']} />

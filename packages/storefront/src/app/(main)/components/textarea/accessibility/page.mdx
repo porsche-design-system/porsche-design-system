@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { textareaMeta } from '@/app/(main)/components/textarea/textarea.meta';
+import AccessibilityOverview from '@/app/(main)/components/textarea/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/textarea/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,15 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<textareaMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(textareaMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/textarea/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/textarea/accessibility/placeholder-only-instructions-for-open-text-input',
+    'components/textarea/accessibility/hidden-label-without-accessible-name',
+    'components/textarea/accessibility/validation-feedback-via-state-and-message-api',
+  ])}
+/>
 
-<textareaMeta.accessibility.tests />
+<AccessibilityTests />
