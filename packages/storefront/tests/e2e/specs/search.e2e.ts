@@ -991,6 +991,22 @@ test.describe('search', () => {
       await expect(getSearchInput(page)).toHaveValue('button');
     });
 
+    for (const [platform, shortcut] of [
+      ['MacIntel', 'Meta+K'],
+      ['Win32', 'Control+K'],
+    ]) {
+      test(`should name the shortcut ${shortcut} to screen readers on ${platform}`, async ({ page }) => {
+        await page.addInitScript(
+          (value) => Object.defineProperty(navigator, 'platform', { get: () => value }),
+          platform
+        );
+        await page.reload();
+        await page.evaluate(() => (window as any).componentsReady());
+
+        await expect(getOpenSearchButton(page)).toHaveAttribute('aria-keyshortcuts', shortcut);
+      });
+    }
+
     test.describe('in a window 1280 px wide', () => {
       test.use({ viewport: { width: 1280, height: 900 } });
 
