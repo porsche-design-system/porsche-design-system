@@ -301,9 +301,9 @@ import { Configurator } from "@porsche-design-system/docs-components/playground/
 ## Component Examples
 
 Every example lives in [`packages/examples`](../examples/AGENTS.md), one folder per example, named by its id. A page
-imports the examples it shows by their id and renders each with `<Example>` below its heading, whatever its kind; the
-component's `{component}.meta.ts` lists their ids, in the order of the page, for the skill (`componentDocs.spec.ts`
-checks both agree).
+imports the examples it shows by their id and renders each with `<Example>` below its heading, whatever its kind. The
+page alone says which examples a component shows, and in which order; its Markdown and the knowledge skill are written
+from it.
 
 ```mdxjs
 import jumpToSlide from "@porsche-design-system/examples/components/carousel/jump-to-slide";

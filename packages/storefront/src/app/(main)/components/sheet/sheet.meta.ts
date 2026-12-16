@@ -2,14 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/sheet/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/sheet/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/sheet/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/sheet/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const sheetMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/sheet/default',
-  examples: [],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

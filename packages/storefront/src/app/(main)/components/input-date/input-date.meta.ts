@@ -2,14 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/input-date/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/input-date/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/input-date/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/input-date/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const inputDateMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/input-date/default',
-  examples: ['components/input-date/form', 'components/input-date/slots'],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

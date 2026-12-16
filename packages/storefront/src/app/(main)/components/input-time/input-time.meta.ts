@@ -2,14 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/input-time/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/input-time/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/input-time/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/input-time/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const inputTimeMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/input-time/default',
-  examples: ['components/input-time/form', 'components/input-time/slots'],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

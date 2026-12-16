@@ -283,16 +283,16 @@ projects/
 When adding or updating documentation pages for a component in `src/app/(main)/components/{component}/`, keep the
 configurator and examples pages driven by stories whenever possible. The stories live in `packages/examples`
 ([`projects/stories`](../examples/projects/stories)), one folder per example, named by its id. A page imports the
-examples it shows by their id (`@porsche-design-system/examples/<id>`) and renders them with `<Example>`; the
-component's `{component}.meta.ts` lists their ids, in the order of the page, for the skill. `componentDocs.spec.ts`
-fails when the meta and the configurator or examples page differ.
+examples it shows by their id (`@porsche-design-system/examples/<id>`) and renders them with `<Example>`. The page is
+the one place that says which examples a component shows, and in which order: its Markdown and the knowledge skill are
+written from it.
 
 ### Story file rules
 
 - The configurator's story is `packages/examples/projects/stories/src/components/{component}/default/story.ts`; an
   example's story, title and description are `story.ts`, `meta.ts` (`{ title }`) and `example.mdx` in
-  `packages/examples/projects/stories/src/components/{component}/{slug}/`. Its id, `components/{component}/{slug}`, goes
-  into the meta's `examples`, and `npm run build:examples:projects` makes it importable.
+  `packages/examples/projects/stories/src/components/{component}/{slug}/`. `npm run build:examples:projects` makes it
+  importable by its id, `components/{component}/{slug}`.
 - Add `'use client';` at the top because storefront stories power interactive playgrounds.
 - Export `Story<'p-component'>` objects for configurator-ready examples. `Story`, `SlotStories`, `ElementConfig` and the
   accessibility example types come from `@porsche-design-system/story-generator` (in
@@ -326,7 +326,8 @@ import componentDefault from '@porsche-design-system/examples/components/compone
   `showLegend={false}`, and `<ComponentApiLegend apis={[…]} />` lists the same APIs.
 - The configurator takes the default story with its slot stories (and a controlled variant of both, if exported); for a
   component without a declarative default (e.g. `p-toast`), the default is a framework example, which it shows with its
-  code. The meta's `configurator` is the same id, for the skill.
+  code. `componentDocs.spec.ts` fails for a configurator page that shows another example than
+  `components/{component}/default`.
 
 ### Examples page recipe
 

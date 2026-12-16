@@ -2,14 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/input-url/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/input-url/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/input-url/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/input-url/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const inputUrlMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/input-url/default',
-  examples: ['components/input-url/form', 'components/input-url/slots'],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

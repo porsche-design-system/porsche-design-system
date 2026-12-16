@@ -2,14 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/switch/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/switch/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/switch/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/switch/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const switchMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/switch/default',
-  examples: [],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [
