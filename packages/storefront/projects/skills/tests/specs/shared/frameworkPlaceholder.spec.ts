@@ -24,6 +24,33 @@ describe('resolveFrameworkPlaceholder', () => {
     expect(resolved).toBe(['```css', "@import '@porsche-design-system/components-react';", '```'].join('\n'));
   });
 
+  it('resolves a placeholder that names a part of the frameworks, in any order, for those it names', () => {
+    const input = [
+      '/* Replace {js|react|vue} with your framework, e.g. components-react */',
+      "@import '@porsche-design-system/components-{js|react|vue}';",
+      'Update `@porsche-design-system/components-{js|react|angular|vue}` regularly.',
+    ].join('\n');
+
+    expect(resolveFrameworkPlaceholder(input, 'vue')).toBe(
+      [
+        "@import '@porsche-design-system/components-vue';",
+        'Update `@porsche-design-system/components-vue` regularly.',
+      ].join('\n')
+    );
+    expect(resolveFrameworkPlaceholder(input, 'angular')).toBe(
+      [
+        '/* Replace {js|react|vue} with your framework, e.g. components-react */',
+        "@import '@porsche-design-system/components-{js|react|vue}';",
+        'Update `@porsche-design-system/components-angular` regularly.',
+      ].join('\n')
+    );
+  });
+
+  it('leaves braces that are no placeholder of frameworks', () => {
+    const md = 'A union `{a|b}`, a set `{js}` and an object `{ js | react }`.';
+    expect(resolveFrameworkPlaceholder(md, 'vanilla-js')).toBe(md);
+  });
+
   it('is a no-op on content without the placeholder', () => {
     const md = 'Plain prose with `@porsche-design-system/components-react` already resolved.';
     expect(resolveFrameworkPlaceholder(md, 'react')).toBe(md);
