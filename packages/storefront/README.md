@@ -344,5 +344,4 @@ importable by its id.
 
 3. **Use in Storefront**
 
-Import the example by its id, render it with `<Example>` below its heading as shown above, and add its id to the
-component's meta.
+Import the example by its id and render it with `<Example>` below its heading as shown above.

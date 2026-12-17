@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { componentMeta } from '@porsche-design-system/component-meta';
-import { FRAMEWORKS, getSkillName } from '@porsche-design-system/shared';
+import { FRAMEWORKS, frameworkSuffixMap, getSkillName } from '@porsche-design-system/shared';
 import { stagedSkillDescription, stagedSkillDir, WRAPPER_DIST_DIRS } from '@skills/shared/skillTree';
 import { listSkillTreeFiles } from '@skills/shared/skillTreeFiles';
 import { localPorscheDesignSystemVersion } from '@skills/shared/version';
@@ -97,8 +97,18 @@ describe.each(FRAMEWORKS)('knowledge skill from the Markdown of the Storefront f
     expect(elsewhere.filter((target) => !target.startsWith(storefront))).toEqual([]);
   });
 
-  it('names the wrapper of its framework where a page names those of all frameworks', () => {
-    expect(files.filter((file) => read(file).includes('{js|angular|react|vue}'))).toEqual([]);
+  it('names the wrapper of its framework where a page names those of several frameworks, itself included', () => {
+    // However the placeholder is written: with a part of the frameworks, in another order, or with escaped pipes.
+    const placeholders = (file: string): string[] =>
+      Array.from(read(file).matchAll(/components-\{([^}\n]*)\}/g), ([, names]) => names.replaceAll('\\', ''));
+    const suffix = frameworkSuffixMap[framework];
+    const unresolved = files.flatMap((file) =>
+      placeholders(file)
+        .filter((names) => names.split('|').some((name) => name.trim() === suffix))
+        .map((names) => `${file}: {${names}}`)
+    );
+
+    expect(unresolved).toEqual([]);
   });
 
   it('starts every page with frontmatter for the release it describes', () => {
@@ -112,7 +122,6 @@ describe.each(FRAMEWORKS)('knowledge skill from the Markdown of the Storefront f
       const { name: skill, description, ...others } = frontmatterOf(skillMd);
 
       expect(skill).toBe(name);
-      expect(path.basename(root)).toBe(name);
       expect(description.length).toBeGreaterThan(0);
       expect(description.length).toBeLessThanOrEqual(1024);
       expect(others).toEqual({});

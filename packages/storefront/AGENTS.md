@@ -251,8 +251,8 @@ for leads to the Storefront of the release it describes. What a file holds is th
     (`../../tokens`), not linked.
   - What differs per framework is a `FrameworkOnly` block. The package of the framework is written
     `@porsche-design-system/components-{js|angular|react|vue}`, which the skill resolves when it is written.
-  - A component stays out of flowing text: Prettier breaks a paragraph at a line that starts with one, and it rewrites a
-    comment that spans lines.
+  - A component never starts a line of a paragraph: Prettier breaks the paragraph there. It also rewrites a comment that
+    spans lines.
 - The index of deprecated APIs (`references/deprecations.md`) is derived from the meta packages, not from a page. It
   names the page that documents a replacement by the file the skill has for it (`skillReference`), and writing the skill
   fails for one it has no file for (`projects/skills/src/knowledge/deprecations/outputReferences.ts`).
@@ -325,8 +325,8 @@ import componentDefault from '@porsche-design-system/examples/components/compone
   `<Notification heading="Experimental Component" headingTag="h2" state="warning">`, or `"Deprecated Component"`, which
   names what to use instead. `componentDocs.spec.ts` fails without it, and `llms.txt` marks the component.
 - The API page lists the child components of the component, each under its own heading:
-  `<ComponentApi api={componentMeta['p-select-option']} />`. `componentDocs.spec.ts` fails for a child that is on the
-  API page of none of its parents. Such a page explains the flags once, at its end: each `ComponentApi` gets
+  `<ComponentApi api={componentMeta['p-select-option']} />`. `componentDocs.spec.ts` fails for a child that is missing
+  on the API page of a parent that has one. Such a page explains the flags once, at its end: each `ComponentApi` gets
   `showLegend={false}`, and `<ComponentApiLegend apis={[…]} />` lists the same APIs.
 - The configurator takes the default story with its slot stories (and a controlled variant of both, if exported); for a
   component without a declarative default (e.g. `p-toast`), the default is a framework example, which it shows with its

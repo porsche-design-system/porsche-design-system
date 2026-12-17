@@ -136,7 +136,6 @@ const mergeDocuments = (file: string, rendered: readonly PageDocument[]): PageDo
   return [...documents.values()];
 };
 
-/** What the pages are rendered for: the frameworks and the examples an output writes as files of their own. */
 /** Fails for a page written for a framework that doesn't exist, which no output would ever write. */
 export const assertFramework = ({ file, framework }: PageSource): void => {
   if (framework !== undefined && !isFramework(framework)) {
@@ -144,6 +143,7 @@ export const assertFramework = ({ file, framework }: PageSource): void => {
   }
 };
 
+/** What the pages are rendered for: the frameworks and the examples an output writes as files of their own. */
 export type CollectOptions = Pick<MarkdownOptions, 'version' | 'exampleFiles'> & {
   /** The frameworks to render each page for; all of them by default. A page written for one is rendered for that one. */
   frameworks?: readonly Framework[];
