@@ -165,24 +165,37 @@ export const matchesRoute = (pattern: RoutePattern, route: string): boolean => {
 };
 
 /**
+ * What is wrong with a rule of `exclude`: it matches no page, an exception of it matches none of the pages it
+ * matches, or its exceptions leave it no page to exclude.
+ */
+const excludeProblems = (pattern: RoutePattern, routes: readonly string[]): string[] => {
+  const { match, except } = patternsOf(pattern);
+  const matched = routes.filter((route) => matches(match, route));
+  if (matched.length === 0) {
+    return [`\`exclude\` names "${match}", which matches no page`];
+  }
+  const idle = except.filter((exception) => !matched.some((route) => matches(exception, route)));
+  return [
+    ...idle.map((exception) => `\`exclude\` excepts "${exception}" from "${match}", which matches none of its pages`),
+    ...(matched.some((route) => matchesRoute(pattern, route))
+      ? []
+      : [`\`exclude\` names "${match}", whose exceptions leave it no page`]),
+  ];
+};
+
+/**
  * Fails for what a definition names that the site doesn't have, so a renamed or removed page cannot leave a rule
  * behind that no longer applies.
  */
 const validate = ({ name, exclude = [], linked = {} }: OutputDefinition, routes: readonly string[]): void => {
-  const unmatched = exclude
-    .flatMap((pattern) => {
-      const { match, except } = patternsOf(pattern);
-      return [match, ...except];
-    })
-    .filter((pattern) => !routes.some((route) => matches(pattern, route)));
-  const unknown = Object.keys(linked).filter((route) => !routes.includes(route));
-  if (unmatched.length > 0 || unknown.length > 0) {
-    throw new Error(
-      `Output "${name}": ${[
-        ...unmatched.map((pattern) => `\`exclude\` names "${pattern}", which matches no page`),
-        ...unknown.map((route) => `\`linked\` names "${route}", which is no page`),
-      ].join('; ')}.`
-    );
+  const problems = [
+    ...exclude.flatMap((pattern) => excludeProblems(pattern, routes)),
+    ...Object.keys(linked)
+      .filter((route) => !routes.includes(route))
+      .map((route) => `\`linked\` names "${route}", which is no page`),
+  ];
+  if (problems.length > 0) {
+    throw new Error(`Output "${name}": ${problems.join('; ')}.`);
   }
 };
 

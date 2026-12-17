@@ -52,7 +52,7 @@ Utilize the new tokens within your styles. These variables automatically resolve
 
 ```scss
 // custom component styles
-@use '@porsche-design-system/components-{js\|angular\|react\|vue}/scss' as pds;
+@use '@porsche-design-system/components-{js|angular|react|vue}/scss' as pds;
 
 .my-component {
   // Use light-dark() color variables
@@ -91,8 +91,8 @@ Please transition to the new styles as soon as possible. All legacy styles are c
 Changed import path for SCSS styles. We recommend using a namespace e.g. `as pds` to easily identify pds styles. The new SCSS styles don't include a prefix like `$pds-`.
 
 ```diff
-- @use '@porsche-design-system/components-{js\|angular\|react\|vue}/styles' as *;
-+ @use '@porsche-design-system/components-{js\|angular\|react\|vue}/scss' as pds;
+- @use '@porsche-design-system/components-{js|angular|react|vue}/styles' as *;
++ @use '@porsche-design-system/components-{js|angular|react|vue}/scss' as pds;
 ```
 
 ### Blur
