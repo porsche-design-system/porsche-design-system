@@ -140,7 +140,7 @@ const toHast = (node: unknown, context: MarkdownContext): ElementContent[] => {
   throw new Error(
     `Unregistered component "${componentName(type)}" in MDX${position(node)}. ` +
       'Give it a contract with a Markdown implementation in @porsche-design-system/docs-components, ' +
-      'e.g. src/components/content/Notification/Notification.ts.'
+      'e.g. src/components/content/Notification/Notification.md.ts.'
   );
 };
 
