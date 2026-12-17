@@ -2,8 +2,30 @@ import { addEventListener, expect, getEventSummary, test } from '@porsche-design
 import type { Page } from 'playwright';
 import { getLifecycleStatus, setContentWithDesignSystem, setProperty, waitForStencilLifecycle } from '../helpers';
 
+// WebKit on Linux renders no frame for seconds once the header's backdrop-filter layers appear: the first two frames
+// are that late. Stencil updates with an animation frame, so without waiting for them here the first update of a test
+// would start that late, which the timeout of an assertion does not cover.
+const setCanvasContent = async (page: Page, content: string): Promise<void> => {
+  await setContentWithDesignSystem(page, content);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        let frames = 0;
+        const onFrame = (): void => {
+          frames++;
+          if (frames < 3) {
+            requestAnimationFrame(onFrame);
+          } else {
+            resolve();
+          }
+        };
+        requestAnimationFrame(onFrame);
+      })
+  );
+};
+
 const initCanvas = async (page: Page): Promise<void> => {
-  await setContentWithDesignSystem(page, `<p-canvas><span slot="title">App name</span></p-canvas>`);
+  await setCanvasContent(page, `<p-canvas><span slot="title">App name</span></p-canvas>`);
 };
 
 const getHost = (page: Page) => page.locator('p-canvas');
@@ -23,7 +45,7 @@ const initControlledCanvas = async (
   page: Page,
   { sidebarStartOpen = false, sidebarEndOpen = false }: { sidebarStartOpen?: boolean; sidebarEndOpen?: boolean } = {}
 ): Promise<void> => {
-  await setContentWithDesignSystem(
+  await setCanvasContent(
     page,
     `<p-canvas sidebar-start-open="${sidebarStartOpen}" sidebar-end-open="${sidebarEndOpen}">
       <p-button slot="header-end" id="settings">Settings</p-button>
@@ -109,7 +131,7 @@ test.describe('layout switch at breakpoint m', () => {
       page,
     }) => {
       await page.setViewportSize({ width: from, height: 600 });
-      await setContentWithDesignSystem(
+      await setCanvasContent(
         page,
         `<p-canvas>
           <div slot="sidebar-start">Sidebar Start</div>
@@ -129,7 +151,7 @@ test.describe('layout switch at breakpoint m', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 900, height: 600 });
-    await setContentWithDesignSystem(
+    await setCanvasContent(
       page,
       `<p-canvas sidebar-start-open="true">
         <div slot="sidebar-start">Sidebar Start</div>
@@ -378,7 +400,7 @@ test.describe('focus of a sidebar that a control of the header opens', () => {
 
 test.describe('focus of a sidebar that closes', () => {
   const initCanvasWithOpenSidebars = async (page: Page): Promise<void> => {
-    await setContentWithDesignSystem(
+    await setCanvasContent(
       page,
       `<p-canvas sidebar-start-open="true" sidebar-end-open="true">
         <p-button id="page">Page</p-button>
