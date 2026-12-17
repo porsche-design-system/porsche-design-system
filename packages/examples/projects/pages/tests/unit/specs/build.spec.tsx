@@ -6,6 +6,7 @@ import { render } from 'preact-render-to-string';
 import { compile } from 'tailwindcss';
 import { describe, expect, it } from 'vitest';
 import { assertCommentText, commentTag, renderComments, wrapComments } from '../../../lib/comment.ts';
+import { getComponents } from '../../../lib/components.ts';
 import {
   dedent,
   exampleBanner,
@@ -352,6 +353,31 @@ describe('meta', () => {
 
     expect(pages.length).toBeGreaterThan(0);
     expect(new Set(metas.map(({ title }) => title)).size).toBe(metas.length);
+  });
+});
+
+describe('getComponents()', () => {
+  it('should name every component once, sorted', () => {
+    expect(getComponents('<p-text></p-text><p-button></p-button><p-text></p-text>')).toEqual(['p-button', 'p-text']);
+  });
+
+  it('should name a sub-component by the component documenting it', () => {
+    expect(
+      getComponents(
+        '<p-drilldown><p-drilldown-item><p-drilldown-link></p-drilldown-link></p-drilldown-item></p-drilldown>'
+      )
+    ).toEqual(['p-drilldown']);
+    expect(getComponents('<p-table><p-table-row><p-table-cell></p-table-cell></p-table-row></p-table>')).toEqual([
+      'p-table',
+    ]);
+  });
+
+  it('should prefer the parent the page renders when a sub-component has several', () => {
+    expect(getComponents('<p-multi-select><p-optgroup></p-optgroup></p-multi-select>')).toEqual(['p-multi-select']);
+  });
+
+  it('should ignore elements that are not components', () => {
+    expect(getComponents('<p-unknown></p-unknown><p></p>')).toEqual([]);
   });
 });
 
