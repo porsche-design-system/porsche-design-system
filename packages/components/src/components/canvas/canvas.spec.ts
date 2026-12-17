@@ -99,9 +99,10 @@ describe('focus of a sidebar that closes', () => {
     return { component, linkStart, linkEnd };
   };
 
+  // like Stencil: the props have changed when componentWillUpdate runs, the DOM has not
   const update = (component: Canvas, change: () => void): void => {
-    component.componentWillUpdate();
     change();
+    component.componentWillUpdate();
     component.componentDidUpdate();
   };
 
