@@ -45,21 +45,25 @@ describe('build:skills', () => {
     ).toEqual([]);
   }, 120_000);
 
-  it('renders every page of the Storefront and the instructions of a knowledge skill without requesting a framework wrapper', () => {
+  // Every framework: a skill leaves out the pages written for another one, such as the guide of Vue in the skill of React.
+  it('renders the pages of the Storefront and the instructions of the knowledge skill of every framework without requesting a framework wrapper', () => {
     expect(
       getWrapperRequests(
         [
           "const { resolveOutput } = require('@porsche-design-system/docs-components/markdown');",
+          "const { FRAMEWORKS } = require('@porsche-design-system/shared');",
           "const { knowledgeSkillOutput } = require('../../src/outputs/knowledgeSkill');",
           "const { getKnowledgeSources } = require('./src/knowledge/write');",
           "const instructions = require('node:path').resolve('src/knowledge/SKILL.mdx');",
-          "resolveOutput(knowledgeSkillOutput('react', '0.0.0', instructions), getKnowledgeSources(), { version: '0.0.0' })",
-          '.catch((error) => { console.error(error); process.exit(1); });',
+          'const sources = getKnowledgeSources();',
+          'Promise.all(FRAMEWORKS.map((framework) =>',
+          "  resolveOutput(knowledgeSkillOutput(framework, '0.0.0', instructions), sources, { version: '0.0.0' })",
+          ')).catch((error) => { console.error(error); process.exit(1); });',
         ].join('\n'),
         KNOWLEDGE_PREVIEW_HOOK
       )
     ).toEqual([]);
-  }, 120_000);
+  }, 240_000);
 
   it.each([
     [

@@ -246,8 +246,8 @@ for leads to the Storefront of the release it describes. What a file holds is th
     (`../../tokens`), not linked.
   - What differs per framework is a `FrameworkOnly` block. The package of the framework is written
     `@porsche-design-system/components-{js|angular|react|vue}`, which the skill resolves when it is written.
-  - A component stays out of flowing text: Prettier breaks a paragraph at a line that starts with one, and it rewrites a
-    comment that spans lines.
+  - A component never starts a line of a paragraph: Prettier breaks the paragraph there. It also rewrites a comment that
+    spans lines.
 - The index of deprecated APIs (`references/deprecations.md`) is derived from the meta packages, not from a page. It
   names the page that documents a replacement by its route, and the output says which file that is
   (`projects/skills/src/knowledge/deprecations/outputReferences.ts`).
