@@ -14,7 +14,7 @@ import { Script } from '../../_partials/Script.tsx';
  * cannot drift apart and a change reaches all of them. Everything interactive is wired up by the script at the end of
  * the page on the ids below.
  *
- * - `admin-canvas` – the shell, whose two sidebars are used in controlled mode;
+ * - `admin-canvas` – the shell, whose two sidebars are used in controlled mode and whose navigation follows its layout;
  * - `settings-button` / `search-button` – the two affordances of the banner, and what they open;
  * - `search-dialog` – the search, asked for in a modal;
  * - `sidebar-nav` – the navigation, whose accordions are controlled as well;
@@ -369,8 +369,8 @@ const Page = () => (
     </p-modal>
     <Script>{
       /* language=JavaScript */ `
-      // Behaviour of the admin panel: the two sidebars of the canvas, the categories of its navigation, the tabs above
-      // the list, the search dialog and the color scheme switch.
+      // Behaviour of the admin panel: the two sidebars of the canvas, the navigation following its layout and the
+      // categories in it, the tabs above the list, the search dialog and the color scheme switch.
       //
       // Every one of them is used in *controlled* mode: the components report what the user asked for and this page
       // writes the new state back. That is what lets the sidebar affordance mirror its sidebar onto "aria-expanded" and
@@ -398,9 +398,18 @@ const Page = () => (
       canvas.addEventListener('sidebarEndDismiss', () => setSettingsOpen(false));
       settingsButton.addEventListener('click', () => setSettingsOpen(!canvas.sidebarEndOpen));
 
-      // The navigation starts out beside the content in the desktop layout of the canvas, and collapsed below that,
-      // where an open sidebar pushes the page aside and locks it.
-      canvas.sidebarStartOpen = window.matchMedia('(min-width: 1000px)').matches;
+      // The navigation follows the layout of the canvas, which changes at a width of 1000px: when the page loads and
+      // whenever the window crosses that width, as a narrower window or a higher zoom level does. It is open beside
+      // the content in the desktop layout and closed below that, where an open sidebar pushes the page aside and
+      // locks it. The settings are only ever open because they were asked for, so they stay as they are: below
+      // 1000px the canvas keeps them in view and locks the page behind them, as if they had been opened there.
+      const desktopLayout = window.matchMedia('(min-width: 1000px)');
+      const followLayout = () => {
+        canvas.sidebarStartOpen = desktopLayout.matches;
+      };
+
+      followLayout();
+      desktopLayout.addEventListener('change', followLayout);
 
       for (const accordion of sidebarNav.querySelectorAll('p-accordion')) {
         accordion.addEventListener('update', (e) => {

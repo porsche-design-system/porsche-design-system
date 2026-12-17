@@ -1,5 +1,7 @@
+import { viewportWidthL, viewportWidthM } from '@porsche-design-system/testing';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import {
+  defaultViewportHeight,
   getDevice,
   getExampleUrl,
   getTriggerControl,
@@ -8,7 +10,8 @@ import {
 } from '../../helpers/index.ts';
 
 /**
- * `src/templates/admin-panel` – a canvas whose settings sidebar is controlled by the page, and a search dialog.
+ * `src/templates/admin-panel` – a canvas whose sidebars are controlled by the page and whose navigation follows its
+ * layout, and a search dialog.
  */
 
 const url = getExampleUrl('templates-admin-panel');
@@ -45,6 +48,61 @@ test('mirrors the settings sidebar onto its trigger', async ({ page }) => {
 
   await expect(settingsTrigger).toHaveAttribute('aria-expanded', 'false');
   await expect.poll(isSidebarEndOpen).toBe(false);
+});
+
+test('keeps the navigation in line with the layout of the canvas and the settings as they are', async ({ page }) => {
+  // A flow about the width of the window sets it itself, so it is the same on both devices.
+  await setupExamplePage(page, url, viewportWidthL);
+
+  const canvas = page.locator('#admin-canvas');
+  const main = canvas.locator('main');
+  const settingsTrigger = getTriggerControl(page, 'settings-button');
+
+  await expect(canvas).toHaveJSProperty('sidebarStartOpen', true);
+
+  // `p-canvas` switches to its narrow layout below 1000px, where a navigation left open would lock the page.
+  await page.setViewportSize({ width: viewportWidthM - 1, height: defaultViewportHeight });
+  await expect(canvas).toHaveJSProperty('sidebarStartOpen', false);
+  await expect(main).not.toHaveAttribute('inert');
+
+  await page.setViewportSize({ width: viewportWidthM, height: defaultViewportHeight });
+  await expect(canvas).toHaveJSProperty('sidebarStartOpen', true);
+
+  // The settings were asked for, so they outlast the switch in both directions, with the focus that is in them.
+  // Below 1000px the canvas locks the page behind them, as it does when they are opened there.
+  await page.locator('#settings-button').click();
+  await expect(canvas).toHaveJSProperty('sidebarEndOpen', true);
+  // The sidebar takes the focus once the canvas has rendered it open, until then it is inert.
+  await expect(canvas.locator('aside').last()).not.toHaveAttribute('inert');
+  const schemeSelect = page.locator('#scheme-select button');
+  await schemeSelect.focus();
+  await expect(schemeSelect).toBeFocused();
+
+  await page.setViewportSize({ width: viewportWidthM - 1, height: defaultViewportHeight });
+  await expect(canvas).toHaveJSProperty('sidebarStartOpen', false);
+  await expect(canvas).toHaveJSProperty('sidebarEndOpen', true);
+  await expect(settingsTrigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(main).toHaveAttribute('inert');
+  await expect(schemeSelect).toBeFocused();
+
+  await page.setViewportSize({ width: viewportWidthM, height: defaultViewportHeight });
+  await expect(canvas).toHaveJSProperty('sidebarStartOpen', true);
+  await expect(canvas).toHaveJSProperty('sidebarEndOpen', true);
+  await expect(main).not.toHaveAttribute('inert');
+  await expect(schemeSelect).toBeFocused();
+
+  // Escape still closes them below 1000px, through the event the page writes back.
+  await page.setViewportSize({ width: viewportWidthM - 1, height: defaultViewportHeight });
+  await expect(main).toHaveAttribute('inert');
+  await page.keyboard.press('Escape');
+  await expect(canvas).toHaveJSProperty('sidebarEndOpen', false);
+  await expect(settingsTrigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(main).not.toHaveAttribute('inert');
+
+  // A page loaded in the narrow layout starts without the navigation as well.
+  await setupExamplePage(page, url);
+  await expect(canvas).toHaveJSProperty('sidebarStartOpen', false);
+  await expect(main).not.toHaveAttribute('inert');
 });
 
 test('opens the search dialog from the toolbar', async ({ page }) => {
