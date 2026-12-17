@@ -5,6 +5,7 @@ import {
   getActiveElement,
   getPushingSidebar,
   isInert,
+  isWithinOpenOverlay,
   skipTransition,
 } from './canvas-utils';
 
@@ -172,5 +173,88 @@ describe('isInert()', () => {
     sidebar.setAttribute('inert', '');
     expect(isInert(nestedHost)).toBe(true);
     expect(isInert(button)).toBe(true);
+  });
+});
+
+describe('isWithinOpenOverlay()', () => {
+  // evaluated in a listener on the document, as the canvas does: the path of an event is empty after its dispatch
+  const isEscapeWithinOpenOverlay = (target: Element, ancestor: HTMLElement): boolean => {
+    let result: boolean;
+    document.addEventListener('keydown', (e) => (result = isWithinOpenOverlay(e, ancestor)), { once: true });
+    target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+    return result;
+  };
+
+  const initSidebar = (): HTMLElement => {
+    const sidebar = document.createElement('aside');
+    document.body.append(sidebar);
+    return sidebar;
+  };
+
+  it('should return false for an event from the sidebar itself or from plain content in it', () => {
+    const sidebar = initSidebar();
+    const link = document.createElement('a');
+    sidebar.append(link);
+
+    expect(isEscapeWithinOpenOverlay(sidebar, sidebar)).toBe(false);
+    expect(isEscapeWithinOpenOverlay(link, sidebar)).toBe(false);
+  });
+
+  it('should return true for an event from within an open dialog in the sidebar, not from a closed one', () => {
+    const sidebar = initSidebar();
+    const dialog = document.createElement('dialog');
+    const button = document.createElement('button');
+    dialog.append(button);
+    sidebar.append(dialog);
+
+    expect(isEscapeWithinOpenOverlay(button, sidebar)).toBe(false);
+
+    dialog.setAttribute('open', '');
+    expect(isEscapeWithinOpenOverlay(button, sidebar)).toBe(true);
+  });
+
+  it('should return true for an event from the trigger of an open popover in the shadow root they share', () => {
+    const sidebar = initSidebar();
+    const host = document.createElement('div');
+    const trigger = document.createElement('button');
+    const popover = document.createElement('div');
+    popover.setAttribute('popover', 'manual');
+    host.attachShadow({ mode: 'open' }).append(trigger, popover);
+    sidebar.append(host);
+    // jsdom does not implement the Popover API
+    const isOpen = vi.fn().mockReturnValue(false);
+    const matches = popover.matches.bind(popover);
+    vi.spyOn(popover, 'matches').mockImplementation((selector) =>
+      selector.includes(':popover-open') ? isOpen() : matches(selector)
+    );
+
+    expect(isEscapeWithinOpenOverlay(trigger, sidebar)).toBe(false);
+
+    isOpen.mockReturnValue(true);
+    expect(isEscapeWithinOpenOverlay(trigger, sidebar)).toBe(true);
+  });
+
+  it('should return false without support for the Popover API', () => {
+    const sidebar = initSidebar();
+    const popover = document.createElement('div');
+    popover.setAttribute('popover', 'manual');
+    sidebar.append(popover);
+    vi.spyOn(popover, 'matches').mockImplementation((selector) => {
+      if (selector.includes(':popover-open')) {
+        throw new DOMException('unknown pseudo-class', 'SyntaxError');
+      }
+      return false;
+    });
+
+    expect(isEscapeWithinOpenOverlay(popover, sidebar)).toBe(false);
+  });
+
+  it('should return false for an event that does not come from within the given element', () => {
+    const sidebar = initSidebar();
+    const dialog = document.createElement('dialog');
+    dialog.setAttribute('open', '');
+    document.body.append(dialog);
+
+    expect(isEscapeWithinOpenOverlay(dialog, sidebar)).toBe(false);
   });
 });

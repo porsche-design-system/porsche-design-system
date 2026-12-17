@@ -31,6 +31,7 @@ const initControlledCanvas = async (
           <p-select-option value="a">Option A</p-select-option>
           <p-select-option value="b">Option B</p-select-option>
         </p-select>
+        <p-popover>Some popover content</p-popover>
       </div>
       <div slot="sidebar-end">
         <p-button>Sidebar End</p-button>
@@ -252,6 +253,23 @@ test.describe('sidebar that pushes the page aside below breakpoint m', () => {
 
     await page.keyboard.press('Escape');
     await expect(listbox).toBeHidden();
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).counter).toBe(0);
+
+    await page.keyboard.press('Escape');
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).details).toEqual([{ open: false }]);
+  });
+
+  test('should leave Escape to an open popover in the sidebar', async ({ page }) => {
+    await initControlledCanvas(page, { sidebarStartOpen: true });
+    const popoverButton = page.locator('p-popover button').first();
+    const popover = page.locator('p-popover [popover]');
+
+    await popoverButton.focus();
+    await page.keyboard.press('Enter');
+    await expect(popover).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(popover).toBeHidden();
     expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).counter).toBe(0);
 
     await page.keyboard.press('Escape');

@@ -11,6 +11,7 @@ import {
   focusFirstPossible,
   getActiveElement,
   getPushingSidebar,
+  isWithinOpenOverlay,
   skipTransition,
 } from './canvas-utils';
 
@@ -302,11 +303,12 @@ export class Canvas {
   private onKeydown = (e: KeyboardEvent): void => {
     const sidebar = this.pushingSidebar === 'start' ? this.sidebarStart : this.sidebarEnd;
     // `defaultPrevented` leaves Escape to what handled it in the sidebar, e.g. an open `p-select`. An Escape from
-    // anywhere else than the sidebar belongs to what is focused there, e.g. a `p-modal` opened from the sidebar.
+    // anywhere else than the sidebar belongs to what is focused there, e.g. a `p-modal` opened from the sidebar, and
+    // one from an open overlay in the sidebar to that overlay, e.g. a `p-popover`.
     if (
       e.key === 'Escape' &&
       !e.defaultPrevented &&
-      (e.target === document.body || e.composedPath().includes(sidebar))
+      (e.target === document.body || (e.composedPath().includes(sidebar) && !isWithinOpenOverlay(e, sidebar)))
     ) {
       this.closePushingSidebar();
     }

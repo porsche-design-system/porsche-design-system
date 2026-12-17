@@ -66,3 +66,30 @@ export const skipTransition = (el: HTMLElement | undefined): void => {
     el.style.transition = '';
   }
 };
+
+const isOpenOverlay = (el: Element): boolean => {
+  if (el.matches('dialog[open]')) {
+    return true;
+  }
+  try {
+    return el.matches('[popover]:popover-open');
+  } catch {
+    return false; // no support for the Popover API, so no open popover either
+  }
+};
+
+// Whether an open dialog or popover sits between the origin of the event and the given ancestor. Escape belongs to that
+// overlay then. The origin is either within the overlay or on its trigger, which shares a shadow root with it, as the
+// button of `p-popover` does.
+export const isWithinOpenOverlay = (e: Event, ancestor: HTMLElement): boolean => {
+  const path = e.composedPath();
+  const ancestorIndex = path.indexOf(ancestor);
+
+  return path
+    .slice(0, Math.max(ancestorIndex, 0))
+    .filter((node): node is Element => node instanceof Element)
+    .some(
+      (el) =>
+        isOpenOverlay(el) || Array.from(el.shadowRoot?.querySelectorAll('dialog,[popover]') ?? []).some(isOpenOverlay)
+    );
+};

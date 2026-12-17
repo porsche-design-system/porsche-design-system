@@ -203,6 +203,24 @@ describe('sidebar that pushes the page aside in the narrow layout', () => {
       expect(component.sidebarStartUpdate.emit).not.toHaveBeenCalled();
       component.disconnectedCallback();
     });
+
+    it('should leave Escape to an open overlay in the sidebar', () => {
+      const component = initNarrowComponent(true, false);
+      const dialog = document.createElement('dialog');
+      const button = document.createElement('button');
+      dialog.setAttribute('open', '');
+      dialog.append(button);
+      component['sidebarStart'].append(dialog);
+      document.body.append(component['sidebarStart']);
+
+      pressKey(button);
+      expect(component.sidebarStartUpdate.emit).not.toHaveBeenCalled();
+
+      dialog.removeAttribute('open');
+      pressKey(button);
+      expect(component.sidebarStartUpdate.emit).toHaveBeenCalledExactlyOnceWith({ open: false });
+      component.disconnectedCallback();
+    });
   });
 
   describe('focus', () => {
