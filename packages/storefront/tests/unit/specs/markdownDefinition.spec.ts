@@ -67,7 +67,7 @@ describe('markdownOutput', () => {
       ['license', 'License', 'Optional'],
       ['accessibility-statement', 'Accessibility Statement', 'Optional'],
     ]);
-    expect(routes).not.toEqual(expect.arrayContaining(definition.extra.map(({ route }) => route)));
+    expect(definition.extra.filter(({ route }) => routes.includes(route))).toEqual([]);
   });
 
   it('places a page at its route, and its variant for a framework where it differs per framework', () => {

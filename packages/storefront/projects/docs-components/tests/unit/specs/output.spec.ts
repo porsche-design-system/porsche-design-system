@@ -150,10 +150,18 @@ describe('resolveOutput', () => {
 
   it('fails for a rule of the definition that applies to no page', async () => {
     await expect(resolveFixture('unmatched-exclude')).rejects.toThrow(
-      'Output "web": `exclude` names "guide/api", which matches no page; `exclude` names "removed", which matches no page.'
+      'Output "web": `exclude` excepts "guide/api" from "guide/*", which matches none of its pages; ' +
+        '`exclude` names "removed", which matches no page.'
     );
     await expect(resolveFixture('unknown-linked')).rejects.toThrow(
       'Output "web": `linked` names "news/changelog", which is no page.'
+    );
+  });
+
+  it('fails for an exception that exempts none of the pages its rule matches, and for a rule left without a page', async () => {
+    await expect(resolveFixture('idle-exception')).rejects.toThrow(
+      'Output "web": `exclude` excepts "styles/examples" from "guide/*", which matches none of its pages; ' +
+        '`exclude` names "guide/usage", whose exceptions leave it no page.'
     );
   });
 

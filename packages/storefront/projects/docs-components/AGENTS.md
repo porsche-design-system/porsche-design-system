@@ -112,7 +112,7 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
   line. Don't loosen this to make a page pass; give the component a Markdown implementation.
 - **Markdown implementations return mdast**, never Markdown strings, so nesting and escaping stay structural, and emit
   links with Storefront routes (`/components/button/usage#do`), never finished URLs. Each output resolves routes through
-  its map once every page is known.
+  the `links` of its definition once every page is known.
 - **Text joins the text around it:** a component that returns only `text` nodes, such as `FrameworkSkill`, can stand in
   a sentence and in an element that only holds text: `<code>/<FrameworkSkill /></code>` is one inline code.
 - **A heading within a component is a `subheading`:** a component can't know the level of the heading it stands under,
@@ -122,8 +122,8 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
 - **Links are checked on the output:** `resolveLinks` fails for a route that doesn't exist, a file the site doesn't
   serve (`SiteOptions.files`), an anchor that isn't a heading of its target where the target has Markdown, and a
   relative path. Routes and files are written from the root; a path with a file extension is a file.
-- **Rendering depends only on the framework and the version described** (`MarkdownContext`): no global state, no
-  knowledge of where the Markdown will be read.
+- **Rendering depends only on the framework, the version described and the kinds of examples the output writes as
+  files** (`MarkdownOptions`): no global state, and no knowledge of where a file is written or how it is linked.
 - **A component without a counterpart in Markdown writes nothing** and says so in its JSDoc (`Flag`, `Pangram`, a
   `ComponentStory` without its code). Text of a page that only makes sense on the Storefront is wrapped in
   `StorefrontOnly` in the MDX, and content for the Markdown alone in `MarkdownOnly`.

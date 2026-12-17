@@ -70,6 +70,14 @@ const DEFINITIONS: Record<string, OutputDefinition> = {
   web,
   skill,
   'unmatched-exclude': { ...web, exclude: ['*/examples', { match: 'guide/*', except: ['guide/api'] }, 'removed'] },
+  // `styles/examples` is a page, but none `guide/*` matches; and `guide/*` excepts every page `guide/usage` matches.
+  'idle-exception': {
+    ...web,
+    exclude: [
+      { match: 'guide/*', except: ['styles/examples'] },
+      { match: 'guide/usage', except: ['guide/*'] },
+    ],
+  },
   'unknown-linked': { ...web, linked: { 'news/changelog': { url: 'https://example.com', description: '' } } },
   'duplicate-path': { ...web, exclude: [], path: ({ route }) => `${route.split('/')[0]}.md` },
   'missing-source': { ...web, extra: [source('imprint', 'imprint')] },
