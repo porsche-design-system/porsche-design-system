@@ -73,3 +73,56 @@ test('should move the focus to the toggle of the navigation sidebar when the sid
   await expect(canvas).toHaveJSProperty('sidebarStartOpen', false);
   await expect(canvas.locator('header').getByRole('button', { name: 'Open navigation sidebar' })).toBeFocused();
 });
+
+test('should move the focus into a sidebar that is opened from the header and back once it is closed', async ({
+  page,
+}) => {
+  const canvas = page.locator('p-canvas');
+  const header = canvas.locator('header');
+  const [sidebarStart, sidebarEnd] = [canvas.locator('aside').first(), canvas.locator('aside').last()];
+  const closeNavigation = sidebarStart.getByRole('button', { name: 'Close navigation sidebar' });
+  const openNavigation = header.getByRole('button', { name: 'Open navigation sidebar' });
+  // the last control of the header, whose label changes with the state of the sidebar
+  const settings = page.locator('p-canvas > p-button[slot="header-end"]').last().locator('button');
+  const closeSettings = sidebarEnd.getByRole('button', { name: 'Close settings sidebar' });
+
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto('/');
+  // the navigation is open once the page is hydrated, and operable once the canvas has rendered it
+  await expect(sidebarStart).not.toHaveAttribute('inert');
+
+  await closeNavigation.focus();
+  await page.keyboard.press('Enter');
+  await expect(openNavigation).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(closeNavigation).toBeFocused();
+
+  await settings.focus();
+  await page.keyboard.press('Enter');
+  await expect(canvas).toHaveJSProperty('sidebarEndOpen', true);
+  await expect(closeSettings).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(canvas).toHaveJSProperty('sidebarEndOpen', false);
+  await expect(settings).toBeFocused();
+});
+
+test('should focus the page and not the settings sidebar after navigating to a page that opens it', async ({
+  page,
+}) => {
+  const canvas = page.locator('p-canvas');
+
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto('/');
+  await expect(canvas.locator('aside').first()).not.toHaveAttribute('inert');
+
+  const navigation = page.getByRole('navigation', { name: 'Main' });
+  await navigation.getByText('Components', { exact: true }).click();
+  await navigation.locator('a[href$="/components/button/configurator/"]').click();
+
+  await expect(page).toHaveURL(/\/components\/button\/configurator\/$/);
+  await expect(canvas).toHaveJSProperty('sidebarEndOpen', true);
+  await expect(canvas.locator('aside').last()).not.toHaveAttribute('inert');
+  await expect(page.locator('#main-content')).toBeFocused();
+});
