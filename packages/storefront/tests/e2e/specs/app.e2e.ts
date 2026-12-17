@@ -33,8 +33,15 @@ test('should lock the page while the navigation sidebar is open below 1000px and
   await page.goto('/');
   await expect(main).not.toHaveAttribute('inert');
 
-  await canvas.locator('header').getByRole('button', { name: 'Open navigation sidebar' }).click();
-  await expect(canvas).toHaveJSProperty('sidebarStartOpen', true);
+  // A click before the page is hydrated emits the event to nobody, so it is repeated until the sidebar is open.
+  await expect(async () => {
+    const isOpen = (): Promise<boolean> =>
+      canvas.evaluate((el: HTMLElement & { sidebarStartOpen?: boolean }) => el.sidebarStartOpen === true);
+    if (!(await isOpen())) {
+      await canvas.locator('header').getByRole('button', { name: 'Open navigation sidebar' }).click({ timeout: 1000 });
+    }
+    expect(await isOpen()).toBe(true);
+  }).toPass();
   await expect(main).toHaveAttribute('inert');
 
   const navigation = page.getByRole('navigation', { name: 'Main' });
