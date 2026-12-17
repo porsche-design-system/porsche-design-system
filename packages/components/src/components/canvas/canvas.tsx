@@ -7,6 +7,7 @@ import {
   CANVAS_BACKGROUNDS,
   type CanvasBackground,
   type CanvasSidebarStartUpdateEventDetail,
+  focusFirstPossible,
   skipTransition,
 } from './canvas-utils';
 
@@ -56,11 +57,32 @@ export class Canvas {
   private hasFooter: boolean;
   private hasBackground: boolean;
   private root: HTMLDivElement;
+  private header: HTMLElement;
+  private sidebarStart: HTMLElement;
+  private sidebarStartToggle: HTMLElement;
+  private sidebarEnd: HTMLElement;
   private matchMediaQueryM = window.matchMedia(`(min-width: ${breakpointM}px)`);
+  private hadFocusInSidebarStart = false;
+  private hadFocusInSidebarEnd = false;
 
   public connectedCallback(): void {
     // matchmedia-polyfill only implements addListener in jsdom-polyfill
     this.matchMediaQueryM.addEventListener?.('change', this.onMediaQueryMChange);
+  }
+
+  public componentWillUpdate(): void {
+    // A sidebar that closes turns inert, which drops the focus from it.
+    this.hadFocusInSidebarStart = !!this.sidebarStart?.matches(':focus-within');
+    this.hadFocusInSidebarEnd = !!this.sidebarEnd?.matches(':focus-within');
+  }
+
+  public componentDidUpdate(): void {
+    if (this.hadFocusInSidebarStart && !this.sidebarStartOpen) {
+      // The toggle in the header is rendered anew whenever the start sidebar closes.
+      focusFirstPossible([this.sidebarStartToggle, this.header]);
+    } else if (this.hadFocusInSidebarEnd && !this.sidebarEndOpen) {
+      focusFirstPossible([this.header]);
+    }
   }
 
   public disconnectedCallback(): void {
@@ -82,7 +104,7 @@ export class Canvas {
 
     return (
       <div class="root" ref={(el: HTMLDivElement) => (this.root = el)}>
-        <header class="header" tabIndex={-1}>
+        <header class="header" tabIndex={-1} ref={(el: HTMLElement) => (this.header = el)}>
           <div class="blur">
             <div />
             <div />
@@ -102,6 +124,7 @@ export class Canvas {
                 hide-label="true"
                 aria={{ 'aria-expanded': this.sidebarStartOpen }}
                 onClick={this.toggleSidebarStart}
+                ref={(el: HTMLElement) => (this.sidebarStartToggle = el)}
               >
                 {this.sidebarStartOpen ? 'Close' : 'Open'} navigation sidebar
               </PrefixedTagNames.pButton>
@@ -119,6 +142,7 @@ export class Canvas {
           inert={!this.sidebarStartOpen}
           aria-label={`Navigation sidebar ${this.sidebarStartOpen ? 'open' : 'closed'}`}
           tabIndex={-1}
+          ref={(el: HTMLElement) => (this.sidebarStart = el)}
         >
           <div class="sidebar__header sidebar__header--start">
             <PrefixedTagNames.pButton
@@ -148,6 +172,7 @@ export class Canvas {
             inert={!this.sidebarEndOpen}
             aria-label={`Settings sidebar ${this.sidebarEndOpen ? 'open' : 'closed'}`}
             tabIndex={-1}
+            ref={(el: HTMLElement) => (this.sidebarEnd = el)}
           >
             <div class="sidebar__header sidebar__header--end">
               <slot name="sidebar-end-header" />

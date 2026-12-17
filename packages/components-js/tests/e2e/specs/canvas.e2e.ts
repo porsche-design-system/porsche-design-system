@@ -96,6 +96,54 @@ test.describe('layout switch at breakpoint m', () => {
   });
 });
 
+test.describe('focus of a sidebar that closes', () => {
+  const initCanvasWithOpenSidebars = async (page: Page): Promise<void> => {
+    await setContentWithDesignSystem(
+      page,
+      `<p-canvas sidebar-start-open="true" sidebar-end-open="true">
+        <p-button id="page">Page</p-button>
+        <div slot="sidebar-start">
+          <p-button id="start">Sidebar Start</p-button>
+        </div>
+        <div slot="sidebar-end">
+          <p-button id="end">Sidebar End</p-button>
+        </div>
+      </p-canvas>`
+    );
+  };
+
+  test('should move to the toggle in the header when the start sidebar closes while it has the focus', async ({
+    page,
+  }) => {
+    await initCanvasWithOpenSidebars(page);
+    await page.locator('#start button').focus();
+
+    await setProperty(getHost(page), 'sidebarStartOpen', false);
+
+    await expect(getHost(page).locator('.header p-button button')).toBeFocused();
+  });
+
+  test('should move to the header when the end sidebar closes while it has the focus', async ({ page }) => {
+    await initCanvasWithOpenSidebars(page);
+    await page.locator('#end button').focus();
+
+    await setProperty(getHost(page), 'sidebarEndOpen', false);
+
+    await expect(getHost(page).locator('.header')).toBeFocused();
+  });
+
+  test('should stay where it is when a sidebar closes that does not have the focus', async ({ page }) => {
+    await initCanvasWithOpenSidebars(page);
+    const pageButton = page.locator('#page button');
+    await pageButton.focus();
+
+    await setProperty(getHost(page), 'sidebarStartOpen', false);
+    await waitForStencilLifecycle(page);
+
+    await expect(pageButton).toBeFocused();
+  });
+});
+
 test.describe('lifecycle', () => {
   test('should work without unnecessary round trips on init', async ({ page }) => {
     await initCanvas(page);

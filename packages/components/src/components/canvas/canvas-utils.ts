@@ -12,3 +12,12 @@ export const skipTransition = (el: HTMLElement | undefined): void => {
     el.style.transition = '';
   }
 };
+
+// Focuses the first element that takes the focus. `focus()` does nothing on an element that is inert, disconnected or
+// not focusable.
+export const focusFirstPossible = (elements: (HTMLElement | null | undefined)[]): void => {
+  elements.some((el) => {
+    el?.focus({ preventScroll: true });
+    return el?.matches(':focus-within');
+  });
+};

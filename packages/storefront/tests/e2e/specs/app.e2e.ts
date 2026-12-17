@@ -22,3 +22,23 @@ test('should keep the navigation sidebar in line with the layout of the canvas',
   await page.setViewportSize({ width: 1000, height: 900 });
   await expect(canvas).toHaveJSProperty('sidebarStartOpen', true);
 });
+
+test('should move the focus to the toggle of the navigation sidebar when the sidebar closes below 1000px', async ({
+  page,
+}) => {
+  const canvas = page.locator('p-canvas');
+
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto('/');
+  // the open sidebar takes the focus once the canvas has rendered it, until then it is inert
+  await expect(canvas.locator('aside').first()).not.toHaveAttribute('inert');
+  const summary = page.getByRole('navigation', { name: 'Main' }).locator('p-accordion summary').first();
+  await summary.focus();
+  await expect(summary).toBeFocused();
+
+  // as a narrower window or a higher zoom level does
+  await page.setViewportSize({ width: 999, height: 900 });
+
+  await expect(canvas).toHaveJSProperty('sidebarStartOpen', false);
+  await expect(canvas.locator('header').getByRole('button', { name: 'Open navigation sidebar' })).toBeFocused();
+});
