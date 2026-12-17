@@ -1,5 +1,5 @@
 import { breakpointM } from '@porsche-design-system/emotion';
-import { Component, Element, Event, type EventEmitter, h, type JSX, Prop, State } from '@stencil/core';
+import { Component, Element, Event, type EventEmitter, h, type JSX, Listen, Prop, State } from '@stencil/core';
 import type { PropTypes } from '../../types';
 import { AllowedTypes, attachComponentCss, getPrefixedTagNames, hasNamedSlot, validateProps } from '../../utils';
 import { getComponentCss } from './canvas-styles';
@@ -66,11 +66,14 @@ export class Canvas {
   private header: HTMLElement;
   private sidebarStart: HTMLElement;
   private sidebarStartToggle: HTMLElement;
+  private sidebarStartButton: HTMLElement;
   private sidebarEnd: HTMLElement;
+  private sidebarEndButton: HTMLElement;
   private matchMediaQueryM = window.matchMedia(`(min-width: ${breakpointM}px)`);
   // The sidebar that pushed the page aside in the last render.
   private pushingSidebar: CanvasSidebar | undefined;
-  // What had the focus before a sidebar pushed the page aside, to give it back once the sidebar is closed.
+  // What had the focus before it moved into a sidebar that pushed the page aside or into the end sidebar, to give it
+  // back once the sidebar is closed.
   private elementToRestoreFocus: HTMLElement | null;
   private activeElementBeforeUpdate: HTMLElement | null;
   // Focus is only moved when it is in the canvas or nowhere, never taken from an element outside.
@@ -78,6 +81,25 @@ export class Canvas {
   private hadFocusInSidebarStart = false;
   private hadFocusInSidebarEnd = false;
   private hasKeydownListener = false;
+  private wasSidebarStartOpen = false;
+  private wasSidebarEndOpen = false;
+  // The control of the header that was activated while it had the focus, until the focus leaves it or the canvas
+  // updates. A sidebar that opens meanwhile was opened by it.
+  private activatedHeaderControl: HTMLElement | null = null;
+  private sidebarOpenedFromHeader: CanvasSidebar | undefined;
+
+  @Listen('click', { capture: true })
+  public onClick(e: MouseEvent): void {
+    const path = e.composedPath();
+    const activeElement = getActiveElement();
+    const controlIndex = path.indexOf(activeElement);
+    this.activatedHeaderControl = controlIndex > -1 && controlIndex < path.indexOf(this.header) ? activeElement : null;
+  }
+
+  @Listen('focusout')
+  public onFocusout(): void {
+    this.activatedHeaderControl = null;
+  }
 
   public connectedCallback(): void {
     this.isNarrowLayout = !this.matchMediaQueryM.matches;
@@ -89,6 +111,8 @@ export class Canvas {
   public componentDidLoad(): void {
     this.pushingSidebar = getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen);
     this.syncKeydownListener(!!this.pushingSidebar);
+    this.wasSidebarStartOpen = this.sidebarStartOpen;
+    this.wasSidebarEndOpen = this.sidebarEndOpen;
   }
 
   public componentWillUpdate(): void {
@@ -96,22 +120,49 @@ export class Canvas {
     this.hadFocusInSidebarStart = !!this.sidebarStart?.matches(':focus-within');
     this.hadFocusInSidebarEnd = !!this.sidebarEnd?.matches(':focus-within');
 
+    const activeElement = getActiveElement();
+    this.activeElementBeforeUpdate = activeElement === document.body ? null : activeElement;
+
     if (getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen) !== this.pushingSidebar) {
-      const activeElement = getActiveElement();
-      this.activeElementBeforeUpdate = activeElement === document.body ? null : activeElement;
       this.isFocusOwner = !this.activeElementBeforeUpdate || this.host.matches(':focus-within');
+    }
+
+    // A sidebar that a control of the header opens takes the focus in every layout. The toggle of the start sidebar is
+    // such a control without having been activated: it leaves the header once the sidebar is open, and the focus with it.
+    const isHeaderControlActivated = !!this.activatedHeaderControl && this.activatedHeaderControl === activeElement;
+    if (this.sidebarEndOpen && !this.wasSidebarEndOpen && isHeaderControlActivated) {
+      this.sidebarOpenedFromHeader = 'end';
+    } else if (
+      this.sidebarStartOpen &&
+      !this.wasSidebarStartOpen &&
+      (isHeaderControlActivated || this.sidebarStartToggle?.matches(':focus-within'))
+    ) {
+      this.sidebarOpenedFromHeader = 'start';
+    } else {
+      this.sidebarOpenedFromHeader = undefined;
     }
   }
 
   public componentDidUpdate(): void {
     if (!this.updateFocusOfPushingSidebar()) {
-      if (this.hadFocusInSidebarStart && !this.sidebarStartOpen) {
+      if (this.sidebarOpenedFromHeader === 'start') {
+        focusFirstPossible([this.sidebarStartButton, this.sidebarStart]);
+      } else if (this.sidebarOpenedFromHeader === 'end') {
+        this.elementToRestoreFocus = this.activeElementBeforeUpdate;
+        focusFirstPossible([this.sidebarEndButton, this.sidebarEnd]);
+      } else if (this.hadFocusInSidebarStart && !this.sidebarStartOpen) {
         // The toggle in the header is rendered anew whenever the start sidebar closes.
         focusFirstPossible([this.sidebarStartToggle, this.header]);
       } else if (this.hadFocusInSidebarEnd && !this.sidebarEndOpen) {
-        focusFirstPossible([this.header]);
+        focusFirstPossible([this.elementToRestoreFocus, this.header]);
       }
     }
+    if (!this.sidebarEndOpen && !this.pushingSidebar) {
+      this.elementToRestoreFocus = null;
+    }
+    this.wasSidebarStartOpen = this.sidebarStartOpen;
+    this.wasSidebarEndOpen = this.sidebarEndOpen;
+    this.activatedHeaderControl = null;
   }
 
   public disconnectedCallback(): void {
@@ -184,6 +235,7 @@ export class Canvas {
               hide-label="true"
               aria={{ 'aria-expanded': this.sidebarStartOpen }}
               onClick={this.toggleSidebarStart}
+              ref={(el: HTMLElement) => (this.sidebarStartButton = el)}
             >
               {this.sidebarStartOpen ? 'Close' : 'Open'} navigation sidebar
             </PrefixedTagNames.pButton>
@@ -215,6 +267,7 @@ export class Canvas {
                 hide-label="true"
                 aria={{ 'aria-expanded': this.sidebarEndOpen }}
                 onClick={this.onDismissSidebarEnd}
+                ref={(el: HTMLElement) => (this.sidebarEndButton = el)}
               >
                 {this.sidebarEndOpen ? 'Close' : 'Open'} settings sidebar
               </PrefixedTagNames.pButton>
@@ -244,8 +297,8 @@ export class Canvas {
     this.sidebarEndDismiss.emit();
   };
 
-  // Moves the focus with the sidebar that pushes the page aside in the narrow layout: into it when it opens, and back
-  // to what had the focus before when it closes. Returns whether it took care of the focus.
+  // Moves the focus with the sidebar that pushes the page aside in the narrow layout: to its button when it opens, and
+  // back to what had the focus before when it closes. Returns whether it took care of the focus.
   private updateFocusOfPushingSidebar = (): boolean => {
     const pushingSidebar = getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen);
     const previousPushingSidebar = this.pushingSidebar;
@@ -257,12 +310,17 @@ export class Canvas {
     this.syncKeydownListener(!!pushingSidebar);
 
     if (pushingSidebar) {
-      if (!previousPushingSidebar) {
+      const [sidebar, sidebarButton] =
+        pushingSidebar === 'start'
+          ? [this.sidebarStart, this.sidebarStartButton]
+          : [this.sidebarEnd, this.sidebarEndButton];
+      const hasFocus = !!sidebar?.matches(':focus-within');
+      // A sidebar that had the focus already keeps what it took it from, as the end sidebar opened from the header.
+      if (!previousPushingSidebar && !hasFocus) {
         this.elementToRestoreFocus = this.activeElementBeforeUpdate;
       }
-      const sidebar = pushingSidebar === 'start' ? this.sidebarStart : this.sidebarEnd;
-      if (this.isFocusOwner && !sidebar?.matches(':focus-within')) {
-        focusFirstPossible([sidebar]);
+      if (this.isFocusOwner && !hasFocus) {
+        focusFirstPossible([sidebarButton, sidebar]);
       }
       return true;
     }

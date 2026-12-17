@@ -25,9 +25,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Canvas` (🧪Experimental): below a viewport width of 1000px the page that an open sidebar pushes aside is dimmed and
   can't be operated until the sidebar is closed. With both sidebars open only the end sidebar is shown, and the start
   sidebar can't be operated either. ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
-- `Canvas` (🧪Experimental): below a viewport width of 1000px focus moves into the sidebar that opens, and back to the
-  element that had it before once the sidebar is closed
+- `Canvas` (🧪Experimental): below a viewport width of 1000px focus moves to the button at the top of the sidebar that
+  opens, and back to the element that had it before once the sidebar is closed
   ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+- `Canvas` (🧪Experimental): from a viewport width of 1000px on focus moves to the close button of the end sidebar when
+  a button or link in the header opens it, and back to that button or link once the sidebar is closed while it has the
+  focus ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
 
 ### Fixed
 
@@ -36,6 +39,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Canvas` (🧪Experimental): keyboard focus was lost when a sidebar was closed while it had the focus. It now moves to
   the button that opens the start sidebar, or to the header when the end sidebar is closed.
   ([#4970](https://github.com/porsche-design-system/porsche-design-system/pull/4970))
+- `Canvas` (🧪Experimental): keyboard focus was lost when the button in the header opened the start sidebar from a
+  viewport width of 1000px on. It now moves to the button that closes the sidebar.
+  ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
 
 ## [4.12.0] - 2026-12-14
 
