@@ -46,3 +46,23 @@ test('should lock the page while the navigation sidebar is open below 1000px and
   await expect(main).not.toHaveAttribute('inert');
   await expect(page.locator('#main-content')).toBeFocused();
 });
+
+test('should move the focus to the toggle of the navigation sidebar when the sidebar closes below 1000px', async ({
+  page,
+}) => {
+  const canvas = page.locator('p-canvas');
+
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto('/');
+  // the open sidebar takes the focus once the canvas has rendered it, until then it is inert
+  await expect(canvas.locator('aside').first()).not.toHaveAttribute('inert');
+  const summary = page.getByRole('navigation', { name: 'Main' }).locator('p-accordion summary').first();
+  await summary.focus();
+  await expect(summary).toBeFocused();
+
+  // as a narrower window or a higher zoom level does
+  await page.setViewportSize({ width: 999, height: 900 });
+
+  await expect(canvas).toHaveJSProperty('sidebarStartOpen', false);
+  await expect(canvas.locator('header').getByRole('button', { name: 'Open navigation sidebar' })).toBeFocused();
+});

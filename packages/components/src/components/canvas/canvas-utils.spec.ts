@@ -4,6 +4,7 @@ import {
   focusFirstPossible,
   getActiveElement,
   getPushingSidebar,
+  isInert,
   skipTransition,
 } from './canvas-utils';
 
@@ -117,5 +118,59 @@ describe('focusFirstPossible()', () => {
     focusFirstPossible([disabled]);
 
     expect(document.activeElement).toBe(focused);
+  });
+});
+
+describe('focusFirstPossible() with an inert element', () => {
+  it('should skip an element that has just turned inert, although it still has the focus', () => {
+    const sidebar = document.createElement('aside');
+    const [link, toggle] = [document.createElement('a'), document.createElement('button')];
+    link.setAttribute('href', '#');
+    sidebar.append(link);
+    document.body.append(sidebar, toggle);
+    link.focus();
+    sidebar.setAttribute('inert', '');
+
+    focusFirstPossible([link, toggle]);
+
+    expect(document.activeElement).toBe(toggle);
+  });
+});
+
+describe('isInert()', () => {
+  it('should return false for an element without an inert ancestor', () => {
+    const button = document.createElement('button');
+    document.body.append(button);
+
+    expect(isInert(button)).toBe(false);
+  });
+
+  it('should return true for an inert element and for a descendant of one', () => {
+    const container = document.createElement('div');
+    const button = document.createElement('button');
+    container.append(button);
+    document.body.append(container);
+    container.setAttribute('inert', '');
+
+    expect(isInert(container)).toBe(true);
+    expect(isInert(button)).toBe(true);
+  });
+
+  it('should return true for an element that is slotted into an inert element of a shadow root, also from a nested shadow root', () => {
+    const host = document.createElement('div');
+    const sidebar = document.createElement('aside');
+    const nestedHost = document.createElement('div');
+    const button = document.createElement('button');
+    sidebar.append(document.createElement('slot'));
+    host.attachShadow({ mode: 'open' }).append(sidebar);
+    nestedHost.attachShadow({ mode: 'open' }).append(button);
+    host.append(nestedHost);
+    document.body.append(host);
+
+    expect(isInert(button)).toBe(false);
+
+    sidebar.setAttribute('inert', '');
+    expect(isInert(nestedHost)).toBe(true);
+    expect(isInert(button)).toBe(true);
   });
 });

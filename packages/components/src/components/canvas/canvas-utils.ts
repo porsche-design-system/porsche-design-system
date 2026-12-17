@@ -32,12 +32,28 @@ export const getActiveElement = (): HTMLElement | null => {
   return activeElement as HTMLElement | null;
 };
 
-// Focuses the first element that takes the focus. `focus()` does nothing on an element that is inert, disconnected or
-// not focusable.
+// Whether the element or one of its ancestors in the flat tree is inert, across slots and shadow roots.
+export const isInert = (el: HTMLElement): boolean => {
+  let node: Node | null = el;
+  while (node) {
+    if (node instanceof HTMLElement && node.hasAttribute('inert')) {
+      return true;
+    }
+    node = (node as Element).assignedSlot ?? node.parentNode ?? (node as ShadowRoot).host ?? null;
+  }
+  return false;
+};
+
+// Focuses the first element that takes the focus. `focus()` does nothing on an element that is disconnected or not
+// focusable. An element that has just turned inert is skipped: it still counts as focused until the browser drops the
+// focus from it.
 export const focusFirstPossible = (elements: (HTMLElement | null | undefined)[]): void => {
   elements.some((el) => {
-    el?.focus({ preventScroll: true });
-    return el?.matches(':focus-within');
+    if (!el || isInert(el)) {
+      return false;
+    }
+    el.focus({ preventScroll: true });
+    return el.matches(':focus-within');
   });
 };
 

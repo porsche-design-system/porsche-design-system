@@ -74,6 +74,8 @@ export class Canvas {
   private activeElementBeforeUpdate: HTMLElement | null;
   // Focus is only moved when it is in the canvas or nowhere, never taken from an element outside.
   private isFocusOwner = false;
+  private hadFocusInSidebarStart = false;
+  private hadFocusInSidebarEnd = false;
   private hasKeydownListener = false;
 
   public connectedCallback(): void {
@@ -89,8 +91,11 @@ export class Canvas {
   }
 
   public componentWillUpdate(): void {
+    // A sidebar that closes and a page that gets locked turn inert, which drops the focus from them.
+    this.hadFocusInSidebarStart = !!this.sidebarStart?.matches(':focus-within');
+    this.hadFocusInSidebarEnd = !!this.sidebarEnd?.matches(':focus-within');
+
     if (getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen) !== this.pushingSidebar) {
-      // The update makes the page or a sidebar inert, which drops the focus from it.
       const activeElement = getActiveElement();
       this.activeElementBeforeUpdate = activeElement === document.body ? null : activeElement;
       this.isFocusOwner = !this.activeElementBeforeUpdate || this.host.matches(':focus-within');
@@ -98,32 +103,12 @@ export class Canvas {
   }
 
   public componentDidUpdate(): void {
-    const pushingSidebar = getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen);
-    const previousPushingSidebar = this.pushingSidebar;
-
-    if (pushingSidebar !== previousPushingSidebar) {
-      this.pushingSidebar = pushingSidebar;
-      this.syncKeydownListener(!!pushingSidebar);
-
-      if (pushingSidebar) {
-        if (!previousPushingSidebar) {
-          this.elementToRestoreFocus = this.activeElementBeforeUpdate;
-        }
-        const sidebar = pushingSidebar === 'start' ? this.sidebarStart : this.sidebarEnd;
-        if (this.isFocusOwner && !sidebar?.matches(':focus-within')) {
-          focusFirstPossible([sidebar]);
-        }
-      } else {
-        // In the desktop layout the page is operable again and the focus stays where it is.
-        if (this.isNarrowLayout && this.isFocusOwner) {
-          focusFirstPossible([
-            this.elementToRestoreFocus,
-            // The toggle in the header is rendered anew whenever the start sidebar closes.
-            previousPushingSidebar === 'start' ? this.sidebarStartToggle : undefined,
-            this.header,
-          ]);
-        }
-        this.elementToRestoreFocus = null;
+    if (!this.updateFocusOfPushingSidebar()) {
+      if (this.hadFocusInSidebarStart && !this.sidebarStartOpen) {
+        // The toggle in the header is rendered anew whenever the start sidebar closes.
+        focusFirstPossible([this.sidebarStartToggle, this.header]);
+      } else if (this.hadFocusInSidebarEnd && !this.sidebarEndOpen) {
+        focusFirstPossible([this.header]);
       }
     }
   }
@@ -256,6 +241,44 @@ export class Canvas {
 
   private onDismissSidebarEnd = (): void => {
     this.sidebarEndDismiss.emit();
+  };
+
+  // Moves the focus with the sidebar that pushes the page aside in the narrow layout: into it when it opens, and back
+  // to what had the focus before when it closes. Returns whether it took care of the focus.
+  private updateFocusOfPushingSidebar = (): boolean => {
+    const pushingSidebar = getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen);
+    const previousPushingSidebar = this.pushingSidebar;
+
+    if (pushingSidebar === previousPushingSidebar) {
+      return false;
+    }
+    this.pushingSidebar = pushingSidebar;
+    this.syncKeydownListener(!!pushingSidebar);
+
+    if (pushingSidebar) {
+      if (!previousPushingSidebar) {
+        this.elementToRestoreFocus = this.activeElementBeforeUpdate;
+      }
+      const sidebar = pushingSidebar === 'start' ? this.sidebarStart : this.sidebarEnd;
+      if (this.isFocusOwner && !sidebar?.matches(':focus-within')) {
+        focusFirstPossible([sidebar]);
+      }
+      return true;
+    }
+
+    const elementToRestoreFocus = this.elementToRestoreFocus;
+    this.elementToRestoreFocus = null;
+    // In the desktop layout the page is operable again and the focus stays where it is.
+    if (this.isNarrowLayout && this.isFocusOwner) {
+      focusFirstPossible([
+        elementToRestoreFocus,
+        // The toggle in the header is rendered anew whenever the start sidebar closes.
+        previousPushingSidebar === 'start' ? this.sidebarStartToggle : undefined,
+        this.header,
+      ]);
+      return true;
+    }
+    return false;
   };
 
   private closePushingSidebar = (): void => {
