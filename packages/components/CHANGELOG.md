@@ -31,6 +31,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Canvas` (🧪Experimental): from a viewport width of 1000px on focus moves to the close button of the end sidebar when
   a button or link in the header opens it, and back to that button or link once the sidebar is closed while it has the
   focus ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+- `Canvas` (🧪Experimental): a sidebar opens and closes without an animation when the application changes
+  `sidebar-start-open` or `sidebar-end-open` on its own, e.g. after the page has loaded or when the viewport width
+  crosses 1000px. It is animated as before after a click within the canvas or when the `Escape` key closes it.
+  ([#4979](https://github.com/porsche-design-system/porsche-design-system/pull/4979))
 
 ### Fixed
 
