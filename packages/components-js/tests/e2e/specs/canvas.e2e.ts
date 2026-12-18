@@ -1,12 +1,83 @@
-import { expect, test } from '@porsche-design-system/testing/playwright';
+import { addEventListener, expect, getEventSummary, test } from '@porsche-design-system/testing/playwright';
 import type { Page } from 'playwright';
 import { getLifecycleStatus, setContentWithDesignSystem, setProperty, waitForStencilLifecycle } from '../helpers';
 
+// WebKit on Linux renders no frame for seconds once the header's backdrop-filter layers appear: the first two frames
+// are that late. Stencil updates with an animation frame, so without waiting for them here the first update of a test
+// would start that late, which the timeout of an assertion does not cover.
+const setCanvasContent = async (page: Page, content: string): Promise<void> => {
+  await setContentWithDesignSystem(page, content);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        let frames = 0;
+        const onFrame = (): void => {
+          frames++;
+          if (frames < 3) {
+            requestAnimationFrame(onFrame);
+          } else {
+            resolve();
+          }
+        };
+        requestAnimationFrame(onFrame);
+      })
+  );
+};
+
 const initCanvas = async (page: Page): Promise<void> => {
-  await setContentWithDesignSystem(page, `<p-canvas><span slot="title">App name</span></p-canvas>`);
+  await setCanvasContent(page, `<p-canvas><span slot="title">App name</span></p-canvas>`);
 };
 
 const getHost = (page: Page) => page.locator('p-canvas');
+const getHeader = (page: Page) => getHost(page).locator('.header');
+const getMain = (page: Page) => getHost(page).locator('.main');
+const getFooter = (page: Page) => getHost(page).locator('.footer');
+const getSidebarStart = (page: Page) => getHost(page).locator('.sidebar--start');
+const getSidebarEnd = (page: Page) => getHost(page).locator('.sidebar--end');
+const getScrim = (page: Page) => getHost(page).locator('.scrim');
+const getSidebarStartToggle = (page: Page) => getHeader(page).locator('p-button button');
+const getSidebarStartButton = (page: Page) => getSidebarStart(page).locator('p-button button');
+const getSidebarEndButton = (page: Page) => getSidebarEnd(page).locator('p-button button');
+const getSettingsButton = (page: Page) => page.locator('#settings button');
+
+// A canvas whose sidebars are controlled like an application does it.
+const initControlledCanvas = async (
+  page: Page,
+  { sidebarStartOpen = false, sidebarEndOpen = false }: { sidebarStartOpen?: boolean; sidebarEndOpen?: boolean } = {}
+): Promise<void> => {
+  await setCanvasContent(
+    page,
+    `<p-canvas sidebar-start-open="${sidebarStartOpen}" sidebar-end-open="${sidebarEndOpen}">
+      <p-button slot="header-end" id="settings">Settings</p-button>
+      <p-button>Page</p-button>
+      <div slot="sidebar-start">
+        <p-select name="some-name" label="Some label">
+          <p-select-option value="a">Option A</p-select-option>
+          <p-select-option value="b">Option B</p-select-option>
+        </p-select>
+        <p-popover>Some popover content</p-popover>
+      </div>
+      <div slot="sidebar-end">
+        <p-button>Sidebar End</p-button>
+      </div>
+      <p-button slot="footer">Footer</p-button>
+    </p-canvas>`
+  );
+  const host = getHost(page);
+  await host.evaluate((el: HTMLElement & { sidebarStartOpen: boolean; sidebarEndOpen: boolean }) => {
+    el.addEventListener('sidebarStartUpdate', (e) => {
+      el.sidebarStartOpen = (e as CustomEvent<{ open: boolean }>).detail.open;
+    });
+    el.addEventListener('sidebarEndDismiss', () => {
+      el.sidebarEndOpen = false;
+    });
+    document.querySelector('#settings')?.addEventListener('click', () => {
+      el.sidebarEndOpen = true;
+    });
+  });
+  await addEventListener(host, 'sidebarStartUpdate');
+  await addEventListener(host, 'sidebarEndDismiss');
+};
 
 // Records the widest visible part of each sidebar over the frames in which the action changes the viewport width.
 const getMaxVisibleSidebarWidths = async (
@@ -60,7 +131,7 @@ test.describe('layout switch at breakpoint m', () => {
       page,
     }) => {
       await page.setViewportSize({ width: from, height: 600 });
-      await setContentWithDesignSystem(
+      await setCanvasContent(
         page,
         `<p-canvas>
           <div slot="sidebar-start">Sidebar Start</div>
@@ -80,7 +151,7 @@ test.describe('layout switch at breakpoint m', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 900, height: 600 });
-    await setContentWithDesignSystem(
+    await setCanvasContent(
       page,
       `<p-canvas sidebar-start-open="true">
         <div slot="sidebar-start">Sidebar Start</div>
@@ -96,9 +167,240 @@ test.describe('layout switch at breakpoint m', () => {
   });
 });
 
+test.describe('sidebar that pushes the page aside below breakpoint m', () => {
+  test.use({ viewport: { width: 999, height: 600 } });
+
+  test('should make the page inert and dim it while the start sidebar is open', async ({ page }) => {
+    await initControlledCanvas(page);
+    for (const part of [getHeader(page), getMain(page), getFooter(page)]) {
+      await expect(part).not.toHaveAttribute('inert');
+    }
+    await expect(getScrim(page)).toBeHidden();
+
+    await setProperty(getHost(page), 'sidebarStartOpen', true);
+
+    for (const part of [getHeader(page), getMain(page), getFooter(page)]) {
+      await expect(part).toHaveAttribute('inert');
+    }
+    await expect(getSidebarStart(page)).not.toHaveAttribute('inert');
+    await expect(getScrim(page)).toBeVisible();
+  });
+
+  test('should show the end sidebar only and make the start sidebar inert while both are open', async ({ page }) => {
+    await initControlledCanvas(page, { sidebarStartOpen: true, sidebarEndOpen: true });
+
+    for (const part of [getHeader(page), getMain(page), getFooter(page), getSidebarStart(page)]) {
+      await expect(part).toHaveAttribute('inert');
+    }
+    await expect(getSidebarEnd(page)).not.toHaveAttribute('inert');
+    await expect(getSidebarEnd(page)).toBeInViewport();
+    await expect(getSidebarStart(page)).not.toBeInViewport();
+  });
+
+  test('should leave the page operable from breakpoint m on', async ({ page }) => {
+    await initControlledCanvas(page, { sidebarStartOpen: true, sidebarEndOpen: true });
+
+    await page.setViewportSize({ width: 1000, height: 600 });
+
+    for (const part of [getHeader(page), getMain(page), getFooter(page), getSidebarStart(page), getSidebarEnd(page)]) {
+      await expect(part).not.toHaveAttribute('inert');
+    }
+    await expect(getScrim(page)).toBeHidden();
+  });
+
+  test('should close the start sidebar on click on the dimmed page', async ({ page }) => {
+    await initControlledCanvas(page, { sidebarStartOpen: true });
+
+    await getScrim(page).click();
+
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).details).toEqual([{ open: false }]);
+    await expect(getMain(page)).not.toHaveAttribute('inert');
+    await expect(getScrim(page)).toBeHidden();
+  });
+
+  test('should close the end sidebar on click on the dimmed page', async ({ page }) => {
+    await initControlledCanvas(page, { sidebarEndOpen: true });
+
+    await page.mouse.click(100, 300); // the part of the page that is left in view at the start side
+
+    expect((await getEventSummary(getHost(page), 'sidebarEndDismiss')).counter).toBe(1);
+    await expect(getMain(page)).not.toHaveAttribute('inert');
+  });
+
+  test('should move the focus to the toggle of the start sidebar and back to the one in the header when Escape closes it', async ({
+    page,
+  }) => {
+    await initControlledCanvas(page);
+
+    await getSidebarStartToggle(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(getSidebarStartButton(page)).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).details).toEqual([
+      { open: true },
+      { open: false },
+    ]);
+    await expect(getSidebarStartToggle(page)).toBeFocused();
+  });
+
+  test('should move the focus to the close button of the end sidebar and back to what opened it when Escape closes it', async ({
+    page,
+  }) => {
+    await initControlledCanvas(page);
+
+    await getSettingsButton(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(getSidebarEndButton(page)).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    expect((await getEventSummary(getHost(page), 'sidebarEndDismiss')).counter).toBe(1);
+    await expect(getSettingsButton(page)).toBeFocused();
+  });
+
+  test('should close the sidebar on Escape while nothing is focused', async ({ page }) => {
+    await initControlledCanvas(page, { sidebarStartOpen: true });
+
+    await page.keyboard.press('Escape');
+
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).details).toEqual([{ open: false }]);
+  });
+
+  test('should leave Escape to an open select in the sidebar', async ({ page }) => {
+    await initControlledCanvas(page, { sidebarStartOpen: true });
+    const selectButton = page.locator('p-select button').first();
+    const listbox = page.locator('p-select [role="listbox"]');
+
+    await selectButton.focus();
+    await page.keyboard.press('Enter');
+    await expect(listbox).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(listbox).toBeHidden();
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).counter).toBe(0);
+
+    await page.keyboard.press('Escape');
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).details).toEqual([{ open: false }]);
+  });
+
+  test('should leave Escape to an open popover in the sidebar', async ({ page }) => {
+    await initControlledCanvas(page, { sidebarStartOpen: true });
+    const popoverButton = page.locator('p-popover button').first();
+    const popover = page.locator('p-popover [popover]');
+
+    await popoverButton.focus();
+    await page.keyboard.press('Enter');
+    await expect(popover).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(popover).toBeHidden();
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).counter).toBe(0);
+
+    await page.keyboard.press('Escape');
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).details).toEqual([{ open: false }]);
+  });
+
+  test('should not close the sidebar on Escape in the desktop layout', async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 600 });
+    await initControlledCanvas(page, { sidebarStartOpen: true });
+
+    await page.locator('p-select button').first().focus();
+    await page.keyboard.press('Escape');
+    await getHost(page).click({ position: { x: 600, y: 300 } });
+
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).counter).toBe(0);
+  });
+});
+
+test.describe('focus of a sidebar that a control of the header opens', () => {
+  test('should move to the toggle of the start sidebar and back to the one in the header when it closes', async ({
+    page,
+  }) => {
+    await initControlledCanvas(page);
+
+    await getSidebarStartToggle(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(getSidebarStartButton(page)).toBeFocused();
+    await expect(getMain(page)).not.toHaveAttribute('inert');
+
+    await page.keyboard.press('Enter');
+    await expect(getSidebarStartToggle(page)).toBeFocused();
+    expect((await getEventSummary(getHost(page), 'sidebarStartUpdate')).details).toEqual([
+      { open: true },
+      { open: false },
+    ]);
+  });
+
+  test('should move to the close button of the end sidebar and back to the control when it closes', async ({
+    page,
+  }) => {
+    await initControlledCanvas(page);
+
+    await getSettingsButton(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(getSidebarEndButton(page)).toBeFocused();
+    await expect(getMain(page)).not.toHaveAttribute('inert');
+
+    await page.keyboard.press('Enter');
+    await expect(getSettingsButton(page)).toBeFocused();
+    expect((await getEventSummary(getHost(page), 'sidebarEndDismiss')).counter).toBe(1);
+  });
+
+  test('should move to the toggle of the start sidebar that opens while its toggle in the header has the focus', async ({
+    page,
+  }) => {
+    await initControlledCanvas(page);
+    await getSidebarStartToggle(page).focus();
+
+    // as an application does that opens the sidebar from breakpoint m on
+    await setProperty(getHost(page), 'sidebarStartOpen', true);
+
+    await expect(getSidebarStartButton(page)).toBeFocused();
+  });
+
+  test('should stay where it is when a sidebar opens that no control of the header has opened', async ({ page }) => {
+    await initControlledCanvas(page);
+    const settingsButton = getSettingsButton(page);
+    await settingsButton.focus();
+
+    await setProperty(getHost(page), 'sidebarEndOpen', true);
+    await waitForStencilLifecycle(page);
+    await setProperty(getHost(page), 'sidebarStartOpen', true);
+    await waitForStencilLifecycle(page);
+
+    await expect(getSidebarEnd(page)).not.toHaveAttribute('inert');
+    await expect(getSidebarStart(page)).not.toHaveAttribute('inert');
+    await expect(settingsButton).toBeFocused();
+  });
+
+  test('should stay where it is when the focus has left the control of the header meanwhile', async ({ page }) => {
+    await initControlledCanvas(page);
+    const pageButton = page.locator('p-canvas > p-button:not([slot]) button');
+    // a control that does something else than to open a sidebar
+    await page.evaluate(() => {
+      const control = document.createElement('p-button');
+      control.id = 'other';
+      control.slot = 'header-end';
+      control.textContent = 'Other';
+      document.querySelector('p-canvas')?.append(control);
+    });
+    const otherButton = page.locator('#other button');
+    await otherButton.focus();
+    await page.keyboard.press('Enter');
+    await pageButton.focus();
+    await otherButton.focus();
+
+    await setProperty(getHost(page), 'sidebarEndOpen', true);
+    await waitForStencilLifecycle(page);
+
+    await expect(getSidebarEnd(page)).not.toHaveAttribute('inert');
+    await expect(otherButton).toBeFocused();
+  });
+});
+
 test.describe('focus of a sidebar that closes', () => {
   const initCanvasWithOpenSidebars = async (page: Page): Promise<void> => {
-    await setContentWithDesignSystem(
+    await setCanvasContent(
       page,
       `<p-canvas sidebar-start-open="true" sidebar-end-open="true">
         <p-button id="page">Page</p-button>
