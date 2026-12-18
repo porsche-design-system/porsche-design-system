@@ -102,7 +102,7 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
 - **Components come from this package:** `remark-components.mjs`, one of the plugins of `mdx-options.mjs`, fails the
   compilation of an MDX file, in Next and in the Markdown build, that renders a component not imported from
   `@porsche-design-system/docs-components/<topic>/<Name>`. Composed MDX may come from anywhere: a default import of an
-  `.mdx` file or a fragment of a data module (`<buttonMeta.introduction />`).
+  `.mdx` file (`<AccessibilityOverview />`) or a member of a module (`<data.fragment />`).
 - **A component renders, it holds no documentation:** what a page documents lives in the package it documents or in the
   Storefront, and the page imports it and passes it as a prop: `<Example example={…} />`,
   `<PartialDocs partial={getPartialDocs(…)} />`. Only the data of the meta packages (component meta, tokens, styles) is

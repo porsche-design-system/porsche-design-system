@@ -10,9 +10,9 @@ import { getHeadingAnchorId } from '@/links';
 
 /**
  * Reads the Storefront's MDX the way it is rendered, without executing it: which fragments a page renders (imported
- * MDX and `*.meta.ts` members such as `<buttonMeta.accessibility.overview />`), which `##` headings and anchors that
- * gives the page, and which links each file contains. Expressions are resolved statically from the TypeScript source
- * of the meta files, e.g. `## {selectMeta.examples.setValue.name}` → `Set Value`.
+ * MDX such as `<AccessibilityOverview />`), which `##` headings and anchors that gives the page, and which links each
+ * file contains. Expressions are resolved statically: the title of an imported example, `## {form.title}`, and a
+ * member of an imported TypeScript module, followed through its object literals.
  */
 
 const srcDir = path.resolve(import.meta.dirname, '../../../src');

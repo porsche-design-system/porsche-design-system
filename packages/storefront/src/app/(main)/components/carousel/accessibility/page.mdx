@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { carouselMeta } from '@/app/(main)/components/carousel/carousel.meta';
+import AccessibilityOverview from '@/app/(main)/components/carousel/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/carousel/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,14 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<carouselMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(carouselMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/carousel/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/carousel/accessibility/carousel-without-skip-path-for-keyboard-users',
+    'components/carousel/accessibility/vague-carousel-label',
+  ])}
+/>
 
-<carouselMeta.accessibility.tests />
+<AccessibilityTests />
