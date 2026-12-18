@@ -212,11 +212,13 @@ tooling and aborts with `ERESOLVE` under [strict peer resolution](#strict-peer-d
 
 ### Why `npm audit fix` aborts with `ERESOLVE`
 
-The private workspace sub-projects (e.g. `packages/assets/projects/*`) declare their shared dev tooling
-(`@rollup/plugin-typescript`, `rollup`, `rollup-plugin-dts`, `tsx`, `typescript`, `change-case`, …) as
-`peerDependencies: "*"`. This is **intentional**: it lets each private workspace consume the single version pinned once
-in the root [`package.json`](../package.json) instead of re-pinning (and drifting) per project. `syncpack` keeps that
-single root version consistent.
+The private workspace sub-projects (e.g. `packages/assets/projects/*`) share one version of their dev tooling. The 8
+asset projects and `packages/storefront/projects/stackblitz` do not declare the rollup plugins of their shared factory
+(`@rollup/plugin-typescript`, `rollup-plugin-dts`) and take them from the root [`package.json`](../package.json). The
+tools their own scripts run (`rollup`, `tsx`, `typescript`, `change-case`, …) are declared as `devDependencies` in each
+project, with one range that `syncpack` keeps consistent. These declarations predate the rule in
+[Where a dependency is declared](#where-a-dependency-is-declared) and stay where they are. npm hoists each of them to
+the root `node_modules`, so every workspace uses that single version.
 
 `npm audit fix` does not understand this hoisting contract. When it finds a transitive advisory whose only "fix" is to
 **downgrade a hoisted build tool**, it picks an old version that pulls in an incompatible `typescript` peer, and the
@@ -228,8 +230,8 @@ conflict surfaces as an `ERESOLVE` against the workspace tree.
 > `typescript`. Migrating the `--dts` libs to `rollup` + `rollup-plugin-dts` removed `tsup` (and that downgrade path)
 > entirely.
 
-**The `"*"` peers are not the bug** — removing them would only hide the conflict, break the single-version hoisting
-contract, and allow duplicate tool versions across workspaces. Keep them.
+**The single hoisted version is not the bug** — pinning a different version per workspace would only hide the conflict,
+break the single-version hoisting contract, and allow duplicate tool versions across workspaces. Keep one version.
 
 ### Remediation policy
 
@@ -344,6 +346,31 @@ machine npm still installs only the matching binary; the rest are recorded but s
 > `npm run npm:update` round (this happened when `next` moved to `^16.3.0` while the binaries stayed on `^16.2.9`). A
 > stale range still resolves, but it may install SWC binaries/types from a different minor than `next`. Always bump the
 > eight entries in **both** workspaces to the same range as `next`.
+
+## Where a dependency is declared
+
+A dependency that is added or moved is declared in the root [`package.json`](../package.json) when more than one
+workspace uses it, and in that workspace's `package.json` when only one does. Declarations that already exist in a
+workspace stay where they are. npm hoists a package to the root `node_modules` from either place, unless a version
+conflict keeps it nested under a workspace. Two kinds always stay in their own `package.json`, because their consumers
+see only that file: the runtime dependencies of a published package, and the dependencies of the
+[StackBlitz starter templates](#stackblitz-starter-templates-npm-workspace-members) and of
+`packages/examples/projects/pages`. The latter's `lib/generateProject.ts` copies the versions of its own `package.json`
+into every generated "Open in StackBlitz" project and throws when one is missing.
+
+Three of the declarations knip flagged break the rule on purpose:
+
+- `vue-tsc` is declared in `packages/components-vue` and `packages/storefront/projects/stackblitz`, not in the root.
+  `@angular/build` pulls in `rolldown-plugin-dts`, whose optional peer accepts only `vue-tsc` `~3.2.0 || ~3.3.0`. A root
+  `vue-tsc` 3.4 is visible to it, and `npm ls vue-tsc` then fails with `ELSPROBLEMS`.
+- `karma` is declared in the root as well as in `packages/components-angular`, so that npm hoists it (248bfd3a4d,
+  "hoisting of karma").
+- `@vanilla-extract/rollup-plugin` is declared in the root as well as in `packages/styles/projects/vanilla-extract`
+  (7936880dfd, "move vanilla-extract dependency to root").
+
+`npm run lint:unused` (knip) fails on a declaration that nothing uses, so `karma` and `@vanilla-extract/rollup-plugin`,
+and every other declaration that knip cannot see being used, carry an exception with its reason in
+[`knip.config.ts`](../knip.config.ts).
 
 ## Nested project workspaces never get a `node_modules` directory
 
@@ -473,7 +500,8 @@ Angular splits into two concerns that are handled separately:
   within Angular's `MAX_TS_VERSION` (`grep -r MAX_TS_VERSION node_modules/@angular/compiler-cli/bundles`); hold
   `typescript` back for the round if a bump would exceed that ceiling. `syncpack` never offers the deprecated
   `@angular/animations` and `@angular/platform-browser-dynamic`, so align their ranges with the rest of the family by
-  hand (in `packages/components-angular` and the StackBlitz Angular starter).
+  hand (`@angular/animations` in `packages/components-angular` and the StackBlitz Angular starter,
+  `@angular/platform-browser-dynamic` in `packages/components-angular` only).
 - **Framework migrations** (code transforms) — owned by the
   [`packages/components-angular/scripts/ng-update.sh`](../packages/components-angular/scripts/ng-update.sh) wrapper
   (`npm run ng:update`).
