@@ -1,14 +1,17 @@
 import { type ComponentMeta, componentMeta } from '@porsche-design-system/component-meta';
 import type { ListItem, PhrasingContent } from 'mdast';
 import { defineMarkdownComponent } from '../../../renderer/define';
+import { getControlledProps } from '../ComponentApi/ComponentApi.contract';
 import { code } from '../metaTable.md';
 
-type Flags = { isDeprecated?: boolean; isExperimental?: boolean };
+type Flags = { isDeprecated?: boolean; isControlled?: boolean; isExperimental?: boolean };
 
 const text = (value: string): PhrasingContent => ({ type: 'text', value });
 
-const flags = ({ isDeprecated, isExperimental }: Flags): PhrasingContent[] => {
-  const names = [isDeprecated && 'deprecated', isExperimental && 'experimental'].filter(Boolean);
+const flags = ({ isDeprecated, isControlled, isExperimental }: Flags): PhrasingContent[] => {
+  const names = [isDeprecated && 'deprecated', isControlled && 'controlled', isExperimental && 'experimental'].filter(
+    Boolean
+  );
   return names.length > 0 ? [text(` (${names.join(', ')})`)] : [];
 };
 
@@ -24,12 +27,18 @@ const component = (tagName: string, meta: ComponentMeta): PhrasingContent[] => [
   ...flags(meta),
 ];
 
+/** The props of a component, each with whether it is controlled, which its meta says apart from its props. */
+const props = (meta: ComponentMeta): [string, Flags & { isRequired?: boolean }][] => {
+  const controlled = getControlledProps(meta);
+  return Object.entries(meta.propsMeta ?? {}).map(([name, prop]) => [
+    name,
+    { ...prop, isControlled: name in controlled },
+  ]);
+};
+
 const ASPECTS: { label: string; names: (meta: ComponentMeta) => [string, Flags][] }[] = [
-  { label: 'Properties', names: (meta) => Object.entries(meta.propsMeta ?? {}) },
-  {
-    label: 'Required properties',
-    names: (meta) => Object.entries(meta.propsMeta ?? {}).filter(([, prop]) => prop.isRequired),
-  },
+  { label: 'Properties', names: props },
+  { label: 'Required properties', names: (meta) => props(meta).filter(([, prop]) => prop.isRequired) },
   { label: 'Events', names: (meta) => Object.entries(meta.eventsMeta ?? {}) },
   { label: 'Named slots', names: (meta) => Object.entries(meta.slotsMeta ?? {}).filter(([name]) => name !== '') },
   { label: 'Nested components', names: (meta) => (meta.nestedComponents ?? []).map((tagName) => [tagName, {}]) },
@@ -42,7 +51,7 @@ const item = (children: ListItem['children']): ListItem => ({ type: 'listItem', 
  *
  * In Markdown, a list with an item per component, where the Storefront has a table with a column per component: its
  * props with the required ones apart, its events, its named slots and the components it nests, each name followed by
- * its status. A table of them, padded to its widest cell, would take most of what a file may hold. The values of a
+ * its status and, for a prop, whether it is controlled. A table of them, padded to its widest cell, would take most of what a file may hold. The values of a
  * prop, which the Storefront shows on demand, are in the API of its component, which the item links.
  *
  * @example

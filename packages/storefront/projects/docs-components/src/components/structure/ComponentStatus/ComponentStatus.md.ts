@@ -1,6 +1,5 @@
-import { componentMeta } from '@porsche-design-system/component-meta';
 import { defineMarkdownComponent } from '../../../renderer/define';
-import type { ComponentStatusProps } from './ComponentStatus.contract';
+import { type ComponentStatusProps, getComponentStatus } from './ComponentStatus.contract';
 
 /**
  * Marks a deprecated or experimental component next to its heading.
@@ -9,7 +8,6 @@ import type { ComponentStatusProps } from './ComponentStatus.contract';
  * component.
  */
 export const ComponentStatus = defineMarkdownComponent<ComponentStatusProps>('ComponentStatus', ({ tagName }) => {
-  const { isDeprecated, isExperimental } = componentMeta[tagName];
-  const status = [isDeprecated && 'deprecated', isExperimental && 'experimental'].filter(Boolean).join(', ');
+  const status = getComponentStatus(tagName);
   return status ? [{ type: 'text', value: `(${status})` }] : [];
 });

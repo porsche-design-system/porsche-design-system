@@ -16,7 +16,8 @@ import {
 import type { TagName } from '@porsche-design-system/shared';
 import { INTERNAL_TAG_NAMES, TAG_NAMES } from '@porsche-design-system/shared';
 import { Fragment, type ReactNode, useState } from 'react';
-import { getFlags } from '@/utils/getFlags';
+import { FlagsLegend, getFlags } from '@/utils/getFlags';
+import { getControlledProps } from '../ComponentApi/ComponentApi.contract';
 
 const tagNames = TAG_NAMES.filter((x) => !INTERNAL_TAG_NAMES.includes(x));
 
@@ -130,6 +131,7 @@ export const ComponentOverview = () => {
         {tagNames.map((tagName) => (
           <PTableCell key={tagName} className="align-top">
             {getProps(tagName, filterProps).map(([propName, propMeta]) => {
+              const isControlled = propName in getControlledProps(componentMeta[tagName as TagName]);
               const id = `${columnName}-${tagName}-${propName}`;
               const isExpanded = showAllValues !== toggledProps.has(id);
               return (
@@ -141,7 +143,7 @@ export const ComponentOverview = () => {
                       aria-expanded={isExpanded}
                       onClick={() => toggleProp(id)}
                     >
-                      {propName} {getFlags(propMeta)}
+                      {propName} {getFlags({ ...propMeta, isControlled })}
                     </button>
                     {isExpanded && <div>{formatAllowedValues(propMeta)}</div>}
                   </code>
@@ -178,11 +180,7 @@ export const ComponentOverview = () => {
   return (
     <div>
       <div className="flex justify-between mb-static-md">
-        <div>
-          🛠 = breakpointCustomizable
-          <br />🚫 = deprecated
-          <br />🧪 = experimental
-        </div>
+        <FlagsLegend flags={['isDeprecated', 'isBreakpointCustomizable', 'isControlled', 'isExperimental']} />
         <PSwitch onUpdate={handleSwitchUpdate} checked={showAllValues}>
           Show all prop values
         </PSwitch>

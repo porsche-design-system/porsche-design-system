@@ -1,5 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from '@porsche-design-system/docs-components/reference/ComponentApi';
+import { ComponentApiLegend } from '@porsche-design-system/docs-components/reference/ComponentApiLegend';
 import { componentMeta } from '@porsche-design-system/component-meta';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { multiSelectMeta } from '@/app/(main)/components/multi-select/multi-select.meta';
@@ -12,12 +13,18 @@ export const metadata = {
 
 # Multi Select <ComponentStatus tagName="p-multi-select"></ComponentStatus>
 
-<TableOfContents headings={['Multi Select', 'Multi Select Option']} />
+<TableOfContents headings={['Multi Select', 'Multi Select Option', 'Optgroup']} />
 
 ## Multi Select
 
-<ComponentApi api={multiSelectMeta.api} showTableOfContents={false} />
+<ComponentApi api={multiSelectMeta.api} showTableOfContents={false} showLegend={false} />
 
 ## Multi Select Option
 
-<ComponentApi api={componentMeta['p-multi-select-option']} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-multi-select-option']} showTableOfContents={false} showLegend={false} />
+
+## Optgroup
+
+<ComponentApi api={componentMeta['p-optgroup']} showTableOfContents={false} showLegend={false} />
+
+<ComponentApiLegend apis={[multiSelectMeta.api, componentMeta['p-multi-select-option'], componentMeta['p-optgroup']]} />

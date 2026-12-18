@@ -21,7 +21,8 @@ import { serializeMarkdown } from './render';
  */
 export type PagePlace = {
   category: { route: string; title: string; description?: string };
-  sitemapPage: { route: string; title: string };
+  /** `status` marks the page in the index of an output, e.g. `deprecated` for a component. */
+  sitemapPage: { route: string; title: string; status?: string };
   tab?: string;
 };
 
