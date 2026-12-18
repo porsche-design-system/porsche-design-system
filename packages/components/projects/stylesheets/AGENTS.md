@@ -19,9 +19,8 @@ lived in two separate packages (a meta package and a CSS build package):
 2. **CSS build** — `scripts/` generates the published stylesheets (`variables.css`, `color-scheme.css`, `normalize.css`,
    `font-face.css` and the combined `index.css`) from the meta into `lib/`. These CSS files are exported via subpath
    exports (e.g. `@porsche-design-system/stylesheets/index.css`) and copied into the framework wrappers.
-3. **Skill (docs generation)** — `skill/skill.ts` is a pure serializer over the meta for the docs/LLM skill, mirroring
-   the `scss` / `tailwindcss` skill layout. The storefront skill generator imports it directly; this package does not
-   emit a separate skill artifact and the serializer is snapshot-tested here.
+3. **Docs** — the Storefront renders its Stylesheets pages from the meta, and the knowledge skill is built from those
+   pages, so this package holds no documentation of its own.
 
 The package itself is `"private": true`. Only `lib/*.css` reaches npm consumers, via the wrapper subpaths `./index.css`,
 `./variables.css`, `./normalize.css`, `./font-face.css`, `./color-scheme.css` and `./cn/*`. Neither `dist/` (the name
@@ -54,9 +53,6 @@ scripts/
 ├── buildCssVariableConstants.ts    # Generates src/generated/cssVariables/** (one plain-literal const per variable) from cssVariableTokens
 ├── buildStylesheetsCss.ts         # Renders every `globalStylesMeta` entry to its CSS file via renderCss + Prettier
 └── buildFontFaceCss.ts            # Builds font-face.css (com + cn) from @porsche-design-system/font-face
-skill/                              # Pure docs serializer consumed by the storefront generator
-├── intro.md, how-to-use.md        # Hand-authored markdown prepended to the generated doc
-└── skill.ts                       # `getStylesheetsSkill()`: pure serializer over stylesheetsMeta + globalStylesMeta
 ```
 
 The catalog uses the shared cross-solution vocabulary (`font`, `font.size`, `border.radius`, `motion.ease`) so it lines
@@ -102,10 +98,9 @@ resolved `meta` (`CssNode` tree). The `buildStylesheetsCss.ts` script only itera
 `renderCss(entry.meta)` and writes the result to `entry.file` through Prettier — it contains no CSS structure of its
 own. `font-face.css` is intentionally **not** modeled here; it is a raw stylesheet built from the font-face package.
 
-For docs and the LLM skill (`skill/skill.ts`), the documented catalog `stylesheetsMeta` is the partitionable surface:
-walk it and use `kindOf` to split CSS-variable **tokens** from `.scheme-*` **utilities**. Single entries (e.g.
-`stylesheetsMeta.color.background.canvas`) can be read directly; the storefront imports it from
-`@porsche-design-system/stylesheets/meta`.
+For the docs, the documented catalog `stylesheetsMeta` is the partitionable surface: walk it and use `kindOf` to split
+CSS-variable **tokens** from `.scheme-*` **utilities**. Single entries (e.g. `stylesheetsMeta.color.background.canvas`)
+can be read directly; the storefront imports it from `@porsche-design-system/stylesheets/meta`.
 
 ## Deprecating a Global Style
 

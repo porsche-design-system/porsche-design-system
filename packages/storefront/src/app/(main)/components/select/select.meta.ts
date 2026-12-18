@@ -2,23 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/select/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/select/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/select/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/select/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const selectMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/select/default',
-  examples: [
-    'components/select/form',
-    'components/select/required',
-    'components/select/slotted-images',
-    'components/select/slots',
-    'components/select/set-value',
-    'components/select/optgroups',
-    'components/select/async-filter',
-    'components/select/selected-slot',
-  ],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

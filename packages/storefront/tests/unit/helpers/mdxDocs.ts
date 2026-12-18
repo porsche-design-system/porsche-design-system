@@ -259,21 +259,6 @@ const visit = (node: Nodes, callback: (node: Nodes) => void): void => {
   }
 };
 
-/**
- * The string literals `exportName.a.b` holds in a TypeScript module, a single one or an array of them:
- * `buttonMeta.examples` → `['components/button/form', …]`.
- */
-export const getStringsOf = (file: string, exportName: string, members: string[]): string[] => {
-  const value = findExport(parseTs(file), exportName, members);
-  const elements = value && ts.isArrayLiteralExpression(value) ? [...value.elements] : value ? [value] : [];
-  return elements.map((element) => {
-    if (!ts.isStringLiteralLike(element)) {
-      throw new Error(`${toRelativePath(file)}: ${[exportName, ...members].join('.')} holds more than string literals`);
-    }
-    return element.text;
-  });
-};
-
 /** The name of the example a JSX element renders, `example={form}` → `form`. */
 const getExampleAttribute = (attributes: unknown[]): string | undefined => {
   const attribute = (attributes as { type: string; name?: string; value?: unknown }[]).find(

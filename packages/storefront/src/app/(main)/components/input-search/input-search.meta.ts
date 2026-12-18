@@ -3,14 +3,10 @@ import AccessibilityOverview from '@/app/(main)/components/input-search/accessib
 import AccessibilityTests from '@/app/(main)/components/input-search/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/input-search/configurator/introduction.mdx';
 import AriaComboboxDescription from '@/app/(main)/components/input-search/examples/aria-combobox/example.mdx';
-import Usage from '@/app/(main)/components/input-search/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const inputSearchMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/input-search/default',
-  examples: ['components/input-search/form', 'components/input-search/slots'],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

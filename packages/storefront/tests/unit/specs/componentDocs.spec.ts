@@ -3,11 +3,11 @@ import path from 'node:path';
 import { componentMeta } from '@porsche-design-system/component-meta';
 import type { TagName } from '@porsche-design-system/shared';
 import { describe, expect, it } from 'vitest';
-import { appDir, getRenderedExampleIds, getStringsOf } from '../helpers/mdxDocs';
+import { appDir, getRenderedExampleIds } from '../helpers/mdxDocs';
 
 /**
- * A component's meta lists the ids of its examples for the skill; its pages import and render the same examples for the
- * Storefront. Both have to show the same examples, in the same order.
+ * What the pages of every component have in common: the default example on the configurator page, the API of a child
+ * component on the API page of its parent, the legend of an API and the notification of a component's status.
  */
 
 const componentsDir = path.join(appDir, '(main)', 'components');
@@ -16,14 +16,6 @@ const components = fs
   .readdirSync(componentsDir)
   .filter((component) => fs.existsSync(path.join(componentsDir, component, `${component}.meta.ts`)))
   .sort();
-
-/** `input-date` → the ids `inputDateMeta.<members>` lists in `input-date.meta.ts`. */
-const fromMeta = (component: string, members: string[]): string[] =>
-  getStringsOf(
-    path.join(componentsDir, component, `${component}.meta.ts`),
-    `${component.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())}Meta`,
-    members
-  );
 
 /** The ids of the examples a page of the component renders with `element`, none without the page. */
 const fromPage = (component: string, page: string, element: string): string[] => {
@@ -69,10 +61,14 @@ describe('component docs', () => {
     expect(components.length).toBeGreaterThan(50);
   });
 
-  it('render the examples of their meta on the examples page, in its order', () => {
-    expect(byComponent((component) => fromPage(component, 'examples', 'Example'))).toEqual(
-      byComponent((component) => fromMeta(component, ['examples']))
+  it('render examples of their own on the examples page', () => {
+    const foreign = components.flatMap((component) =>
+      fromPage(component, 'examples', 'Example')
+        .filter((id) => !id.startsWith(`components/${component}/`))
+        .map((id) => `${component}: ${id}`)
     );
+
+    expect(foreign).toEqual([]);
   });
 
   it('list the API of a child component on the API page of each parent that has one, or else on some API page', () => {
@@ -139,9 +135,9 @@ describe('component docs', () => {
     ).toEqual([]);
   });
 
-  it('render the default example of their meta on the configurator page', () => {
+  it('render their default example on the configurator page', () => {
     expect(byComponent((component) => fromPage(component, 'configurator', 'Configurator'))).toEqual(
-      byComponent((component) => fromMeta(component, ['configurator']))
+      byComponent((component) => [`components/${component}/default`])
     );
   });
 });

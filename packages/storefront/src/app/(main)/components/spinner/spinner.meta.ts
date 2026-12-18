@@ -3,20 +3,10 @@ import AccessibilityOverview from '@/app/(main)/components/spinner/accessibility
 import AccessibilityTests from '@/app/(main)/components/spinner/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/spinner/configurator/introduction.mdx';
 import NotesDisableAnimationDescription from '@/app/(main)/components/spinner/notes/disable-animation/note.mdx';
-import Usage from '@/app/(main)/components/spinner/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const spinnerMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/spinner/default',
-  examples: [
-    'components/spinner/size',
-    'components/spinner/size-css-var',
-    'components/spinner/responsive-size',
-    'components/spinner/color',
-    'components/spinner/color-css-var',
-  ],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [
