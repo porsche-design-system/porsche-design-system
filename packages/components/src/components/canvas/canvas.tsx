@@ -6,10 +6,15 @@ import { getComponentCss } from './canvas-styles';
 import {
   CANVAS_BACKGROUNDS,
   type CanvasBackground,
+  type CanvasFocusCandidate,
+  type CanvasFocusChange,
+  type CanvasLayout,
   type CanvasSidebar,
   type CanvasSidebarStartUpdateEventDetail,
   focusFirstPossible,
   getActiveElement,
+  getFocus,
+  getFocusChange,
   getPushingSidebar,
   isWithinOpenOverlay,
   skipTransition,
@@ -72,21 +77,18 @@ export class Canvas {
   private matchMediaQueryM = window.matchMedia(`(min-width: ${breakpointM}px)`);
   // The sidebar that pushed the page aside in the last render.
   private pushingSidebar: CanvasSidebar | undefined;
+  private hasKeydownListener = false;
+  // The layout of the last render, which the next update is compared with.
+  private renderedLayout: CanvasLayout;
+  // Where the focus goes with the update that is under way.
+  private focusChange: CanvasFocusChange;
+  private activeElementBeforeUpdate: HTMLElement | null;
   // What had the focus before it moved into a sidebar that pushed the page aside or into the end sidebar, to give it
   // back once the sidebar is closed.
   private elementToRestoreFocus: HTMLElement | null;
-  private activeElementBeforeUpdate: HTMLElement | null;
-  // Focus is only moved when it is in the canvas or nowhere, never taken from an element outside.
-  private isFocusOwner = false;
-  private hadFocusInSidebarStart = false;
-  private hadFocusInSidebarEnd = false;
-  private hasKeydownListener = false;
-  private wasSidebarStartOpen = false;
-  private wasSidebarEndOpen = false;
   // The control of the header that was activated while it had the focus, until the focus leaves it or the canvas
   // updates. A sidebar that opens meanwhile was opened by it.
   private activatedHeaderControl: HTMLElement | null = null;
-  private sidebarOpenedFromHeader: CanvasSidebar | undefined;
 
   @Listen('click', { capture: true })
   public onClick(e: MouseEvent): void {
@@ -109,59 +111,47 @@ export class Canvas {
   }
 
   public componentDidLoad(): void {
-    this.pushingSidebar = getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen);
-    this.syncKeydownListener(!!this.pushingSidebar);
-    this.wasSidebarStartOpen = this.sidebarStartOpen;
-    this.wasSidebarEndOpen = this.sidebarEndOpen;
+    this.updateRenderedLayout();
   }
 
   public componentWillUpdate(): void {
-    // A sidebar that closes and a page that gets locked turn inert, which drops the focus from them.
-    this.hadFocusInSidebarStart = !!this.sidebarStart?.matches(':focus-within');
-    this.hadFocusInSidebarEnd = !!this.sidebarEnd?.matches(':focus-within');
-
+    // A sidebar that closes and a page that gets locked turn inert, which drops the focus from them. So where the focus
+    // goes is decided before the update.
     const activeElement = getActiveElement();
     this.activeElementBeforeUpdate = activeElement === document.body ? null : activeElement;
-
-    if (getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen) !== this.pushingSidebar) {
-      this.isFocusOwner = !this.activeElementBeforeUpdate || this.host.matches(':focus-within');
-    }
-
-    // A sidebar that a control of the header opens takes the focus in every layout. The toggle of the start sidebar is
-    // such a control without having been activated: it leaves the header once the sidebar is open, and the focus with it.
-    const isHeaderControlActivated = !!this.activatedHeaderControl && this.activatedHeaderControl === activeElement;
-    if (this.sidebarEndOpen && !this.wasSidebarEndOpen && isHeaderControlActivated) {
-      this.sidebarOpenedFromHeader = 'end';
-    } else if (
-      this.sidebarStartOpen &&
-      !this.wasSidebarStartOpen &&
-      (isHeaderControlActivated || this.sidebarStartToggle?.matches(':focus-within'))
-    ) {
-      this.sidebarOpenedFromHeader = 'start';
-    } else {
-      this.sidebarOpenedFromHeader = undefined;
-    }
+    this.focusChange = getFocusChange(
+      this.renderedLayout,
+      this.captureLayout(),
+      getFocus(this.activeElementBeforeUpdate, this.host, this.sidebarStart, this.sidebarEnd, this.sidebarStartToggle),
+      !!this.activatedHeaderControl && this.activatedHeaderControl === activeElement
+    );
   }
 
   public componentDidUpdate(): void {
-    if (!this.updateFocusOfPushingSidebar()) {
-      if (this.sidebarOpenedFromHeader === 'start') {
-        focusFirstPossible([this.sidebarStartButton, this.sidebarStart]);
-      } else if (this.sidebarOpenedFromHeader === 'end') {
-        this.elementToRestoreFocus = this.activeElementBeforeUpdate;
-        focusFirstPossible([this.sidebarEndButton, this.sidebarEnd]);
-      } else if (this.hadFocusInSidebarStart && !this.sidebarStartOpen) {
-        // The toggle in the header is rendered anew whenever the start sidebar closes.
-        focusFirstPossible([this.sidebarStartToggle, this.header]);
-      } else if (this.hadFocusInSidebarEnd && !this.sidebarEndOpen) {
-        focusFirstPossible([this.elementToRestoreFocus, this.header]);
-      }
-    }
-    if (!this.sidebarEndOpen && !this.pushingSidebar) {
+    const { candidates, elementToRestoreFocus } = this.focusChange;
+    // The toggle in the header is rendered anew whenever the start sidebar closes, so the elements are looked up after
+    // the update.
+    const elements: Record<CanvasFocusCandidate, HTMLElement | null | undefined> = {
+      sidebarStartButton: this.sidebarStartButton,
+      sidebarStart: this.sidebarStart,
+      sidebarEndButton: this.sidebarEndButton,
+      sidebarEnd: this.sidebarEnd,
+      sidebarStartToggle: this.sidebarStartToggle,
+      header: this.header,
+      elementToRestoreFocus: this.elementToRestoreFocus,
+    };
+    const elementsToFocus = candidates.map((candidate) => elements[candidate]);
+
+    if (elementToRestoreFocus === 'remember') {
+      this.elementToRestoreFocus = this.activeElementBeforeUpdate;
+    } else if (elementToRestoreFocus === 'forget') {
       this.elementToRestoreFocus = null;
     }
-    this.wasSidebarStartOpen = this.sidebarStartOpen;
-    this.wasSidebarEndOpen = this.sidebarEndOpen;
+    if (elementsToFocus.length) {
+      focusFirstPossible(elementsToFocus);
+    }
+
+    this.updateRenderedLayout();
     this.activatedHeaderControl = null;
   }
 
@@ -297,47 +287,18 @@ export class Canvas {
     this.sidebarEndDismiss.emit();
   };
 
-  // Moves the focus with the sidebar that pushes the page aside in the narrow layout: to its button when it opens, and
-  // back to what had the focus before when it closes. Returns whether it took care of the focus.
-  private updateFocusOfPushingSidebar = (): boolean => {
-    const pushingSidebar = getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen);
-    const previousPushingSidebar = this.pushingSidebar;
+  private captureLayout = (): CanvasLayout => {
+    return {
+      isNarrowLayout: this.isNarrowLayout,
+      isSidebarStartOpen: this.sidebarStartOpen,
+      isSidebarEndOpen: this.sidebarEndOpen,
+    };
+  };
 
-    if (pushingSidebar === previousPushingSidebar) {
-      return false;
-    }
-    this.pushingSidebar = pushingSidebar;
-    this.syncKeydownListener(!!pushingSidebar);
-
-    if (pushingSidebar) {
-      const [sidebar, sidebarButton] =
-        pushingSidebar === 'start'
-          ? [this.sidebarStart, this.sidebarStartButton]
-          : [this.sidebarEnd, this.sidebarEndButton];
-      const hasFocus = !!sidebar?.matches(':focus-within');
-      // A sidebar that had the focus already keeps what it took it from, as the end sidebar opened from the header.
-      if (!previousPushingSidebar && !hasFocus) {
-        this.elementToRestoreFocus = this.activeElementBeforeUpdate;
-      }
-      if (this.isFocusOwner && !hasFocus) {
-        focusFirstPossible([sidebarButton, sidebar]);
-      }
-      return true;
-    }
-
-    const elementToRestoreFocus = this.elementToRestoreFocus;
-    this.elementToRestoreFocus = null;
-    // In the desktop layout the page is operable again and the focus stays where it is.
-    if (this.isNarrowLayout && this.isFocusOwner) {
-      focusFirstPossible([
-        elementToRestoreFocus,
-        // The toggle in the header is rendered anew whenever the start sidebar closes.
-        previousPushingSidebar === 'start' ? this.sidebarStartToggle : undefined,
-        this.header,
-      ]);
-      return true;
-    }
-    return false;
+  private updateRenderedLayout = (): void => {
+    this.renderedLayout = this.captureLayout();
+    this.pushingSidebar = getPushingSidebar(this.isNarrowLayout, this.sidebarStartOpen, this.sidebarEndOpen);
+    this.syncKeydownListener(!!this.pushingSidebar);
   };
 
   private closePushingSidebar = (): void => {

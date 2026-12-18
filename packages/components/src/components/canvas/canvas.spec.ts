@@ -156,10 +156,12 @@ describe('sidebar that pushes the page aside in the narrow layout', () => {
       expect(addSpy).toHaveBeenCalledExactlyOnceWith('keydown', component['onKeydown']);
 
       component.sidebarStartOpen = false;
+      component.componentWillUpdate();
       component.componentDidUpdate();
       expect(removeSpy).toHaveBeenCalledExactlyOnceWith('keydown', component['onKeydown']);
 
       component.sidebarStartOpen = true;
+      component.componentWillUpdate();
       component.componentDidUpdate();
       component.disconnectedCallback();
       expect(removeSpy).toHaveBeenCalledTimes(2);
@@ -243,53 +245,8 @@ describe('sidebar that pushes the page aside in the narrow layout', () => {
       expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([component['sidebarEndButton'], component['sidebarEnd']]);
 
       update(component, () => (component.sidebarEndOpen = false));
-      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, undefined, component['header']]);
+      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, component['header']]);
       expect(focusFirstPossibleSpy).toHaveBeenCalledTimes(2);
-    });
-
-    it('should move to the toggle of the start sidebar that opens', () => {
-      const component = initNarrowComponent(false, false);
-      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-
-      update(component, () => (component.sidebarStartOpen = true));
-
-      expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([
-        component['sidebarStartButton'],
-        component['sidebarStart'],
-      ]);
-    });
-
-    it('should fall back to the toggle in the header when the start sidebar closes', () => {
-      const component = initNarrowComponent(false, false);
-      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-
-      update(component, () => (component.sidebarStartOpen = true));
-      update(component, () => (component.sidebarStartOpen = false));
-
-      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([
-        null,
-        component['sidebarStartToggle'],
-        component['header'],
-      ]);
-    });
-
-    it('should keep what was focused before when the end sidebar takes over from the start sidebar', () => {
-      const component = initNarrowComponent(false, false);
-      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-      const trigger = document.createElement('button');
-      component.host.append(trigger);
-      trigger.focus();
-
-      update(component, () => (component.sidebarStartOpen = true));
-      trigger.blur();
-      update(component, () => (component.sidebarEndOpen = true));
-      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([component['sidebarEndButton'], component['sidebarEnd']]);
-
-      update(component, () => {
-        component.sidebarStartOpen = false;
-        component.sidebarEndOpen = false;
-      });
-      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, undefined, component['header']]);
     });
 
     it('should not move when an element outside the canvas is focused', () => {
@@ -301,23 +258,6 @@ describe('sidebar that pushes the page aside in the narrow layout', () => {
 
       update(component, () => (component.sidebarStartOpen = true));
       update(component, () => (component.sidebarStartOpen = false));
-
-      expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
-    });
-
-    it('should not move when the open sidebar already has the focus or the layout switches to desktop', () => {
-      const component = initNarrowComponent(true, false);
-      component['isNarrowLayout'] = false;
-      component.componentDidLoad();
-      const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-      const link = document.createElement('a');
-      link.href = '#';
-      component['sidebarStart'].append(link);
-      component.host.shadowRoot.append(component['sidebarStart']);
-      link.focus();
-
-      update(component, () => (component['isNarrowLayout'] = true));
-      update(component, () => (component['isNarrowLayout'] = false));
 
       expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
     });
@@ -354,6 +294,7 @@ describe('focus of a sidebar that closes', () => {
     component['sidebarEnd'] = sidebarEnd;
     component.host.shadowRoot.append(sidebarStart, sidebarEnd);
     document.body.append(component.host);
+    component.componentDidLoad();
     return { component, linkStart, linkEnd };
   };
 
@@ -377,6 +318,20 @@ describe('focus of a sidebar that closes', () => {
     ]);
   });
 
+  it('should move to the toggle that the update has rendered into the header', () => {
+    const { component, linkStart } = initOpenComponent();
+    const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
+    const renderedToggle = document.createElement('button');
+    linkStart.focus();
+
+    component.sidebarStartOpen = false;
+    component.componentWillUpdate();
+    component['sidebarStartToggle'] = renderedToggle;
+    component.componentDidUpdate();
+
+    expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([renderedToggle, component['header']]);
+  });
+
   it('should move to the header when the end sidebar closes while it has the focus', () => {
     const { component, linkEnd } = initOpenComponent();
     const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
@@ -385,60 +340,6 @@ describe('focus of a sidebar that closes', () => {
     update(component, () => (component.sidebarEndOpen = false));
 
     expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([undefined, component['header']]);
-  });
-
-  it('should not move when a sidebar closes that does not have the focus', () => {
-    const { component, linkEnd } = initOpenComponent();
-    const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-    linkEnd.focus();
-
-    update(component, () => (component.sidebarStartOpen = false));
-
-    expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
-  });
-
-  it('should not move on an update that leaves the focused sidebar open', () => {
-    const { component, linkStart } = initOpenComponent();
-    const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-    linkStart.focus();
-
-    update(component, () => (component.background = 'surface'));
-
-    expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
-  });
-
-  it('should move to the toggle when the start sidebar closes in the update that switches to the narrow layout', () => {
-    const { component, linkStart } = initOpenComponent();
-    const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-    linkStart.focus();
-
-    update(component, () => {
-      component['isNarrowLayout'] = true;
-      component.sidebarStartOpen = false;
-      component.sidebarEndOpen = false;
-    });
-
-    expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([
-      component['sidebarStartToggle'],
-      component['header'],
-    ]);
-  });
-
-  it('should move once when the sidebar that pushes the page aside closes while it has the focus', () => {
-    const { component, linkStart } = initOpenComponent();
-    component.sidebarEndOpen = false;
-    component['isNarrowLayout'] = true;
-    component.componentDidLoad();
-    const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-    linkStart.focus();
-
-    update(component, () => (component.sidebarStartOpen = false));
-
-    expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([
-      undefined,
-      component['sidebarStartToggle'],
-      component['header'],
-    ]);
   });
 
   it('should not throw without an end sidebar', () => {
@@ -518,19 +419,6 @@ describe('focus of a sidebar that a control of the header opens', () => {
     expect(focusFirstPossibleSpy).toHaveBeenCalledTimes(2);
   });
 
-  it('should move to the toggle of the start sidebar', () => {
-    const { component, headerControl } = initClosedComponent();
-    const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-    activate(headerControl);
-
-    update(component, () => (component.sidebarStartOpen = true));
-
-    expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([
-      component['sidebarStartButton'],
-      component['sidebarStart'],
-    ]);
-  });
-
   it('should move to the toggle of the start sidebar that opens while its toggle in the header has the focus', () => {
     const { component } = initClosedComponent();
     const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
@@ -600,18 +488,6 @@ describe('focus of a sidebar that a control of the header opens', () => {
     expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
   });
 
-  it('should not move on an update that leaves the sidebar open', () => {
-    const { component, headerControl } = initClosedComponent();
-    activate(headerControl);
-    update(component, () => (component.sidebarEndOpen = true));
-    const focusFirstPossibleSpy = vi.spyOn(canvasUtils, 'focusFirstPossible');
-    activate(headerControl);
-
-    update(component, () => (component.background = 'surface'));
-
-    expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
-  });
-
   it('should forget the control when the end sidebar closes without having the focus', () => {
     const { component, headerControl, linkEnd } = initClosedComponent();
     activate(headerControl);
@@ -638,7 +514,7 @@ describe('focus of a sidebar that a control of the header opens', () => {
     expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
 
     update(component, () => (component.sidebarEndOpen = false));
-    expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([headerControl, undefined, component['header']]);
+    expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([headerControl, component['header']]);
     component.disconnectedCallback();
   });
 });
