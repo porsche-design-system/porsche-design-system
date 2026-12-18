@@ -18,6 +18,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/tsconfig": "^0.9.1",
+    "lightningcss": "^1.33.0",
     "postcss": "^8",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",

@@ -69,8 +69,10 @@
     "dts-bundle-generator": "^10.0.0",
     "fast-glob": "^3.3.3",
     "jss": "^10.10.0",
+    "jss-plugin-camel-case": "^10.10.0",
+    "jss-plugin-global": "^10.10.0",
+    "jss-plugin-nested": "^10.10.0",
     "jss-plugin-sort-css-media-queries": "^1.0.1-beta.0",
-    "jss-preset-default": "^10.10.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"

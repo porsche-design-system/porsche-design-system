@@ -32,7 +32,6 @@
     "@porsche-design-system/testing": "0.0.0",
     "@porsche-design-system/tokens-meta": "0.0.0",
     "@porsche-design-system/vanilla-extract": "0.0.0",
-    "@testing-library/jest-dom": "^8.0.0",
     "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.11",
