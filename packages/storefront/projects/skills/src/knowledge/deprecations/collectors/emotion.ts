@@ -1,5 +1,5 @@
 import { emotionDeprecations } from '@porsche-design-system/emotion/meta';
-import { skillReference } from '@/outputs/knowledgeSkill';
+import { skillReference } from '@/outputs';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 

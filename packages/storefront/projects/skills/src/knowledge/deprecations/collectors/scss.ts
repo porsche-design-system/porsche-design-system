@@ -1,5 +1,5 @@
 import { scssDeprecations } from '@porsche-design-system/scss';
-import { skillReference } from '@/outputs/knowledgeSkill';
+import { skillReference } from '@/outputs';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 

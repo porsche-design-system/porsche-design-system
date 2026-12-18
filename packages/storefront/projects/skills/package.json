@@ -4,12 +4,6 @@
   "private": true,
   "license": "UNLICENSED",
   "scope": "@porsche-design-system",
-  "exports": {
-    "./registry": {
-      "types": "./src/registry.ts",
-      "default": "./src/registry.ts"
-    }
-  },
   "scripts": {
     "build:skills": "node --import tsx --import @porsche-design-system/docs-components/register scripts/build-skills.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",

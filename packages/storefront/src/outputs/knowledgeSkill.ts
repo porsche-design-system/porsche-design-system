@@ -1,8 +1,10 @@
 import path from 'node:path';
-import type { OutputDefinition } from '@porsche-design-system/docs-components/markdown';
+import type { OutputDefinition, OutputSources } from '@porsche-design-system/docs-components/markdown';
 import { type Framework, getSkillName } from '@porsche-design-system/shared/models';
+import { getHeadingAnchorId } from '../links';
 import { getStorefrontUrl } from '../utils/storefrontUrl';
-import { markdownOutput } from './markdown';
+import { MARKDOWN_INDEX, markdownOutput } from './markdown';
+import { getExamplePages, getPublicFiles, getSitemapSources } from './sitemapSources';
 
 /**
  * The knowledge skill of a framework (`pds-knowledge-react`), which ships in the wrapper of that framework: the
@@ -73,3 +75,14 @@ export const knowledgeSkillOutput = (framework: Framework, version: string, inst
     },
   } satisfies OutputDefinition;
 };
+
+/**
+ * The Storefront a skill is written from. The skills are built before the wrappers, and so before the Storefront: the
+ * files it serves are those in `public/` that are tracked, the built pages of the examples, which its `prebuild`
+ * copies there later, and the index of its Markdown.
+ */
+export const getKnowledgeSources = (): OutputSources => ({
+  ...getSitemapSources(),
+  files: [...getPublicFiles(), ...getExamplePages(), MARKDOWN_INDEX],
+  headingAnchor: getHeadingAnchorId,
+});

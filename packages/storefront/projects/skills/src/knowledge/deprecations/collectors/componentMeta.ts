@@ -1,5 +1,5 @@
 import { componentMeta } from '@porsche-design-system/component-meta';
-import { skillReference } from '@/outputs/knowledgeSkill';
+import { skillReference } from '@/outputs';
 import { type DeprecationEntry, type DeprecationSource, publicWrapperExport } from '../types';
 import { valueReplacement } from '../valueReplacements';
 
