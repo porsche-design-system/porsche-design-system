@@ -7,6 +7,7 @@ import { formatDescription, formatPropDefaultValue, formatPropType } from './for
 
 type ApiPropsProps = {
   propsMeta: NonNullable<ComponentMeta['propsMeta']>;
+  headingId?: string;
 };
 
 const breakpointCustomizableType = `type BreakpointCustomizable<T> = {
@@ -19,13 +20,13 @@ const breakpointCustomizableType = `type BreakpointCustomizable<T> = {
   xxl?: T;
 };`;
 
-export const ApiProps = ({ propsMeta }: ApiPropsProps) => {
+export const ApiProps = ({ propsMeta, headingId }: ApiPropsProps) => {
   const sortedPropsMeta = Object.entries(propsMeta).sort(([keyA], [keyB]) => keyA.localeCompare(keyB));
   const hasBreakpointCustomizable = Object.values(propsMeta).some((propMeta) => propMeta.isBreakpointCustomizable);
 
   return (
     <>
-      <H2>Properties</H2>
+      <H2 id={headingId}>Properties</H2>
       {hasBreakpointCustomizable && <code>{breakpointCustomizableType}</code>}
       <MetaTable<[string, PropMeta]>
         caption="Properties"

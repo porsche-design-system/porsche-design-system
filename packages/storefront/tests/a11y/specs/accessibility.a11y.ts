@@ -124,3 +124,38 @@ test.describe('storefront pages', () => {
     }
   });
 });
+
+test.describe('search dialog', () => {
+  schemes.forEach((scheme) => {
+    test.describe(`scheme-${scheme}`, () => {
+      // The storefront follows the system scheme until one is chosen in its settings.
+      test.use({ colorScheme: scheme });
+
+      test('should have no accessibility issues with recommendations and with results of one category', async ({
+        page,
+        makeAxeBuilder,
+      }) => {
+        const scanDialog = async () => {
+          // The dialog slides in, and colours are measured once it stands still.
+          await page
+            .locator('p-modal .modal')
+            .evaluate((modal) => Promise.all(modal.getAnimations().map((animation) => animation.finished)));
+          const { violations } = await makeAxeBuilder().include('p-modal').analyze();
+          return violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }));
+        };
+
+        await gotoUrl(page, '/');
+        await page.getByRole('button', { name: 'Search' }).click();
+        await expect(page.getByRole('heading', { name: 'Recommended links' })).toBeVisible();
+
+        expect(await scanDialog()).toEqual([]);
+
+        await page.getByPlaceholder('What are you looking for?').fill('button');
+        await page.locator('p-modal p-tabs-bar').getByRole('tab', { name: 'Components', exact: true }).click();
+        await expect(page.locator('#search-results > div > div > h3')).toHaveText(['Components']);
+
+        expect(await scanDialog()).toEqual([]);
+      });
+    });
+  });
+});

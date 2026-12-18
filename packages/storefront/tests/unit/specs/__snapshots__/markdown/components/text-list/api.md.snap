@@ -14,11 +14,6 @@ version: <version>
 
 ## Text List
 
-**Table of Contents**
-
-- [Properties](#properties)
-- [Slots](#slots)
-
 ### Properties
 
 | Property | Attribute | Description                                                                                                                        | Type                                                              | Default       |
@@ -32,10 +27,6 @@ version: <version>
 | `<slot>` | Default slot for the `p-text-list-item` tags or nested `p-text-list` tags. |
 
 ## Text List Item
-
-**Table of Contents**
-
-- [Slots](#slots)
 
 ### Slots
 

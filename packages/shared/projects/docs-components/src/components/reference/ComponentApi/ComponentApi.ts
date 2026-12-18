@@ -15,6 +15,8 @@ export type ComponentApiProps = {
   api: ComponentMeta;
   /** Lists the sections of the API above it. */
   showTableOfContents?: boolean;
+  /** Set on every component after the first on one page, so its headings do not repeat the first one's ids. */
+  headingIdPrefix?: string;
 };
 
 type Flags = {
@@ -244,7 +246,8 @@ const cssVariables = (cssVariablesMeta: NonNullable<ComponentMeta['cssVariablesM
  * contents of the sections above them unless `showTableOfContents` is off. A name is followed by what the Storefront
  * marks with an icon, in words: deprecated, breakpoint customizable, experimental; a required prop is marked as well. A
  * type names the values it accepts, the deprecated ones apart; a prop whose values are types is written as its type. A union of more than 30 values is listed below its table, as one long cell widens every
- * row; one with every icon name refers to the API of `p-icon`, which lists them.
+ * row; one with every icon name refers to the API of `p-icon`, which lists them. `headingIdPrefix` only affects the
+ * Storefront.
  *
  * @example
  * ## Properties
