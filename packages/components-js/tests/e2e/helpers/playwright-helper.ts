@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { type Locator } from '@playwright/test';
 import { getComponentMeta } from '@porsche-design-system/component-meta';
 import type { TagName } from '@porsche-design-system/shared';
@@ -9,7 +10,6 @@ import {
   goto as gotoAndWait,
   waitForComponentsReady as waitForComponentsReadyFrom,
 } from '@porsche-design-system/testing/playwright';
-import type { Page } from 'playwright';
 
 // TODO: temporary workaround, because of https://github.com/microsoft/playwright/issues/17075
 // import { kebabCase } from 'change-case';

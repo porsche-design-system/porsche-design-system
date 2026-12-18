@@ -1,5 +1,5 @@
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@porsche-design-system/testing/playwright';
-import type { Locator, Page } from 'playwright';
 import { setContentWithDesignSystem } from '../helpers';
 
 type RenderedChild = { tagName: string; isDefined: boolean };
