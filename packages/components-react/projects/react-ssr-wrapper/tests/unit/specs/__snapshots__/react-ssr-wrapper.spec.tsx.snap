@@ -4162,6 +4162,9 @@ h2 {
   border-end-start-radius: 0;
   transition: border-radius var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-in-out);
 }
+.root:not(.root--animated), .root:not(.root--animated)::before, .root:not(.root--animated) *, .root:not(.root--animated) *::before, .root:not(.root--animated) *::after {
+  transition: none;
+}
 .header {
   z-index: 4;
   grid-area: header;

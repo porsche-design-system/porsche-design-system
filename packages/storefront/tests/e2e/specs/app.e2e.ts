@@ -126,3 +126,57 @@ test('should focus the page and not the settings sidebar after navigating to a p
   await expect(canvas.locator('aside').last()).not.toHaveAttribute('inert');
   await expect(page.locator('#main-content')).toBeFocused();
 });
+
+test.describe('animation of the navigation sidebar', () => {
+  test.use({ motion: 'on' });
+
+  test('should follow the layout without an animation and be animated when its toggle is used', async ({ page }) => {
+    const canvas = page.locator('p-canvas');
+    const sidebarStart = canvas.locator('aside').first();
+    // the transitions that run on what the canvas renders itself, less those that are cancelled before they are painted
+    const getTransitions = (): Promise<number> =>
+      page.evaluate(
+        () =>
+          new Promise<number>((resolve) =>
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() =>
+                resolve((window as unknown as { canvasTransitions: number }).canvasTransitions)
+              )
+            )
+          )
+      );
+
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await page.goto('/');
+    // the navigation is open once the page is hydrated
+    await expect(sidebarStart).not.toHaveAttribute('inert');
+    await canvas.evaluate((host) => {
+      const counter = window as unknown as { canvasTransitions: number };
+      counter.canvasTransitions = 0;
+      for (const [type, change] of [
+        ['transitionrun', 1],
+        ['transitioncancel', -1],
+      ] as const) {
+        host.shadowRoot?.addEventListener(type, (e) => {
+          if ((e.target as Element).matches('.root,.header,.footer,.scrim')) {
+            counter.canvasTransitions += change;
+          }
+        });
+      }
+    });
+
+    await page.setViewportSize({ width: 999, height: 900 });
+    await expect(sidebarStart).toHaveAttribute('inert');
+    await expect(sidebarStart).not.toBeInViewport();
+    await expect.poll(getTransitions).toBe(0);
+
+    await page.setViewportSize({ width: 1000, height: 900 });
+    await expect(sidebarStart).not.toHaveAttribute('inert');
+    await expect(sidebarStart).toBeInViewport({ ratio: 1 });
+    await expect.poll(getTransitions).toBe(0);
+
+    await sidebarStart.getByRole('button', { name: 'Close navigation sidebar' }).click();
+    await expect(sidebarStart).toHaveAttribute('inert');
+    expect(await getTransitions()).toBeGreaterThan(0);
+  });
+});

@@ -2,7 +2,7 @@ import { breakpointM } from '@porsche-design-system/emotion';
 import { Component, Element, Event, type EventEmitter, h, type JSX, Listen, Prop, State } from '@stencil/core';
 import type { PropTypes } from '../../types';
 import { AllowedTypes, attachComponentCss, getPrefixedTagNames, hasNamedSlot, validateProps } from '../../utils';
-import { getComponentCss } from './canvas-styles';
+import { getComponentCss, rootAnimatedClass } from './canvas-styles';
 import {
   CANVAS_BACKGROUNDS,
   type CanvasBackground,
@@ -17,7 +17,6 @@ import {
   getFocusChange,
   getPushingSidebar,
   isWithinOpenOverlay,
-  skipTransition,
 } from './canvas-utils';
 
 const propTypes: PropTypes<typeof Canvas> = {
@@ -89,9 +88,13 @@ export class Canvas {
   // The control of the header that was activated while it had the focus, until the focus leaves it or the canvas
   // updates. A sidebar that opens meanwhile was opened by it.
   private activatedHeaderControl: HTMLElement | null = null;
+  // Whether the user has clicked in the canvas or closed a sidebar by Escape since a sidebar last opened or closed.
+  // The sidebar that opens or closes next is animated then. One that the application moves on its own is not.
+  private hasUserInteracted = false;
 
   @Listen('click', { capture: true })
   public onClick(e: MouseEvent): void {
+    this.hasUserInteracted = true;
     const path = e.composedPath();
     const activeElement = getActiveElement();
     const controlIndex = path.indexOf(activeElement);
@@ -115,13 +118,23 @@ export class Canvas {
   }
 
   public componentWillUpdate(): void {
+    const layout = this.captureLayout();
+    // An update that leaves the sidebars as they are, e.g. one of the background, leaves a running animation alone.
+    if (
+      layout.isSidebarStartOpen !== this.renderedLayout.isSidebarStartOpen ||
+      layout.isSidebarEndOpen !== this.renderedLayout.isSidebarEndOpen
+    ) {
+      this.root?.classList.toggle(rootAnimatedClass, this.hasUserInteracted);
+      this.hasUserInteracted = false;
+    }
+
     // A sidebar that closes and a page that gets locked turn inert, which drops the focus from them. So where the focus
     // goes is decided before the update.
     const activeElement = getActiveElement();
     this.activeElementBeforeUpdate = activeElement === document.body ? null : activeElement;
     this.focusChange = getFocusChange(
       this.renderedLayout,
-      this.captureLayout(),
+      layout,
       getFocus(this.activeElementBeforeUpdate, this.host, this.sidebarStart, this.sidebarEnd, this.sidebarStartToggle),
       !!this.activatedHeaderControl && this.activatedHeaderControl === activeElement
     );
@@ -329,14 +342,17 @@ export class Canvas {
       !e.defaultPrevented &&
       (e.target === document.body || (e.composedPath().includes(sidebar) && !isWithinOpenOverlay(e, sidebar)))
     ) {
+      this.hasUserInteracted = true;
       this.closePushingSidebar();
     }
   };
 
   // Below the breakpoint the sidebars move by `transform`, from it on by `grid-template-columns`. The switch between
-  // the two layouts would be animated like a toggle and show a closed sidebar for the duration of the transition.
+  // the two layouts would be animated like a toggle and show a closed sidebar for the duration of the transition. A
+  // sidebar that the application opens or closes with the layout is not animated either.
   private onMediaQueryMChange = (): void => {
-    skipTransition(this.root);
+    this.hasUserInteracted = false;
+    this.root?.classList.remove(rootAnimatedClass);
     this.isNarrowLayout = !this.matchMediaQueryM.matches;
   };
 }
