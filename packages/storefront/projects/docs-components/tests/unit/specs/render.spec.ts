@@ -71,32 +71,45 @@ describe('renderToMarkdown', () => {
 });
 
 describe('render', () => {
-  it('returns the documents the components bring along, each linked by the URL attaching it returns', () => {
-    const document: PageDocument = {
-      kind: 'example-code',
-      id: 'x',
-      title: 'X',
-      url: '/x/index.html',
-      tree: { type: 'root', children: [] },
-    };
-    const Attaching = defineMarkdownComponent<object>('Attaching', (_props, { attach, page }) => [
-      {
-        type: 'paragraph',
-        children: [{ type: 'link', url: attach(document), children: [{ type: 'text', value: page?.title ?? '' }] }],
-      },
-    ]);
-    const { tree, documents } = render(jsx(Attaching, {}), {
-      ...options,
-      page: { route: 'patterns/x', title: 'X page' },
-    });
+  const document: PageDocument = {
+    kind: 'pattern',
+    id: 'x',
+    title: 'X',
+    url: '/x/index.html',
+    tree: { type: 'root', children: [] },
+  };
+  const { tree: documentTree, ...example } = document;
+  const Showing = defineMarkdownComponent<object>('Showing', (_props, { exampleFile, page }) => [
+    {
+      type: 'paragraph',
+      children: [
+        {
+          type: 'link',
+          url: exampleFile(example, () => documentTree) ?? 'inline',
+          children: [{ type: 'text', value: page?.title ?? '' }],
+        },
+      ],
+    },
+  ]);
+  const link = (url: string) => [
+    { type: 'paragraph', children: [{ type: 'link', url, children: [{ type: 'text', value: 'X page' }] }] },
+  ];
+  const page = { route: 'patterns/x', title: 'X page' };
+
+  it('returns the examples of the kinds the output writes as files, each linked as a document', () => {
+    const { tree, documents } = render(jsx(Showing, {}), { ...options, page, exampleFiles: ['pattern'] });
 
     expect(documents).toEqual([document]);
-    expect(tree.children).toEqual([
-      {
-        type: 'paragraph',
-        children: [{ type: 'link', url: 'document:example-code/x', children: [{ type: 'text', value: 'X page' }] }],
-      },
-    ]);
+    expect(tree.children).toEqual(link('document:pattern/x'));
+  });
+
+  it('returns no file for an example of another kind, which the component writes inline', () => {
+    for (const exampleFiles of [undefined, ['template']]) {
+      const { tree, documents } = render(jsx(Showing, {}), { ...options, page, exampleFiles });
+
+      expect(documents).toEqual([]);
+      expect(tree.children).toEqual(link('inline'));
+    }
   });
 });
 

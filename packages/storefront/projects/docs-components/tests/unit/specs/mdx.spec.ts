@@ -20,17 +20,17 @@ const renderFixture = async (fixture: string) => {
 
 describe('MDX to Markdown', () => {
   it('runs imports, expressions, components and composed MDX', async () => {
-    const { kind, metadata, files } = await renderFixture('page');
+    const { differs, metadata, files } = await renderFixture('page');
 
-    expect(kind).toBe('independent');
+    expect(differs).toBe(false);
     expect(metadata).toEqual({ title: 'Fixture' });
     expect(files['page.md']).toMatchSnapshot();
   });
 
   it('writes one variant per framework when the output depends on it', async () => {
-    const { kind, files } = await renderFixture('switchable');
+    const { differs, files } = await renderFixture('switchable');
 
-    expect(kind).toBe('switchable');
+    expect(differs).toBe(true);
     expect(files).toEqual({
       'switchable.vanilla-js.md': '# Switchable\n\n## Usage\n',
       'switchable.angular.md': '# Switchable\n\n## Usage\n',
@@ -40,16 +40,15 @@ describe('MDX to Markdown', () => {
   });
 
   it('renders only the framework a page is written for', async () => {
-    const { kind, frameworks, files } = await renderFixture('specific');
+    const { differs, frameworks, files } = await renderFixture('specific');
 
-    expect({ kind, frameworks }).toEqual({ kind: 'specific', frameworks: ['react'] });
+    expect({ differs, frameworks }).toEqual({ differs: false, frameworks: ['react'] });
     expect(files).toEqual({ 'specific.md': '# Specific\n\n> Only for React.\n' });
   });
 
-  it('writes the document a page brings along once, with the link to it resolved by the output', async () => {
-    const { kind, files, documents } = await renderFixture('documents');
+  it('writes the example a page brings along as a file once, with the link to it resolved by the output', async () => {
+    const { files, documents } = await renderFixture('documents');
 
-    expect(kind).toBe('independent');
     expect(files['documents.md']).toBe(
       [
         '# Documents',

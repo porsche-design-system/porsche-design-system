@@ -32,18 +32,12 @@ export type PagePlace = {
  */
 export type PageSource = { route: string; file: string; place: PagePlace; framework?: Framework };
 
-/**
- * - `specific`: written for one framework, which its source names.
- * - `independent`: renders the same for every framework.
- * - `switchable`: renders differently per framework, so it has one variant each.
- */
-export type PageKind = 'specific' | 'independent' | 'switchable';
-
 export type Page = PageSource & {
   metadata: PageMetadata;
-  kind: PageKind;
-  /** The frameworks the page applies to: its own when specific, all of them otherwise. */
+  /** The frameworks the page is rendered for: the one it is written for, or those of the output. */
   frameworks: Framework[];
+  /** Whether its renderings differ, so that an output written for several frameworks writes a file for each. */
+  differs: boolean;
   trees: Partial<Record<Framework, Root>>;
   /** The documents the page brings along, in the order it does. */
   documents: PageDocument[];
@@ -78,8 +72,8 @@ export type LinkTarget =
   | { kind: 'document'; document: PageDocument; hash: string; route?: undefined; page?: undefined };
 
 /**
- * Where a link is: the page, the framework of the file being written (none for the one file of an independent page)
- * and, for a link within a document the page brings along, that document.
+ * Where a link is: the page, the framework the file being written is for (none for the one file of a page that
+ * renders the same for every framework) and, for a link within a document the page brings along, that document.
  */
 export type LinkSource = { page: Page; framework?: Framework; document?: PageDocument };
 
@@ -142,53 +136,44 @@ const mergeDocuments = (file: string, rendered: readonly PageDocument[]): PageDo
   return [...documents.values()];
 };
 
+/** Fails for a page written for a framework that doesn't exist, which no output would ever write. */
+export const assertFramework = ({ file, framework }: PageSource): void => {
+  if (framework !== undefined && !isFramework(framework)) {
+    throw new Error(`${file}: \`framework\` must be one of ${FRAMEWORKS.join(', ')}.`);
+  }
+};
+
+/** What the pages are rendered for: the frameworks and the examples an output writes as files of their own. */
+export type CollectOptions = Pick<MarkdownOptions, 'version' | 'exampleFiles'> & {
+  /** The frameworks to render each page for; all of them by default. A page written for one is rendered for that one. */
+  frameworks?: readonly Framework[];
+};
+
 /**
- * Imports and renders each page for every framework it applies to. Rendering is cheap once a page is compiled, so
- * whether a page depends on the framework is found by comparing the results; only a page written for one framework
- * names it.
+ * Imports and renders each page for every framework: the framework is a parameter of the rendering, not a kind of
+ * page. Rendering is cheap once a page is compiled, so whether a page depends on the framework is found by comparing
+ * the results (`differs`). Only a page written for one framework names it, and is rendered for that one alone.
  */
 export const collectPages = async (
   sources: readonly PageSource[],
-  { version }: Pick<MarkdownOptions, 'version'> = {}
+  { version, exampleFiles, frameworks: outputFrameworks = FRAMEWORKS }: CollectOptions = {}
 ): Promise<Page[]> => {
   const pages: Page[] = [];
   for (const source of sources) {
+    assertFramework(source);
     const mdxModule = await importMdx(source.file);
-    const metadata = mdxModule.metadata ?? {};
     const page = { route: source.route, title: pageTitle(source) };
-
-    if (source.framework !== undefined) {
-      if (!isFramework(source.framework)) {
-        throw new Error(`${source.file}: \`framework\` must be one of ${FRAMEWORKS.join(', ')}.`);
-      }
-      const { framework } = source;
-      const { tree, documents } = renderMdxModule(source.file, mdxModule, { framework, version, page });
-      pages.push({
-        ...source,
-        metadata,
-        kind: 'specific',
-        frameworks: [framework],
-        trees: { [framework]: tree },
-        documents: mergeDocuments(source.file, documents),
-      });
-      continue;
-    }
-
-    const rendered = FRAMEWORKS.map((framework) =>
-      renderMdxModule(source.file, mdxModule, { framework, version, page })
+    const frameworks = source.framework === undefined ? [...outputFrameworks] : [source.framework];
+    const rendered = frameworks.map((framework) =>
+      renderMdxModule(source.file, mdxModule, { framework, version, page, exampleFiles })
     );
-    const trees = Object.fromEntries(FRAMEWORKS.map((framework, index) => [framework, rendered[index].tree])) as Record<
-      Framework,
-      Root
-    >;
-    const [first, ...rest] = FRAMEWORKS.map((framework) => serializeMarkdown(trees[framework]));
-    const kind = rest.every((markdown) => markdown === first) ? 'independent' : 'switchable';
+    const [first, ...rest] = rendered.map(({ tree }) => serializeMarkdown(tree));
     pages.push({
       ...source,
-      metadata,
-      kind,
-      frameworks: [...FRAMEWORKS],
-      trees,
+      metadata: mdxModule.metadata ?? {},
+      frameworks,
+      differs: rest.some((markdown) => markdown !== first),
+      trees: Object.fromEntries(frameworks.map((framework, index) => [framework, rendered[index].tree])),
       documents: mergeDocuments(
         source.file,
         rendered.flatMap(({ documents }) => documents)
@@ -307,7 +292,7 @@ const resolveTree = (tree: Root, source: LinkSource, site: Site, resolve: LinkRe
 /**
  * A page's tree for one destination; see `resolveTree`.
  *
- * @param framework the variant to write; none for the one file of an independent page.
+ * @param framework the rendering to write; none for the one file of a page that renders the same for every framework.
  */
 const resolveLinks = (page: Page, framework: Framework | undefined, site: Site, resolve: LinkResolver): Root => {
   const tree = page.trees[framework ?? page.frameworks[0]];

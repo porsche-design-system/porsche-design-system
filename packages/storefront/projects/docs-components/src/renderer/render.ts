@@ -156,7 +156,11 @@ const createContext = (options: MarkdownOptions, documents: PageDocument[]): Mar
   const context: MarkdownContext = {
     ...options,
     renderChildren: (children) => hastToMdast(toHast(children, context)),
-    attach: (document) => {
+    exampleFile: (example, tree) => {
+      if (!options.exampleFiles?.includes(example.kind)) {
+        return undefined;
+      }
+      const document = { ...example, tree: tree() };
       documents.push(document);
       return documentLink(document);
     },

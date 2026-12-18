@@ -29,7 +29,8 @@ src/
     ├── render.ts          # element tree → hast → mdast → Markdown
     ├── frontmatter.ts     # the YAML frontmatter of a file
     ├── mdx.ts             # imports and renders one MDX file
-    ├── pages.ts           # collects pages and their kinds, checks their links, rewrites them with the output's resolver
+    ├── pages.ts           # renders pages per framework, checks their links, rewrites them with the output's resolver
+    ├── output.ts          # an output: its definition, the files it resolves to, its description
     ├── hooks.mjs          # Node hook that compiles .mdx against the Markdown runtime and sets the `markdown` condition
     ├── register.mjs       # registers the hook, after tsx
     └── index.ts           # what the Markdown build uses (`./markdown`)
@@ -111,7 +112,7 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
   line. Don't loosen this to make a page pass; give the component a Markdown implementation.
 - **Markdown implementations return mdast**, never Markdown strings, so nesting and escaping stay structural, and emit
   links with Storefront routes (`/components/button/usage#do`), never finished URLs. Each output resolves routes through
-  its map once every page is known.
+  the `links` of its definition once every page is known.
 - **Text joins the text around it:** a component that returns only `text` nodes, such as `FrameworkSkill`, can stand in
   a sentence and in an element that only holds text: `<code>/<FrameworkSkill /></code>` is one inline code.
 - **A heading within a component is a `subheading`:** a component can't know the level of the heading it stands under,
@@ -121,21 +122,28 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
 - **Links are checked on the output:** `resolveLinks` fails for a route that doesn't exist, a file the site doesn't
   serve (`SiteOptions.files`), an anchor that isn't a heading of its target where the target has Markdown, and a
   relative path. Routes and files are written from the root; a path with a file extension is a file.
-- **Rendering depends only on the framework and the version described** (`MarkdownContext`): no global state, no
-  knowledge of where the Markdown will be read.
+- **Rendering depends only on the framework, the version described and the kinds of examples the output writes as
+  files** (`MarkdownOptions`): no global state, and no knowledge of where a file is written or how it is linked.
 - **A component without a counterpart in Markdown writes nothing** and says so in its JSDoc (`Flag`, `Pangram`, a
   `ComponentStory` without its code). Text of a page that only makes sense on the Storefront is wrapped in
   `StorefrontOnly` in the MDX, and content for the Markdown alone in `MarkdownOnly`.
-- **Structure belongs to the output, content to the component:** an MDX file is written as it is. A component whose
-  content is a file of its own in Markdown brings it along as a document (`attach` of the render context) and links it
-  with the URL that returns, never with a path: the code of a pattern or template
-  (`components/examples/pageExample.md.ts`). Each output places every `PageDocumentKind` in its map and resolves the
-  links to it; a new kind is added to that type, so the map of every output has to name it.
+- **Structure belongs to the output, content to the component:** an MDX file is written as it is, and an output states
+  what it places differently in its definition (`OutputDefinition` in `renderer/output.ts`): the pages it leaves out,
+  links elsewhere or adds, the path of a page and how its files link. `resolveOutput` turns the definition and the pages
+  of the site into the files of the output, and `describeOutput` writes them as a text to read and to snapshot. No
+  component and no step of the rendering decides where something is written.
+- **An example is a file of its own where the output says so:** the definition names the kinds of examples it writes as
+  files, with where each goes (`examples`). A component asks the render context for the file of the example it shows
+  (`exampleFile`), links it with the URL that returns, never with a path, and writes the example inline when there is
+  none. The code of a pattern or template is too long to be inline, so `components/examples/pageExample.md.ts` fails in
+  an output that names no file for it.
+- **The framework is a parameter of the rendering, not a kind of page:** an output names the frameworks it is written
+  for, and `collectPages` renders every page for each of them and compares the results, before the links are resolved.
+  The same, and it is one file; different anywhere (`Page.differs`), and it is a file per framework with an index of
+  them. One `<FrameworkSkill />` is enough. In an output for one framework, every page is one file.
 - **Pages written for one framework** get it from their source (`PageSource.framework`, set from the sitemap), never
-  from an export of the MDX file.
-- **Whether a page differs per framework is derived, not declared:** `collectPages` renders every other page for each
-  framework and compares the results, before the links are resolved. The same, and it is one file; different anywhere,
-  and it is a file per framework with an index of them. One `<FrameworkSkill />` is enough.
+  from an export of the MDX file. They are rendered for that framework alone, and left out of an output that is not
+  written for it.
 - **Long content stays out of tables:** a table is padded to its widest cell, so one long cell widens every row.
   `ComponentApi` lists a union of more than 30 values below its table, and `ComponentOverview` is a list.
 - **The hook compiles `.mdx` and adds the `markdown` condition to every import, nothing else.** It relies on Node's
@@ -145,8 +153,10 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
 ## Tests
 
 `tests/unit/specs/mdx.spec.ts` renders the fixtures in a Node process of its own with the hook
-(`tests/unit/fixtures/render.ts`), the way the Storefront's Markdown build does. `render.spec.ts` tests the renderer,
-`pages.spec.ts` the pages, their kinds and the link resolution, `components.spec.ts` every Markdown implementation.
+(`tests/unit/fixtures/render.ts`), the way the Storefront's Markdown build does. `output.spec.ts` resolves the
+definitions of `tests/unit/fixtures/output.ts` the same way: what an output selects, where it writes it and how it
+links. `render.spec.ts` tests the renderer, `pages.spec.ts` the pages and the link resolution, `components.spec.ts`
+every Markdown implementation.
 
 The React implementations are tested by the Storefront, which has the DOM and the `@/…` alias they need
 (`FrameworkContent.spec.tsx`, `FrameworkTabs.spec.tsx`). Its `mdxComponents.spec.ts` checks the folders: both

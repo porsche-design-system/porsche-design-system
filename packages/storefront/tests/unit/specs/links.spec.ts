@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getHeadingAnchorId } from '@/links';
+import { MARKDOWN_INDEX } from '@/outputs/markdown';
 import { getLandingPath } from '@/sitemap';
-import { BUILT_FILES } from '@/utils/markdownPages';
 import { isDocsRoute, parseHref } from '../helpers/links';
 import {
   type DocsPage,
@@ -40,7 +40,7 @@ const getPagesRendering = (file: string): DocsPage[] => pages.filter((page) => p
 const describeLink = ({ file, line, href }: MdxLink): string => `${file}:${line} → ${href}`;
 
 /** A file `build:markdown` writes, by its path with or without the leading slash: `llms.txt`. */
-const isBuiltFile = (file: string): boolean => (BUILT_FILES as readonly string[]).includes(file.replace(/^\//, ''));
+const isBuiltFile = (file: string): boolean => file.replace(/^\//, '') === MARKDOWN_INDEX;
 
 const routeLinks = links.flatMap((link) => {
   const parsed = parseHref(link.href);

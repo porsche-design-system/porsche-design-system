@@ -22,24 +22,24 @@ const OVERLAY: DocsPageExample = {
 const HEADER = { title: 'Header', route: 'patterns/header' } as const;
 
 describe('pageExampleLinks', () => {
-  it('links the built page, the code and the components, and brings the code along as a document', () => {
+  it('links the built page, the code and the components, and hands the code to the output as a file of the example', () => {
     const documents: unknown[] = [];
     const links = pageExampleLinks(OVERLAY, {
       page: HEADER,
-      attach: (document) => {
-        documents.push(document);
-        return 'document:example-code/patterns/header/overlay';
+      exampleFile: (example, tree) => {
+        documents.push({ ...example, tree: tree() });
+        return 'document:pattern/patterns/header/overlay';
       },
     });
 
     expect(serializeMarkdown({ type: 'root', children: [links] })).toBe(
       '- Live: [Header: Overlay](/examples/patterns/header/overlay/index.html)\n' +
-        '- Source code: [index.html, style.css, main.js](document:example-code/patterns/header/overlay)\n' +
+        '- Source code: [index.html, style.css, main.js](document:pattern/patterns/header/overlay)\n' +
         '- Components: [`p-button`](/components/button), [`p-link-pure`](/components/link-pure)\n'
     );
     expect(documents).toEqual([
       {
-        kind: 'example-code',
+        kind: 'pattern',
         id: 'patterns/header/overlay',
         title: 'Header: Overlay',
         description: 'A header that overlays the hero.',
@@ -51,8 +51,14 @@ describe('pageExampleLinks', () => {
 
   it('fails for a built page that is not named from the root', () => {
     expect(() =>
-      pageExampleLinks({ ...OVERLAY, url: 'examples/x/index.html' }, { attach: () => 'document:x' })
+      pageExampleLinks({ ...OVERLAY, url: 'examples/x/index.html' }, { exampleFile: () => 'document:x' })
     ).toThrow('from the root');
+  });
+
+  it('fails in an output that names no file for the examples of this kind', () => {
+    expect(() => pageExampleLinks(OVERLAY, { page: HEADER, exampleFile: () => undefined })).toThrow(
+      '"patterns/header/overlay": the code of a pattern is a file of its own, but the output names no file for the examples of this kind.'
+    );
   });
 });
 
