@@ -11,9 +11,9 @@ const {
   getShortModuleName,
 } = require('webpack/lib/ids/IdHelpers');
 
-/** @typedef {import("../Chunk")} Chunk */
-/** @typedef {import("../Compiler")} Compiler */
-/** @typedef {import("../Module")} Module */
+/** @typedef {import("webpack").Chunk} Chunk */
+/** @typedef {import("webpack").Compiler} Compiler */
+/** @typedef {import("webpack").Module} Module */
 
 class CustomNamedChunkIdsPlugin {
   constructor(options) {
