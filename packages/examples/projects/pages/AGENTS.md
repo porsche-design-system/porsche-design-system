@@ -215,7 +215,8 @@ project per device:
 Each runs on the defaults of its Playwright device descriptor – viewport, user agent, touch – except the pixel density,
 which is forced to 1 like everywhere else in the monorepo. A spec reads its device with `getDevice()` from
 [`tests/helpers/device.ts`](tests/helpers/device.ts), never from the project name; the page setups leave the viewport
-alone, so a page is laid out on its device. Only a flow about resizing – the priority navigation – sets a width itself.
+alone, so a page is laid out on its device. Only a flow about resizing – the priority navigation, and the navigation of
+the admin panel following the layout of the canvas – sets a width itself.
 
 The settings are still those of the shared base configs in `@porsche-design-system/testing`; only the options Playwright
 allows per project – test directory and match, timeouts, snapshot path, screenshot comparison, output directory – are
