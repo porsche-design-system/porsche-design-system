@@ -14,6 +14,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Fixed
+
+- `Canvas` (🧪Experimental): a closed sidebar slid into view and out again when the viewport width crossed 1000px
+  ([#4970](https://github.com/porsche-design-system/porsche-design-system/pull/4970))
+- `Canvas` (🧪Experimental): keyboard focus was lost when a sidebar was closed while it had the focus. It now moves to
+  the button that opens the start sidebar, or to the header when the end sidebar is closed.
+  ([#4970](https://github.com/porsche-design-system/porsche-design-system/pull/4970))
+
 ## [4.12.0] - 2026-12-14
 
 ## [4.12.0-rc.1] - 2026-12-14
