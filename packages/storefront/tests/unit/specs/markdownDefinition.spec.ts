@@ -112,15 +112,29 @@ describe('indexEntry', () => {
   const BUTTON = { route: 'components/button', title: 'Button' };
   const CHANGELOG = { route: 'news/changelog', title: 'Changelog' };
 
-  it('links the first tab and names the tabs, marking those that differ per framework', () => {
-    const tabs = [
-      withTab('components/button/configurator', true, 'Configurator', 'Explore the Button component.'),
-      withTab('components/button/usage', false, 'Usage'),
-    ];
+  const TABS = [
+    withTab('components/button/configurator', true, 'Configurator', 'Explore the Button component.'),
+    withTab('components/button/usage', false, 'Usage'),
+  ];
 
-    expect(indexEntry(output, { sitemapPage: BUTTON, pages: tabs })).toBe(
+  it('links the first tab and names the tabs, marking those that differ per framework', () => {
+    expect(indexEntry(output, { sitemapPage: BUTTON, pages: TABS })).toBe(
       `- [Button](${base}/components/button/configurator.md): Explore the Button component. ` +
         'Tabs: `configurator` (per framework), `usage`.'
+    );
+  });
+
+  it('links every tab where an agent may only open what it is linked', () => {
+    expect(indexEntry(output, { sitemapPage: BUTTON, pages: TABS }, { linkTabs: true })).toBe(
+      `- [Button](${base}/components/button/configurator.md): Explore the Button component. ` +
+        `Tabs: [configurator](${base}/components/button/configurator.md) (per framework), ` +
+        `[usage](${base}/components/button/usage.md).`
+    );
+  });
+
+  it('leaves the description out where it is told to', () => {
+    expect(indexEntry(output, { sitemapPage: BUTTON, pages: TABS }, { describe: false })).toBe(
+      `- [Button](${base}/components/button/configurator.md): Tabs: \`configurator\` (per framework), \`usage\`.`
     );
   });
 
@@ -233,6 +247,6 @@ describe('indexSections', () => {
   });
 
   it('writes the heading of a category at the level its index gives it', () => {
-    expect(indexSections({ ...output, index }, 3)).toContain('### Components');
+    expect(indexSections({ ...output, index }, { depth: 3 })).toContain('### Components');
   });
 });

@@ -5,7 +5,17 @@ import type { IndexEntry, Output, OutputDefinition } from '@porsche-design-syste
  * `SKILL.md` of a skill. Both list the same pages in the same way, so an agent reads either the same; what an output
  * lists is `index` of what its definition resolved to, and its links are written from where its index is
  * (`index.path` of its definition).
+ *
+ * They differ in one thing, the tabs of a page (`linkTabs`). On the web an agent may only open an address it was
+ * given, so `llms.txt` links every tab. The files of a skill are next to each other on disk, so its `SKILL.md` names
+ * them, which keeps what is read on every use of the skill short.
  */
+
+/** How an index lists its pages. */
+export type IndexOptions = {
+  /** Whether the line of a page links each of its tabs. It names them otherwise, and links the first. */
+  linkTabs?: boolean;
+};
 
 /** What an index needs of an output: where it writes a page and an example, and how its index links them. */
 type IndexedOutput = Pick<Output, 'pathOf' | 'examplePathOf'> & {
@@ -19,12 +29,13 @@ type IndexedOutput = Pick<Output, 'pathOf' | 'examplePathOf'> & {
  * The status of a page follows its name, so an agent knows that a component is deprecated or experimental before it
  * reads it. A page published elsewhere is linked there, with what it holds.
  *
- * @param describe whether the line holds the description of the page: `indexSections` leaves out one that tells
- * nothing of its page (`tellsNothing`).
+ * `describe` says whether the line holds the description of the page: `indexSections` leaves out one that tells
+ * nothing of its page (`tellsNothing`). `linkTabs` says whether each tab is linked or named.
  *
  * @example
  * - [Select](…/components/select/configurator.md): … Tabs: `configurator` (per framework), `usage`, `api`.
  * - [Select](…/components/select/configurator.md): Tabs: `configurator` (per framework), `usage`, `api`.
+ * - [Select](…/select/configurator.md): Tabs: [configurator](…/configurator.md) (per framework), [usage](…/usage.md).
  * - [Display](…/components/display/configurator.md) (deprecated): … Tabs: `configurator` (per framework), `usage`, `api`.
  * - [Header](…/patterns/header.md): … Code: [Header: Overlay](…/examples/patterns/header/overlay.md).
  * - [Changelog](https://github.com/…/CHANGELOG.md): What every release added, …
@@ -32,7 +43,7 @@ type IndexedOutput = Pick<Output, 'pathOf' | 'examplePathOf'> & {
 export const indexEntry = (
   { pathOf, examplePathOf, definition: { name, links, index } }: IndexedOutput,
   { sitemapPage, pages, linked }: IndexEntry,
-  describe = true
+  { describe = true, linkTabs = false }: IndexOptions & { describe?: boolean } = {}
 ): string => {
   if (!index) {
     throw new Error(`Output "${name}": names no \`index\`, which the links of its entries are written from.`);
@@ -47,7 +58,10 @@ export const indexEntry = (
     describe ? first.metadata.description : undefined,
     first.place.tab
       ? `Tabs: ${pages
-          .map((tab) => `\`${tab.route.slice(sitemapPage.route.length + 1)}\`${tab.differs ? ' (per framework)' : ''}`)
+          .map((tab) => {
+            const name = tab.route.slice(sitemapPage.route.length + 1);
+            return `${linkTabs ? `[${name}](${link(pathOf(tab))})` : `\`${name}\``}${tab.differs ? ' (per framework)' : ''}`;
+          })
           .join(', ')}.`
       : first.differs
         ? 'Per framework.'
@@ -84,7 +98,10 @@ const tellsNothing = (entries: readonly IndexEntry[]): boolean[] => {
  *
  * @param depth the level of the heading of a category: 2 where the index is the file, as `llms.txt` is.
  */
-export const indexSections = (output: IndexedOutput & Pick<Output, 'index'>, depth = 2): string[] =>
+export const indexSections = (
+  output: IndexedOutput & Pick<Output, 'index'>,
+  { depth = 2, linkTabs }: IndexOptions & { depth?: number } = {}
+): string[] =>
   output.index.flatMap(({ category, entries }) => {
     const undescribed = tellsNothing(entries);
     return [
@@ -92,6 +109,6 @@ export const indexSections = (output: IndexedOutput & Pick<Output, 'index'>, dep
       `${'#'.repeat(depth)} ${category.title}`,
       '',
       ...(category.description ? [category.description, ''] : []),
-      ...entries.map((entry, i) => indexEntry(output, entry, !undescribed[i])),
+      ...entries.map((entry, i) => indexEntry(output, entry, { describe: !undescribed[i], linkTabs })),
     ];
   });
