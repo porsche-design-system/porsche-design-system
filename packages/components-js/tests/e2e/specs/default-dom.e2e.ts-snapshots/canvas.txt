@@ -38,4 +38,5 @@
   <main class="main">
     <slot> </slot>
   </main>
+  <div class="scrim"></div>
 </div>
