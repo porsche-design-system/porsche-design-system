@@ -156,10 +156,12 @@ describe('sidebar that pushes the page aside in the narrow layout', () => {
       expect(addSpy).toHaveBeenCalledExactlyOnceWith('keydown', component['onKeydown']);
 
       component.sidebarStartOpen = false;
+      component.componentWillUpdate();
       component.componentDidUpdate();
       expect(removeSpy).toHaveBeenCalledExactlyOnceWith('keydown', component['onKeydown']);
 
       component.sidebarStartOpen = true;
+      component.componentWillUpdate();
       component.componentDidUpdate();
       component.disconnectedCallback();
       expect(removeSpy).toHaveBeenCalledTimes(2);
@@ -243,7 +245,7 @@ describe('sidebar that pushes the page aside in the narrow layout', () => {
       expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([component['sidebarEndButton'], component['sidebarEnd']]);
 
       update(component, () => (component.sidebarEndOpen = false));
-      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, undefined, component['header']]);
+      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, component['header']]);
       expect(focusFirstPossibleSpy).toHaveBeenCalledTimes(2);
     });
 
@@ -289,7 +291,7 @@ describe('sidebar that pushes the page aside in the narrow layout', () => {
         component.sidebarStartOpen = false;
         component.sidebarEndOpen = false;
       });
-      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, undefined, component['header']]);
+      expect(focusFirstPossibleSpy).toHaveBeenLastCalledWith([trigger, component['header']]);
     });
 
     it('should not move when an element outside the canvas is focused', () => {
@@ -354,6 +356,7 @@ describe('focus of a sidebar that closes', () => {
     component['sidebarEnd'] = sidebarEnd;
     component.host.shadowRoot.append(sidebarStart, sidebarEnd);
     document.body.append(component.host);
+    component.componentDidLoad();
     return { component, linkStart, linkEnd };
   };
 
@@ -638,7 +641,7 @@ describe('focus of a sidebar that a control of the header opens', () => {
     expect(focusFirstPossibleSpy).not.toHaveBeenCalled();
 
     update(component, () => (component.sidebarEndOpen = false));
-    expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([headerControl, undefined, component['header']]);
+    expect(focusFirstPossibleSpy).toHaveBeenCalledExactlyOnceWith([headerControl, component['header']]);
     component.disconnectedCallback();
   });
 });
