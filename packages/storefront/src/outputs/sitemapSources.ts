@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { OutputSources, PageSource } from '@porsche-design-system/docs-components/markdown';
 import { getComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus/contract';
+import { pageExamples } from '@porsche-design-system/examples-pages';
 import { type Category, getLandingPath, getPath, ROUTES_WITHOUT_SITEMAP_ENTRY, sitemap } from '../sitemap';
 
 /**
@@ -73,3 +74,10 @@ export const getPublicFiles = (): string[] =>
     .readdirSync(PUBLIC_DIR, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => path.relative(PUBLIC_DIR, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'));
+
+/**
+ * The built page of every pattern and template, by its path: `examples/patterns/header/overlay/index.html`. The
+ * Storefront's `prebuild` copies them into `public/`, once the wrappers are built. An output that is written before
+ * that, as a skill is, takes the pages the Storefront will serve from the catalogue of the examples instead.
+ */
+export const getExamplePages = (): string[] => Object.values(pageExamples).map(({ url }) => url.replace(/^\//, ''));

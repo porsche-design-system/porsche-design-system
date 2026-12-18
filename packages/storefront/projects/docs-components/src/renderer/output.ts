@@ -8,6 +8,7 @@ import {
   documentToMarkdown,
   type LinkResolver,
   type Page,
+  type PagePlace,
   type PageSource,
   pageToMarkdown,
   type SiteOptions,
@@ -54,10 +55,19 @@ export type OutputDefinition = {
    * inline, where the page shows it.
    */
   examples?: Readonly<Record<string, (id: string) => string>>;
+  /**
+   * The file that lists the pages of the output, e.g. `llms.txt` or the `SKILL.md` of a skill: where it is written,
+   * which the links of its entries are written from. `introduction` names an MDX file it starts with, such as the
+   * instructions of a skill. That is rendered like a page, with the links of the output, but is no page of it.
+   */
+  index?: { path: string; introduction?: string };
   /** How a file of the output links what a Storefront route, written in its MDX, names. */
   links: {
-    /** Another file of the output, by its path. */
-    file: (path: string) => string;
+    /**
+     * Another file of the output, by its path. `from` is the path of the file that holds the link, for an output
+     * whose files link each other relatively.
+     */
+    file: (path: string, from: string) => string;
     /** A page of the site the output has no file for, by its route. */
     page: (route: string) => string;
     /** A file the site serves, by its path, e.g. `assets/pds-architecture.png`. */
@@ -87,6 +97,18 @@ export type OutputFile =
   | { type: 'variants'; path: string; page: Page }
   | { type: 'example'; path: string; page: Page; document: PageDocument };
 
+/**
+ * A line of the index of an output: a page of the sitemap with the pages the output writes for it, its tabs or itself,
+ * or with where it is published instead.
+ */
+export type IndexEntry = { sitemapPage: PagePlace['sitemapPage'] } & (
+  | { pages: readonly Page[]; linked?: undefined }
+  | { linked: { url: string; description: string }; pages?: undefined }
+);
+
+/** The entries of a category, as a section of the index. */
+export type IndexSection = { category: PagePlace['category']; entries: readonly IndexEntry[] };
+
 export type Output = {
   definition: OutputDefinition;
   /** The pages the output writes, in the order of the site, then those it adds. */
@@ -105,6 +127,13 @@ export type Output = {
   examplePathOf: (document: PageDocument) => string;
   /** The page a route leads to in the output: its own, or the one it redirects to. */
   landingOf: (route: string) => Page | undefined;
+  /**
+   * What the index of the output lists: its pages by category and sitemap page, in the order of the site, a page
+   * published elsewhere in its place and the pages the output adds last.
+   */
+  index: readonly IndexSection[];
+  /** The MDX its index starts with (`index.introduction`), as Markdown with the links of the output; none without. */
+  introductionToMarkdown: () => string | undefined;
   /** A page or an example as Markdown, with its links checked and resolved for the output. */
   toMarkdown: (file: Exclude<OutputFile, { type: 'variants' }>) => string;
 };
@@ -186,7 +215,7 @@ export const resolveOutput = async (
   { pages: sitePages, routes, redirects, files: assets, headingAnchor }: OutputSources,
   { version }: Pick<MarkdownOptions, 'version'> = {}
 ): Promise<Output> => {
-  const { name, frameworks, exclude = [], linked = {}, extra = [], examples = {}, links } = definition;
+  const { name, frameworks, exclude = [], linked = {}, extra = [], examples = {}, index, links } = definition;
   validate(
     definition,
     sitePages.map(({ route }) => route)
@@ -211,8 +240,23 @@ export const resolveOutput = async (
     }
   }
 
-  const pages = await collectPages(written, { version, frameworks, exampleFiles: Object.keys(examples) });
+  const collectOptions = { version, frameworks, exampleFiles: Object.keys(examples) };
+  const pages = await collectPages(written, collectOptions);
   const site = createSite(routes, pages, { files: assets, headingAnchor });
+
+  /** The MDX the index starts with: rendered like a page, but no page of the output, so no link leads to it. */
+  let introduction: Page | undefined;
+  if (index?.introduction) {
+    const place = { category: { route: '', title: name }, sitemapPage: { route: index.path, title: index.path } };
+    [introduction] = await collectPages([{ route: index.path, file: index.introduction, place }], collectOptions);
+    if (introduction.differs || introduction.documents.length > 0) {
+      throw new Error(
+        `Output "${name}": ${index.introduction} ${
+          introduction.differs ? 'differs per framework' : 'shows an example that is a file of its own'
+        }, but the introduction of an index is one file.`
+      );
+    }
+  }
 
   const { pathOf, examplePathOf } = outputPaths(definition);
 
@@ -234,8 +278,13 @@ export const resolveOutput = async (
     if (kind === 'file') {
       return links.asset(route);
     }
-    const own = source.document ? examplePathOf(source.document) : pathOf(source.page, source.framework);
-    const fileLink = (path: string): string => (hash && path === own ? hash : `${links.file(path)}${hash}`);
+    const own =
+      index && source.page === introduction
+        ? index.path
+        : source.document
+          ? examplePathOf(source.document)
+          : pathOf(source.page, source.framework);
+    const fileLink = (path: string): string => (hash && path === own ? hash : `${links.file(path, own)}${hash}`);
     if (kind === 'document') {
       return fileLink(examplePathOf(document));
     }
@@ -258,10 +307,29 @@ export const resolveOutput = async (
       page.documents.map((document): OutputFile => ({ type: 'example', path: examplePathOf(document), page, document }))
     ),
   ];
-  const paths = files.map(({ path }) => path);
-  const twice = paths.filter((path, index) => paths.indexOf(path) !== index);
+  const paths = [...files.map(({ path }) => path), ...(index ? [index.path] : [])];
+  const twice = paths.filter((path, position) => paths.indexOf(path) !== position);
   if (twice.length > 0) {
     throw new Error(`Output "${name}": writes ${[...new Set(twice)].join(', ')} more than once.`);
+  }
+
+  /** One entry per sitemap page, in the order of the site, then of the pages the output adds; grouped by category. */
+  const order = [...new Set([...sitePages, ...extra].map(({ place }) => place.sitemapPage.route))];
+  const entries = [
+    ...[...tabs.values()].map((tabPages) => ({
+      place: tabPages[0].place,
+      entry: { sitemapPage: tabPages[0].place.sitemapPage, pages: tabPages } satisfies IndexEntry,
+    })),
+    ...linkedPages.map(({ source: { place }, url, description }) => ({
+      place,
+      entry: { sitemapPage: place.sitemapPage, linked: { url, description } } satisfies IndexEntry,
+    })),
+  ].sort((a, b) => order.indexOf(a.place.sitemapPage.route) - order.indexOf(b.place.sitemapPage.route));
+  const sections = new Map<string, { category: PagePlace['category']; entries: IndexEntry[] }>();
+  for (const { place, entry } of entries) {
+    const section = sections.get(place.category.title) ?? { category: place.category, entries: [] };
+    section.entries.push(entry);
+    sections.set(place.category.title, section);
   }
 
   return {
@@ -274,6 +342,8 @@ export const resolveOutput = async (
     pathOf,
     examplePathOf,
     landingOf,
+    index: [...sections.values()],
+    introductionToMarkdown: () => introduction && pageToMarkdown(introduction, undefined, site, resolve),
     toMarkdown: (file) =>
       file.type === 'example'
         ? documentToMarkdown(file.page, file.document, site, resolve)

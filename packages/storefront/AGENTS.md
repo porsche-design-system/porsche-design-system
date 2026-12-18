@@ -211,6 +211,10 @@ change to the structure shows in one diff.
 - A page outside the sitemap gets Markdown by its entry in `extra`; `llms.txt` lists those pages in its last section,
   `Optional`. A sitemap page whose Markdown is published elsewhere is named in `linked` with its URL, and `llms.txt`
   links it in its place in the sitemap: the changelog, at about 270,000 characters, links its `CHANGELOG.md` on GitHub.
+- A line of `llms.txt` holds the `description` of its page's `metadata`, unless that says the same of another page of
+  its category but for their names, as "Learn how to use the Porsche Design System's Button component. …" does: the line
+  is then the name of the page and its tabs (`src/outputs/outputIndex.ts`). A description that tells what its page holds
+  is what an agent picks the page by.
 - A rule that applies to no page fails the build, so a renamed or removed page can't leave one behind.
 - An MDX file is written as it is. An example a page shows is written inline, unless `examples` of the definition names
   a file for its kind. So far that is the code of a pattern or template, next to its built page
@@ -221,6 +225,38 @@ change to the structure shows in one diff.
   agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters, and
   for one over 50,000 not listed in its `LARGE_FILES` with a reason, because fetch tools truncate or summarize larger
   files.
+
+The knowledge skills are the second output of the same pages.
+[`src/outputs/knowledgeSkill.ts`](src/outputs/knowledgeSkill.ts) defines the skill of a framework: the Markdown for that
+framework alone, below `references/`, leaving out and linking elsewhere what the Storefront's Markdown does. Its files
+link each other relative to the file that holds the link, so the skill is read without the web, and what it has no file
+for leads to the Storefront of the release it describes. What a file holds is the same in both outputs
+(`src/outputs/files.ts`).
+
+- `build:skills` writes it (`projects/skills/src/knowledge/write.ts`), and the snapshots in
+  `projects/skills/tests/specs/knowledge/__snapshots__/outputs/` list the files it resolves to for each framework. Until
+  it replaces the skill the wrappers ship (#4941), it is staged next to that one, in
+  `projects/skills/generated/preview/`, which no wrapper copies.
+- Its `SKILL.md` is the index of the output, as `llms.txt` is the one of the Storefront's Markdown: both list the same
+  pages in the same way (`src/outputs/outputIndex.ts`), from what the definition resolved to. It starts with the
+  instructions of the skill, [`projects/skills/src/knowledge/SKILL.mdx`](projects/skills/src/knowledge/SKILL.mdx),
+  rendered for the framework of the skill like a page:
+  - They link a page by its Storefront route (`/components/introduction`), so the link is checked and written relative
+    to `SKILL.md` where the skill has a file for the page. A file of the installed package is named as code
+    (`../../tokens`), not linked.
+  - What differs per framework is a `FrameworkOnly` block. The package of the framework is written
+    `@porsche-design-system/components-{js|angular|react|vue}`, which the skill resolves when it is written.
+  - A component never starts a line of a paragraph: Prettier breaks the paragraph there. It also rewrites a comment that
+    spans lines.
+- The index of deprecated APIs (`references/deprecations.md`) is derived from the meta packages, not from a page. It
+  names the page that documents a replacement by its route, and the output says which file that is
+  (`projects/skills/src/knowledge/deprecations/outputReferences.ts`).
+- `build:skills` runs before the wrappers are built, and so before the Storefront. A page therefore imports nothing that
+  is built later: a style package instead of the subpath of a wrapper (`@porsche-design-system/emotion`, not
+  `@porsche-design-system/components-react/emotion`), and no file the Storefront's `prebuild` writes.
+  `wrapperFree.spec.ts` of the skills project fails for a page that requests a wrapper.
+- The link check of a skill takes the files the Storefront serves from their sources (`getKnowledgeSources`): the
+  tracked files of `public/` and the built pages of the examples by the catalogue, which `prebuild` copies later.
 
 ## File Structure
 

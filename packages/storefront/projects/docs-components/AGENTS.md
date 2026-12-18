@@ -132,6 +132,14 @@ node --import tsx --import @porsche-design-system/docs-components/register <scri
   links elsewhere or adds, the path of a page and how its files link. `resolveOutput` turns the definition and the pages
   of the site into the files of the output, and `describeOutput` writes them as a text to read and to snapshot. No
   component and no step of the rendering decides where something is written.
+- **A link to another file is written by the output, with the file that holds it:** `links.file(path, from)`. An output
+  on the web ignores `from` and writes a URL; one that is read without the web, such as a skill, writes the path
+  relative to `from`.
+- **An output lists its pages in its index:** `index` of the definition names where it is written (`llms.txt`,
+  `SKILL.md`), and `Output.index` is what it lists: the pages by category and sitemap page, in the order of the site, a
+  page published elsewhere in its place. How a line reads is up to what writes the output. `index.introduction` names
+  MDX the index starts with, such as the instructions of a skill: it is rendered like a page, with the links of the
+  output written from the index, but is no page of the output, and it is one file, for every framework the same.
 - **An example is a file of its own where the output says so:** the definition names the kinds of examples it writes as
   files, with where each goes (`examples`). A component asks the render context for the file of the example it shows
   (`exampleFile`), links it with the URL that returns, never with a path, and writes the example inline when there is

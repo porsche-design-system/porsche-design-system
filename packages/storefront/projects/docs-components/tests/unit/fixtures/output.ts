@@ -4,19 +4,23 @@ import { describeOutput, type OutputDefinition, type PageSource, resolveOutput }
 
 /**
  * Resolves an output of a small site of fixtures by a definition, named by the first argument, and prints its
- * description and its files as JSON. The site has a page with tabs, `guide`, which redirects to its first tab, pages
- * written for React, and a page that shows a pattern.
+ * description, its files, its index and the introduction of that as JSON. The site has a page with tabs, `guide`,
+ * which redirects to its first tab, pages written for React, and a page that shows a pattern.
  */
 
 const [scenario] = process.argv.slice(2);
 
-const source = (route: string, fixture: string, options: { tab?: string; framework?: Framework } = {}): PageSource => {
+const source = (
+  route: string,
+  fixture: string,
+  options: { tab?: string; framework?: Framework; category?: string } = {}
+): PageSource => {
   const sitemapRoute = options.tab ? route.split('/').slice(0, -1).join('/') : route;
   return {
     route,
     file: path.join(import.meta.dirname, `${fixture}.mdx`),
     place: {
-      category: { route: 'fixtures', title: 'Fixtures' },
+      category: { route: 'fixtures', title: options.category ?? 'Fixtures' },
       sitemapPage: { route: sitemapRoute, title: sitemapRoute },
       tab: options.tab,
     },
@@ -42,9 +46,10 @@ const web: OutputDefinition = {
   frameworks: FRAMEWORKS,
   exclude: [{ match: '*/examples', except: ['styles/*'] }],
   linked: { changelog: { url: 'https://example.com/CHANGELOG.md', description: 'Every release.' } },
-  extra: [source('license', 'page')],
+  extra: [source('license', 'page', { category: 'Optional' })],
   path: ({ route, framework }) => (framework ? `${route}.${framework}.md` : `${route}.md`),
   examples: { pattern: (id) => `code/${id}.md` },
+  index: { path: 'llms.txt' },
   links: {
     file: (file) => `/v4/${file}`,
     page: (route) => `/v4/${route}/`,
@@ -52,15 +57,21 @@ const web: OutputDefinition = {
   },
 };
 
-/** Like a skill: one framework, so one file per page, and the pages of the site it leaves out linked on the web. */
+/**
+ * Like a skill: one framework, so one file per page, its files linked relatively, so it is read without the web, and
+ * the pages of the site it leaves out linked on the web. Its index starts with its instructions.
+ */
 const skill: OutputDefinition = {
   name: 'skill',
   frameworks: ['vue'],
   exclude: ['page', 'changelog'],
+  // A page two folders below those it links.
+  extra: [source('guide/more/links', 'redirects')],
   path: ({ route }) => `references/${route}.md`,
   examples: { pattern: (id) => `references/code/${id}.md` },
+  index: { path: 'SKILL.md', introduction: path.join(import.meta.dirname, 'instructions.mdx') },
   links: {
-    file: (file) => file,
+    file: (file, from) => path.posix.relative(path.posix.dirname(from), file),
     page: (route) => `https://example.com/${route}/`,
     asset: (file) => `https://example.com/${file}`,
   },
@@ -82,6 +93,15 @@ const DEFINITIONS: Record<string, OutputDefinition> = {
   'duplicate-path': { ...web, exclude: [], path: ({ route }) => `${route.split('/')[0]}.md` },
   'missing-source': { ...web, extra: [source('imprint', 'imprint')] },
   'no-example-file': { ...web, examples: {} },
+  'index-at-page': { ...web, index: { path: 'page.md' } },
+  'introduction-differs': {
+    ...web,
+    index: { path: 'llms.txt', introduction: path.join(import.meta.dirname, 'instructions.mdx') },
+  },
+  'introduction-with-example': {
+    ...web,
+    index: { path: 'llms.txt', introduction: path.join(import.meta.dirname, 'documents.mdx') },
+  },
 };
 
 const output = await resolveOutput(DEFINITIONS[scenario], {
@@ -104,5 +124,14 @@ process.stdout.write(
       output.files.map((file) => [file.path, file.type === 'variants' ? file.type : output.toMarkdown(file)])
     ),
     landing: output.landingOf('guide')?.route,
+    index: output.index.map(({ category, entries }) => ({
+      category: category.title,
+      entries: entries.map(({ sitemapPage, pages, linked }) =>
+        linked
+          ? `${sitemapPage.route} → ${linked.url}`
+          : `${sitemapPage.route}: ${pages.map(({ route }) => route).join(', ')}`
+      ),
+    })),
+    introduction: output.introductionToMarkdown(),
   })
 );
