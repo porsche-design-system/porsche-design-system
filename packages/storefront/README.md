@@ -294,7 +294,7 @@ The configurator starts from the component's default example, `components/<compo
 
 ```mdxjs
 import flyoutDefault from "@porsche-design-system/examples/components/flyout/default";
-import { Configurator } from "@/components/mdx/playground/Configurator";
+import { Configurator } from "@porsche-design-system/docs-components/playground/Configurator";
 <Configurator example={flyoutDefault} />
 ```
 
@@ -307,7 +307,7 @@ checks both agree).
 
 ```mdxjs
 import jumpToSlide from "@porsche-design-system/examples/components/carousel/jump-to-slide";
-import { Example } from "@/components/mdx/examples/Example";
+import { Example } from "@porsche-design-system/docs-components/examples/Example";
 
 ## {jumpToSlide.title}
 
