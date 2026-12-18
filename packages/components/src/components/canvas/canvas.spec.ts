@@ -85,14 +85,18 @@ describe('layout switch at breakpoint m', () => {
     expect(() => component.disconnectedCallback()).not.toThrow();
   });
 
-  it('should skip the transition of the root element when the media query changes', () => {
-    const component = initComponent();
+  it('should not animate the root element when the media query changes, nor the update that follows', () => {
+    const component = initNarrowComponent(false, false);
     component['root'] = document.createElement('div');
-    const skipTransitionSpy = vi.spyOn(canvasUtils, 'skipTransition');
+    component['root'].classList.add('root', 'root--animated');
+    component.onClick(new MouseEvent('click'));
 
     component['onMediaQueryMChange']();
+    expect(component['root'].className).toBe('root');
 
-    expect(skipTransitionSpy).toHaveBeenCalledWith(component['root']);
+    component.sidebarStartOpen = true;
+    component.componentWillUpdate();
+    expect(component['root'].className).toBe('root');
   });
 
   it.each([
@@ -108,6 +112,61 @@ describe('layout switch at breakpoint m', () => {
     component['matchMediaQueryM'] = { matches: !matches } as MediaQueryList;
     component['onMediaQueryMChange']();
     expect(component['isNarrowLayout']).toBe(!expected);
+  });
+});
+
+describe('animation of a sidebar that opens or closes', () => {
+  const initRenderedComponent = (): Canvas => {
+    const component = initNarrowComponent(true, false);
+    component['root'] = document.createElement('div');
+    component['root'].classList.add('root');
+    return component;
+  };
+
+  const update = (component: Canvas, change: () => void): void => {
+    change();
+    component.componentWillUpdate();
+    component.componentDidUpdate();
+  };
+
+  it('should not animate an update without the user having interacted', () => {
+    const component = initRenderedComponent();
+
+    update(component, () => (component.sidebarStartOpen = false));
+
+    expect(component['root'].className).toBe('root');
+    component.disconnectedCallback();
+  });
+
+  it('should animate the update that follows a click in the canvas, and no further one', () => {
+    const component = initRenderedComponent();
+    component.onClick(new MouseEvent('click'));
+
+    update(component, () => (component.sidebarStartOpen = false));
+    expect(component['root'].className).toBe('root root--animated');
+
+    update(component, () => (component.sidebarStartOpen = true));
+    expect(component['root'].className).toBe('root');
+    component.disconnectedCallback();
+  });
+
+  it('should animate the update that follows an Escape that closes the sidebar', () => {
+    const component = initRenderedComponent();
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+    update(component, () => (component.sidebarStartOpen = false));
+
+    expect(component.sidebarStartUpdate.emit).toHaveBeenCalledExactlyOnceWith({ open: false });
+    expect(component['root'].className).toBe('root root--animated');
+  });
+
+  it('should not throw before the root element is rendered', () => {
+    const component = initNarrowComponent(false, false);
+    component['root'] = undefined;
+
+    expect(() => component['onMediaQueryMChange']()).not.toThrow();
+    expect(() => update(component, () => (component.sidebarStartOpen = true))).not.toThrow();
+    component.disconnectedCallback();
   });
 });
 

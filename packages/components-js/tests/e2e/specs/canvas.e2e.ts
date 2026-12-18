@@ -120,6 +120,77 @@ const getMaxVisibleSidebarWidths = async (
   }
 };
 
+// Counts the transitions that run on what the canvas renders itself: the root, the header, the footer and the scrim.
+// When the layout switches, Chrome and Safari start the transition of the root before the canvas hears of the switch.
+// The canvas cancels it before it is painted, so a transition that is cancelled does not count.
+const recordTransitions = async (page: Page): Promise<void> => {
+  await getHost(page).evaluate((host) => {
+    const counter = window as unknown as { canvasTransitions: number };
+    counter.canvasTransitions = 0;
+    for (const [type, change] of [
+      ['transitionrun', 1],
+      ['transitioncancel', -1],
+    ] as const) {
+      host.shadowRoot?.addEventListener(type, (e) => {
+        if ((e.target as Element).matches('.root,.header,.footer,.scrim')) {
+          counter.canvasTransitions += change;
+        }
+      });
+    }
+  });
+};
+
+// A transition reports that it runs or is cancelled with the frame after the one that renders the update.
+const getTransitions = (page: Page): Promise<number> =>
+  page.evaluate(
+    () =>
+      new Promise<number>((resolve) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => resolve((window as unknown as { canvasTransitions: number }).canvasTransitions))
+        )
+      )
+  );
+
+// WebKit on Linux reports a cancelled transition a frame late, and its frames can take a second.
+const expectNoTransitions = async (page: Page): Promise<void> => {
+  await expect.poll(() => getTransitions(page)).toBe(0);
+};
+
+// Records how much of the start sidebar is in view in each frame in which the action changes the viewport width.
+const getVisibleSidebarStartWidths = async (page: Page, action: () => Promise<unknown>): Promise<number[]> => {
+  const recording = await getHost(page).evaluateHandle((host) => {
+    const sidebarStart = host.shadowRoot?.querySelector('.sidebar');
+    if (!sidebarStart) throw new Error('sidebar not found');
+    const initialWidth = window.innerWidth;
+    const widths: number[] = [];
+    let framesAfterResize = 0;
+
+    return {
+      result: new Promise<number[]>((resolve) => {
+        const onFrame = (): void => {
+          widths.push(Math.max(0, Math.round(sidebarStart.getBoundingClientRect().right)));
+          if (window.innerWidth !== initialWidth) {
+            framesAfterResize++;
+          }
+          // 30 frames cover the 250 ms of the transition
+          if (framesAfterResize < 30) {
+            requestAnimationFrame(onFrame);
+          } else {
+            resolve(widths);
+          }
+        };
+        onFrame();
+      }),
+    };
+  });
+  try {
+    await action();
+    return await recording.evaluate(({ result }) => result);
+  } finally {
+    await recording.dispose();
+  }
+};
+
 test.describe('layout switch at breakpoint m', () => {
   test.use({ motion: 'on' });
 
@@ -164,6 +235,127 @@ test.describe('layout switch at breakpoint m', () => {
     );
 
     expect(maxVisibleSidebarWidths.end).toBe(0);
+  });
+
+  test('should keep closed sidebars out of view when the viewport changes after the user has closed a sidebar', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 900, height: 600 });
+    await initControlledCanvas(page);
+    await recordTransitions(page);
+
+    // the toggle opens the sidebar and Escape closes it, both animated
+    await getSidebarStartToggle(page).click();
+    await expect(getSidebarStart(page)).not.toHaveAttribute('inert');
+    await page.keyboard.press('Escape');
+    await expect(getSidebarStart(page)).toHaveAttribute('inert');
+    expect(await getTransitions(page)).toBeGreaterThan(0);
+    await expect(getSidebarStart(page)).not.toBeInViewport();
+
+    const maxVisibleSidebarWidths = await getMaxVisibleSidebarWidths(page, () =>
+      page.setViewportSize({ width: 1100, height: 600 })
+    );
+
+    expect(maxVisibleSidebarWidths).toEqual({ start: 0, end: 0 });
+  });
+});
+
+test.describe('animation of a sidebar that opens or closes', () => {
+  test.use({ motion: 'on' });
+
+  for (const width of [999, 1000]) {
+    test(`should animate a sidebar that the user opens and closes at a viewport width of ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 600 });
+      await initControlledCanvas(page);
+      await recordTransitions(page);
+
+      await getSidebarStartToggle(page).click();
+      await expect(getSidebarStart(page)).not.toHaveAttribute('inert');
+      const transitionsOfOpening = await getTransitions(page);
+      expect(transitionsOfOpening).toBeGreaterThan(0);
+
+      await getSidebarStartButton(page).click();
+      await expect(getSidebarStart(page)).toHaveAttribute('inert');
+      expect(await getTransitions(page)).toBeGreaterThan(transitionsOfOpening);
+    });
+
+    test(`should not animate a sidebar that the application opens and closes on its own at a viewport width of ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 600 });
+      await initControlledCanvas(page);
+      await recordTransitions(page);
+
+      await setProperty(getHost(page), 'sidebarStartOpen', true);
+      await expect(getSidebarStart(page)).not.toHaveAttribute('inert');
+      await setProperty(getHost(page), 'sidebarEndOpen', true);
+      await expect(getSidebarEnd(page)).not.toHaveAttribute('inert');
+      await setProperty(getHost(page), 'sidebarStartOpen', false);
+      await expect(getSidebarStart(page)).toHaveAttribute('inert');
+
+      await expectNoTransitions(page);
+    });
+  }
+
+  test('should animate the sidebar that a control of the application opens', async ({ page }) => {
+    await initControlledCanvas(page);
+    await recordTransitions(page);
+
+    await getSettingsButton(page).click();
+    await expect(getSidebarEnd(page)).not.toHaveAttribute('inert');
+
+    expect(await getTransitions(page)).toBeGreaterThan(0);
+  });
+
+  test('should not animate a sidebar that the application opens and closes with the layout', async ({ page }) => {
+    await page.setViewportSize({ width: 1100, height: 600 });
+    await initControlledCanvas(page, { sidebarStartOpen: true });
+    await recordTransitions(page);
+    // as an application does that has the navigation open from breakpoint m on
+    await getHost(page).evaluate((host: HTMLElement & { sidebarStartOpen: boolean }) => {
+      const mediaQueryList = window.matchMedia('(min-width: 1000px)');
+      mediaQueryList.addEventListener('change', () => {
+        host.sidebarStartOpen = mediaQueryList.matches;
+      });
+    });
+
+    await page.setViewportSize({ width: 900, height: 600 });
+    await expect(getSidebarStart(page)).toHaveAttribute('inert');
+    await expect(getSidebarStart(page)).not.toBeInViewport();
+    await expectNoTransitions(page);
+
+    await page.setViewportSize({ width: 1100, height: 600 });
+    await expect(getSidebarStart(page)).not.toHaveAttribute('inert');
+    await expect(getSidebarStart(page)).toBeInViewport({ ratio: 1 });
+    await expectNoTransitions(page);
+  });
+
+  test('should not animate a sidebar that the application closes with the layout after the user has opened it', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1100, height: 600 });
+    await initControlledCanvas(page);
+    await getHost(page).evaluate((host: HTMLElement & { sidebarStartOpen: boolean }) => {
+      const mediaQueryList = window.matchMedia('(min-width: 1000px)');
+      mediaQueryList.addEventListener('change', () => {
+        host.sidebarStartOpen = mediaQueryList.matches;
+      });
+    });
+    await getSidebarStartToggle(page).click();
+    await expect(getSidebarStart(page)).toBeInViewport({ ratio: 1 });
+    const sidebarWidth = (await getSidebarStart(page).boundingBox())?.width;
+
+    // The transitions do not tell here: Chrome and Safari start the one of the root before the canvas hears of the
+    // switch, and it is cancelled or over before the sidebar closes. A sidebar that slides out is partly in view.
+    const visibleSidebarWidths = await getVisibleSidebarStartWidths(page, () =>
+      page.setViewportSize({ width: 900, height: 600 })
+    );
+
+    await expect(getSidebarStart(page)).toHaveAttribute('inert');
+    expect(visibleSidebarWidths.filter((width) => width !== 0 && width !== sidebarWidth)).toEqual([]);
+    expect(visibleSidebarWidths.at(-1)).toBe(0);
   });
 });
 

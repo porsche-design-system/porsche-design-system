@@ -54,6 +54,9 @@ const mediaQueryMaxM = getMediaQueryMax('m');
 // others
 const spacingBase = gridGap.replace('36px', '24px');
 
+// Set by the canvas for the update in which a sidebar opens or closes because the user asked for it.
+export const rootAnimatedClass = 'root--animated';
+
 export const getComponentCss = (
   isSidebarStartOpen: boolean,
   isSidebarEndOpen: boolean,
@@ -152,6 +155,13 @@ export const getComponentCss = (
         pointerEvents: 'none',
         borderEndStartRadius: isSidebarStartOpen ? ref(radius3Xl) : 0,
         transition: getTransition('border-radius'),
+      },
+      // A sidebar that the application opens or closes on its own, e.g. on load or when the layout switches, is there
+      // or gone at once. Without the class nothing the canvas renders is animated.
+      [`&:not(.${rootAnimatedClass})`]: {
+        '&,&::before,& *,& *::before,& *::after': {
+          transition: 'none',
+        },
       },
     },
     header: {
