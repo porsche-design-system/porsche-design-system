@@ -1,6 +1,6 @@
 import { schemes } from '@porsche-design-system/testing';
 import { waitForComponentsHydrated } from '@porsche-design-system/testing/playwright';
-import { getExampleUrl, setupExamplePage, waitForStablePosition } from '../../../helpers/index.ts';
+import { getDevice, getExampleUrl, setupExamplePage, waitForStablePosition } from '../../../helpers/index.ts';
 import { expect, expectNoViolations, test, testInitialStates } from '../../helpers/index.ts';
 
 /**
@@ -27,7 +27,12 @@ for (const scheme of schemes) {
       .toBe(true);
     await waitForComponentsHydrated(page);
 
-    await expectNoViolations(makeAxeBuilder(), testInfo, `${id}--settings-open--${scheme}`);
+    // Below 1000px the open sidebar locks the page behind it: `p-canvas` makes its banner, main and contentinfo inert,
+    // like the page behind a modal dialog. `landmark-one-main` and `page-has-heading-one` are best-practice rules about
+    // the page as a whole and do not know that state.
+    const disabledRules = getDevice() === 'mobile' ? ['landmark-one-main', 'page-has-heading-one'] : [];
+
+    await expectNoViolations(makeAxeBuilder().disableRules(disabledRules), testInfo, `${id}--settings-open--${scheme}`);
   });
 
   test(`search dialog open with color-scheme ${scheme}`, async ({ page, makeAxeBuilder }, testInfo) => {
