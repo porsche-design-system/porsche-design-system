@@ -1,17 +1,12 @@
 import path from 'node:path';
 import { type Output, type OutputSources, resolveOutput } from '@porsche-design-system/docs-components/markdown';
 import type { Framework } from '@porsche-design-system/shared';
-import { getHeadingAnchorId } from '@/links';
-import { outputFile } from '@/outputs/files';
-import { getReleaseStorefrontUrl, knowledgeSkillOutput, SKILL_INDEX } from '@/outputs/knowledgeSkill';
-import { MARKDOWN_INDEX } from '@/outputs/markdown';
-import { indexSections } from '@/outputs/outputIndex';
-import { getExamplePages, getPublicFiles, getSitemapSources } from '@/outputs/sitemapSources';
+import { getReleaseStorefrontUrl, indexSections, knowledgeSkillOutput, outputFile, SKILL_INDEX } from '@/outputs';
 import { renderFrontmatter } from '../shared/frontmatter';
 import type { SkillTree } from '../shared/skillTree';
 import { localPorscheDesignSystemVersion } from '../shared/version';
 import { collectDeprecations } from './deprecations/collect';
-import { withOutputReferences } from './deprecations/outputReferences';
+import { assertOutputReferences } from './deprecations/outputReferences';
 import { renderDeprecationsReference } from './deprecations/reference';
 import { ACTIVATION_DESCRIPTION, DEPRECATIONS_REFERENCE, renderDeprecationsSection, skillName } from './skillMd';
 
@@ -25,17 +20,6 @@ import { ACTIVATION_DESCRIPTION, DEPRECATIONS_REFERENCE, renderDeprecationsSecti
 
 /** The instructions of the skill, which its `SKILL.md` starts with: MDX, so they link a page by its Storefront route. */
 const INSTRUCTIONS = path.resolve(__dirname, 'SKILL.mdx');
-
-/**
- * The Storefront a skill is written from. The skills are built before the wrappers, and so before the Storefront: the
- * files it serves are those in `public/` that are tracked, the built pages of the examples, which its `prebuild`
- * copies there later, and the index of its Markdown.
- */
-export const getKnowledgeSources = (): OutputSources => ({
-  ...getSitemapSources(),
-  files: [...getPublicFiles(), ...getExamplePages(), MARKDOWN_INDEX],
-  headingAnchor: getHeadingAnchorId,
-});
 
 /** How the references are laid out, with the first tab and the API of the first component as its example. */
 const describeReferences = ({ index, pathOf }: Pick<Output, 'index' | 'pathOf'>): string[] => {
@@ -95,9 +79,11 @@ export const writeKnowledgeSkill = async (tree: SkillTree, sources: OutputSource
   for (const file of output.files) {
     tree.write(file.path, outputFile(output, file, { storefrontUrl: getReleaseStorefrontUrl(version), version }));
   }
+  const deprecations = collectDeprecations();
+  assertOutputReferences(deprecations, output);
   tree.write(
     DEPRECATIONS_REFERENCE,
-    renderDeprecationsReference(withOutputReferences(collectDeprecations(), output), tree.framework, (reference) =>
+    renderDeprecationsReference(deprecations, tree.framework, (reference) =>
       definition.links.file(reference, DEPRECATIONS_REFERENCE)
     )
   );

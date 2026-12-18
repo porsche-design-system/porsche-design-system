@@ -16,7 +16,7 @@ framework: angular
 
 > **Recommendation**
 >
-> Although the component is very sophisticated, it's recommended (if possible) to use the corresponding utility classes of the "@porsche-design-system/components-{js | angular | react | vue}/tailwindcss" sub-package or any of the other styling solutions for best performance since way less DOM nodes are required to render. See the [Tailwind CSS typography examples](https://designsystem.porsche.com/tailwindcss/typography/examples.angular.md) for details.
+> Although the component is very sophisticated, it's recommended (if possible) to use the corresponding utility classes of the `@porsche-design-system/components-{js|angular|react|vue}/tailwindcss` sub-package or any of the other styling solutions for best performance since way less DOM nodes are required to render. See the [Tailwind CSS typography examples](https://designsystem.porsche.com/tailwindcss/typography/examples.angular.md) for details.
 
 ```ts
 import { ChangeDetectionStrategy, Component } from '@angular/core';
