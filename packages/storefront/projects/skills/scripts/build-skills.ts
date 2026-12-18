@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { FRAMEWORKS } from '@porsche-design-system/shared';
+import { getKnowledgeSources } from '@/outputs';
 import { SKILL_GENERATORS, type StorefrontInputs } from '../src/generators';
-import { getKnowledgeSources } from '../src/knowledge/write';
 import { SKILL_IDS } from '../src/registry';
 import {
   SKILL_DESCRIPTIONS_DIR,

@@ -1,5 +1,5 @@
 import { tokenDeprecations } from '@porsche-design-system/tokens-meta';
-import { skillReference } from '@/outputs/knowledgeSkill';
+import { skillReference } from '@/outputs';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 

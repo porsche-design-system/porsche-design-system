@@ -1,5 +1,5 @@
 import { vanillaExtractDeprecations } from '@porsche-design-system/vanilla-extract/meta';
-import { skillReference } from '@/outputs/knowledgeSkill';
+import { skillReference } from '@/outputs';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 
