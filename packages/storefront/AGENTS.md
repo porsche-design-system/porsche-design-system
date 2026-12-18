@@ -262,6 +262,10 @@ for leads to the Storefront of the release it describes. What a file holds is th
   `wrapperFree.spec.ts` of the skills project fails for a page that requests a wrapper.
 - The link check of a skill takes the files the Storefront serves from their sources (`getKnowledgeSources`): the
   tracked files of `public/` and the built pages of the examples by the catalogue, which `prebuild` copies later.
+- The skills project depends on the Storefront, never the other way round, and through one module: `@/outputs`
+  ([`src/outputs/index.ts`](src/outputs/index.ts)), which gives it the definition of the skill, what the Storefront
+  serves and what writes a file and an index. `storefrontBoundary.spec.ts` of the skills project fails for an import
+  that crosses the boundary anywhere else, in either direction.
 
 ## File Structure
 

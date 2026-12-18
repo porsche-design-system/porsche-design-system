@@ -4,10 +4,9 @@
  * them and the frameworks of `shared`.
  *
  * This module depends on nothing but `shared`'s framework vocabulary, so it can be imported from
- * anywhere — the generation pipeline, the CI gates and the storefront (through the `./registry`
- * package export). Anything that needs the filesystem, the component metadata or the MDX runtime
- * belongs in the generation modules, not here, and so does a skill's content — including its SKILL.md
- * frontmatter.
+ * anywhere in this project — the generation pipeline and the CI gates. Anything that needs the
+ * filesystem, the component metadata or the MDX runtime belongs in the generation modules, not here,
+ * and so does a skill's content — including its SKILL.md frontmatter.
  *
  * The ids and their naming live in `shared`'s models, next to the framework vocabulary they combine with, so the
  * Storefront and its Markdown render skill names without depending on this package. Adding a skill means adding its id

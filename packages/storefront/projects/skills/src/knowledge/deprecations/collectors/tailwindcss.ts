@@ -1,5 +1,5 @@
 import { tailwindDeprecations } from '@porsche-design-system/tailwindcss';
-import { skillReference } from '@/outputs/knowledgeSkill';
+import { skillReference } from '@/outputs';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 
