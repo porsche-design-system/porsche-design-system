@@ -2,12 +2,15 @@ import { breakpointS, getMediaQueryMax, getMediaQueryMin, gridGap } from '@porsc
 import { spacingStaticXs } from '@porsche-design-system/tokens';
 import {
   addImportantToEachRule,
+  cssVariableTransitionDuration,
   getFocusBaseStyles,
   getTransition,
   hostHiddenStyles,
+  motionDurationMap,
   preventFoucOfNestedElementsStyles,
 } from '../../styles';
 import {
+  colorBackdrop,
   colorCanvas,
   colorContrastLower,
   colorPrimary,
@@ -51,6 +54,9 @@ const mediaQueryMaxM = getMediaQueryMax('m');
 // others
 const spacingBase = gridGap.replace('36px', '24px');
 
+// Set by the canvas for the update in which a sidebar opens or closes because the user asked for it.
+export const rootAnimatedClass = 'root--animated';
+
 export const getComponentCss = (
   isSidebarStartOpen: boolean,
   isSidebarEndOpen: boolean,
@@ -59,6 +65,7 @@ export const getComponentCss = (
   const isBackgroundSurface = background === 'surface';
   const primaryBackgroundColor = isBackgroundSurface ? ref(colorSurface) : ref(colorCanvas);
   const secondaryBackgroundColor = isBackgroundSurface ? ref(colorCanvas) : ref(colorSurface);
+  const isSidebarOpen = isSidebarStartOpen || isSidebarEndOpen;
 
   return getCss({
     '@global': {
@@ -148,6 +155,13 @@ export const getComponentCss = (
         pointerEvents: 'none',
         borderEndStartRadius: isSidebarStartOpen ? ref(radius3Xl) : 0,
         transition: getTransition('border-radius'),
+      },
+      // A sidebar that the application opens or closes on its own, e.g. on load or when the layout switches, is there
+      // or gone at once. Without the class nothing the canvas renders is animated.
+      [`&:not(.${rootAnimatedClass})`]: {
+        '&,&::before,& *,& *::before,& *::after': {
+          transition: 'none',
+        },
       },
     },
     header: {
@@ -290,6 +304,31 @@ export const getComponentCss = (
         background: `linear-gradient(to bottom,hsl(from ${primaryBackgroundColor} h s l / 0) 0%,hsl(from ${primaryBackgroundColor} h s l / 0.013) 8.1%,hsl(from ${primaryBackgroundColor} h s l / 0.049) 15.5%,hsl(from ${primaryBackgroundColor} h s l / 0.104) 22.5%,hsl(from ${primaryBackgroundColor} h s l / 0.175) 29%,hsl(from ${primaryBackgroundColor} h s l / 0.259) 35.3%,hsl(from ${primaryBackgroundColor} h s l / 0.352) 41.2%,hsl(from ${primaryBackgroundColor} h s l / 0.45) 47.1%,hsl(from ${primaryBackgroundColor} h s l / 0.55) 52.9%,hsl(from ${primaryBackgroundColor} h s l / 0.648) 58.8%,hsl(from ${primaryBackgroundColor} h s l / 0.741) 64.7%,hsl(from ${primaryBackgroundColor} h s l / 0.825) 71%,hsl(from ${primaryBackgroundColor} h s l / 0.896) 77.5%,hsl(from ${primaryBackgroundColor} h s l / 0.951) 84.5%,hsl(from ${primaryBackgroundColor} h s l / 0.987) 91.9%,${primaryBackgroundColor} 100%)`,
         borderEndStartRadius: isSidebarStartOpen ? ref(radius3Xl) : 0,
         transition: getTransition('border-radius'),
+      },
+    },
+    // Dims the page that an open sidebar pushes aside in the narrow layout. The page is inert meanwhile.
+    scrim: {
+      display: 'none',
+      [mediaQueryMaxM]: {
+        display: 'block',
+        zIndex: 6,
+        gridArea: '1/2/-1/3',
+        // sticky like the sidebars, so its rounded corner stays on the one of the header while the page scrolls
+        position: 'sticky',
+        top: 0,
+        height: '100dvh',
+        background: ref(colorBackdrop),
+        borderStartStartRadius: isSidebarStartOpen ? ref(radius3Xl) : 0,
+        ...(isSidebarOpen
+          ? {
+              opacity: 0.5, // half the backdrop of a dialog, the part of the page that stays in view is meant to be read
+              transition: `${getTransition('opacity')}, ${getTransition('border-radius')}`,
+            }
+          : {
+              opacity: 0,
+              visibility: 'hidden',
+              transition: `${getTransition('opacity')}, ${getTransition('border-radius')}, visibility 0s linear ${ref(cssVariableTransitionDuration, motionDurationMap.short)}`,
+            }),
       },
     },
     sidebar: {
