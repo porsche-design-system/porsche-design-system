@@ -38,6 +38,44 @@ const workspaces: Record<string, Workspace> = {
   'packages/shared/projects/testing': {
     entry: [...DEFAULT_ENTRY, 'tests/unit/fixtures/**'],
   },
+  'packages/components': {
+    entry: [
+      ...DEFAULT_ENTRY,
+      // cm.config.cjs names its build output. It is the source of the shipped componentsReady.
+      'src/components-ready.ts',
+      // The unit test config aliases @stencil/core to this file.
+      'tests/unit/mocks/stencil-decorator.mocks.ts',
+    ],
+  },
+  'packages/components/projects/figma-code-connect': {
+    entry: [
+      ...DEFAULT_ENTRY,
+      // Only the generated templates import these helpers, and generated/ is git-ignored.
+      'figma/helpers/escape.ts',
+      'figma/helpers/iconOf.ts',
+      'figma/helpers/slotted.ts',
+    ],
+  },
+  'packages/components-js': {
+    // The components manager CLI loads this config by its file name.
+    entry: [...DEFAULT_ENTRY, 'projects/components-wrapper/cm.config.cjs'],
+  },
+  'packages/components-react/projects/nextjs': {
+    // Its only importer app/streaming/page.tsx is tracked, but .gitignore ignores app/*/ and knip skips ignored paths.
+    entry: [...DEFAULT_ENTRY, 'components/AsyncTest.tsx'],
+  },
+  'packages/examples/projects/pages': {
+    // The build script reads it by path and copies it next to every page.
+    entry: [...DEFAULT_ENTRY, 'src/style.css'],
+  },
+  'packages/storefront': {
+    // WebStorm reads its path alias. No code imports it.
+    entry: [...DEFAULT_ENTRY, 'webStorm.config.js'],
+  },
+  'packages/storefront/projects/skills': {
+    // The four wrapper builds copy it by path into their bin folder.
+    entry: [...DEFAULT_ENTRY, 'bin/pds-skill.js'],
+  },
 };
 
 // Pass one runs before any build, so it leaves out what only exists or only loads after the build.
@@ -76,6 +114,14 @@ const withPreBuildEntries = (additions: Record<string, Workspace>): Record<strin
 
 export default {
   include: ENABLED_ISSUE_TYPES,
+  ignoreIssues: {
+    // Its declaration file ships, decision 7.
+    'packages/components-js/projects/partials/src/dsr-ponyfill.ts': ['files'],
+    // Its declaration file ships, decision 7.
+    'packages/styles/projects/emotion/src/font/deprecated/fontShared.ts': ['files'],
+    // Its declaration file ships, decision 7.
+    'packages/styles/projects/vanilla-extract/src/font/deprecated/fontShared.ts': ['files'],
+  },
   workspaces,
   ...(process.env.KNIP_PRE_BUILD === '1'
     ? { ...preBuildOnly, workspaces: withPreBuildEntries(preBuildOnly.workspaces) }
