@@ -5,13 +5,13 @@ import {
   PHeading,
   PText,
 } from '@porsche-design-system/components-react';
-import { breakpointS } from '@porsche-design-system/components-react/emotion';
+import { breakpointM } from '@porsche-design-system/components-react/emotion';
 import { useCallback, useState } from 'react';
 
 export const CanvasExamplePage = () => {
   const [isSidebarStartOpen, setIsSidebarStartOpen] = useState<boolean>(
-    // initially, sidebar should be closed on mobile and opened on desktop
-    window.matchMedia(`(min-width: ${breakpointS}px)`).matches
+    // initially, the sidebar is open in the desktop layout and closed below it, where it would push the page aside
+    window.matchMedia(`(min-width: ${breakpointM}px)`).matches
   );
   const [isSidebarEndOpen, setIsSidebarEndOpen] = useState<boolean>(false);
 

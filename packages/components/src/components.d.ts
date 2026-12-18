@@ -4732,11 +4732,11 @@ declare namespace LocalJSX {
          */
         "background"?: CanvasBackground;
         /**
-          * Emitted when the user dismisses the end sidebar via the close button.
+          * Emitted when the user dismisses the end sidebar via the close button. Below a viewport width of 1000px it is also emitted on a click on the dimmed page or the Escape key.
          */
         "onSidebarEndDismiss"?: (event: PCanvasCustomEvent<void>) => void;
         /**
-          * Emitted when the user toggles the start sidebar, with the new open state in the event detail.
+          * Emitted when the user toggles the start sidebar, with the new open state in the event detail. Below a viewport width of 1000px it is also emitted when the user closes the open sidebar by a click on the dimmed page or the Escape key.
          */
         "onSidebarStartUpdate"?: (event: PCanvasCustomEvent<CanvasSidebarStartUpdateEventDetail>) => void;
         /**
