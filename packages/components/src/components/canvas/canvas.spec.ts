@@ -150,6 +150,29 @@ describe('animation of a sidebar that opens or closes', () => {
     component.disconnectedCallback();
   });
 
+  it('should leave a running animation alone on an update that leaves the sidebars as they are', () => {
+    const component = initRenderedComponent();
+    component.onClick(new MouseEvent('click'));
+    update(component, () => (component.sidebarStartOpen = false));
+
+    update(component, () => (component.background = 'surface'));
+
+    expect(component['root'].className).toBe('root root--animated');
+    component.disconnectedCallback();
+  });
+
+  it('should animate the sidebar that opens or closes next, also after an update that leaves the sidebars as they are', () => {
+    const component = initRenderedComponent();
+    component.onClick(new MouseEvent('click'));
+
+    update(component, () => (component.background = 'surface'));
+    expect(component['root'].className).toBe('root');
+
+    update(component, () => (component.sidebarStartOpen = false));
+    expect(component['root'].className).toBe('root root--animated');
+    component.disconnectedCallback();
+  });
+
   it('should animate the update that follows an Escape that closes the sidebar', () => {
     const component = initRenderedComponent();
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

@@ -299,6 +299,21 @@ test.describe('animation of a sidebar that opens or closes', () => {
     });
   }
 
+  test('should keep the animation of a sidebar running when the canvas updates for another reason', async ({
+    page,
+  }) => {
+    await initControlledCanvas(page);
+    await recordTransitions(page);
+
+    await getSidebarStartToggle(page).click();
+    await expect(getSidebarStart(page)).not.toHaveAttribute('inert');
+    await setProperty(getHost(page), 'background', 'surface');
+    await waitForStencilLifecycle(page);
+
+    // a transition that is cancelled does not count
+    expect(await getTransitions(page)).toBeGreaterThan(0);
+  });
+
   test('should animate the sidebar that a control of the application opens', async ({ page }) => {
     await initControlledCanvas(page);
     await recordTransitions(page);
