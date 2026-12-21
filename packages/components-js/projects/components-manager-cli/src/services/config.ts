@@ -10,7 +10,7 @@ type PackageJson = {
   version: string;
 };
 
-export type GlobalStylesFile = {
+type GlobalStylesFile = {
   pattern: string;
 };
 export type GlobalStylesSrc = {
@@ -18,7 +18,7 @@ export type GlobalStylesSrc = {
 };
 export type GlobalStyles = GlobalStylesFile | GlobalStylesSrc;
 
-export type CopyFile = {
+type CopyFile = {
   pattern: string;
   targetDirectory: string;
 };
