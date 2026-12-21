@@ -1,9 +1,10 @@
 # Unused code
 
-[knip](https://knip.dev) checks the repo for files that nothing uses, for unused or undeclared dependencies, and for
-imports that resolve to nothing. It runs in two passes, the way type checking does in [`typecheck.md`](./typecheck.md).
-Both passes read the one root [`knip.config.ts`](../knip.config.ts). This document explains what each pass leaves out,
-where it runs, and what to do when it fails. It names no counts, because they change with every workspace.
+[knip](https://knip.dev) checks the repo for files that nothing uses, for unused or undeclared dependencies, for imports
+that resolve to nothing, and for exports that nothing imports. It runs in two passes, the way type checking does in
+[`typecheck.md`](./typecheck.md). Both passes read the one root [`knip.config.ts`](../knip.config.ts). This document
+explains what each pass leaves out, where it runs, and what to do when it fails. It names no counts, because they change
+with every workspace.
 
 ## Two passes
 
@@ -34,6 +35,10 @@ runs it in the `Development` job after `npm run build:storefront`, the last buil
 - **Unlisted dependencies and binaries.** A package that a file imports, or a binary that a script calls, which neither
   the workspace's `package.json` nor any ancestor up to the root declares.
 - **Unresolved imports.** An import that resolves to no file. Only pass two reports these.
+- **Unused exports and exported types.** An `export` that no other file imports. knip does not report the exports of an
+  entry file.
+- **Unused enum members and duplicate exports.** An enum member that nothing reads, and one value exported under two
+  names.
 
 Entry files come from knip's plugins, which read the tools' configs and the `package.json` scripts, and from the `entry`
 lists in `knip.config.ts`. A workspace that sets its own `entry` loses knip's two default patterns, `index` and
@@ -50,14 +55,22 @@ the `@import` lines of every `.css` file in every workspace.
 
 Every finding is resolved in one of three ways.
 
-1. **Delete it.** A file nothing imports, or a declaration nothing uses, goes.
+1. **Delete it.** A file nothing imports, or a declaration nothing uses, goes. An unused export that its own file still
+   uses loses only the `export` keyword. One that nothing uses at all goes with its declaration and with whatever only
+   that declaration used. Run knip again afterwards, because the deletion can leave a new unused import, file or
+   dependency behind.
 2. **Declare it.** An unlisted dependency or binary is declared where
    [`dependencies.md`, "Where a dependency is declared"](./dependencies.md#where-a-dependency-is-declared) says.
 3. **Tell knip why it is used.** A file that something loads by path, such as a config a CLI reads by its file name or a
    file a build script copies, goes into its workspace's `entry`. A dependency or binary that knip cannot see being used
    goes into `ignoreDependencies` or `ignoreBinaries` of its workspace. A file that has to stay although nothing uses it
-   goes into `ignoreIssues`. Each entry and exception names one file or one dependency, and a comment above it gives the
-   reason.
+   goes into `ignoreIssues`. So does an export that only generated, git-ignored code imports, such as the wrappers a
+   generator writes into a `src/lib` folder, because knip skips git-ignored files. When a generated, git-ignored file
+   re-exports a set of source files into a published bundle, such as the `*-utils.ts` files that `src/utils-entry.ts` in
+   `packages/components` re-exports, those source files go into `entry` with a pattern that matches them. The pattern
+   can cover fewer files than the generator reads. `src/styles-entry.ts` re-exports everything only from the styles
+   files under `src/components/common`, so only those are an entry. Each entry and exception names one file, one pattern
+   or one dependency, and a comment above it gives the reason.
 
 A new workspace needs no config while knip's defaults and plugins find its entry files. Add it to `workspaces` in the
 config only when it needs an entry or an exception.
@@ -71,6 +84,19 @@ folders for its exact name, check 2 in
 When removing it would change a published file, keep it and add an exception with that reason. The two deprecated
 `fontShared.ts` files and the pass-two exceptions in `dist/angular-wrapper` and `dist/components-wrapper` are kept this
 way.
+
+An unused export needs a stronger check than the name search, because removing the `export` keyword can change built
+code even when the name appears nowhere in the published folders. The Stencil build of `packages/components`, for
+example, writes the value of an exported constant into the code that uses it, and keeps a local constant as a reference.
+The change can also come out of another package's build, because some packages build from a sibling's source, such as
+`packages/component-meta`, which reads `packages/components/src`. So the check compares the published folders
+themselves. Run the full build as `CI=true npm run build`, keep a copy of the four `dist/*-wrapper` folders, remove the
+export, run the full build again the same way, and compare the four folders file by file. `CI=true` turns off the
+Angular build cache, because a warm cache can reorder one type bundle and make two builds of the same code differ. When
+a file differs, put the `export` back and add an `ignoreIssues` exception for the issue type knip reported, `exports` or
+`types`, with the reason "changes a published file". The `carousel-styles.ts`, `drilldown-styles.ts`,
+`segmented-control-item-styles.ts` and `form-styles.ts` of `packages/components`, `checkbox-styles.ts` of the AG Grid
+project and `plugin.ts` of the Vue wrapper are kept this way.
 
 ## Configuration hints
 
