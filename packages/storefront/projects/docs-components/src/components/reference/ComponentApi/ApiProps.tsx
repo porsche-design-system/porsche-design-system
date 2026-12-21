@@ -10,6 +10,7 @@ type ApiPropsProps = {
   propsMeta: NonNullable<ComponentMeta['propsMeta']>;
   /** The controlled props, by their name: each is marked, and its description ends with what it asks for. */
   controlledProps: Record<string, ControlledProp>;
+  headingId?: string;
 };
 
 const ControlledNote = ({ controlled }: { controlled: ControlledProp }) => {
@@ -34,13 +35,13 @@ const breakpointCustomizableType = `type BreakpointCustomizable<T> = {
   xxl?: T;
 };`;
 
-export const ApiProps = ({ propsMeta, controlledProps }: ApiPropsProps) => {
+export const ApiProps = ({ propsMeta, controlledProps, headingId }: ApiPropsProps) => {
   const sortedPropsMeta = Object.entries(propsMeta).sort(([keyA], [keyB]) => keyA.localeCompare(keyB));
   const hasBreakpointCustomizable = Object.values(propsMeta).some((propMeta) => propMeta.isBreakpointCustomizable);
 
   return (
     <>
-      <H2>Properties</H2>
+      <H2 id={headingId}>Properties</H2>
       {hasBreakpointCustomizable && <code>{breakpointCustomizableType}</code>}
       <MetaTable<[string, PropMeta]>
         caption="Properties"

@@ -56,9 +56,9 @@ When you add or rename a prop, a slot, an allowed value or a component:
    file that differs from its snapshot, and the diff is the template change the next publish uploads.
 
 Never add a line to silence a gap design is expected to fix, and never re-seed the file from the current gaps. The
-generator deletes an entry once Figma has the property or the prop is gone; delete one by hand only to ask design for
-that property after all. While the file still lists such an entry, the pull request's dry run is red: commit its
-artifact `accepted-gaps.json` in place of `figma/accepted-gaps.json`, or run `npm run figma:generate` and commit the
-file it rewrote, then step 5: a deleted `component-set` entry adds that component's templates and a deleted `name=`
-entry changes the icon batches. Or wait: every Monday the `accepted-gaps` job on `main` hands the corrected file to the
-Copilot coding agent, whose pull request does the same.
+generator deletes an entry once Figma has the property or the prop is gone, and keeps every entry of a component whose
+set is missing in Figma; delete one by hand only to ask design for that property after all. While the file still lists a
+deleted entry, every pull request's dry run warns and attaches the corrected file as the artifact `accepted-gaps.json`.
+A pull request that did not change the file leaves it alone: every Monday the `accepted-gaps` job on `main` hands the
+corrected file to the Copilot coding agent, whose pull request replaces `figma/accepted-gaps.json` and does step 5: a
+deleted `component-set` entry adds that component's templates and a deleted `name=` entry changes the icon batches.

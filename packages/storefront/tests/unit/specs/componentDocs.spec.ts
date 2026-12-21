@@ -34,11 +34,11 @@ const getApiPage = (tagName: string): string | undefined => {
 
 /** Whether an API page renders the API of a tag: `<ComponentApi api={componentMeta['p-select-option']} />`. */
 const rendersApiOf = (page: string, tagName: string): boolean =>
-  page.includes(`<ComponentApi api={componentMeta['${tagName}']}`);
+  new RegExp(`<ComponentApi\\s+api=\\{componentMeta\\['${tagName}'\\]\\}`).test(page);
 
 /** The APIs a page renders with `ComponentApi`, as it writes them, and whether each leaves its legend out. */
 const getRenderedApis = (page: string): { api: string; showLegend: boolean }[] =>
-  Array.from(page.matchAll(/<ComponentApi api=\{([^}]+)\}([^>]*)\/>/g), ([, api, props]) => ({
+  Array.from(page.matchAll(/<ComponentApi\s+api=\{([^}]+)\}([^>]*)\/>/g), ([, api, props]) => ({
     api,
     showLegend: !props.includes('showLegend={false}'),
   }));
