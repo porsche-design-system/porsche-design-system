@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { buttonPureMeta } from '@/app/(main)/components/button-pure/button-pure.meta';
+import AccessibilityOverview from '@/app/(main)/components/button-pure/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/button-pure/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -15,8 +16,14 @@ export const metadata = {
   headings={['Accessibility support', 'Limitations', 'Development considerations', 'Integration examples', 'Tests']}
 />
 
-<buttonPureMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(buttonPureMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/button-pure/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/button-pure/accessibility/icon-only-button-without-accessible-name',
+    'components/button-pure/accessibility/vague-button-label-without-context',
+  ])}
+/>
 
-<buttonPureMeta.accessibility.tests />
+<AccessibilityTests />

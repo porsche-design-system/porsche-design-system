@@ -1,1 +1,0 @@
-export { Pangram } from './Pangram';

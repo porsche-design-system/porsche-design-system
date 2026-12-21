@@ -294,20 +294,20 @@ The configurator starts from the component's default example, `components/<compo
 
 ```mdxjs
 import flyoutDefault from "@porsche-design-system/examples/components/flyout/default";
-import { Configurator } from "@/components/mdx/playground/Configurator";
+import { Configurator } from "@porsche-design-system/docs-components/playground/Configurator";
 <Configurator example={flyoutDefault} />
 ```
 
 ## Component Examples
 
 Every example lives in [`packages/examples`](../examples/AGENTS.md), one folder per example, named by its id. A page
-imports the examples it shows by their id and renders each with `<Example>` below its heading, whatever its kind; the
-component's `{component}.meta.ts` lists their ids, in the order of the page, for the skill (`componentDocs.spec.ts`
-checks both agree).
+imports the examples it shows by their id and renders each with `<Example>` below its heading, whatever its kind. The
+page alone says which examples a component shows, and in which order; its Markdown and the knowledge skill are written
+from it.
 
 ```mdxjs
 import jumpToSlide from "@porsche-design-system/examples/components/carousel/jump-to-slide";
-import { Example } from "@/components/mdx/examples/Example";
+import { Example } from "@porsche-design-system/docs-components/examples/Example";
 
 ## {jumpToSlide.title}
 
@@ -344,5 +344,4 @@ importable by its id.
 
 3. **Use in Storefront**
 
-Import the example by its id, render it with `<Example>` below its heading as shown above, and add its id to the
-component's meta.
+Import the example by its id and render it with `<Example>` below its heading as shown above.

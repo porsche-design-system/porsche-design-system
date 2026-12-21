@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { FRAMEWORKS, type Framework, frameworkSuffixMap } from '@porsche-design-system/shared';
 import { getSkillName, type SkillId } from '../registry';
-import { resolveFrameworkPlaceholder } from './links';
+import { resolveFrameworkPlaceholder } from './frameworkPlaceholder';
 
 export const SKILL_STAGING_DIR = 'packages/storefront/projects/skills/generated';
 
@@ -15,6 +15,15 @@ export const stagedSkillDir = (skillId: SkillId, framework: Framework): string =
 
 export const stagedSkillDirs = (skillId: SkillId): Record<Framework, string> =>
   Object.fromEntries(FRAMEWORKS.map((fw) => [fw, stagedSkillDir(skillId, fw)])) as Record<Framework, string>;
+
+/**
+ * Where the build stages what a skill resolved to, for the skills that are an output of the Storefront's Markdown:
+ * outside the trees the wrappers copy, so no package ships it. The tests compare it with their snapshot.
+ */
+export const SKILL_DESCRIPTIONS_DIR = `${SKILL_STAGING_DIR}/outputs`;
+
+export const stagedSkillDescription = (skillId: SkillId, framework: Framework): string =>
+  `${SKILL_DESCRIPTIONS_DIR}/${getSkillName(skillId, framework)}.txt`;
 
 /** Built wrapper roots used to validate references to sibling package artifacts. */
 export const WRAPPER_DIST_DIRS: Record<Framework, string> = {
@@ -55,9 +64,5 @@ export class SkillTree {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, resolved.endsWith('\n') ? resolved : `${resolved}\n`, 'utf-8');
     return relativePath;
-  }
-
-  public writeReference(relativePath: string, content: string): string {
-    return this.write(path.posix.join('references', relativePath), content);
   }
 }

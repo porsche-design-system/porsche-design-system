@@ -33,15 +33,21 @@ const normalizeVersion = (content: string): string => content.split(localPorsche
  *
  * The suite is named after the distributed skill rather than its id, so a snapshot key reads as the
  * `pds-<skill>-<framework>` directory it covers — the id alone (`knowledge`) names nothing shipped.
+ *
+ * @param isSnapshotted which files of the tree are snapshotted here: all of them, unless a skill holds files that are
+ * snapshotted where they come from.
  */
-export const describeSkillTreeDrift = (skillId: SkillId): void => {
+export const describeSkillTreeDrift = (
+  skillId: SkillId,
+  isSnapshotted: (relativePath: string) => boolean = () => true
+): void => {
   describe(`pds-${skillId} skill tree content`, () => {
     for (const framework of FRAMEWORKS) {
       it(`matches the staged ${frameworkSuffixMap[framework]} content snapshots`, () => {
         const relativeRoot = stagedSkillDir(skillId, framework);
         const root = path.join(REPO_ROOT, relativeRoot);
         expect(fs.existsSync(root), `${relativeRoot} is missing — run \`npm run build:skills\``).toBe(true);
-        for (const relativePath of listSkillTreeFiles(root)) {
+        for (const relativePath of listSkillTreeFiles(root).filter(isSnapshotted)) {
           expect
             .soft(normalizeVersion(fs.readFileSync(path.join(root, relativePath), 'utf-8')).split('\n'))
             .toMatchSnapshot(relativePath);

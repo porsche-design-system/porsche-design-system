@@ -281,8 +281,8 @@ export const buildReportSchema = (framework: Framework): string => {
                     type: 'string',
                     description:
                       'Knowledge-skill reference the fact comes from, as a path relative to that skill\u2019s root ' +
-                      '— the same form the knowledge skill uses for its own links, so a consumer can resolve it ' +
-                      'without guessing the base directory.',
+                      '— the path a row of its deprecation index names in its Reference column, so a consumer can ' +
+                      'resolve it without guessing the base directory.',
                   },
                   pdsVersion: { type: 'string' },
                 },

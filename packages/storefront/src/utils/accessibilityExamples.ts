@@ -3,8 +3,8 @@ import { type AccessibilityExample, type Example, type ExampleId, examples } fro
 type AccessibilityExampleId = Extract<ExampleId, `components/${string}/accessibility/${string}`>;
 
 /**
- * The accessibility examples of a component, by the ids its meta lists, in their order, for a page to pass to
- * `<A11yIntegrationExamples>`. Their snippets are resolved when the catalogue is built, which fails on an empty or
+ * The accessibility examples of a component, by the ids its accessibility page lists, in their order, for the page to
+ * pass to `<A11yIntegrationExamples>`. Fails for an id that is no accessibility example. Their snippets are resolved when the catalogue is built, which fails on an empty or
  * imperative variant, so they are strings for every framework.
  */
 export const getAccessibilityExamples = (ids: readonly AccessibilityExampleId[]): AccessibilityExample[] =>

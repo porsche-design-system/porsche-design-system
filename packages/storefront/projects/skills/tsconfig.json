@@ -7,7 +7,7 @@
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "types": ["node", "mdx"],
+    "types": ["node"],
     "paths": {
       "@/*": ["../../src/*"],
       "@skills/*": ["./src/*"]

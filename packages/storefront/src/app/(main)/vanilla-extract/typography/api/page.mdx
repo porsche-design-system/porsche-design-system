@@ -21,14 +21,22 @@ export const metadata = {
 
 <StylesTable meta={vanillaExtractMeta.typography.text} columnLabel="JS" showValue={false} />
 
+### Hyphenation
+
+<StylesTable
+  meta={{ fontHyphenationStyle: vanillaExtractMeta.font.fontHyphenationStyle }}
+  columnLabel="JS"
+  showValue={false}
+/>
+
 ## JS Variables
 
 <StylesTable
   meta={{
-    ...vanillaExtractMeta.font.family,
-    ...vanillaExtractMeta.font.weight,
-    ...vanillaExtractMeta.font.lineHeight,
-    ...vanillaExtractMeta.font.size,
+    family: vanillaExtractMeta.font.family,
+    weight: vanillaExtractMeta.font.weight,
+    lineHeight: vanillaExtractMeta.font.lineHeight,
+    size: vanillaExtractMeta.font.size,
   }}
   columnLabel="JS"
 />

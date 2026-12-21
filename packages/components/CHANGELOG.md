@@ -19,6 +19,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Canvas` (🧪Experimental): below a viewport width of 1000px a click on the dimmed page or the `Escape` key asks to
   close the open sidebar: `sidebarStartUpdate` is emitted with `open: false`, or `sidebarEndDismiss` for the end sidebar
   ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+- `Knowledge Skill`: the getting-started guides of the framework, the partials, the AG Grid theme, the Must Know and
+  Help pages and the migration guide from v3 to v4, so the skill holds the whole documentation of the installed version
+  for its framework ([#4968](https://github.com/porsche-design-system/porsche-design-system/pull/4968))
 
 ### Changed
 
@@ -40,6 +43,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   `sidebar-start-open` or `sidebar-end-open` on its own, e.g. after the page has loaded or when the viewport width
   crosses 1000px. It is animated as before after a click within the canvas or when the `Escape` key closes it.
   ([#4979](https://github.com/porsche-design-system/porsche-design-system/pull/4979))
+- `Knowledge Skill`: the references follow the pages of the documentation. A component has a file per topic –
+  `references/components/<name>/configurator.md`, `examples.md`, `usage.md`, `accessibility.md` and `api.md` – instead
+  of `references/components/<tag>/<tag>.md` and a file per example, and the styling, token and stylesheet references are
+  split the same way, e.g. `references/scss/introduction.md`. `SKILL.md` lists every file.
+  ([#4968](https://github.com/porsche-design-system/porsche-design-system/pull/4968))
+- `Knowledge Skill`: `references/deprecations.md` names the references of the new layout, e.g.
+  `references/components/accordion/api.md`, which the reports of the `Audit Deprecations Skill` cite as their sources
+  ([#4968](https://github.com/porsche-design-system/porsche-design-system/pull/4968))
 
 ### Fixed
 

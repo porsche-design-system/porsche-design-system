@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { stepperHorizontalMeta } from '@/app/(main)/components/stepper-horizontal/stepper-horizontal.meta';
+import AccessibilityOverview from '@/app/(main)/components/stepper-horizontal/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/stepper-horizontal/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,12 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<stepperHorizontalMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(stepperHorizontalMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/stepper-horizontal/accessibility/generic-step-labels-without-context',
+  ])}
+/>
 
-<stepperHorizontalMeta.accessibility.tests />
+<AccessibilityTests />

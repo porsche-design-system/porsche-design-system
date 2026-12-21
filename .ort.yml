@@ -20,7 +20,7 @@ excludes:
     # `packages/components-{js,angular,react,vue}/dist/*-wrapper`, every workspace whose code is built or copied into
     # them (e.g. `components`, `shared`, `tokens`, `styles/projects/*`, `assets` for the CDN), and the Storefront
     # deployed to https://designsystem.porsche.com together with everything built into it (`examples`,
-    # `shared/projects/docs-components`, `shared/projects/story-generator`, `storefront/projects/stackblitz`).
+    # `shared/projects/story-generator`, `storefront/projects/docs-components`, `storefront/projects/stackblitz`).
     # Only workspaces that deliver nothing are excluded here, so a new workspace is analyzed until it is listed.
     # A workspace leaves the result when a pattern matches its directory. Where a pattern names a single workspace,
     # `dir/package.json` is listed next to `dir` as a safeguard only: on its own it keeps the project in the result, and

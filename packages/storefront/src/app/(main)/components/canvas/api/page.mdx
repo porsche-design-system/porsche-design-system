@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { canvasMeta } from '@/app/(main)/components/canvas/canvas.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Canvas: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Canvas <ComponentStatus tagName="p-canvas"></ComponentStatus>
 
-<ComponentApi api={canvasMeta.api} />
+<ComponentApi api={componentMeta['p-canvas']} />

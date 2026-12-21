@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { scrollerMeta } from '@/app/(main)/components/scroller/scroller.meta';
+import AccessibilityOverview from '@/app/(main)/components/scroller/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/scroller/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,12 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<scrollerMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(scrollerMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/scroller/accessibility/aria-on-component-host-vs-aria-prop',
+  ])}
+/>
 
-<scrollerMeta.accessibility.tests />
+<AccessibilityTests />

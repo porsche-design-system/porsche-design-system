@@ -1,8 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from '@porsche-design-system/docs-components/reference/ComponentApi';
+import { ComponentApiLegend } from '@porsche-design-system/docs-components/reference/ComponentApiLegend';
 import { componentMeta } from '@porsche-design-system/component-meta';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
-import { tabsMeta } from '@/app/(main)/components/tabs/tabs.meta';
 
 export const metadata = {
   title: 'Tabs: API - Components',
@@ -16,8 +16,10 @@ export const metadata = {
 
 ## Tabs
 
-<ComponentApi api={tabsMeta.api} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-tabs']} showTableOfContents={false} showLegend={false} />
 
 ## Tabs Item
 
-<ComponentApi api={componentMeta['p-tabs-item']} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-tabs-item']} showTableOfContents={false} showLegend={false} />
+
+<ComponentApiLegend apis={[componentMeta['p-tabs'], componentMeta['p-tabs-item']]} />

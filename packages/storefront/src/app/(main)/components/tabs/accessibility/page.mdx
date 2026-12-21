@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { tabsMeta } from '@/app/(main)/components/tabs/tabs.meta';
+import AccessibilityOverview from '@/app/(main)/components/tabs/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/tabs/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -15,8 +16,13 @@ export const metadata = {
   headings={['Accessibility support', 'Development considerations', 'Limitations', 'Integration examples', 'Tests']}
 />
 
-<tabsMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(tabsMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/tabs/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/tabs/accessibility/vague-tab-labels-without-context',
+  ])}
+/>
 
-<tabsMeta.accessibility.tests />
+<AccessibilityTests />
