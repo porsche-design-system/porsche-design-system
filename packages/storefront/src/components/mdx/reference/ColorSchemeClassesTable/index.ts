@@ -1,1 +1,0 @@
-export { ColorSchemeClassesTable } from './ColorSchemeClassesTable';

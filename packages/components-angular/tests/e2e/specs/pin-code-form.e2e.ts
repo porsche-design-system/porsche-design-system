@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 
 const getHost = (page: Page) => page.locator('p-pin-code');

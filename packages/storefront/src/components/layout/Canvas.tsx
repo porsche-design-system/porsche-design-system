@@ -11,9 +11,8 @@ import {
   PLinkPure,
 } from '@porsche-design-system/components-react/ssr';
 import type { ColorScheme } from '@porsche-design-system/shared';
-import { breakpointMd, breakpointSm } from '@porsche-design-system/tokens';
+import { breakpointMd } from '@porsche-design-system/tokens';
 import { usePathname } from 'next/navigation';
-import type React from 'react';
 import { type PropsWithChildren, useEffect, useRef, useState } from 'react';
 import { DirectionSelect } from '@/components/common/DirectionSelect';
 import { DocsLink } from '@/components/common/DocsLink';
@@ -23,6 +22,7 @@ import { ThemeSelect } from '@/components/common/ThemeSelect';
 import { Search } from '@/components/search/Search';
 import { useDirection } from '@/hooks/useDirection';
 import { useFocusMainContentOnRouteChange } from '@/hooks/useFocusMainContentOnRouteChange';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useStorefrontColorScheme } from '@/hooks/useStorefrontColorScheme';
 import { useStorefrontVersion } from '@/hooks/useStorefrontVersion';
 import { useTextZoom } from '@/hooks/useTextZoom';
@@ -51,7 +51,8 @@ export const Canvas = ({ children }: PropsWithChildren) => {
   const [isSidebarEndOpen, setIsSidebarEndOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState<boolean>(false);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const isDesktop = typeof window !== 'undefined' && window.matchMedia(`(min-width: ${breakpointMd}px)`).matches;
+  // the breakpoint at which p-canvas switches between its narrow and its desktop layout
+  const isDesktop = useMediaQuery(`(min-width: ${breakpointMd}px)`);
 
   const onSidebarStartUpdate = (e: CustomEvent<CanvasSidebarStartUpdateEventDetail>) => {
     setIsSidebarStartOpen(e.detail.open);
@@ -75,9 +76,9 @@ export const Canvas = ({ children }: PropsWithChildren) => {
   };
 
   useEffect(() => {
-    // initially, sidebar should be closed on mobile and opened on desktop
-    setIsSidebarStartOpen(window.matchMedia(`(min-width: ${breakpointSm}px)`).matches);
-  }, []);
+    // the sidebar follows the layout: open in the desktop layout, closed in the narrow one, initially and on resize
+    setIsSidebarStartOpen(isDesktop);
+  }, [isDesktop]);
 
   useEffect(() => {
     setIsSidebarEndOpen((isDesktop && pathname?.includes('configurator')) ?? false);

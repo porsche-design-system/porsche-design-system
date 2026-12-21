@@ -36,7 +36,7 @@ type BreakpointCustomizable<T> = {
 | `disableBackdropClick`                   | `disable-backdrop-click` | When enabled, clicking the backdrop will not close the modal.                                                                                    | `boolean`                                                            | `false`     |
 | `dismissButton`                          | `dismiss-button`         | Shows a dismiss button in the modal header so the user can manually close it.                                                                    | `boolean`                                                            | `true`      |
 | `fullscreen` *(breakpoint customizable)* | `fullscreen`             | Expands the modal to the full viewport size, intended for mobile use cases. Supports responsive breakpoint values.                               | `boolean`<br>`BreakpointCustomizable<boolean>`                       | `false`     |
-| `open` *(required)*                      | `open`                   | Controls whether the modal dialog is visible.                                                                                                    | `boolean`                                                            | `false`     |
+| `open` *(required, controlled)*          | `open`                   | Controls whether the modal dialog is visible. The component does not change it itself: handle the `dismiss` event and set it yourself.           | `boolean`                                                            | `false`     |
 
 ## Events
 

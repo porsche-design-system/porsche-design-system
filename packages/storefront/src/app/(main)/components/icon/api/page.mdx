@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { iconMeta } from '@/app/(main)/components/icon/icon.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Icon: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Icon <ComponentStatus tagName="p-icon"></ComponentStatus>
 
-<ComponentApi api={iconMeta.api} />
+<ComponentApi api={componentMeta['p-icon']} />

@@ -6,11 +6,11 @@ import {
   PHeading,
   PText,
 } from '@porsche-design-system/components-vue';
-import { breakpointS } from '@porsche-design-system/components-vue/emotion';
+import { breakpointM } from '@porsche-design-system/components-vue/emotion';
 import { ref } from 'vue';
 
-// initially, sidebar should be closed on mobile and opened on desktop
-const isSidebarStartOpen = ref(window.matchMedia(`(min-width: ${breakpointS}px)`).matches);
+// initially, the sidebar is open in the desktop layout and closed below it, where it would push the page aside
+const isSidebarStartOpen = ref(window.matchMedia(`(min-width: ${breakpointM}px)`).matches);
 const isSidebarEndOpen = ref(false);
 
 const onSidebarStartUpdate = (e: CustomEvent<CanvasSidebarStartUpdateEventDetail>): void => {

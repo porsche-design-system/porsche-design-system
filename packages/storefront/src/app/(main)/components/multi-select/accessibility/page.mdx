@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { multiSelectMeta } from '@/app/(main)/components/multi-select/multi-select.meta';
+import AccessibilityOverview from '@/app/(main)/components/multi-select/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/multi-select/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,15 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<multiSelectMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(multiSelectMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/multi-select/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/multi-select/accessibility/prompt-option-used-instead-of-a-label',
+    'components/multi-select/accessibility/hidden-label-without-accessible-name',
+    'components/multi-select/accessibility/validation-feedback-via-state-and-message-api',
+  ])}
+/>
 
-<multiSelectMeta.accessibility.tests />
+<AccessibilityTests />

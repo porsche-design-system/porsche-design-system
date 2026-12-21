@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { selectMeta } from '@/app/(main)/components/select/select.meta';
+import AccessibilityOverview from '@/app/(main)/components/select/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/select/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,17 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<selectMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(selectMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/select/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/select/accessibility/prompt-option-used-instead-of-a-label',
+    'components/select/accessibility/ambiguous-option-labels-without-field-context',
+    'components/select/accessibility/hidden-label-without-accessible-name',
+    'components/select/accessibility/validation-feedback-via-state-and-message-api',
+    'components/select/accessibility/error-state-without-recovery-guidance',
+  ])}
+/>
 
-<selectMeta.accessibility.tests />
+<AccessibilityTests />

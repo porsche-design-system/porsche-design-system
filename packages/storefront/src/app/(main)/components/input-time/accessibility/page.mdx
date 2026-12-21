@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { inputTimeMeta } from '@/app/(main)/components/input-time/input-time.meta';
+import AccessibilityOverview from '@/app/(main)/components/input-time/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/input-time/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -15,8 +16,15 @@ export const metadata = {
   headings={['Accessibility support', 'Development considerations', 'Limitations', 'Integration examples', 'Tests']}
 />
 
-<inputTimeMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(inputTimeMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/input-time/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/input-time/accessibility/placeholder-used-as-the-only-label',
+    'components/input-time/accessibility/hidden-label-without-accessible-name',
+    'components/input-time/accessibility/validation-feedback-via-state-and-message-api',
+  ])}
+/>
 
-<inputTimeMeta.accessibility.tests />
+<AccessibilityTests />

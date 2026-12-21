@@ -28,14 +28,14 @@ type BreakpointCustomizable<T> = {
 };
 ```
 
-| Property                           | Attribute          | Description                                                                                                       | Type                                                                              | Default     |
-| ---------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------- |
-| `activeTabIndex`                   | `active-tab-index` | Sets the zero-based index of the currently active tab; update this prop to switch tabs programmatically.          | `number`                                                                          | `0`         |
-| `aria`                             | `aria`             | Sets ARIA attributes on the tablist, such as `aria-label` and `aria-description`.                                 | `type TabsAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string }` | `undefined` |
-| `background`                       | `background`       | Sets the background color of the tabs bar. Use `frosted` only when placed on top of images, videos, or gradients. | `TabsBackground`<br>`'canvas' \| 'surface' \| 'frosted' \| 'none'`                | `'none'`    |
-| `compact`                          | `compact`          | Reduces the tab height and padding for use in dense layouts where vertical space is limited.                      | `boolean`                                                                         | `undefined` |
-| `size` *(breakpoint customizable)* | `size`             | Sets the font size of the tab labels using the PDS typographic scale. Supports responsive breakpoint values.      | `TabsSize`<br>`'small' \| 'medium'`<br>`BreakpointCustomizable<TabsSize>`         | `'small'`   |
-| `weight` *(deprecated)*            | `weight`           | **deprecated** Will be removed in the next major release. Has no effect anymore.                                  | `TabsWeight`<br>`'regular' \| 'semi-bold'`                                        | `'regular'` |
+| Property                           | Attribute          | Description                                                                                                                                                                                                           | Type                                                                              | Default     |
+| ---------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------- |
+| `activeTabIndex` *(controlled)*    | `active-tab-index` | Sets the zero-based index of the currently active tab; update this prop to switch tabs programmatically. The component also changes it itself and reports that with the `update` event, so you do not have to set it. | `number`                                                                          | `0`         |
+| `aria`                             | `aria`             | Sets ARIA attributes on the tablist, such as `aria-label` and `aria-description`.                                                                                                                                     | `type TabsAriaAttribute = { 'aria-label'?: string; 'aria-description'?: string }` | `undefined` |
+| `background`                       | `background`       | Sets the background color of the tabs bar. Use `frosted` only when placed on top of images, videos, or gradients.                                                                                                     | `TabsBackground`<br>`'canvas' \| 'surface' \| 'frosted' \| 'none'`                | `'none'`    |
+| `compact`                          | `compact`          | Reduces the tab height and padding for use in dense layouts where vertical space is limited.                                                                                                                          | `boolean`                                                                         | `undefined` |
+| `size` *(breakpoint customizable)* | `size`             | Sets the font size of the tab labels using the PDS typographic scale. Supports responsive breakpoint values.                                                                                                          | `TabsSize`<br>`'small' \| 'medium'`<br>`BreakpointCustomizable<TabsSize>`         | `'small'`   |
+| `weight` *(deprecated)*            | `weight`           | **deprecated** Will be removed in the next major release. Has no effect anymore.                                                                                                                                      | `TabsWeight`<br>`'regular' \| 'semi-bold'`                                        | `'regular'` |
 
 ### Events
 
@@ -50,6 +50,8 @@ type BreakpointCustomizable<T> = {
 | `<slot>` | Default slot for the `p-tabs-item` tags. |
 
 ## Tabs Item
+
+Only valid inside `p-tabs`.
 
 ### Properties
 

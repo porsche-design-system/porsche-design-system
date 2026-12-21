@@ -138,8 +138,8 @@ const buildPage = async (entry: Category, location: PageLocation, versions: Vers
  *
  * The output is not a website: it is the source `scripts/buildSite.ts` builds, and the project "Open in StackBlitz"
  * hands over – each built by its own generated `vite.config.ts`, which is also what injects the Porsche Design System
- * partials. The export is what the storefront imports and the knowledge skill reads (`skill/skill.ts`), which is why
- * this step needs nothing but the sources: it runs before `build:skills`, the wrappers and `scripts/buildSite.ts`.
+ * partials. The export is what the storefront imports and the knowledge skill is built from, which is why this step
+ * needs nothing but the sources: it runs before `build:skills`, the wrappers and `scripts/buildSite.ts`.
  */
 const build = async (): Promise<void> => {
   fs.rmSync(distDir, { recursive: true, force: true });

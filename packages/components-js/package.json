@@ -16,7 +16,7 @@
     "build-app:componentsAngularReact": "npm run generateVRTPages",
     "build:components-manager-cli": "npm run build --workspace=@porsche-design-system/components-manager-cli",
     "build:components-manager-core": "npm run build --workspace=@porsche-design-system/components-manager-core",
-    "build:components-wrapper:environment": "tsc --project tsconfig.json --module commonjs --moduleResolution node --verbatimModuleSyntax false",
+    "build:components-wrapper:environment": "tsc --project tsconfig.json --module commonjs --moduleResolution bundler --verbatimModuleSyntax false",
     "build:components-wrapper:webpack": "PORSCHE_DESIGN_SYSTEM_DEV=${PORSCHE_DESIGN_SYSTEM_DEV:-1} webpack --config ./projects/components-wrapper/webpack.config.cjs",
     "build:components-wrapper": "npm run build:components-wrapper:environment && npm run build:components-wrapper:webpack && npm run build:components-wrapper:cm && npm run build:components-wrapper:replaceCdnBaseUrlDynamicPlaceholder && npm run build:components-wrapper:generateChunksManifest",
     "build:components-wrapper:cm": "PORSCHE_DESIGN_SYSTEM_DEV=${PORSCHE_DESIGN_SYSTEM_DEV:-1} node ./projects/components-manager-cli/dist/bin/cm.js build && PORSCHE_DESIGN_SYSTEM_DEV=${PORSCHE_DESIGN_SYSTEM_DEV:-1} IIFE_BUILD=1 node ./projects/components-manager-cli/dist/bin/cm.js build && PORSCHE_DESIGN_SYSTEM_DEV=${PORSCHE_DESIGN_SYSTEM_DEV:-1} ESM_BUILD=1 node ./projects/components-manager-cli/dist/bin/cm.js build && cp ./dist/components-wrapper/cjs/index.cjs ./dist/components-wrapper/index.js && mv ./dist/components-wrapper/index.d.ts ./dist/components-wrapper/esm/index.d.ts",

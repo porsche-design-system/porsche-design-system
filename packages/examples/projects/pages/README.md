@@ -72,8 +72,9 @@ dist-site/                        # scripts/buildSite.ts: what the storefront se
 Opening `dist/**/index.html` directly shows unstyled markup, because the partials are only added when the project is
 built. The storefront copies `dist-site/` in its `prebuild` and puts its slug in front of the media paths; everything
 else – the meta and the files of every example – it imports from the package export, typed with the types of
-[`lib/meta.ts`](lib/meta.ts). The knowledge skill reads `dist/` (`skill/skill.ts`), which is why the root build renders
-the projects before `build:skills` and builds the site after the wrappers.
+[`lib/meta.ts`](lib/meta.ts). The knowledge skill is built from the Storefront's pages and reads the package export
+through them, which is why the root build renders the projects before `build:skills` and builds the site after the
+wrappers.
 
 ## Links: examples never navigate
 

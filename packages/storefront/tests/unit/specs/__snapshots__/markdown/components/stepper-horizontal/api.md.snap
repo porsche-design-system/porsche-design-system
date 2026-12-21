@@ -46,6 +46,8 @@ type BreakpointCustomizable<T> = {
 
 ## Stepper Horizontal Item
 
+Only valid inside `p-stepper-horizontal`.
+
 ### Properties
 
 | Property   | Attribute  | Description                                                                                                                                                                 | Type                                                                                | Default     |

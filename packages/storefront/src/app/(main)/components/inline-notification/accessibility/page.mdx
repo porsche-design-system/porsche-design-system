@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { inlineNotificationMeta } from '@/app/(main)/components/inline-notification/inline-notification.meta';
+import AccessibilityOverview from '@/app/(main)/components/inline-notification/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/inline-notification/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,13 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<inlineNotificationMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(inlineNotificationMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/inline-notification/accessibility/notification-mounted-only-when-needed',
+    'components/inline-notification/accessibility/warning-without-descriptive-heading',
+  ])}
+/>
 
-<inlineNotificationMeta.accessibility.tests />
+<AccessibilityTests />

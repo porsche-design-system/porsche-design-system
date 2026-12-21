@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { inputWeekMeta } from '@/app/(main)/components/input-week/input-week.meta';
+import AccessibilityOverview from '@/app/(main)/components/input-week/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/input-week/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -15,8 +16,15 @@ export const metadata = {
   headings={['Accessibility support', 'Development considerations', 'Limitations', 'Integration examples', 'Tests']}
 />
 
-<inputWeekMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(inputWeekMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/input-week/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/input-week/accessibility/placeholder-used-as-the-only-label',
+    'components/input-week/accessibility/hidden-label-without-accessible-name',
+    'components/input-week/accessibility/validation-feedback-via-state-and-message-api',
+  ])}
+/>
 
-<inputWeekMeta.accessibility.tests />
+<AccessibilityTests />

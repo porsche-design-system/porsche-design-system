@@ -419,8 +419,8 @@ import './style.css';
 // DO NOT USE IN PRODUCTION!
 // EXAMPLE CODE FOR DEMONSTRATION PURPOSE ONLY.
 
-// Behaviour of the admin panel: the two sidebars of the canvas, the categories of its navigation, the tabs above
-// the list, the search dialog and the color scheme switch.
+// Behaviour of the admin panel: the two sidebars of the canvas, the navigation following its layout and the
+// categories in it, the tabs above the list, the search dialog and the color scheme switch.
 //
 // Every one of them is used in *controlled* mode: the components report what the user asked for and this page
 // writes the new state back. That is what lets the sidebar affordance mirror its sidebar onto "aria-expanded" and
@@ -448,9 +448,18 @@ canvas.addEventListener('sidebarStartUpdate', (e) => {
 canvas.addEventListener('sidebarEndDismiss', () => setSettingsOpen(false));
 settingsButton.addEventListener('click', () => setSettingsOpen(!canvas.sidebarEndOpen));
 
-// The navigation starts out beside the content where there is room for it, and collapsed below that, where the
-// canvas turns it into a flyout on top of the page.
-canvas.sidebarStartOpen = window.matchMedia('(min-width: 760px)').matches;
+// The navigation follows the layout of the canvas, which changes at a width of 1000px: when the page loads and
+// whenever the window crosses that width, as a narrower window or a higher zoom level does. It is open beside
+// the content in the desktop layout and closed below that, where an open sidebar pushes the page aside and
+// locks it. The settings are only ever open because they were asked for, so they stay as they are: below
+// 1000px the canvas keeps them in view and locks the page behind them, as if they had been opened there.
+const desktopLayout = window.matchMedia('(min-width: 1000px)');
+const followLayout = () => {
+  canvas.sidebarStartOpen = desktopLayout.matches;
+};
+
+followLayout();
+desktopLayout.addEventListener('change', followLayout);
 
 for (const accordion of sidebarNav.querySelectorAll('p-accordion')) {
   accordion.addEventListener('update', (e) => {

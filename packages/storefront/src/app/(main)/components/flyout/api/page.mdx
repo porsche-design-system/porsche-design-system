@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { flyoutMeta } from '@/app/(main)/components/flyout/flyout.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Flyout: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Flyout <ComponentStatus tagName="p-flyout"></ComponentStatus>
 
-<ComponentApi api={flyoutMeta.api} />
+<ComponentApi api={componentMeta['p-flyout']} />

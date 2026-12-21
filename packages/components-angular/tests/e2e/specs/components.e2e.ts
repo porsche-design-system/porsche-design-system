@@ -1,5 +1,5 @@
 import { expect, harnessPageConsole, test } from '@porsche-design-system/testing/playwright';
-import { getOuterHTML, getProperty, goto, waitForComponentsReady } from '../helpers';
+import { getOuterHTML, getProperty, goto } from '../helpers';
 
 const console = require('console');
 

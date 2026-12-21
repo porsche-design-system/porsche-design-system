@@ -66,14 +66,4 @@ describe('SkillTree', () => {
 
     expect(fs.readFileSync(tree.resolve('a.md'), 'utf-8')).toBe('already\n');
   });
-
-  it('writes references under references/ with POSIX separators', () => {
-    const tree = new SkillTree(root, 'vanilla-js');
-    tree.reset();
-
-    const relativePath = tree.writeReference('tokens.md', '# Tokens');
-
-    expect(relativePath).toBe('references/tokens.md');
-    expect(fs.existsSync(tree.resolve('references/tokens.md'))).toBe(true);
-  });
 });

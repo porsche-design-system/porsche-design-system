@@ -127,7 +127,7 @@ export const renderAuditReport = ({ framework, frameworkSuffix, getSkillName }: 
     - **Replacement:** \`heading\` → \`summary slot\`
     - **Instruction:** Move the heading text into the \`summary\` slot instead of the \`heading\` prop.
     - **Sources:**
-      - \`${getSkillName('knowledge')}/references/components/p-accordion/p-accordion.md\` (PDS ${localPorscheDesignSystemVersion})
+      - \`${getSkillName('knowledge')}/references/components/accordion/api.md\` (PDS ${localPorscheDesignSystemVersion})
     - **Locations (2):**
       - \`${sample.faqPath}:42\` — \`direct\`
         \`\`\`
@@ -148,7 +148,7 @@ export const renderAuditReport = ({ framework, frameworkSuffix, getSkillName }: 
     - **Replacement:** \`${sample.displayFrom}\` → \`${sample.displayTo}\`
     - **Instruction:** Replace \`${sample.displayFrom}\` with \`${sample.displayTo}\`.
     - **Sources:**
-      - \`${getSkillName('knowledge')}/references/components/p-display/p-display.md\` (PDS ${localPorscheDesignSystemVersion})
+      - \`${getSkillName('knowledge')}/references/components/display/api.md\` (PDS ${localPorscheDesignSystemVersion})
     - **Locations (1):**
       - \`${sample.homePath}:28\` — \`direct\`
         \`\`\`
