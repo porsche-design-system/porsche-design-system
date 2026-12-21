@@ -14,6 +14,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 
 ## [Unreleased]
 
+### Added
+
+- `Canvas` (🧪Experimental): below a viewport width of 1000px a click on the dimmed page or the `Escape` key asks to
+  close the open sidebar: `sidebarStartUpdate` is emitted with `open: false`, or `sidebarEndDismiss` for the end sidebar
+  ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+
 ### Changed
 
 - `Accordion`: updated the `summary` slot recommendation (component metadata and `pds-skill`) to use inline phrasing
@@ -21,12 +27,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   block-level `<p-text>`, which break Browse Mode activation in Edge with NVDA and lose heading semantics in JAWS and
   TalkBack. Place semantic headings above the accordion group instead.
   ([#4966](https://github.com/porsche-design-system/porsche-design-system/pull/4966))
+- `Canvas` (🧪Experimental): below a viewport width of 1000px the page that an open sidebar pushes aside is dimmed and
+  can't be operated until the sidebar is closed. With both sidebars open only the end sidebar is shown, and the start
+  sidebar can't be operated either. ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+- `Canvas` (🧪Experimental): below a viewport width of 1000px focus moves to the button at the top of the sidebar that
+  opens, and back to the element that had it before once the sidebar is closed
+  ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+- `Canvas` (🧪Experimental): from a viewport width of 1000px on focus moves to the close button of the end sidebar when
+  a button or link in the header opens it, and back to that button or link once the sidebar is closed while it has the
+  focus ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+- `Canvas` (🧪Experimental): a sidebar opens and closes without an animation when the application changes
+  `sidebar-start-open` or `sidebar-end-open` on its own, e.g. after the page has loaded or when the viewport width
+  crosses 1000px. It is animated as before after a click within the canvas or when the `Escape` key closes it.
+  ([#4979](https://github.com/porsche-design-system/porsche-design-system/pull/4979))
 
 ### Fixed
 
 - `Accordion`: expanded slotted content (such as `p-text`) was not exposed to screen readers in Chromium-based browsers
   when the accessibility tree was initialized while the accordion was closed
   ([#4966](https://github.com/porsche-design-system/porsche-design-system/pull/4966))
+- `Canvas` (🧪Experimental): a closed sidebar slid into view and out again when the viewport width crossed 1000px
+  ([#4970](https://github.com/porsche-design-system/porsche-design-system/pull/4970))
+- `Canvas` (🧪Experimental): keyboard focus was lost when a sidebar was closed while it had the focus. It now moves to
+  the button that opens the start sidebar, or to the header when the end sidebar is closed.
+  ([#4970](https://github.com/porsche-design-system/porsche-design-system/pull/4970))
+- `Canvas` (🧪Experimental): keyboard focus was lost when the button in the header opened the start sidebar from a
+  viewport width of 1000px on. It now moves to the button that closes the sidebar.
+  ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
 
 ## [4.12.0] - 2026-12-14
 

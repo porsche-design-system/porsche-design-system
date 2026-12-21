@@ -3,7 +3,7 @@ import {
   CanvasSidebarStartUpdateEventDetail,
   PorscheDesignSystemModule,
 } from '@porsche-design-system/components-angular';
-import { breakpointS } from '@porsche-design-system/components-angular/emotion';
+import { breakpointM } from '@porsche-design-system/components-angular/emotion';
 
 @Component({
   selector: 'page-canvas-example',
@@ -87,8 +87,8 @@ import { breakpointS } from '@porsche-design-system/components-angular/emotion';
   imports: [PorscheDesignSystemModule],
 })
 export class CanvasExampleComponent {
-  // initially, sidebar should be closed on mobile and opened on desktop
-  isSidebarStartOpen: boolean = window.matchMedia(`(min-width: ${breakpointS}px)`).matches;
+  // initially, the sidebar is open in the desktop layout and closed below it, where it would push the page aside
+  isSidebarStartOpen: boolean = window.matchMedia(`(min-width: ${breakpointM}px)`).matches;
   isSidebarEndOpen: boolean = false;
 
   onSidebarStartUpdate(e: CustomEvent<CanvasSidebarStartUpdateEventDetail>) {

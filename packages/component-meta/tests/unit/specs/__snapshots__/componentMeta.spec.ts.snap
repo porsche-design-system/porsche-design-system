@@ -2204,11 +2204,11 @@ exports[`should match snapshot 1`] = `
     },
     "eventsMeta": {
       "sidebarEndDismiss": {
-        "description": "Emitted when the user dismisses the end sidebar via the close button.",
+        "description": "Emitted when the user dismisses the end sidebar via the close button. Below a viewport width of 1000px it is also emitted on a click on the dimmed page or the Escape key.",
         "type": "void",
       },
       "sidebarStartUpdate": {
-        "description": "Emitted when the user toggles the start sidebar, with the new open state in the event detail.",
+        "description": "Emitted when the user toggles the start sidebar, with the new open state in the event detail. Below a viewport width of 1000px it is also emitted when the user closes the open sidebar by a click on the dimmed page or the Escape key.",
         "type": "CanvasSidebarStartUpdateEventDetail",
         "typeDetail": "{ open: boolean }",
       },
@@ -2268,13 +2268,13 @@ exports[`should match snapshot 1`] = `
         "description": "Renders a **sticky** header section above the content area on the **start** side (**left** in **LTR** mode / **right** in **RTL** mode).",
       },
       "sidebar-end": {
-        "description": "Renders a sidebar area on the **end** side (**right** in **LTR** mode / **left** in **RTL** mode). On mobile view it transforms into a flyout.",
+        "description": "Renders a sidebar area on the **end** side (**right** in **LTR** mode / **left** in **RTL** mode). Below a viewport width of 1000px it pushes the page aside, which is dimmed and can't be operated until the sidebar is closed.",
       },
       "sidebar-end-header": {
         "description": "Renders in the header section of the sidebar end area.",
       },
       "sidebar-start": {
-        "description": "Renders a sidebar area on the **start** side (**left** in **LTR** mode / **right** in **RTL** mode). On mobile view it transforms into a flyout.",
+        "description": "Renders a sidebar area on the **start** side (**left** in **LTR** mode / **right** in **RTL** mode). Below a viewport width of 1000px it pushes the page aside, which is dimmed and can't be operated until the sidebar is closed.",
       },
       "title": {
         "description": "Renders the application name in the header section of the sidebar start area.",
