@@ -48,6 +48,10 @@ Add the following line to your SCSS file:
 @use '@porsche-design-system/components-{js|angular|react|vue}/scss' as pds;
 ```
 
+The namespace `pds` keeps the variables and mixins apart from your own: `pds.$radius-md`, `@include pds.color-scheme()`. With `as *` instead they are used without it, as the examples of these pages are.
+
+The package still ships the variables and mixins of v3, `$pds-*` and `pds-*`, as deprecated aliases. The [migration guide](https://designsystem.porsche.com/news/migration-guide/scss.md) names their replacements.
+
 ### 3. Include the Color Scheme Mixin
 
 Include the `@mixin color-scheme()` in your global styles to enable the color scheme utilities and add a polyfill for browsers that don’t yet support `light-dark()`. See the [Color Scheme](#color-scheme) section for details.

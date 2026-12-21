@@ -20,6 +20,7 @@ import {
   FrameworkPackage,
   FrameworkSkill,
 } from '../../../src/components/framework/FrameworkName/FrameworkName.md';
+import { FrameworkOnly } from '../../../src/components/framework/FrameworkOnly/FrameworkOnly.md';
 import { FrameworkTabs } from '../../../src/components/framework/FrameworkTabs/FrameworkTabs.md';
 import { ComponentStory } from '../../../src/components/playground/ComponentStory/ComponentStory.md';
 import { Configurator } from '../../../src/components/playground/Configurator/Configurator.md';
@@ -38,6 +39,7 @@ import { TailwindUtilitiesTable } from '../../../src/components/reference/Tailwi
 import { TailwindVariablesTable } from '../../../src/components/reference/TailwindVariablesTable/TailwindVariablesTable.md';
 import { TokensTable } from '../../../src/components/reference/TokensTable/TokensTable.md';
 import { ComponentStatus } from '../../../src/components/structure/ComponentStatus/ComponentStatus.md';
+import { MarkdownOnly } from '../../../src/components/structure/MarkdownOnly/MarkdownOnly.md';
 import { StorefrontOnly } from '../../../src/components/structure/StorefrontOnly/StorefrontOnly.md';
 import { SubsectionHeading } from '../../../src/components/structure/SubsectionHeading/SubsectionHeading.md';
 import { TableOfContents } from '../../../src/components/structure/TableOfContents/TableOfContents.md';
@@ -67,6 +69,24 @@ describe('Notification', () => {
 
     expect(renderToMarkdown(tree, react)).toBe('\n');
     expect(renderToMarkdown(tree, { framework: 'vue' })).toBe('> Vue only\n');
+  });
+});
+
+describe('FrameworkOnly', () => {
+  it('renders its content for its frameworks only, as it is', () => {
+    const tree = jsx(Fragment, {
+      children: [
+        jsx('p', { children: 'Before.' }),
+        jsx(FrameworkOnly, {
+          frameworks: ['vue', 'angular'],
+          children: jsx('ul', { children: jsx('li', { children: 'Bind a property.' }) }),
+        }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe('Before.\n');
+    expect(renderToMarkdown(tree, { framework: 'vue' })).toBe('Before.\n\n- Bind a property.\n');
+    expect(renderToMarkdown(tree, { framework: 'angular' })).toBe('Before.\n\n- Bind a property.\n');
   });
 });
 
@@ -718,8 +738,8 @@ describe('ComponentApi', () => {
     jsx(Fragment, { children: [jsx('h1', { children: 'Button' }), jsx(ComponentApi, { api })] }),
     react
   );
-  const rows = (name: string) =>
-    markdown
+  const rowsOf = (source: string, name: string) =>
+    source
       .split('\n')
       .filter((line) => line.startsWith(`| \`${name}`))
       .map((line) =>
@@ -728,6 +748,7 @@ describe('ComponentApi', () => {
           .map((cell) => cell.trim())
           .slice(1, -1)
       );
+  const rows = (name: string) => rowsOf(markdown, name);
 
   it('lists its sections, each under a heading below the one of the page', () => {
     expect(markdown).toContain(
@@ -792,6 +813,51 @@ describe('ComponentApi', () => {
     );
   });
 
+  it('marks a controlled prop and says whether to set it on its event', () => {
+    const controlled = renderToMarkdown(
+      jsx(ComponentApi, {
+        api: {
+          propsMeta: {
+            open: { description: 'Opens it.', type: 'boolean', defaultValue: false, allowedValues: 'boolean' },
+            value: { description: 'The value.', type: 'string', defaultValue: '', allowedValues: 'string' },
+            label: { description: 'The label.', type: 'string', defaultValue: '', allowedValues: 'string' },
+          },
+          controlledMeta: [
+            { props: ['open'], event: 'dismiss' },
+            { props: ['value'], event: 'change', isInternallyMutated: true },
+          ],
+        } as never,
+        showTableOfContents: false,
+      }),
+      react
+    );
+
+    expect(rowsOf(controlled, 'open')[0].slice(0, 3)).toEqual([
+      '`open` *(controlled)*',
+      '`open`',
+      'Opens it. The component does not change it itself: handle the `dismiss` event and set it yourself.',
+    ]);
+    expect(rowsOf(controlled, 'value')[0].slice(0, 3)).toEqual([
+      '`value` *(controlled)*',
+      '`value`',
+      'The value. The component also changes it itself and reports that with the `change` event, so you do not have to set it.',
+    ]);
+    expect(rowsOf(controlled, 'label')[0].slice(0, 3)).toEqual(['`label`', '`label`', 'The label.']);
+  });
+
+  it('starts the API of a child component with the components it is only valid in', () => {
+    const child = (requiredParent: unknown) =>
+      renderToMarkdown(
+        jsx(ComponentApi, { api: { requiredParent, slotsMeta: { '': { description: 'The label.' } } } as never }),
+        react
+      );
+
+    expect(child('p-tabs')).toMatch(/^Only valid inside `p-tabs`\.\n\n\*\*Table of Contents\*\*/);
+    expect(child(['p-select', 'p-optgroup'])).toMatch(/^Only valid inside `p-select` or `p-optgroup`\.\n/);
+    expect(child(['p-a', 'p-b', 'p-c'])).toMatch(/^Only valid inside `p-a`, `p-b` or `p-c`\.\n/);
+    expect(markdown).not.toContain('Only valid inside');
+  });
+
   it('lists a long union of deprecated values below the table as well', () => {
     expect(rows('locale')[0][3]).toBe("`Locale`<br>`'l1'`<br>*deprecated:* 31 values, listed below the table");
     expect(markdown).toContain("\n\n`Locale` (deprecated): `'old0'`, `'old1'`,");
@@ -813,7 +879,13 @@ describe('ComponentOverview', () => {
 
   it('lists every component with its props, events, slots and nested components', () => {
     expect(markdown).toContain(
-      '- [`p-banner`](/components/banner/api)\n  - Properties: `open`, `heading`, `headingTag`, `description`, `position`, `state`, `dismissButton`\n  - Required properties: `open`\n  - Events: `dismiss`\n'
+      '- [`p-banner`](/components/banner/api)\n  - Properties: `open` (controlled), `heading`, `headingTag`, `description`, `position`, `state`, `dismissButton`\n  - Required properties: `open` (controlled)\n  - Events: `dismiss`\n'
+    );
+  });
+
+  it('marks a controlled prop', () => {
+    expect(markdown).toContain(
+      '- [`p-accordion`](/components/accordion/api)\n  - Properties: `open` (controlled), `alignMarker`'
     );
   });
 
@@ -924,6 +996,30 @@ describe('A11yIntegrationExamples', () => {
 
   it('renders nothing without examples', () => {
     expect(renderToMarkdown(jsx(A11yIntegrationExamples, { examples: [] }), react)).toBe('\n');
+  });
+});
+
+describe('MarkdownOnly', () => {
+  it('writes its content as it is, headings and components included', () => {
+    const tree = jsx(Fragment, {
+      children: [
+        jsx('h1', { children: 'Introduction' }),
+        jsx(MarkdownOnly, {
+          children: [
+            jsx('h2', { children: 'Framework syntax' }),
+            jsx(FrameworkOnly, { frameworks: ['react'], children: jsx('p', { children: 'Write camelCase.' }) }),
+          ],
+        }),
+        jsx('p', { children: 'An overview.' }),
+      ],
+    });
+
+    expect(renderToMarkdown(tree, react)).toBe(
+      '# Introduction\n\n## Framework syntax\n\nWrite camelCase.\n\nAn overview.\n'
+    );
+    expect(renderToMarkdown(tree, { framework: 'vue' })).toBe(
+      '# Introduction\n\n## Framework syntax\n\nAn overview.\n'
+    );
   });
 });
 

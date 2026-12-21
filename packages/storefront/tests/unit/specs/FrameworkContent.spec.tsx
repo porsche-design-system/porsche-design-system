@@ -7,6 +7,7 @@ import {
   FrameworkPackage,
   FrameworkSkill,
 } from '@porsche-design-system/docs-components/framework/FrameworkName';
+import { FrameworkOnly } from '@porsche-design-system/docs-components/framework/FrameworkOnly';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -111,5 +112,26 @@ describe('framework-aware MDX components', () => {
     const notification = document.querySelector('p-inline-notification');
     expect(notification).toHaveTextContent('Use onInput.');
     expect(notification).toHaveProperty('heading', 'Input Event Handling');
+  });
+
+  it('FrameworkOnly only renders while one of its frameworks is selected', () => {
+    renderWithFrameworkSwitch(
+      <>
+        <FrameworkOnly frameworks={['react']}>
+          <p>Write a property in camelCase.</p>
+        </FrameworkOnly>
+        <FrameworkOnly frameworks={['vanilla-js', 'angular']}>
+          <p>Use the tags of the components.</p>
+        </FrameworkOnly>
+      </>
+    );
+
+    expect(screen.queryByText('Write a property in camelCase.')).toBeNull();
+    expect(screen.getByText('Use the tags of the components.')).toBeDefined();
+
+    selectReact();
+
+    expect(screen.getByText('Write a property in camelCase.')).toBeDefined();
+    expect(screen.queryByText('Use the tags of the components.')).toBeNull();
   });
 });
