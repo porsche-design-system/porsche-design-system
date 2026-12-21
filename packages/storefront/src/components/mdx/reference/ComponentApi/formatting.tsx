@@ -2,7 +2,7 @@ import type { EventMeta, PropMeta } from '@porsche-design-system/component-meta'
 import type { ReactNode } from 'react';
 
 // TODO: Refactor to use TSX instead of string
-export const formatHtml = (input: string): string => {
+const formatHtml = (input: string): string => {
   return input.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 };
 
@@ -16,7 +16,7 @@ export const formatDescription = (meta: PropMeta | EventMeta): string => {
 };
 
 // TODO: Refactor to use TSX instead of string
-export const wrapInCodeTag = (input: string): string => `<code>${formatHtml(input)}</code>`;
+const wrapInCodeTag = (input: string): string => `<code>${formatHtml(input)}</code>`;
 
 // TODO: Refactor to use TSX instead of string
 export const formatPropType = (meta: PropMeta): string => {

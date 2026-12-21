@@ -40,7 +40,7 @@ export const getInternalUrls = (urls = getSitemap()): string[] => {
   );
 };
 
-export const getExternalUrls = (urls = getSitemap()): string[] => {
+const getExternalUrls = (urls = getSitemap()): string[] => {
   return urls.filter((url) => !isInternalUrl(url));
 };
 

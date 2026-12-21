@@ -10,13 +10,10 @@ export type ComponentExamplesPath<Tag extends HTMLTagOrComponent> = Tag extends 
   : never;
 
 /** The component's default example, which the configurator page shows. */
-export type DefaultExampleId<Tag extends HTMLTagOrComponent> = Extract<
-  ExampleId,
-  `${ComponentExamplesPath<Tag>}/default`
->;
+type DefaultExampleId<Tag extends HTMLTagOrComponent> = Extract<ExampleId, `${ComponentExamplesPath<Tag>}/default`>;
 
 /** An example of the component other than its default or an accessibility example. */
-export type ComponentExampleId<Tag extends HTMLTagOrComponent> = Exclude<
+type ComponentExampleId<Tag extends HTMLTagOrComponent> = Exclude<
   Extract<ExampleId, `${ComponentExamplesPath<Tag>}/${string}`>,
   DefaultExampleId<Tag> | `${ComponentExamplesPath<Tag>}/accessibility/${string}`
 >;

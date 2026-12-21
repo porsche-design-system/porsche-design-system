@@ -5,7 +5,7 @@ import type { ReactElement, ReactNode } from 'react';
 type ReactPropsOf<P> = { [K in keyof P]: unknown extends P[K] ? ReactNode : P[K] };
 
 /** The props of a contract of `@porsche-design-system/docs-components`, for React. */
-export type ContractPropsOf<Contract> = Contract extends MarkdownComponent<infer P> ? ReactPropsOf<P> : never;
+type ContractPropsOf<Contract> = Contract extends MarkdownComponent<infer P> ? ReactPropsOf<P> : never;
 
 /**
  * The React implementation of a component of `@porsche-design-system/docs-components`, which takes the props of its

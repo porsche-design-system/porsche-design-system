@@ -33,7 +33,7 @@ const OPTIONAL_CATEGORY = {
 };
 
 /** The pages outside the sitemap that have Markdown, with their titles; `llms.txt` lists them under `Optional`. */
-export const OPTIONAL_PAGES = {
+const OPTIONAL_PAGES = {
   license: 'License',
   'accessibility-statement': 'Accessibility Statement',
 } as const satisfies Partial<Record<RouteWithoutSitemapEntry, string>>;

@@ -22,7 +22,7 @@ export const markdownFile = (page: Page, framework?: Framework): string =>
  * Where the Markdown writes the documents pages bring along, by kind: content a page shows that is a file of its own
  * in Markdown, which the page links. Every kind has its place here, or the typecheck fails.
  */
-export const DOCUMENT_FILES = {
+const DOCUMENT_FILES = {
   /**
    * The code of a pattern or template, next to its built page: `examples/patterns/header/overlay.md` for
    * `examples/patterns/header/overlay/index.html`. Inline, the code of the examples of a page exceeds what fetch tools
