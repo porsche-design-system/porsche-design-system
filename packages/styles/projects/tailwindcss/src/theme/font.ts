@@ -25,7 +25,7 @@ import type { CssNode, CssRule, TailwindCatalog, TailwindThemeVariable } from '.
 // The "Bridge Variable" pointing the Tailwind `--font-porsche-next` theme variable
 // to the dynamic, locale-aware font stack. Shared as a single source so the base
 // layer and the typography theme variable stay in sync.
-export const fontPorscheNextDynamicVar = '--_font-porsche-next-dynamic';
+const fontPorscheNextDynamicVar = '--_font-porsche-next-dynamic';
 
 // The `@layer base` block defining the dynamic Porsche Next font variable and its
 // language-specific overrides. The `:root, :host` rule provides the default font,
