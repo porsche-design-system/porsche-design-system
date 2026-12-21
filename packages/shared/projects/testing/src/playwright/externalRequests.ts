@@ -1,6 +1,6 @@
 import { rewriteCdnUrlsForDev } from '@porsche-design-system/shared/rewrite-cdn-urls';
 
-export type StubReply = { status?: number; contentType?: string; body?: string; json?: unknown };
+type StubReply = { status?: number; contentType?: string; body?: string; json?: unknown };
 
 export type ExternalRequestsOptions = {
   /** Fixed replies by origin, for example 'https://registry.npmjs.org'. */
