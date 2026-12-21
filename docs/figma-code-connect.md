@@ -10,9 +10,10 @@ Figma library it reads and publishes to is the URL in `codeConnect.interactiveSe
 1. **Generate.** `npm run figma:generate` pulls the library's component sets, their property definitions and the node
    ids of its published icon components into memory, walks component-meta and writes four templates per component, one
    per label, plus the icon batches into `generated/`, which git ignores. It prints a design line for every change only
-   design can make in Figma and an accepted-gap cleanup for every accepted gap Figma made obsolete. A component set
-   pairs with the PDS component whose tag is `p-` and the set's name, lowercased, so a `fig-` set, which only Figma
-   needs, never pairs. The rules that pair a PDS prop or slot with the Figma property of the same name are in
+   design can make in Figma and an accepted-gap cleanup for every accepted gap Figma made obsolete. A component whose
+   set is missing in the library keeps its accepted gaps, because without the set nothing shows that one is closed. A
+   component set pairs with the PDS component whose tag is `p-` and the set's name, lowercased, so a `fig-` set, which
+   only Figma needs, never pairs. The rules that pair a PDS prop or slot with the Figma property of the same name are in
    `figma/generate.ts`. For a property no rule places it reads the library's earlier versions (`figma/history.ts`): a
    key keeps its `#<id>` through a rename, and a VARIANT, which has none, is matched by its options, so the line says
    `Rename "compacta" back to "compact"` instead of asking for an add and reporting an unknown property.
@@ -46,17 +47,19 @@ them, whatever their result. On `main`:
 - `accepted-gaps` runs `figma:generate` on `main` every Monday at 06:00 UTC and on a dispatch without `publish`. When
   Figma has closed a gap `figma/accepted-gaps.json` still accepts, it opens an issue carrying the corrected file and
   assigns the Copilot coding agent, which commits it with the snapshots and opens the pull request. One issue at a time;
-  nothing happens while the file is current.
+  nothing happens while the file is current. No other job acts on a stale file, so a closed gap stays in it for up to a
+  week.
 
 A pull request runs everything but the upload: `Contribution` calls the same workflow after the pull request's deploy,
 and its `Dry Run` job runs `figma:generate` and `figma:publish:dry` with the same token. The deploy skips forks and
 bot-authored pull requests, so they get no dry run and see their lines in a later pull request's; a pull request whose
 build, tests or deploy failed gets none until they pass. The `figma:generate` step's log lists every design line and
 accepted-gap cleanup, those already open on `main` included. The dry run is red when generation fails, a template does
-not render twice in a row, Figma refuses a record or `figma/accepted-gaps.json` accepts a gap Figma has closed, and only
-warns when Figma cannot be read or reached. For a closed gap it attaches the corrected file as the artifact
-`accepted-gaps.json`; no job needs it, so it holds back neither a merge nor the preview. The package's typecheck and
-unit tests run in the `Figma Code Connect` job of `.github/workflows/test.yml`, on every pull request.
+not render twice in a row or Figma refuses a record. It only warns when Figma cannot be read or reached, and when
+`figma/accepted-gaps.json` accepts a gap Figma has closed: design closes a gap in Figma, not in the pull request, so the
+step prints the diff and attaches the corrected file as the artifact `accepted-gaps.json`, and the `accepted-gaps` job
+delivers it to `main`. No job needs the dry run, so it holds back neither a merge nor the preview. The package's
+typecheck and unit tests run in the `Figma Code Connect` job of `.github/workflows/test.yml`, on every pull request.
 
 Each `publish` run:
 
@@ -74,7 +77,8 @@ Each `design-lines` run:
    comes again with each release and each week until design makes the change. A change a designer makes in Figma after a
    release, such as renaming a property the released code reads, reaches design within the week, and is in every pull
    request's dry-run log before that. An accepted gap Figma has closed sends nothing: the run never checks
-   `figma/accepted-gaps.json`, and the next pull request's dry run turns red for it.
+   `figma/accepted-gaps.json`. The `accepted-gaps` job does, and every pull request's dry run warns until `main` has the
+   corrected file.
 
 **The run is red when it cannot do its job or Figma refused a record**: Figma could not be read or reached, generation
 failed, publish failed as a whole, from a token, network or CLI error, or Figma refused a record. A template Figma
@@ -92,7 +96,7 @@ release does.
 | Figma could not be read  | `figma:generate` exited 2, or `figma:publish` in its pull, a preview or the validation: a token, network or API error                       | A red run. Slack gets nothing                                                        | Fix the token or re-run                                                                                                                                                                                                                                                                    |
 | Generation failed        | `figma:generate` exited 1, a repository mistake such as two properties feeding one template variable, or the CLI could not parse a template | A red run, and every pull request's dry run                                          | Fix it in a pull request, whose `Figma Code Connect` job reproduces it. Nothing was published                                                                                                                                                                                              |
 | Records Figma refused    | A template Figma could not render in preview twice in a row, a node that is gone or is no component set, or a generator bug                 | A red run once everything else is up, and every pull request's dry run too           | A Figma hiccup: re-run. Otherwise fix the template, the node or the generator; the record keeps its previous version                                                                                                                                                                       |
-| Accepted-gap cleanup     | An accepted gap is no longer a gap                                                                                                          | Every pull request's dry run, which turns red, and every run's log                   | Commit the dry run's artifact `accepted-gaps.json` in place of `figma/accepted-gaps.json`, or run `figma:generate` locally and commit; then `npm run test:unit -- -u` in the package and commit the snapshots it rewrote. Or merge `main` once Monday's `accepted-gaps` pull request is in |
+| Accepted-gap cleanup     | An accepted gap is no longer a gap                                                                                                          | A warning with the artifact in every pull request's dry run, and every run's log     | Nothing in a pull request that did not change the file: Monday's `accepted-gaps` job delivers the corrected file to `main`. By hand: commit the dry run's artifact in place of `figma/accepted-gaps.json`, then `npm run test:unit -- -u` in the package and commit the snapshots it wrote |
 | Design must change Figma | The design lines                                                                                                                            | The design channel on Slack after each release and every Monday, and every run's log | Nothing, unless Figma will never carry it: see the package's [`AGENTS.md`](../packages/components/projects/figma-code-connect/AGENTS.md)                                                                                                                                                   |
 | Publish failed           | `figma:publish` exited 1: an unreadable template, or a token, network or CLI error                                                          | A red run                                                                            | Read the log, then re-run or dispatch. Labels upload one after another, so the labels before the failure may be up                                                                                                                                                                         |
 
@@ -170,5 +174,5 @@ Records live per file key, so nothing published under another key touches the li
 | Record               | What Figma stores after a publish, one per component node and label; Dev Mode and the MCP server show its output               |
 | Design line          | A `design:` line from `figma:generate`: an instruction only design can carry out in Figma, naming the property and its type    |
 | Accepted gap         | `figma/accepted-gaps.json`: per PDS tag, the differences accepted as missing. It silences design lines and changes no template |
-| Accepted-gap cleanup | An accepted gap Figma made obsolete. Generation prunes and prints it; a pull request's dry run is red until it is removed      |
+| Accepted-gap cleanup | An accepted gap Figma made obsolete. Generation prunes and prints it; a pull request's dry run warns until it is removed       |
 | Refused              | A record Figma would not render or take, in the dry run or after the upload. Its previous version stays live                   |

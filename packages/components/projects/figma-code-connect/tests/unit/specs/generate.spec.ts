@@ -298,6 +298,28 @@ describe('generate: design lines', () => {
     ]);
   });
 
+  it('keeps the accepted gaps of a PDS component whose component set is missing', () => {
+    const { files, acceptedGapCleanup, designLines } = run([set('buttons')], {
+      tags: ['p-button'],
+      acceptedGaps: { 'p-button': ['type'] },
+    });
+    expect(files['figma/accepted-gaps.json']).toBe('{\n  "p-button": ["type"]\n}\n');
+    expect(acceptedGapCleanup).toEqual([]);
+    expect(designLines).toContain('design: p-button: Add a component set "button"');
+  });
+
+  it('drops the accepted gap of an icon Figma has drawn, although p-icon has no component set', () => {
+    const { files, acceptedGapCleanup } = run([], {
+      tags: ['p-icon'],
+      icons: { '2:1': 'arrow-right' },
+      acceptedGaps: { 'p-icon': ['component-set', 'name=arrow-left', 'name=arrow-right'] },
+    });
+    expect(files['figma/accepted-gaps.json']).toBe('{\n  "p-icon": ["component-set", "name=arrow-left"]\n}\n');
+    expect(acceptedGapCleanup).toEqual([
+      'accepted-gap: p-icon "name=arrow-right" is no longer a gap — remove it from figma/accepted-gaps.json',
+    ]);
+  });
+
   it('asks for a PDS component with no component set, unless it is an accepted gap', () => {
     const line = 'design: p-sheet: Add a component set "sheet"';
     expect(run([], { tags: ['p-sheet'] }).designLines).toContain(line);

@@ -785,9 +785,11 @@ export const generate = (
   // a PDS component with no Figma component set is a design line unless `component-set` is an accepted gap
   const isDeprecated = (t: string): boolean => !!dependencies.getComponentMeta(t as TagName)?.isDeprecated;
   for (const tag of missingComponentSets(dependencies.tags, withSet, isDeprecated)) {
-    if ((acceptedGaps[tag] ?? []).includes(componentSetGap))
-      accepted[tag] = [...(accepted[tag] ?? []), componentSetGap];
-    else designLines.push(libraryChangeLine(tag, change.addComponentSet(tag.replace(/^p-/, ''))));
+    // with no set nothing shows a gap closed, so its entries stay, except the icon names decided above
+    const entries = (acceptedGaps[tag] ?? []).filter((entry) => tag !== 'p-icon' || !entry.startsWith('name='));
+    if (entries.length) accepted[tag] = [...(accepted[tag] ?? []), ...entries];
+    if (!entries.includes(componentSetGap))
+      designLines.push(libraryChangeLine(tag, change.addComponentSet(tag.replace(/^p-/, ''))));
   }
 
   files[acceptedGapsPath] = acceptedGapsJson(accepted);
