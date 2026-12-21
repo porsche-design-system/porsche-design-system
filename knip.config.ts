@@ -63,11 +63,11 @@ const workspaces: Record<string, Workspace> = {
     ignoreBinaries: ['serve-dummyassets'],
   },
   'packages/components-angular/dist/angular-wrapper': {
-    // Its published manifest stays byte-identical, decision 7.
+    // Its published manifest stays byte-identical.
     ignoreDependencies: ['tslib'],
   },
   'packages/components-js/dist/components-wrapper': {
-    // Its published manifest stays byte-identical, decision 7.
+    // Its published manifest stays byte-identical.
     ignoreDependencies: ['ag-grid-community'],
   },
   'packages/components-react': {
@@ -136,9 +136,9 @@ const workspaces: Record<string, Workspace> = {
     ],
   },
   'packages/components-js': {
-    // The components manager CLI loads this config by its file name.
     entry: [
       ROOT_ENTRY,
+      // The components manager CLI loads this config by its file name.
       'projects/components-wrapper/cm.config.cjs',
       // The published manifest names dist paths, so knip does not find the source of the public API.
       'projects/components-wrapper/index.ts',
@@ -231,9 +231,9 @@ export default {
   // Some workspaces take Tailwind from the root, see "Where a dependency is declared" in docs/dependencies.md.
   compilers: { css: (text: string) => [...text.matchAll(/(?<=@)import[^;]+/g)].join('\n') },
   ignoreIssues: {
-    // Its declaration file ships, decision 7.
+    // Its declaration file ships in a published wrapper.
     'packages/styles/projects/emotion/src/font/deprecated/fontShared.ts': ['files'],
-    // Its declaration file ships, decision 7.
+    // Its declaration file ships in a published wrapper.
     'packages/styles/projects/vanilla-extract/src/font/deprecated/fontShared.ts': ['files'],
     // Only the generated wrappers in the git-ignored src/lib import its syncRef.
     'packages/components-react/projects/react-wrapper/src/utils.ts': ['exports'],
@@ -245,19 +245,19 @@ export default {
     'packages/components-react/src/components/Toast.tsx': ['exports'],
     // Only the generated pages in the git-ignored app folders import it.
     'packages/components-react/projects/nextjs/components/Toast.tsx': ['exports'],
-    // Removing an export here changes a published file, decision 29.
+    // Removing an export here changes a published file.
     'packages/components/src/components/carousel/carousel-styles.ts': ['exports'],
-    // Removing an export here changes a published file, decision 29.
+    // Removing an export here changes a published file.
     'packages/components/src/components/drilldown/drilldown/drilldown-styles.ts': ['exports'],
-    // Removing an export here changes a published file, decision 29.
+    // Removing an export here changes a published file.
     'packages/components/src/components/segmented-control/segmented-control-item/segmented-control-item-styles.ts': [
       'exports',
     ],
-    // Removing an export here changes a published file, decision 29.
+    // Removing an export here changes a published file.
     'packages/components/src/styles/form-styles.ts': ['exports'],
-    // Removing an export here changes a published file, decision 29.
+    // Removing an export here changes a published file.
     'packages/utilities/projects/ag-grid/src/parts/checkbox-styles.ts': ['exports'],
-    // Removing an export here changes a published file, decision 29.
+    // Removing an export here changes a published file.
     'packages/components-vue/projects/vue-wrapper/src/plugin.ts': ['types'],
     // The generated generated/examples.ts re-exports it, see lib/exports.ts.
     'packages/examples/projects/pages/lib/meta.ts': ['types'],
