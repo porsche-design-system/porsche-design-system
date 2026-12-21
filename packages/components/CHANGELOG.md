@@ -46,6 +46,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Knowledge Skill`: `references/deprecations.md` names the references of the new layout, e.g.
   `references/components/accordion/api.md`, which the reports of the `Audit Deprecations Skill` cite as their sources
   ([#4968](https://github.com/porsche-design-system/porsche-design-system/pull/4968))
+- `Drilldown` (🧪Experimental), `Flyout`, `Modal`, `Sheet`: the page is locked by a stylesheet that the document adopts
+  while one of these components is open, instead of by the inline style `overflow: hidden` on the `body`.
+  `document.body.style.overflow` is no longer `hidden` then, read `getComputedStyle(document.body).overflow` instead.
+  Where constructed stylesheets are not available, e.g. in jsdom, the inline style is used as before.
+  ([#4984](https://github.com/porsche-design-system/porsche-design-system/pull/4984))
 
 ### Fixed
 
@@ -66,6 +71,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
   ([#4983](https://github.com/porsche-design-system/porsche-design-system/pull/4983))
 - `Sheet`: the swipe handle could not be dragged any more after the sheet was moved within the DOM while open
   ([#4983](https://github.com/porsche-design-system/porsche-design-system/pull/4983))
+- `Drilldown` (🧪Experimental), `Flyout`, `Modal`, `Sheet`: an `overflow` that the application had set in the inline
+  style of the `body` was removed when the dialog was closed
+  ([#4984](https://github.com/porsche-design-system/porsche-design-system/pull/4984))
+- `Drilldown` (🧪Experimental), `Flyout`, `Modal`, `Sheet`: the page could be scrolled behind an open dialog after a
+  dialog of an older Porsche Design System version on the same page was closed
+  ([#4984](https://github.com/porsche-design-system/porsche-design-system/pull/4984))
 
 ## [4.12.0] - 2026-12-14
 
