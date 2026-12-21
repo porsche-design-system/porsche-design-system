@@ -116,7 +116,7 @@ descending, then rule id. This order is the recommended action plan.
 - **Replacement:** `heading` → `summary slot`
 - **Instruction:** Move the heading text into the `summary` slot instead of the `heading` prop.
 - **Sources:**
-  - `pds-knowledge-angular/references/components/p-accordion/p-accordion.md` (PDS <version>)
+  - `pds-knowledge-angular/references/components/accordion/api.md` (PDS <version>)
 - **Locations (2):**
   - `src/app/faq/faq-list.component.html:42` — `direct`
     ```
@@ -137,7 +137,7 @@ descending, then rule id. This order is the recommended action plan.
 - **Replacement:** `p-display` → `p-heading`
 - **Instruction:** Replace `p-display` with `p-heading`.
 - **Sources:**
-  - `pds-knowledge-angular/references/components/p-display/p-display.md` (PDS <version>)
+  - `pds-knowledge-angular/references/components/display/api.md` (PDS <version>)
 - **Locations (1):**
   - `src/app/home/home.component.html:28` — `direct`
     ```

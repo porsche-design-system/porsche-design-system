@@ -1,8 +1,10 @@
 import path from 'node:path';
-import type { OutputDefinition } from '@porsche-design-system/docs-components/markdown';
+import type { OutputDefinition, OutputSources } from '@porsche-design-system/docs-components/markdown';
 import { type Framework, getSkillName } from '@porsche-design-system/shared/models';
+import { getHeadingAnchorId } from '../links';
 import { getStorefrontUrl } from '../utils/storefrontUrl';
-import { markdownOutput } from './markdown';
+import { MARKDOWN_INDEX, markdownOutput } from './markdown';
+import { getExamplePages, getPublicFiles, getSitemapSources } from './sitemapSources';
 
 /**
  * The knowledge skill of a framework (`pds-knowledge-react`), which ships in the wrapper of that framework: the
@@ -21,6 +23,13 @@ export const getReleaseStorefrontUrl = (version: string): string => getStorefron
 /** The index of a skill, which an agent reads when the skill is activated: its instructions, then its references. */
 export const SKILL_INDEX = 'SKILL.md';
 
+/**
+ * The file of a page in a knowledge skill, from the root of the skill: `references/components/button/api.md` for
+ * `components/button/api`. What is derived from data and names a page of the skill, as its index of deprecated APIs
+ * does, names it by this.
+ */
+export const skillReference = (route: string): string => `references/${route}.md`;
+
 /** The changelog of the package a skill ships in, from the root of the skill: `<package>/skills/<skill>/`. */
 const PACKAGE_CHANGELOG = '../../CHANGELOG.md';
 
@@ -36,7 +45,7 @@ export const knowledgeSkillOutput = (framework: Framework, version: string, inst
 
     // One framework, so every page is one file, and the guides written for another framework are left out.
     frameworks: [framework],
-    path: ({ route }) => `references/${route}.md`,
+    path: ({ route }) => skillReference(route),
 
     // What has no counterpart in Markdown has none in a skill either.
     exclude: storefront.exclude,
@@ -66,3 +75,14 @@ export const knowledgeSkillOutput = (framework: Framework, version: string, inst
     },
   } satisfies OutputDefinition;
 };
+
+/**
+ * The Storefront a skill is written from. The skills are built before the wrappers, and so before the Storefront: the
+ * files it serves are those in `public/` that are tracked, the built pages of the examples, which its `prebuild`
+ * copies there later, and the index of its Markdown.
+ */
+export const getKnowledgeSources = (): OutputSources => ({
+  ...getSitemapSources(),
+  files: [...getPublicFiles(), ...getExamplePages(), MARKDOWN_INDEX],
+  headingAnchor: getHeadingAnchorId,
+});

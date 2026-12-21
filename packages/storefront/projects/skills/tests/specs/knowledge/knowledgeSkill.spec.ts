@@ -1,16 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FRAMEWORKS, getSkillName } from '@porsche-design-system/shared';
-import { previewOutputDescription, previewSkillDir, WRAPPER_DIST_DIRS } from '@skills/shared/skillTree';
+import { componentMeta } from '@porsche-design-system/component-meta';
+import { FRAMEWORKS, frameworkSuffixMap, getSkillName } from '@porsche-design-system/shared';
+import { stagedSkillDescription, stagedSkillDir, WRAPPER_DIST_DIRS } from '@skills/shared/skillTree';
 import { listSkillTreeFiles } from '@skills/shared/skillTreeFiles';
 import { localPorscheDesignSystemVersion } from '@skills/shared/version';
 import { describe, expect, it } from 'vitest';
 
 /**
- * The knowledge skill as `build:knowledgePreview` wrote it from the Storefront's Markdown, next to the skill the
- * wrappers ship (#4941). What each page holds is snapshotted by the Storefront, which writes the same pages next to its
- * HTML (`markdownOutput.spec.ts`); here it is which files a skill has, that they link each other, and its `SKILL.md`.
+ * The knowledge skill as `build:skills` wrote it from the Storefront's Markdown. What each page holds is snapshotted
+ * by the Storefront, which writes the same pages next to its HTML (`markdownOutput.spec.ts`); here it is which files a
+ * skill has, that they link each other, and its `SKILL.md`.
  */
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../../../..');
 
@@ -38,7 +39,7 @@ const frontmatterOf = (markdown: string): Record<string, string> =>
 
 describe.each(FRAMEWORKS)('knowledge skill from the Markdown of the Storefront for %s', (framework) => {
   const name = getSkillName('knowledge', framework);
-  const root = path.join(REPO_ROOT, previewSkillDir('knowledge', framework));
+  const root = path.join(REPO_ROOT, stagedSkillDir('knowledge', framework));
   const files = fs.existsSync(root) ? listSkillTreeFiles(root) : [];
   const read = (file: string): string => fs.readFileSync(path.join(root, file), 'utf8');
   /** The pages and examples of the Storefront, which its definition resolved to. */
@@ -46,7 +47,7 @@ describe.each(FRAMEWORKS)('knowledge skill from the Markdown of the Storefront f
   const skillMd = files.includes(SKILL_MD) ? read(SKILL_MD) : '';
 
   it('resolves to the files its definition describes', async () => {
-    const description = fs.readFileSync(path.join(REPO_ROOT, previewOutputDescription('knowledge', framework)), 'utf8');
+    const description = fs.readFileSync(path.join(REPO_ROOT, stagedSkillDescription('knowledge', framework)), 'utf8');
 
     expect(description).toContain(`Written for ${framework}. ${pages.length} files.`);
     await expect(description).toMatchFileSnapshot(`__snapshots__/outputs/${name}.txt`);
@@ -96,8 +97,18 @@ describe.each(FRAMEWORKS)('knowledge skill from the Markdown of the Storefront f
     expect(elsewhere.filter((target) => !target.startsWith(storefront))).toEqual([]);
   });
 
-  it('names the wrapper of its framework where a page names those of all frameworks', () => {
-    expect(files.filter((file) => read(file).includes('{js|angular|react|vue}'))).toEqual([]);
+  it('names the wrapper of its framework where a page names those of several frameworks, itself included', () => {
+    // However the placeholder is written: with a part of the frameworks, in another order, or with escaped pipes.
+    const placeholders = (file: string): string[] =>
+      Array.from(read(file).matchAll(/components-\{([^}\n]*)\}/g), ([, names]) => names.replaceAll('\\', ''));
+    const suffix = frameworkSuffixMap[framework];
+    const unresolved = files.flatMap((file) =>
+      placeholders(file)
+        .filter((names) => names.split('|').some((name) => name.trim() === suffix))
+        .map((names) => `${file}: {${names}}`)
+    );
+
+    expect(unresolved).toEqual([]);
   });
 
   it('starts every page with frontmatter for the release it describes', () => {
@@ -111,10 +122,33 @@ describe.each(FRAMEWORKS)('knowledge skill from the Markdown of the Storefront f
       const { name: skill, description, ...others } = frontmatterOf(skillMd);
 
       expect(skill).toBe(name);
-      expect(path.basename(root)).toBe(name);
       expect(description.length).toBeGreaterThan(0);
       expect(description.length).toBeLessThanOrEqual(1024);
       expect(others).toEqual({});
+    });
+
+    it('names the release it describes where it leads out of the skill', () => {
+      const version = localPorscheDesignSystemVersion;
+
+      expect(skillMd).toContain(`This skill was generated for \`${version}\``);
+      expect(skillMd).toContain(
+        `[exact-version Porsche Design System Storefront](https://designsystem.porsche.com/v${version}/)`
+      );
+      expect(skillMd).toContain(
+        `[exact-version component source](https://github.com/porsche-design-system/porsche-design-system/tree/v${version}/packages/components/src/components)`
+      );
+      expect(skillMd).toContain('read `../../CHANGELOG.md`');
+    });
+
+    it('tells to convert the patterns and templates, which are vanilla HTML and JavaScript, but for js', () => {
+      const converts = /\*\*Convert to (Angular|React|Vue) before use\.\*\*/.test(skillMd);
+
+      expect(converts).toBe(framework !== 'vanilla-js');
+      expect(skillMd.includes('**Vanilla HTML and JavaScript.**')).toBe(framework === 'vanilla-js');
+    });
+
+    it('holds the guidance on server-side rendering for React only', () => {
+      expect(skillMd.includes('\n## Server-side rendering (SSR)\n')).toBe(framework === 'react');
     });
 
     it('stays below the 500 lines a `SKILL.md` should have', () => {
@@ -147,6 +181,60 @@ describe.each(FRAMEWORKS)('knowledge skill from the Markdown of the Storefront f
 
       expect(pages.filter((file) => !listed.has(file))).toEqual([]);
       expect([...listed].filter((file) => !pages.includes(file))).toEqual([]);
+    });
+  });
+
+  describe('components', () => {
+    type Tag = keyof typeof componentMeta;
+    const tags = Object.keys(componentMeta) as Tag[];
+    const nameOf = (tag: string): string => tag.replace(/^p-/, '');
+    const statusOf = (tag: Tag): string | undefined =>
+      componentMeta[tag].isDeprecated ? 'deprecated' : componentMeta[tag].isExperimental ? 'experimental' : undefined;
+    /** The components with a page of their own on the Storefront, as its sitemap selects them. */
+    const documented = tags.filter((tag) => componentMeta[tag].isChunked && !componentMeta[tag].requiredParent);
+    /** Those that are only valid in another, which the API page of that one documents. */
+    const children = tags.filter((tag) => componentMeta[tag].requiredParent);
+    const tabOf = (tag: string, tab: string): string => `references/components/${nameOf(tag)}/${tab}.md`;
+
+    it('holds the pages of every component the Storefront documents, and of no other', () => {
+      const folders = new Set(
+        pages.filter((file) => /^references\/components\/[^/]+\//.test(file)).map((file) => file.split('/')[2])
+      );
+
+      expect(documented.length).toBeGreaterThan(0);
+      expect([...folders].sort()).toEqual(documented.map(nameOf).sort());
+      expect(documented.filter((tag) => !pages.includes(tabOf(tag, 'api')))).toEqual([]);
+      expect(documented.filter((tag) => !pages.includes(tabOf(tag, 'accessibility')))).toEqual([]);
+    });
+
+    it('documents a component that is only valid in another on the API page of the component it belongs to', () => {
+      /**
+       * `p-table-cell` is only valid in `p-table-row`, which is only valid in `p-table`, whose page documents both;
+       * `p-drilldown-item` is valid in `p-drilldown` and in itself.
+       */
+      const ownersOf = (tag: Tag, seen = new Set<Tag>([tag])): Tag[] =>
+        ([componentMeta[tag].requiredParent ?? []].flat() as Tag[])
+          .filter((parent) => !seen.has(parent))
+          .flatMap((parent) => (componentMeta[parent].requiredParent ? ownersOf(parent, seen.add(parent)) : [parent]));
+      const undocumented = children.filter(
+        (tag) =>
+          !ownersOf(tag).some(
+            (owner) => pages.includes(tabOf(owner, 'api')) && read(tabOf(owner, 'api')).includes(`](#${nameOf(tag)})`)
+          )
+      );
+
+      expect(children.length).toBeGreaterThan(0);
+      expect(undocumented).toEqual([]);
+    });
+
+    it('marks a deprecated or experimental component where it is listed and on its pages', () => {
+      const flagged = documented.filter(statusOf);
+      const listed = (tag: Tag): boolean =>
+        skillMd.includes(`](${tabOf(tag, 'configurator')}) (${statusOf(tag)}): `) &&
+        /^# .+ \((deprecated|experimental)\)$/m.test(read(tabOf(tag, 'api')));
+
+      expect(flagged.length).toBeGreaterThan(0);
+      expect(flagged.filter((tag) => !listed(tag))).toEqual([]);
     });
   });
 

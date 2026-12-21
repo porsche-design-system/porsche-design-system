@@ -1,4 +1,5 @@
 import { vanillaExtractDeprecations } from '@porsche-design-system/vanilla-extract/meta';
+import { skillReference } from '@/outputs';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 
@@ -17,6 +18,6 @@ export const collectVanillaExtractDeprecations = (): DeprecationSource =>
   publishedSource({
     category: 'vanillaExtract',
     origin: (framework) => `the vanilla-extract API exposed by ${publicWrapperExport(framework, '/vanilla-extract')}`,
-    reference: 'references/styles/vanilla-extract.md',
+    reference: skillReference('vanilla-extract/introduction'),
     deprecations: vanillaExtractDeprecations,
   });

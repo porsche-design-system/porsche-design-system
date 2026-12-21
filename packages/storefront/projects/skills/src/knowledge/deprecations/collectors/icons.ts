@@ -1,4 +1,5 @@
 import { componentMeta } from '@porsche-design-system/component-meta';
+import { skillReference } from '@/outputs';
 import { type DeprecationEntry, type DeprecationSource, publicWrapperExport } from '../types';
 
 /**
@@ -25,7 +26,7 @@ export const collectIconDeprecations = (): DeprecationSource => {
     prop: 'name',
     identifier: String(name),
     message: '',
-    reference: 'references/icons.md',
+    reference: skillReference('components/icon/api'),
   }));
   return entries.length > 0
     ? {
