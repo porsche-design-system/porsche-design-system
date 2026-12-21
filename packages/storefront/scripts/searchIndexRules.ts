@@ -69,8 +69,8 @@ const headingLevel = (template: string | null | undefined): string | undefined =
 
 type ChildNode = ReturnType<cheerio.CheerioAPI['root']>[number]['children'][number];
 
-/** Whether each heading has text Pagefind indexes before the next heading, in document order. */
-const hasTextUnder = ($: cheerio.CheerioAPI, headings: unknown[]): boolean[] => {
+/** Whether each heading has a table Pagefind indexes before the next heading, in document order. */
+const hasTableUnder = ($: cheerio.CheerioAPI, headings: unknown[]): boolean[] => {
   const result = headings.map(() => false);
   const indexes = new Map(headings.map((heading, index) => [heading, index]));
   let current = -1;
@@ -78,9 +78,11 @@ const hasTextUnder = ($: cheerio.CheerioAPI, headings: unknown[]): boolean[] => 
     for (const node of nodes) {
       const index = indexes.get(node);
       if (index !== undefined) current = index;
-      else if (node.type === 'text' && current >= 0 && node.data.trim()) result[current] = true;
       // Script and style nodes have their own type, so only a tag is walked into.
-      else if (node.type === 'tag' && !$(node).is('template, [data-pagefind-ignore]')) walk(node.children);
+      else if (node.type === 'tag' && !$(node).is('template, [data-pagefind-ignore]')) {
+        if (current >= 0 && $(node).is('p-table')) result[current] = true;
+        else walk(node.children);
+      }
     }
   };
   walk($.root()[0].children);
@@ -101,7 +103,8 @@ export const applyRules = (
       const matched = $(rule.selector);
       // Only an API tab has component headings that group tables.
       // Elsewhere an empty heading is a release or an example.
-      const textUnder = rule.action === 'section' && context.tab === 'API' ? hasTextUnder($, matched.get()) : undefined;
+      const tableUnder =
+        rule.action === 'section' && context.tab === 'API' ? hasTableUnder($, matched.get()) : undefined;
       let group: { title: string; level: number } | undefined;
 
       matched.each((index, el) => {
@@ -122,9 +125,10 @@ export const applyRules = (
             // A heading without a level is NaN, so it ends no group.
             const level = Number(headingLevel(element.children('template').html()));
             if (group && level < group.level) group = undefined;
-            // A heading with nothing under it only groups the headings after it.
+            // A heading with no table under it names a component and only groups the headings after it.
+            // A sentence may sit under it, as "Only valid inside p-select." does for a child component.
             // The main heading keeps the tab's excerpt.
-            if (textUnder && !textUnder[index] && element.attr('id') !== 'main-heading') {
+            if (tableUnder && !tableUnder[index] && element.attr('id') !== 'main-heading') {
               group = { title, level };
               break;
             }
