@@ -101,8 +101,8 @@
     "@types/react-syntax-highlighter": "^15.5.13",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
+    "vfile": "^6.0.3",
     "vitest": "^5.1.2"
   }
 }
