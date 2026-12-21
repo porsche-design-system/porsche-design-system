@@ -314,6 +314,8 @@ Human-readable integration examples and a pre-merge checklist:
 - **Prettier** handles MD/MDX only (run via editor or `prettier --write`)
 - No `console.log` allowed (use `console.warn` or `console.error`)
 - Imports are auto-sorted by Biome
+- **knip** reports unused files and unused or undeclared dependencies, in two passes (see
+  [`docs/unused-code.md`](docs/unused-code.md))
 
 ## Common Pitfalls
 
