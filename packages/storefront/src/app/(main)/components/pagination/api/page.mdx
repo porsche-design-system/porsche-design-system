@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { paginationMeta } from '@/app/(main)/components/pagination/pagination.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Pagination: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Pagination <ComponentStatus tagName="p-pagination"></ComponentStatus>
 
-<ComponentApi api={paginationMeta.api} />
+<ComponentApi api={componentMeta['p-pagination']} />

@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { pinCodeMeta } from '@/app/(main)/components/pin-code/pin-code.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Pin Code: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Pin Code <ComponentStatus tagName="p-pin-code"></ComponentStatus>
 
-<ComponentApi api={pinCodeMeta.api} />
+<ComponentApi api={componentMeta['p-pin-code']} />

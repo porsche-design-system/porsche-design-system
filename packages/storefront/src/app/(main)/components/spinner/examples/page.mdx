@@ -1,7 +1,7 @@
 import { Example } from '@porsche-design-system/docs-components/examples/Example';
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
-import { spinnerMeta } from '@/app/(main)/components/spinner/spinner.meta';
+import NotesDisableAnimationDescription from '@/app/(main)/components/spinner/notes/disable-animation/note.mdx';
 import size from '@porsche-design-system/examples/components/spinner/size';
 import sizeCssVar from '@porsche-design-system/examples/components/spinner/size-css-var';
 import responsiveSize from '@porsche-design-system/examples/components/spinner/responsive-size';
@@ -16,14 +16,7 @@ export const metadata = {
 # Spinner <ComponentStatus tagName="p-spinner"></ComponentStatus>
 
 <TableOfContents
-  headings={[
-    size.title,
-    sizeCssVar.title,
-    responsiveSize.title,
-    color.title,
-    colorCssVar.title,
-    spinnerMeta.notes.disableAnimation.name,
-  ]}
+  headings={[size.title, sizeCssVar.title, responsiveSize.title, color.title, colorCssVar.title, 'Disable animation']}
 />
 
 ## {size.title}
@@ -46,6 +39,6 @@ export const metadata = {
 
 <Example example={colorCssVar} />
 
-## {spinnerMeta.notes.disableAnimation.name}
+## Disable animation
 
-<spinnerMeta.notes.disableAnimation.description />
+<NotesDisableAnimationDescription />

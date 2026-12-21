@@ -14,7 +14,7 @@ const componentsDir = path.join(appDir, '(main)', 'components');
 
 const components = fs
   .readdirSync(componentsDir)
-  .filter((component) => fs.existsSync(path.join(componentsDir, component, `${component}.meta.ts`)))
+  .filter((component) => fs.existsSync(path.join(componentsDir, component, 'configurator', 'page.mdx')))
   .sort();
 
 /** The ids of the examples a page of the component renders with `element`, none without the page. */
@@ -57,7 +57,7 @@ const childComponents = Object.entries(componentMeta).flatMap(([tagName, { requi
 );
 
 describe('component docs', () => {
-  it('find the meta of every component', () => {
+  it('find the pages of every component', () => {
     expect(components.length).toBeGreaterThan(50);
   });
 

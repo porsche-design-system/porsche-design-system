@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { buttonTileMeta } from '@/app/(main)/components/button-tile/button-tile.meta';
+import AccessibilityOverview from '@/app/(main)/components/button-tile/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/button-tile/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -15,8 +16,13 @@ export const metadata = {
   headings={['Accessibility support', 'Limitations', 'Development considerations', 'Integration examples', 'Tests']}
 />
 
-<buttonTileMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(buttonTileMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/button-tile/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/button-tile/accessibility/vague-tile-label-without-context',
+  ])}
+/>
 
-<buttonTileMeta.accessibility.tests />
+<AccessibilityTests />
