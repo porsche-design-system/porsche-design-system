@@ -1,1 +1,0 @@
-export { ScssMixinsTable } from './ScssMixinsTable';

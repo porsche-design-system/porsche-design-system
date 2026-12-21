@@ -1,1 +1,0 @@
-export { TailwindVariablesTable } from './TailwindVariablesTable';
