@@ -16,9 +16,12 @@ export const H1 = ({ children }: PropsWithChildren) => (
 );
 
 /** A heading with the anchor a `TableOfContents` links to, factored out so `H2` and `H3Anchored` share it. */
-const AnchoredHeading = ({ tag, size, children }: { tag: 'h2' | 'h3'; size: 'xl' | 'large' } & PropsWithChildren) => {
-  const id = getHeadingAnchorId(children as string);
-
+const AnchoredHeading = ({
+  tag,
+  size,
+  children,
+  id = getHeadingAnchorId(children as string),
+}: { tag: 'h2' | 'h3'; size: 'xl' | 'large'; id?: string } & PropsWithChildren) => {
   return (
     <PHeading
       tag={tag}
@@ -40,8 +43,8 @@ const AnchoredHeading = ({ tag, size, children }: { tag: 'h2' | 'h3'; size: 'xl'
   );
 };
 
-export const H2 = ({ children }: PropsWithChildren) => (
-  <AnchoredHeading tag="h2" size="xl">
+export const H2 = ({ id, children }: { id?: string } & PropsWithChildren) => (
+  <AnchoredHeading tag="h2" size="xl" id={id}>
     {children}
   </AnchoredHeading>
 );

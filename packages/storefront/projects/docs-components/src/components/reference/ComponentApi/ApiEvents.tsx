@@ -6,11 +6,12 @@ import { formatDescription, formatEventType } from './formatting';
 
 type ApiEventsProps = {
   eventsMeta: NonNullable<ComponentMeta['eventsMeta']>;
+  headingId?: string;
 };
 
-export const ApiEvents = ({ eventsMeta }: ApiEventsProps) => (
+export const ApiEvents = ({ eventsMeta, headingId }: ApiEventsProps) => (
   <>
-    <H2>Events</H2>
+    <H2 id={headingId}>Events</H2>
     <MetaTable<[string, EventMeta]>
       caption="Events"
       className="mt-static-md"
