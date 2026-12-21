@@ -5,7 +5,7 @@ import { getCss, isDisabledOrLoading, mergeDeep } from '../../utils';
 import { getFunctionalComponentLoadingMessageStyles } from '../common/loading-message/loading-message-styles';
 import type { ButtonVariant } from './button-utils';
 
-export const cssVariableInternalButtonScaling = '--_p-button-a';
+const cssVariableInternalButtonScaling = '--_p-button-a';
 
 /**
  * @css-variable {"name": "--p-button-bg", "description": "Overrides the background color of the button in every state, including hover. You are responsible for ensuring sufficient contrast and brand compliance.", "defaultValue": ""}

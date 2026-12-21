@@ -1,5 +1,5 @@
 export { FORM_STATES } from './form-state';
-export { debounce, hasCounter, inputEventListenerCurry, setAriaElementInnerHtml, updateCounter } from './form-utils';
+export { debounce, hasCounter, setAriaElementInnerHtml, updateCounter } from './form-utils';
 export { hasDescription } from './hasDescription';
 export { hasHeading } from './hasHeading';
 export { hasLabel } from './hasLabel';

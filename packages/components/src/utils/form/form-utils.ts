@@ -1,22 +1,5 @@
 export const hasCounter = (el: HTMLTextAreaElement | HTMLInputElement | undefined): boolean => el && el.maxLength >= 0;
 
-// https://javascript.info/currying-partials
-export const inputEventListenerCurry = (
-  characterCountElement: HTMLSpanElement,
-  counterElement?: HTMLSpanElement,
-  inputChangeCallback?: () => void
-): EventListener => {
-  // returns actual listener function
-  return (e: InputEvent): void => {
-    updateCounter(
-      e.target as HTMLInputElement | HTMLTextAreaElement,
-      characterCountElement,
-      counterElement,
-      inputChangeCallback
-    );
-  };
-};
-
 export const updateCounter = (
   el: HTMLTextAreaElement | HTMLInputElement,
   characterCountElement: HTMLSpanElement,
