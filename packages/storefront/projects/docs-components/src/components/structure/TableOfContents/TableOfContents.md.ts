@@ -31,6 +31,7 @@ export const tableOfContents = (headings: readonly string[]): RootContent[] =>
  *
  * In Markdown, a list of links to the anchors of the headings under a bold label rather than a heading, so the page's
  * `##` headings stay its sections. An agent that reads only the first lines of a file still sees what it covers.
+ * `headingIdPrefix` only affects the Storefront.
  *
  * @example
  * **Table of Contents**

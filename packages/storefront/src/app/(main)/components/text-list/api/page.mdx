@@ -16,10 +16,15 @@ export const metadata = {
 
 ## Text List
 
-<ComponentApi api={componentMeta['p-text-list']} showLegend={false} />
+<ComponentApi api={componentMeta['p-text-list']} showTableOfContents={false} showLegend={false} />
 
 ## Text List Item
 
-<ComponentApi api={componentMeta['p-text-list-item']} showLegend={false} />
+<ComponentApi
+  api={componentMeta['p-text-list-item']}
+  showTableOfContents={false}
+  showLegend={false}
+  headingIdPrefix="text-list-item"
+/>
 
 <ComponentApiLegend apis={[componentMeta['p-text-list'], componentMeta['p-text-list-item']]} />

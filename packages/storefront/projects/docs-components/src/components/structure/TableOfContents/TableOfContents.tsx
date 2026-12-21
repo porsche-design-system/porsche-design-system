@@ -6,7 +6,7 @@ import type { ReactProps } from '../../../react';
 import type { TableOfContentsProps } from './TableOfContents.contract';
 
 /** A heading and a list of links to the sections. */
-export const TableOfContents = ({ headings }: ReactProps<TableOfContentsProps>) => {
+export const TableOfContents = ({ headings, headingIdPrefix }: ReactProps<TableOfContentsProps>) => {
   if (headings.length === 0) {
     return null;
   }
@@ -20,7 +20,9 @@ export const TableOfContents = ({ headings }: ReactProps<TableOfContentsProps>) 
         {headings.map((heading) => (
           <li key={heading}>
             <PLinkPure iconSource={withBasePath('/assets/icon-return.svg')}>
-              <DocsLink href={`#${getHeadingAnchorId(heading)}`}>{heading}</DocsLink>
+              <DocsLink href={`#${headingIdPrefix ? `${headingIdPrefix}-` : ''}${getHeadingAnchorId(heading)}`}>
+                {heading}
+              </DocsLink>
             </PLinkPure>
           </li>
         ))}
