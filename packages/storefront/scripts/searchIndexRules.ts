@@ -3,7 +3,7 @@ import { type Category, getPath, sitemap } from '../src/sitemap';
 
 /** Turns a rendered page and a list of rules into the HTML handed to Pagefind (#3803). */
 
-export type RuleAction = 'body' | 'ignore' | 'section' | 'field' | 'filter' | 'weight';
+type RuleAction = 'body' | 'ignore' | 'section' | 'field' | 'filter' | 'weight';
 
 export type Rule = {
   enabled: boolean;
