@@ -887,7 +887,7 @@ const generatedRoutes = {
 };
 /* Auto Generated Above */
 
-export const sitemap = {
+const sitemap = {
   home: { path: '/', name: 'Home' },
   ...generatedRoutes,
   modalPage: {
