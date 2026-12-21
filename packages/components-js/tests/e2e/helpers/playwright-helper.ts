@@ -251,21 +251,7 @@ export const getElementStyle = (
   );
 };
 
-export const getElementIndex = (element: Locator, selector: string): Promise<number> => {
-  return element.evaluate(async (el, selector: string): Promise<number> => {
-    let option: ChildNode | null = el.querySelector(selector);
-    let pos = 0;
-    while (option && (option = option.previousSibling) !== null) {
-      pos++;
-    }
-    return pos;
-  }, selector);
-};
-
-export const getElementInnerText = (element: Locator): Promise<string> =>
-  element.evaluate((el) => (el as HTMLElement).innerText);
-
-export const getElementPositions = async (page: Page, element: Locator): Promise<DOMRect> => {
+const getElementPositions = async (page: Page, element: Locator): Promise<DOMRect> => {
   const elementHandle = await element.elementHandle();
   return page.evaluate((el) => {
     if (!el) throw new Error('element handle did not resolve to an element');
@@ -299,14 +285,11 @@ export const reattachElementToParent = (locator: Locator): Promise<void> => {
   });
 };
 
-export const enableBrowserLogging = (page: Page): void => {
+const enableBrowserLogging = (page: Page): void => {
   page.on('console', (msg) => {
     console.log(msg.type() + ':', msg.text());
   });
 };
-
-export const waitForInputTransition = (_page: Page): Promise<void> =>
-  new Promise((resolve) => setTimeout(resolve, 250));
 
 export const waitForImproveButtonHandlingForCustomElement = async (page: Page): Promise<void> => {
   // `improveButtonHandlingForCustomElement` appends, clicks and removes its fake button inside a `setTimeout(…, 1)`
