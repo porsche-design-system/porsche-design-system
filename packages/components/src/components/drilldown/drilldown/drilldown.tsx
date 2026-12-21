@@ -86,7 +86,7 @@ export class Drilldown {
 
   @Watch('open')
   public openChangeHandler(isOpen: boolean): void {
-    setScrollLock(isOpen);
+    setScrollLock(this.host, isOpen);
   }
 
   @Watch('activeIdentifier')
@@ -121,7 +121,7 @@ export class Drilldown {
 
   public componentDidLoad(): void {
     if (this.open) {
-      setScrollLock(true);
+      setScrollLock(this.host, true);
       this.setDialogVisibility(true);
     }
   }
@@ -136,7 +136,7 @@ export class Drilldown {
   }
 
   public disconnectedCallback(): void {
-    setScrollLock(false);
+    setScrollLock(this.host, false);
     this.matchMediaQueryS.removeEventListener('change', this.handleMediaQueryS);
   }
 

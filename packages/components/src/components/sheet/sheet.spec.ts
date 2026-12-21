@@ -21,7 +21,7 @@ describe('componentWillRender', () => {
     component.open = true;
     component.componentWillRender();
 
-    expect(utilsSpy).toHaveBeenCalledWith(true);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, true);
   });
 
   it('should call setScrollLock() with correct parameters if dialog is not open', () => {
@@ -29,7 +29,7 @@ describe('componentWillRender', () => {
     component.open = false;
     component.componentWillRender();
 
-    expect(utilsSpy).toHaveBeenCalledWith(false);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, false);
   });
 });
 
@@ -58,7 +58,7 @@ describe('disconnectedCallback', () => {
     component.open = true;
     component.disconnectedCallback();
 
-    expect(utilsSpy).toHaveBeenCalledWith(false);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, false);
     expect(destroySpy).toHaveBeenCalledTimes(1);
   });
 });
@@ -155,7 +155,14 @@ describe('dismiss request', () => {
 });
 
 describe('body scroll lock', () => {
+  // only a connected host holds the lock
+  beforeEach(() => {
+    document.body.append(component.host);
+  });
+
   afterEach(() => {
+    component.disconnectedCallback();
+    component.host.remove();
     document.body.style.overflow = '';
   });
 

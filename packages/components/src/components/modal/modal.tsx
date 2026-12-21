@@ -131,7 +131,7 @@ export class Modal {
   }
 
   public componentWillRender(): void {
-    setScrollLock(this.open);
+    setScrollLock(this.host, this.open);
   }
 
   public componentDidRender(): void {
@@ -158,7 +158,7 @@ export class Modal {
   }
 
   public disconnectedCallback(): void {
-    setScrollLock(false);
+    setScrollLock(this.host, false);
     this.topLayer.cancel();
     unobserveChildren(this.host);
   }

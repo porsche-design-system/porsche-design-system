@@ -50,7 +50,7 @@ describe('componentWillRender', () => {
     component.open = true;
     component.componentWillRender();
 
-    expect(utilsSpy).toHaveBeenCalledWith(true);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, true);
   });
 
   it('should call setScrollLock() with correct parameters if flyout is not open', () => {
@@ -58,7 +58,7 @@ describe('componentWillRender', () => {
     component.open = false;
     component.componentWillRender();
 
-    expect(utilsSpy).toHaveBeenCalledWith(false);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, false);
   });
 });
 
@@ -107,7 +107,7 @@ describe('disconnectedCallback', () => {
     component.open = true;
     component.disconnectedCallback(); // component gets removed from dom
 
-    expect(utilsSpy).toHaveBeenCalledWith(false);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, false);
   });
   it('should call unobserveChildren() with correct parameters', () => {
     const unobserveChildrenSpy = vi.spyOn(childrenObserverUtils, 'unobserveChildren');
@@ -178,7 +178,14 @@ describe('updateSlotObserver', () => {
 });
 
 describe('body scroll lock', () => {
+  // only a connected host holds the lock
+  beforeEach(() => {
+    document.body.append(component.host);
+  });
+
   afterEach(() => {
+    component.disconnectedCallback();
+    component.host.remove();
     document.body.style.overflow = '';
   });
 

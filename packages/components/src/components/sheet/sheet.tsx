@@ -119,7 +119,7 @@ export class Sheet {
   }
 
   public componentWillRender(): void {
-    setScrollLock(this.open);
+    setScrollLock(this.host, this.open);
   }
 
   public componentDidRender(): void {
@@ -132,7 +132,7 @@ export class Sheet {
   }
 
   public disconnectedCallback(): void {
-    setScrollLock(false);
+    setScrollLock(this.host, false);
     this.topLayer.cancel();
     this.swipeController.destroy();
   }

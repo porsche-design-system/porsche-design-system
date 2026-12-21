@@ -23,12 +23,20 @@ const createItem = (identifier: string | undefined): HTMLElement => {
 };
 
 describe('body scroll lock', () => {
+  // only a connected host holds the lock
+  const initConnectedComponent = (): Drilldown => {
+    const component = initComponent();
+    document.body.append(component.host);
+    return component;
+  };
+
   afterEach(() => {
+    document.body.innerHTML = '';
     document.body.style.overflow = '';
   });
 
   it('should lock body scrolling when opened', () => {
-    const component = initComponent();
+    const component = initConnectedComponent();
 
     component.openChangeHandler(true);
 
@@ -36,7 +44,7 @@ describe('body scroll lock', () => {
   });
 
   it('should unlock body scrolling when closed', () => {
-    const component = initComponent();
+    const component = initConnectedComponent();
     component.openChangeHandler(true);
 
     component.openChangeHandler(false);
