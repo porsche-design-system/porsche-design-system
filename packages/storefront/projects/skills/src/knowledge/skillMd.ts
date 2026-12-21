@@ -24,7 +24,7 @@ export const ACTIVATION_DESCRIPTION =
   'documentation or prose that does not assert PDS component, prop, token, or theming behavior, ' +
   'work that clearly targets a different UI library, or when the user opts out of PDS.';
 
-export const DEPRECATIONS_REFERENCE_FILE = 'deprecations.md';
+const DEPRECATIONS_REFERENCE_FILE = 'deprecations.md';
 
 export const DEPRECATIONS_REFERENCE = `references/${DEPRECATIONS_REFERENCE_FILE}`;
 

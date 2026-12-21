@@ -43,7 +43,7 @@ const describeReferences = ({ index, pathOf }: Pick<Output, 'index' | 'pathOf'>)
  * the references, listed as `llms.txt` lists the Storefront's Markdown. Its links are written from the root of the
  * skill, where it is.
  */
-export const renderSkillMd = (output: Output, framework: Framework): string => {
+const renderSkillMd = (output: Output, framework: Framework): string => {
   const instructions = output.introductionToMarkdown();
   if (!instructions) {
     throw new Error(`Output "${output.definition.name}": has no instructions to start its ${SKILL_INDEX} with.`);
