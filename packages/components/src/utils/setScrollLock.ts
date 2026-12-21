@@ -1,5 +1,9 @@
 // Shared through the document instead of this module, so that dialogs of several Porsche Design System versions
 // on one page know about each other.
+// That makes it a contract between every version from this one on, which a later version must not change:
+// - the key and the type of its value, a `Set` of the hosts that hold the lock
+// - any version may remove a host that is not connected
+// - the body is locked exactly while the set is not empty
 const scrollLockHoldersKey = Symbol.for('porscheDesignSystem.scrollLockHolders');
 
 const getScrollLockHolders = (): Set<HTMLElement> => {
