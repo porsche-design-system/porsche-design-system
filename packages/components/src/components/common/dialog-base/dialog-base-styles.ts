@@ -62,6 +62,9 @@ export const getFunctionalComponentDialogBaseStyles = (isVisible: boolean, backd
     maxWidth: '100dvw',
     maxHeight: '100dvh',
     overflow: 'hidden',
+    // The dialog covers the viewport and is a scroll container that does not scroll. A scroll gesture on it, e.g. on
+    // the backdrop next to a flyout, is not passed on to the page, in browsers that apply this without overflowing content.
+    overscrollBehavior: 'contain',
     display: 'block',
     userSelect: 'text', // allows text selection within dialog element (e.g. for copy & paste)
     outline: 0, // we always expect a focusable element to be within the dialog
