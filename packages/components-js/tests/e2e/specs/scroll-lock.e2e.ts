@@ -4,6 +4,8 @@ import {
   getOldLoaderScriptForPrefixes,
   setContentWithDesignSystem,
   setProperty,
+  skipInBrowsers,
+  sleep,
   waitForStencilLifecycle,
 } from '../helpers';
 
@@ -219,5 +221,35 @@ ${getOldLoaderScriptForPrefixes(['old'])}`,
 
     await setOpenOfOld(page, false);
     await expect(getBody(page)).toHaveCSS('overflow', 'visible');
+  });
+});
+
+// `overscroll-behavior` on the dialog is a second line of defence, e.g. where the lock of the body does not hold.
+// Firefox and WebKit do not apply it to a scroll container whose content does not overflow, so the wheel reaches the
+// page there.
+skipInBrowsers(['firefox', 'webkit'], () => {
+  test('should not pass the wheel on the backdrop of a flyout on to the page when the body is not locked', async ({
+    page,
+  }) => {
+    await setContentWithDesignSystem(page, `<div style="height: 300vh"></div>${getMarkup('p-flyout', 'outer')}`);
+    await setOpen(page, 'outer', true);
+    await page.evaluate(() => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+        (sheet) => ![...sheet.cssRules].some((rule) => rule.cssText.includes('overflow: hidden'))
+      );
+    });
+    await expect(getBody(page)).toHaveCSS('overflow', 'visible');
+
+    await page.mouse.move(40, 300); // on the backdrop, the flyout is at the end
+    await page.mouse.wheel(0, 400);
+    await sleep(400);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    // the same wheel does scroll the page without `overscroll-behavior` on the dialog
+    await page.locator('#outer dialog').evaluate((el: HTMLElement) => {
+      el.style.overscrollBehavior = 'auto';
+    });
+    await page.mouse.wheel(0, 400);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   });
 });

@@ -32,6 +32,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -193,6 +194,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -350,6 +352,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -507,6 +510,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -668,6 +672,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -825,6 +830,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -986,6 +992,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -1088,6 +1095,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -1249,6 +1257,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -1344,6 +1353,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -1439,6 +1449,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -1600,6 +1611,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -1697,6 +1709,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -1857,6 +1870,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -1951,6 +1965,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -2041,6 +2056,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -2197,6 +2213,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -2453,6 +2470,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -2573,6 +2591,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -2674,6 +2693,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
@@ -2838,6 +2858,7 @@ dialog {
   max-width: 100dvw;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   display: block;
   user-select: text;
   outline: 0;
