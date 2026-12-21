@@ -15,8 +15,8 @@ export const COLOR_SCHEME = 'scheme-light';
 /** The title of every default story, which has no `meta.ts`. */
 export const DEFAULT_TITLE = 'Default';
 
-export const STORY_FIELDS = ['story', 'slotStories', 'controlledStory', 'controlledSlotStories'] as const;
-export type StoryField = (typeof STORY_FIELDS)[number];
+const STORY_FIELDS = ['story', 'slotStories', 'controlledStory', 'controlledSlotStories'] as const;
+type StoryField = (typeof STORY_FIELDS)[number];
 
 /** The field of the example's stories → the name the story module exports it by. */
 export type StoryExports = Partial<Record<StoryField, string>>;
