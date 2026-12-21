@@ -20,11 +20,21 @@ export const metadata = {
 
 ## Drilldown Item
 
-<ComponentApi api={componentMeta['p-drilldown-item']} showTableOfContents={false} showLegend={false} />
+<ComponentApi
+  api={componentMeta['p-drilldown-item']}
+  showTableOfContents={false}
+  showLegend={false}
+  headingIdPrefix="drilldown-item"
+/>
 
 ## Drilldown Link
 
-<ComponentApi api={componentMeta['p-drilldown-link']} showTableOfContents={false} showLegend={false} />
+<ComponentApi
+  api={componentMeta['p-drilldown-link']}
+  showTableOfContents={false}
+  showLegend={false}
+  headingIdPrefix="drilldown-link"
+/>
 
 <ComponentApiLegend
   apis={[componentMeta['p-drilldown'], componentMeta['p-drilldown-item'], componentMeta['p-drilldown-link']]}

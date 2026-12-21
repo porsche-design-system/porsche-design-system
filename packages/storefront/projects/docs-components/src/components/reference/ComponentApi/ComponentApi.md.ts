@@ -293,6 +293,7 @@ const requiredParents = (parents: string[]): RootContent[] =>
  * written as its type. A union of more than 30 values is listed below its table, as one long cell widens every row; one
  * with every icon name refers to the API of `p-icon`, which lists them. The API of a child component starts with the
  * components it is only valid in. `showLegend` only affects the Storefront, whose legend explains the icons.
+ * `headingIdPrefix` only affects the Storefront.
  *
  * @example
  * ## Properties
