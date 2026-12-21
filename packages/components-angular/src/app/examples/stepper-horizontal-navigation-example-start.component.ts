@@ -6,7 +6,7 @@ export type LabelState = {
   state: 'complete' | 'current' | 'warning' | undefined;
 };
 
-export const startSteps: LabelState[] = [
+const startSteps: LabelState[] = [
   { label: 'One', state: 'complete' },
   { label: 'Two', state: 'current' },
   { label: 'Three', state: undefined },
