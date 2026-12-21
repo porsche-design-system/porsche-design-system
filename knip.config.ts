@@ -10,6 +10,10 @@ const ENABLED_ISSUE_TYPES: IssueType[] = [
   'unlisted',
   'binaries',
   'unresolved',
+  'exports',
+  'types',
+  'enumMembers',
+  'duplicates',
 ];
 
 // A workspace that sets its own entry loses knip's two default entry patterns, so it lists again the ones that match.
@@ -48,7 +52,13 @@ const workspaces: Record<string, Workspace> = {
     ],
   },
   'packages/components-angular': {
-    entry: [SRC_ENTRY, 'projects/angular-wrapper/src/*/index.ts', 'projects/angular-wrapper/src/utils.ts'],
+    entry: [
+      SRC_ENTRY,
+      'projects/angular-wrapper/src/*/index.ts',
+      'projects/angular-wrapper/src/utils.ts',
+      // The published manifest names dist paths, so knip does not find the source of the public API.
+      'projects/angular-wrapper/src/public-api.ts',
+    ],
     // Editors load it from node_modules.
     ignoreDependencies: ['@angular/language-service'],
     // The root postinstall:bin-links links it into node_modules/.bin.
@@ -67,6 +77,8 @@ const workspaces: Record<string, Workspace> = {
       SRC_ENTRY,
       'projects/react-wrapper/src/*/index.ts',
       'projects/react-wrapper/src/BaseProps.ts',
+      // The published manifest names dist paths, so knip does not find the source of the public API.
+      'projects/react-wrapper/src/public-api.ts',
       'projects/react-wrapper/bin/*.ts',
       'src/pollComponentsReady.ts',
     ],
@@ -80,7 +92,12 @@ const workspaces: Record<string, Workspace> = {
     ignoreBinaries: ['serve-dummyassets'],
   },
   'packages/components-vue': {
-    entry: [SRC_ENTRY, 'projects/vue-wrapper/src/*/index.ts'],
+    entry: [
+      SRC_ENTRY,
+      'projects/vue-wrapper/src/*/index.ts',
+      // The published manifest names dist paths, so knip does not find the source of the public API.
+      'projects/vue-wrapper/src/public-api.ts',
+    ],
     // The root postinstall:bin-links links it into node_modules/.bin.
     ignoreBinaries: ['serve-dummyassets'],
   },
@@ -101,6 +118,13 @@ const workspaces: Record<string, Workspace> = {
       'src/components-ready.ts',
       // The unit test config aliases @stencil/core to this file.
       'tests/unit/mocks/stencil-decorator.mocks.ts',
+      // The React SSR wrapper bundles dist/utils, which rollup-utils.config.mjs builds from the git-ignored
+      // src/utils-entry.ts that re-exports all of these. component-meta reads each <name>_DEPRECATED array by a
+      // computed name in scripts/generateComponentMeta.ts.
+      'src/components/**/*-utils.ts',
+      // rollup-styles.config.mjs writes the git-ignored src/styles-entry.ts, which re-exports everything of these
+      // for dist/styles.
+      'src/components/common/**/*-styles.ts',
     ],
     // The root postinstall:bin-links links it into node_modules/.bin.
     ignoreBinaries: ['serve-cdn'],
@@ -115,7 +139,12 @@ const workspaces: Record<string, Workspace> = {
   },
   'packages/components-js': {
     // The components manager CLI loads this config by its file name.
-    entry: [ROOT_ENTRY, 'projects/components-wrapper/cm.config.cjs'],
+    entry: [
+      ROOT_ENTRY,
+      'projects/components-wrapper/cm.config.cjs',
+      // The published manifest names dist paths, so knip does not find the source of the public API.
+      'projects/components-wrapper/index.ts',
+    ],
     // The root postinstall:bin-links links them into node_modules/.bin.
     ignoreBinaries: ['prepare-vrt-snapshots', 'serve-dummyassets'],
   },
@@ -126,8 +155,12 @@ const workspaces: Record<string, Workspace> = {
     ignoreBinaries: ['prepare-vrt-snapshots', 'serve-dummyassets'],
   },
   'packages/examples/projects/pages': {
-    // The build script reads it by path and copies it next to every page.
-    entry: ['src/style.css'],
+    entry: [
+      // The build script reads it by path and copies it next to every page.
+      'src/style.css',
+      // scripts/build.ts imports every page by path and reads its meta.
+      'src/**/index.page.tsx',
+    ],
     // The root postinstall:bin-links links them into node_modules/.bin.
     ignoreBinaries: ['prepare-vrt-snapshots', 'serve-cdn'],
   },
@@ -207,6 +240,32 @@ export default {
     'packages/styles/projects/emotion/src/font/deprecated/fontShared.ts': ['files'],
     // Its declaration file ships, decision 7.
     'packages/styles/projects/vanilla-extract/src/font/deprecated/fontShared.ts': ['files'],
+    // Only the generated wrappers in the git-ignored src/lib import its syncRef.
+    'packages/components-react/projects/react-wrapper/src/utils.ts': ['exports'],
+    // Only the generated wrappers in the git-ignored src/lib import its syncHydratedRef.
+    'packages/components-react/projects/react-ssr-wrapper/src/syncHydratedRef.ts': ['exports'],
+    // Only the generated wrappers in the git-ignored src/lib import its SSR_PROPS_ATTRIBUTE.
+    'packages/components-react/projects/react-ssr-wrapper/src/serializeSsrProps.ts': ['exports'],
+    // Only the generated pages in the git-ignored src/pages/generated import it.
+    'packages/components-react/src/components/Toast.tsx': ['exports'],
+    // Only the generated pages in the git-ignored app folders import it.
+    'packages/components-react/projects/nextjs/components/Toast.tsx': ['exports'],
+    // Removing an export here changes a published file, decision 29.
+    'packages/components/src/components/carousel/carousel-styles.ts': ['exports'],
+    // Removing an export here changes a published file, decision 29.
+    'packages/components/src/components/drilldown/drilldown/drilldown-styles.ts': ['exports'],
+    // Removing an export here changes a published file, decision 29.
+    'packages/components/src/components/segmented-control/segmented-control-item/segmented-control-item-styles.ts': [
+      'exports',
+    ],
+    // Removing an export here changes a published file, decision 29.
+    'packages/components/src/styles/form-styles.ts': ['exports'],
+    // Removing an export here changes a published file, decision 29.
+    'packages/utilities/projects/ag-grid/src/parts/checkbox-styles.ts': ['exports'],
+    // Removing an export here changes a published file, decision 29.
+    'packages/components-vue/projects/vue-wrapper/src/plugin.ts': ['types'],
+    // The generated generated/examples.ts re-exports it, see lib/exports.ts.
+    'packages/examples/projects/pages/lib/meta.ts': ['types'],
   },
   workspaces,
   ...(process.env.KNIP_PRE_BUILD === '1'
