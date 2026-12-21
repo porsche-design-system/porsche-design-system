@@ -20,6 +20,7 @@ import {
   onCancelDialog,
   onClickDialog,
   parseAndGetAriaAttributes,
+  reconnectDialog,
   setScrollLock,
   showDialog,
   type TopLayerController,
@@ -116,6 +117,13 @@ export class Sheet {
 
   public componentShouldUpdate(changes: ComponentShouldUpdateChanges): boolean {
     return hasAnyPropValueChanged(changes);
+  }
+
+  public connectedCallback(): void {
+    reconnectDialog(this.host, this.dialog, this.open, this.topLayer.requestShow);
+    if (this.dialog) {
+      this.swipeController.sync(); // destroyed in `disconnectedCallback()`
+    }
   }
 
   public componentWillRender(): void {

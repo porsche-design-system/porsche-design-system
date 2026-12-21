@@ -21,6 +21,7 @@ import {
   getPrefixedTagNames,
   hasAnyPropValueChanged,
   parseAndGetAriaAttributes,
+  reconnectDialog,
   setScrollLock,
   validateProps,
 } from '../../../utils';
@@ -112,6 +113,7 @@ export class Drilldown {
   public connectedCallback(): void {
     this.handleMediaQueryS(this.matchMediaQueryS);
     this.matchMediaQueryS.addEventListener('change', this.handleMediaQueryS);
+    reconnectDialog(this.host, this.dialog, this.open, () => this.setDialogVisibility(true));
   }
 
   public async componentWillLoad(): Promise<void> {
