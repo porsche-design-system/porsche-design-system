@@ -33,7 +33,7 @@ const quoted = (value: string): string => `"${value}"`;
  * prints them inside `<script>` for an `html` label and keeps one copy of a line nested records repeat, so the setup
  * line shows once per snippet.
  */
-export const labels: Label[] = [
+const labels: Label[] = [
   {
     suffix: '',
     label: 'Web Components',
