@@ -57,6 +57,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0), 
 - `Canvas` (🧪Experimental): keyboard focus was lost when the button in the header opened the start sidebar from a
   viewport width of 1000px on. It now moves to the button that closes the sidebar.
   ([#4973](https://github.com/porsche-design-system/porsche-design-system/pull/4973))
+- `Drilldown`, `Flyout`, `Modal`, `Sheet`: the page could be scrolled behind an open dialog after another one of these
+  components was closed or removed, e.g. a `Modal` that was opened within a `Flyout`
+  ([#4983](https://github.com/porsche-design-system/porsche-design-system/pull/4983))
 
 ## [4.12.0] - 2026-12-14
 
