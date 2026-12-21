@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { modalMeta } from '@/app/(main)/components/modal/modal.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Modal: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Modal <ComponentStatus tagName="p-modal"></ComponentStatus>
 
-<ComponentApi api={modalMeta.api} />
+<ComponentApi api={componentMeta['p-modal']} />

@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { carouselMeta } from '@/app/(main)/components/carousel/carousel.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Carousel: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Carousel <ComponentStatus tagName="p-carousel"></ComponentStatus>
 
-<ComponentApi api={carouselMeta.api} />
+<ComponentApi api={componentMeta['p-carousel']} />

@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { checkboxMeta } from '@/app/(main)/components/checkbox/checkbox.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Checkbox: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Checkbox <ComponentStatus tagName="p-checkbox"></ComponentStatus>
 
-<ComponentApi api={checkboxMeta.api} />
+<ComponentApi api={componentMeta['p-checkbox']} />

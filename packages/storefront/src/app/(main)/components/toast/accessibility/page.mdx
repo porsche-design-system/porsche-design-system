@@ -1,6 +1,7 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
-import { toastMeta } from '@/app/(main)/components/toast/toast.meta';
+import AccessibilityOverview from '@/app/(main)/components/toast/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/toast/accessibility/tests.mdx';
 
 export const metadata = {
   title: 'Toast: Accessibility - Components',
@@ -11,6 +12,6 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Tests']} />
 
-<toastMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<toastMeta.accessibility.tests />
+<AccessibilityTests />

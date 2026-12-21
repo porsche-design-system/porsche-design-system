@@ -1,8 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from '@porsche-design-system/docs-components/reference/ComponentApi';
+import { ComponentApiLegend } from '@porsche-design-system/docs-components/reference/ComponentApiLegend';
 import { componentMeta } from '@porsche-design-system/component-meta';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
-import { tableMeta } from '@/app/(main)/components/table/table.meta';
 
 export const metadata = {
   title: 'Table: API - Components',
@@ -18,28 +18,40 @@ export const metadata = {
 
 ## Table
 
-<ComponentApi api={tableMeta.api} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-table']} showTableOfContents={false} showLegend={false} />
 
 ## Table Head
 
-<ComponentApi api={componentMeta['p-table-head']} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-table-head']} showTableOfContents={false} showLegend={false} />
 
 ## Table Head Row
 
-<ComponentApi api={componentMeta['p-table-head-row']} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-table-head-row']} showTableOfContents={false} showLegend={false} />
 
 ## Table Head Cell
 
-<ComponentApi api={componentMeta['p-table-head-cell']} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-table-head-cell']} showTableOfContents={false} showLegend={false} />
 
 ## Table Body
 
-<ComponentApi api={componentMeta['p-table-body']} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-table-body']} showTableOfContents={false} showLegend={false} />
 
 ## Table Row
 
-<ComponentApi api={componentMeta['p-table-row']} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-table-row']} showTableOfContents={false} showLegend={false} />
 
 ## Table Cell
 
-<ComponentApi api={componentMeta['p-table-cell']} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-table-cell']} showTableOfContents={false} showLegend={false} />
+
+<ComponentApiLegend
+  apis={[
+    componentMeta['p-table'],
+    componentMeta['p-table-head'],
+    componentMeta['p-table-head-row'],
+    componentMeta['p-table-head-cell'],
+    componentMeta['p-table-body'],
+    componentMeta['p-table-row'],
+    componentMeta['p-table-cell'],
+  ]}
+/>

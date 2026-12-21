@@ -1,1 +1,0 @@
-export { SubsectionHeading } from './SubsectionHeading';
