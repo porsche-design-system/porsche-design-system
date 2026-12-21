@@ -12,11 +12,9 @@ const ENABLED_ISSUE_TYPES: IssueType[] = [
   'unresolved',
 ];
 
-// A workspace that sets its own entry loses knip's default entry patterns, so each one lists them again.
-const DEFAULT_ENTRY = [
-  '{index,cli,main}.{js,cjs,mjs,jsx,ts,cts,mts,tsx}',
-  'src/{index,cli,main}.{js,cjs,mjs,jsx,ts,cts,mts,tsx}',
-];
+// A workspace that sets its own entry loses knip's two default entry patterns, so it lists again the ones that match.
+const ROOT_ENTRY = '{index,cli,main}.{js,cjs,mjs,jsx,ts,cts,mts,tsx}';
+const SRC_ENTRY = 'src/{index,cli,main}.{js,cjs,mjs,jsx,ts,cts,mts,tsx}';
 
 const workspaces: Record<string, Workspace> = {
   '.': {
@@ -32,12 +30,12 @@ const workspaces: Record<string, Workspace> = {
     ],
   },
   'packages/examples/projects/stories': {
-    entry: [...DEFAULT_ENTRY, 'src/**/{story,meta,example}.ts'],
+    entry: ['src/**/{story,meta,example}.ts'],
     // The example.mdx files import it, and knip does not read them.
     ignoreDependencies: ['@porsche-design-system/docs-components'],
   },
   'packages/examples/projects/framework': {
-    entry: [...DEFAULT_ENTRY, 'src/**/meta.ts'],
+    entry: ['src/**/meta.ts'],
     ignoreDependencies: [
       // The example.mdx files import it, and knip does not read them.
       '@porsche-design-system/docs-components',
@@ -50,7 +48,7 @@ const workspaces: Record<string, Workspace> = {
     ],
   },
   'packages/components-angular': {
-    entry: [...DEFAULT_ENTRY, 'projects/angular-wrapper/src/*/index.ts', 'projects/angular-wrapper/src/utils.ts'],
+    entry: [SRC_ENTRY, 'projects/angular-wrapper/src/*/index.ts', 'projects/angular-wrapper/src/utils.ts'],
     // Editors load it from node_modules.
     ignoreDependencies: ['@angular/language-service'],
     // The root postinstall:bin-links links it into node_modules/.bin.
@@ -66,7 +64,7 @@ const workspaces: Record<string, Workspace> = {
   },
   'packages/components-react': {
     entry: [
-      ...DEFAULT_ENTRY,
+      SRC_ENTRY,
       'projects/react-wrapper/src/*/index.ts',
       'projects/react-wrapper/src/BaseProps.ts',
       'projects/react-wrapper/bin/*.ts',
@@ -82,23 +80,23 @@ const workspaces: Record<string, Workspace> = {
     ignoreBinaries: ['serve-dummyassets'],
   },
   'packages/components-vue': {
-    entry: [...DEFAULT_ENTRY, 'projects/vue-wrapper/src/*/index.ts'],
+    entry: [SRC_ENTRY, 'projects/vue-wrapper/src/*/index.ts'],
     // The root postinstall:bin-links links it into node_modules/.bin.
     ignoreBinaries: ['serve-dummyassets'],
   },
   'packages/shared': {
     // The rollup copy step puts it in dist/css, which the ./css/styles.css export resolves to.
-    entry: [...DEFAULT_ENTRY, 'src/css/styles.css'],
+    entry: [SRC_ENTRY, 'src/css/styles.css'],
   },
   'packages/shared/projects/docs-components': {
-    entry: [...DEFAULT_ENTRY, 'tests/unit/fixtures/**'],
+    entry: ['tests/unit/fixtures/**'],
   },
   'packages/shared/projects/testing': {
-    entry: [...DEFAULT_ENTRY, 'tests/unit/fixtures/**'],
+    entry: [SRC_ENTRY, 'tests/unit/fixtures/**'],
   },
   'packages/components': {
     entry: [
-      ...DEFAULT_ENTRY,
+      SRC_ENTRY,
       // cm.config.cjs names its build output. It is the source of the shipped componentsReady.
       'src/components-ready.ts',
       // The unit test config aliases @stencil/core to this file.
@@ -109,7 +107,6 @@ const workspaces: Record<string, Workspace> = {
   },
   'packages/components/projects/figma-code-connect': {
     entry: [
-      ...DEFAULT_ENTRY,
       // Only the generated templates import these helpers, and generated/ is git-ignored.
       'figma/helpers/escape.ts',
       'figma/helpers/iconOf.ts',
@@ -118,25 +115,25 @@ const workspaces: Record<string, Workspace> = {
   },
   'packages/components-js': {
     // The components manager CLI loads this config by its file name.
-    entry: [...DEFAULT_ENTRY, 'projects/components-wrapper/cm.config.cjs'],
+    entry: [ROOT_ENTRY, 'projects/components-wrapper/cm.config.cjs'],
     // The root postinstall:bin-links links them into node_modules/.bin.
     ignoreBinaries: ['prepare-vrt-snapshots', 'serve-dummyassets'],
   },
   'packages/components-react/projects/nextjs': {
     // Its only importer app/streaming/page.tsx is tracked, but .gitignore ignores app/*/ and knip skips ignored paths.
-    entry: [...DEFAULT_ENTRY, 'components/AsyncTest.tsx'],
+    entry: ['components/AsyncTest.tsx'],
     // The root postinstall:bin-links links them into node_modules/.bin.
     ignoreBinaries: ['prepare-vrt-snapshots', 'serve-dummyassets'],
   },
   'packages/examples/projects/pages': {
     // The build script reads it by path and copies it next to every page.
-    entry: [...DEFAULT_ENTRY, 'src/style.css'],
+    entry: ['src/style.css'],
     // The root postinstall:bin-links links them into node_modules/.bin.
     ignoreBinaries: ['prepare-vrt-snapshots', 'serve-cdn'],
   },
   'packages/storefront': {
     // WebStorm reads its path alias. No code imports it.
-    entry: [...DEFAULT_ENTRY, 'webStorm.config.js'],
+    entry: ['webStorm.config.js'],
     ignoreDependencies: [
       // PR #4910 removes the search code that imports them.
       'algoliasearch-helper',
@@ -157,7 +154,7 @@ const workspaces: Record<string, Workspace> = {
   },
   'packages/storefront/projects/skills': {
     // The four wrapper builds copy it by path into their bin folder.
-    entry: [...DEFAULT_ENTRY, 'bin/pds-skill.js'],
+    entry: ['bin/pds-skill.js'],
   },
 };
 
@@ -179,18 +176,23 @@ const preBuildOnly = {
     'packages/components-react': { vite: { config: [] }, entry: ['vite.config.ts'] },
     // Only the generated wrappers in the git-ignored src/lib import it.
     'packages/components-react/projects/react-ssr-wrapper': { entry: ['src/syncHydratedRef.ts'] },
-    // A script names vite.config.app.mts, and the plugin loads it from there even with an empty config list.
-    'packages/components-vue': { vite: false, entry: ['vite.config.app.mts'] },
-    'packages/storefront/projects/stackblitz/src/react': { vite: { config: [] }, entry: ['vite.config.ts'] },
-    'packages/storefront/projects/stackblitz/src/vanilla-js': { vite: { config: [] }, entry: ['vite.config.ts'] },
-    'packages/storefront/projects/stackblitz/src/vue': { vite: { config: [] }, entry: ['vite.config.ts'] },
+    // A script names vite.config.app.mts, so the plugin would load it even with an empty config list. knip reaches the
+    // file through the scripts.
+    'packages/components-vue': { vite: false },
+    // An entry here replaces knip's defaults in a workspace with no entry of its own, so the matching one is listed.
+    'packages/storefront/projects/stackblitz/src/react': { vite: { config: [] }, entry: [SRC_ENTRY, 'vite.config.ts'] },
+    'packages/storefront/projects/stackblitz/src/vanilla-js': {
+      vite: { config: [] },
+      entry: [SRC_ENTRY, 'vite.config.ts'],
+    },
+    'packages/storefront/projects/stackblitz/src/vue': { vite: { config: [] }, entry: [SRC_ENTRY, 'vite.config.ts'] },
   } satisfies Record<string, Workspace>,
 } satisfies KnipConfig;
 
 const withPreBuildEntries = (additions: Record<string, Workspace>): Record<string, Workspace> => {
   const merged = { ...workspaces };
   for (const [name, { entry = [], ...rest }] of Object.entries(additions)) {
-    merged[name] = { ...merged[name], ...rest, entry: [...(merged[name]?.entry ?? DEFAULT_ENTRY), ...entry] };
+    merged[name] = { ...merged[name], ...rest, entry: [...(merged[name]?.entry ?? []), ...entry] };
   }
   return merged;
 };
