@@ -91,3 +91,47 @@ test('should unlock the page when an open dialog is removed while another one is
   await waitForStencilLifecycle(page);
   await expect(getBody(page)).toHaveCSS('overflow', 'visible');
 });
+
+test.describe('lock by an adopted stylesheet', () => {
+  test('should leave the inline style of the body as it is', async ({ page }) => {
+    await initDialogs(page, 'p-flyout', 'p-modal');
+    await getBody(page).evaluate((el) => {
+      el.style.overflow = 'scroll';
+    });
+
+    await setOpen(page, 'outer', true);
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+    await expect(getBody(page)).toHaveAttribute('style', 'overflow: scroll;');
+
+    await setOpen(page, 'outer', false);
+    await expect(getBody(page)).toHaveCSS('overflow', 'scroll');
+    await expect(getBody(page)).toHaveAttribute('style', 'overflow: scroll;');
+  });
+
+  test('should keep the page locked when an older version resets the inline overflow of the body', async ({ page }) => {
+    await initDialogs(page, 'p-flyout', 'p-modal');
+    await setOpen(page, 'outer', true);
+
+    // what a dialog of a version up to 4.12.0 does when it opens and closes
+    await getBody(page).evaluate((el) => {
+      el.style.overflow = 'hidden';
+      el.style.overflow = '';
+    });
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+
+    await setOpen(page, 'outer', false);
+    await expect(getBody(page)).toHaveCSS('overflow', 'visible');
+  });
+
+  test('should lock a page whose stylesheet sets the overflow of the body with a higher specificity', async ({
+    page,
+  }) => {
+    await setContentWithDesignSystem(page, getMarkup('p-flyout', 'outer'), {
+      injectIntoHead: '<style>html body { overflow: auto; }</style>',
+    });
+    await expect(getBody(page)).toHaveCSS('overflow', 'auto');
+
+    await setOpen(page, 'outer', true);
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+  });
+});

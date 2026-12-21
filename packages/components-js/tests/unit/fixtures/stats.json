@@ -61,8 +61,8 @@
   },
   {
     "chunkShortName": "drilldown",
-    "size": 22041,
-    "gzipSize": 6385
+    "size": 22347,
+    "gzipSize": 6479
   },
   {
     "chunkShortName": "fieldset",
@@ -76,8 +76,8 @@
   },
   {
     "chunkShortName": "flyout",
-    "size": 15168,
-    "gzipSize": 5704
+    "size": 15474,
+    "gzipSize": 5792
   },
   {
     "chunkShortName": "heading",
@@ -176,8 +176,8 @@
   },
   {
     "chunkShortName": "modal",
-    "size": 14564,
-    "gzipSize": 5541
+    "size": 14870,
+    "gzipSize": 5639
   },
   {
     "chunkShortName": "model-signature",
@@ -231,8 +231,8 @@
   },
   {
     "chunkShortName": "sheet",
-    "size": 18924,
-    "gzipSize": 7097
+    "size": 19230,
+    "gzipSize": 7193
   },
   {
     "chunkShortName": "spinner",
