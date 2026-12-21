@@ -112,10 +112,12 @@ describe('deprecations reference rendering', () => {
         expect(missing.map((entry) => entry.id)).toStrictEqual([]);
       });
 
-      it('links every row to its skill-root-relative reference', () => {
+      it('names the reference of every row from the root of the skill and links it from where the index is', () => {
         const rendered = reference(framework);
         const missing = SOURCES.flatMap((source) => source.entries).filter(
-          (entry) => !entry.reference || !rendered.includes(`[${entry.reference}](${entry.reference})`)
+          (entry) =>
+            !entry.reference ||
+            !rendered.includes(`[${entry.reference}](${entry.reference.slice('references/'.length)})`)
         );
         expect(missing.map((entry) => entry.id)).toStrictEqual([]);
       });

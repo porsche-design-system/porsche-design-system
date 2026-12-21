@@ -1,5 +1,5 @@
+import type { OutputSources } from '@porsche-design-system/docs-components/markdown';
 import { generateAuditDeprecationsSkill } from './audit-deprecations/generate';
-import type { ComponentDocsMetaMap } from './knowledge/components/reference';
 import { generateKnowledgeSkill } from './knowledge/generate';
 import type { SkillId } from './registry';
 import type { SkillGenerator } from './shared/generation';
@@ -11,14 +11,12 @@ import type { SkillGenerator } from './shared/generation';
  */
 
 /**
- * Everything the storefront hands the generation pipeline. These sources only resolve under the
- * MDX/alias-aware runtime `scripts/build-skills.ts` starts, so they are passed into the generators
- * rather than imported by them. A skill that needs a further storefront source adds it here; each
- * generator declares only the subset it reads and ignores the rest.
+ * Everything the storefront hands the generation pipeline. A skill that needs a further storefront
+ * source adds it here; each generator declares only the subset it reads and ignores the rest.
  */
 export type StorefrontInputs = {
-  /** The storefront's `componentDocsMeta` — every documented component's MDX prose and examples. */
-  docsMeta: ComponentDocsMetaMap;
+  /** The pages of the Storefront and what it serves, which an output of its Markdown is resolved from. */
+  sources: OutputSources;
 };
 
 /**

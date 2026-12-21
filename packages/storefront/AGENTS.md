@@ -233,10 +233,11 @@ link each other relative to the file that holds the link, so the skill is read w
 for leads to the Storefront of the release it describes. What a file holds is the same in both outputs
 (`src/outputs/files.ts`).
 
-- `build:skills` writes it (`projects/skills/src/knowledge/write.ts`), and the snapshots in
-  `projects/skills/tests/specs/knowledge/__snapshots__/outputs/` list the files it resolves to for each framework. Until
-  it replaces the skill the wrappers ship (#4941), it is staged next to that one, in
-  `projects/skills/generated/preview/`, which no wrapper copies.
+- `build:skills` writes it (`projects/skills/src/knowledge/write.ts`) into `projects/skills/generated/`, from where the
+  build of each wrapper copies the skills of its framework. The snapshots in
+  `projects/skills/tests/specs/knowledge/__snapshots__/outputs/` list the files it resolves to for each framework. What
+  a page holds is snapshotted once, as the Storefront's Markdown; of a skill, only its `SKILL.md` and its index of
+  deprecated APIs are.
 - Its `SKILL.md` is the index of the output, as `llms.txt` is the one of the Storefront's Markdown: both list the same
   pages in the same way (`src/outputs/outputIndex.ts`), from what the definition resolved to. It starts with the
   instructions of the skill, [`projects/skills/src/knowledge/SKILL.mdx`](projects/skills/src/knowledge/SKILL.mdx),
@@ -249,14 +250,18 @@ for leads to the Storefront of the release it describes. What a file holds is th
   - A component never starts a line of a paragraph: Prettier breaks the paragraph there. It also rewrites a comment that
     spans lines.
 - The index of deprecated APIs (`references/deprecations.md`) is derived from the meta packages, not from a page. It
-  names the page that documents a replacement by its route, and the output says which file that is
-  (`projects/skills/src/knowledge/deprecations/outputReferences.ts`).
+  names the page that documents a replacement by the file the skill has for it (`skillReference`), and writing the skill
+  fails for one it has no file for (`projects/skills/src/knowledge/deprecations/outputReferences.ts`).
 - `build:skills` runs before the wrappers are built, and so before the Storefront. A page therefore imports nothing that
   is built later: a style package instead of the subpath of a wrapper (`@porsche-design-system/emotion`, not
   `@porsche-design-system/components-react/emotion`), and no file the Storefront's `prebuild` writes.
   `wrapperFree.spec.ts` of the skills project fails for a page that requests a wrapper.
 - The link check of a skill takes the files the Storefront serves from their sources (`getKnowledgeSources`): the
   tracked files of `public/` and the built pages of the examples by the catalogue, which `prebuild` copies later.
+- The skills project depends on the Storefront, never the other way round, and through one module: `@/outputs`
+  ([`src/outputs/index.ts`](src/outputs/index.ts)), which gives it the definition of the skill, what the Storefront
+  serves and what writes a file and an index. `storefrontBoundary.spec.ts` of the skills project fails for an import
+  that crosses the boundary anywhere else, in either direction.
 
 ## File Structure
 
