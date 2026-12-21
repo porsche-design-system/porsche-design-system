@@ -12,7 +12,7 @@
 /** The kind of an example, as `Example['kind']` of `@porsche-design-system/examples` names it. */
 export type ExampleIdKind = 'story' | 'framework' | 'accessibility' | 'pattern' | 'template';
 
-export const EXAMPLE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)+$/;
+const EXAMPLE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)+$/;
 const ACCESSIBILITY_ID = /^components\/[^/]+\/accessibility\/[^/]+$/;
 
 /** Why `id` breaks the rules for an example of `kind`, or `undefined` for a valid id. */
