@@ -1,1 +1,0 @@
-export { PartialDocs } from './PartialDocs';

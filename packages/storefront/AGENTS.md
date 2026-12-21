@@ -25,13 +25,14 @@ accessible usage of PDS components and must comply with **WCAG 2.2 AA**.
 # Their pages render <Example example={…} />, with each example imported by its id from @porsche-design-system/examples.
 npm run build:examples
 
-# Start dev server
+# Start dev server. It builds the storefront first and copies the search index into public/pagefind,
+# because `next dev` renders no HTML for Pagefind to index.
 npm run start:storefront
 
 # Build storefront
 npm run build:storefront
 
-# Typecheck the Storefront and its projects (skills, stackblitz), and their tests
+# Typecheck the Storefront and its projects (docs-components, skills, stackblitz), and their tests
 npm run typecheck:storefront
 npm run typecheck:storefront:tests
 
@@ -157,25 +158,30 @@ for its own base path, so all of it resolves at build time.
 
 ### MDX components
 
-Every component MDX uses has a contract and a Markdown implementation in `@porsche-design-system/docs-components`, and
-its React implementation in `src/components/mdx/`, at the same path: a topic folder by how pages use it (`structure`,
-`content`, `framework`, `playground`, `examples`, `reference`, `widgets`), one folder per component. MDX imports it from
-the package: `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`, and Next
-aliases that to the React implementation. A component not imported from the package fails the compilation of the page.
-The [`README.md`](src/components/mdx/README.md) is the inventory: what each component is for, its Markdown output and
-its dependencies on the Storefront.
+Every component MDX uses lives in `@porsche-design-system/docs-components`
+([`projects/docs-components`](projects/docs-components/AGENTS.md)), in a folder of `src/components/` with its contract,
+its Markdown implementation and its React implementation: a topic folder by how pages use it (`structure`, `content`,
+`framework`, `playground`, `examples`, `reference`, `widgets`), one folder per component. MDX imports it from the
+package: `import { Notification } from '@porsche-design-system/docs-components/content/Notification';`, which resolves
+to `Notification.tsx` in the Storefront and to `Notification.md.ts` in the Markdown build. A component not imported from
+the package fails the compilation of the page. The [`README.md`](projects/docs-components/src/components/README.md) is
+the inventory: what each component is for, its Markdown output and its dependencies on the Storefront.
 
-- A new component gets its contract in the package and a folder in its topic here with a module of the same name, an
-  `index.ts` and a row in the inventory. `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront
-  dependency is added on purpose.
+- A new component gets a folder in its topic with `<Name>.contract.ts`, `<Name>.md.ts` and `<Name>.tsx`, and a row in
+  the inventory. `tests/unit/specs/mdxComponents.spec.ts` checks them, and that a new Storefront dependency is added on
+  purpose.
 - Wrap text that only makes sense on the Storefront, because it speaks about what a reader sees there ("see the example
   below", "try it in the preview"), in `<StorefrontOnly>`: the Markdown leaves it out. It is for text, a sentence or a
   part of one; a component without a counterpart in Markdown writes nothing itself.
+- Wrap what an agent needs and a reader of the Storefront does not in `<MarkdownOnly>`: the Storefront leaves it out. So
+  far that is how the components are written in each framework (Components › Introduction), which the Storefront shows
+  with the code of every example. Use it sparingly: nobody who reviews the Storefront sees its content.
 - Write Markdown wherever it can express something: links, inline code, bold. Use an MDX component instead of a PDS
   component or raw HTML, e.g. `DependencyList` instead of a row of `PTag`s. `tests/unit/specs/mdxPages.spec.ts` checks
   this, unused imports, tables of contents (from two `##` sections) and notification heading levels.
-- Framework-aware content (`FrameworkCodeBlock`, `FrameworkLink`, `FrameworkName`, `Notification` with `frameworks`) is
-  resolved for every framework on the server; `framework/FrameworkContent` renders the selected one.
+- Framework-aware content (`FrameworkCodeBlock`, `FrameworkLink`, `FrameworkName`, `FrameworkOnly`, `Notification` with
+  `frameworks`) is resolved for every framework on the server; `framework/FrameworkContent` renders the selected one.
+  The Storefront has no global framework switch yet, so a page with such content offers `FrameworkTabs` above it.
 
 ### Markdown for agents
 
@@ -185,30 +191,82 @@ differs per framework, each with YAML frontmatter, `llms.txt`, which lists the s
 `<link rel="alternate" type="text/markdown">` and a `<link rel="describedby">` to `llms.txt` into the HTML of each page.
 Routes that only redirect, such as a page with tabs, get no file; links to them lead where they redirect. `next dev`
 serves none of it. How a page is rendered is in
-[`packages/shared/projects/docs-components/AGENTS.md`](../shared/projects/docs-components/AGENTS.md).
+[`projects/docs-components/AGENTS.md`](projects/docs-components/AGENTS.md).
+
+The Markdown mirrors the sitemap. Where it deviates is stated in one place, the definition of the output,
+[`src/outputs/markdown.ts`](src/outputs/markdown.ts): the pages it leaves out, links elsewhere or adds, where a page and
+an example are written, and how its files link. Neither the sitemap, a page nor a component decides any of it. What the
+definition resolves to, every page and example with its file, is the snapshot
+[`tests/unit/specs/__snapshots__/outputs/markdown.txt`](tests/unit/specs/__snapshots__/outputs/markdown.txt), so a
+change to the structure shows in one diff.
 
 - A new page or tab needs nothing but its sitemap entry and its `page.mdx`; the build fails for a sitemap entry without
-  one. Every component MDX uses needs a contract with a Markdown implementation in
-  `@porsche-design-system/docs-components`; the build fails for one without, naming it and its line.
+  one. Every component MDX uses needs a Markdown implementation in `@porsche-design-system/docs-components`; the build
+  fails for one without, naming it and its line.
 - The framework guides name their framework on their sitemap page (`framework: 'react'`) and get one file for it. Other
   pages get a file per framework where their Markdown differs, `<route>.<framework>.md`, and `<route>.md` is then the
   index of them. Nothing declares that: a page that starts or stops differing shows in the snapshots.
-- A page or tab whose content has no counterpart in Markdown opts out in the sitemap with `markdown: false`, e.g. an
-  Examples tab that holds nothing but previews. `llms.txt` then leaves it out, and links to it lead to its HTML page.
-- A page outside the sitemap gets Markdown by its entry in `OPTIONAL_PAGES` (`src/utils/markdownPages.ts`); `llms.txt`
-  lists those pages in its last section, `Optional`. A sitemap page whose Markdown is published elsewhere is named in
-  `LINKED_PAGES` with its URL, and `llms.txt` links it in its place in the sitemap: the changelog, at about 270,000
-  characters, links its `CHANGELOG.md` on GitHub.
-- An MDX file is written as it is. The documents pages bring along, content a page shows that is a file of its own in
-  Markdown, are placed in one place, `DOCUMENT_FILES` in `src/utils/markdownMap.ts`, by kind, with where each is
-  written. So far that is the code of a pattern or template, next to its built page
-  (`examples/patterns/header/overlay.md`). `llms.txt` links them on the line of their page.
+- A page or tab whose content has no counterpart in Markdown is named in `exclude` of the definition, by its route or a
+  pattern, e.g. an Examples tab that holds nothing but previews. `llms.txt` then leaves it out, and links to it lead to
+  its HTML page.
+- A page outside the sitemap gets Markdown by its entry in `extra`; `llms.txt` lists those pages in its last section,
+  `Optional`. A sitemap page whose Markdown is published elsewhere is named in `linked` with its URL, and `llms.txt`
+  links it in its place in the sitemap: the changelog, at about 270,000 characters, links its `CHANGELOG.md` on GitHub.
+- `llms.txt` links every tab of a page, not only the first: an agent on the web may only open an address it was given,
+  so a tab that is named but not linked can't be reached from the index. The variants of a page that differs per
+  framework are one step further, linked by its `<route>.md`; listing them too would take the index above 100,000
+  characters. The `SKILL.md` of a skill names the tabs, as its files are next to each other.
+- A line of `llms.txt` holds the `description` of its page's `metadata`, unless that says the same of another page of
+  its category but for their names, as "Learn how to use the Porsche Design System's Button component. …" does: the line
+  is then the name of the page and its tabs (`src/outputs/outputIndex.ts`). A description that tells what its page holds
+  is what an agent picks the page by.
+- A rule that applies to no page fails the build, so a renamed or removed page can't leave one behind.
+- An MDX file is written as it is. An example a page shows is written inline, unless `examples` of the definition names
+  a file for its kind. So far that is the code of a pattern or template, next to its built page
+  (`examples/patterns/header/overlay.md`). The page then links the file, and so does its line in `llms.txt`.
 - Every link in the Markdown but an anchor within the same file is absolute, below the deployment's base path, and a
   broken one fails the build.
 - `tests/unit/specs/markdownOutput.spec.ts` snapshots every file the build writes, so a change shows in the diff as
   agents read it. Update the snapshots with `-u` after `npm run build`. It fails for a file over 100,000 characters, and
   for one over 50,000 not listed in its `LARGE_FILES` with a reason, because fetch tools truncate or summarize larger
   files.
+
+The knowledge skills are the second output of the same pages.
+[`src/outputs/knowledgeSkill.ts`](src/outputs/knowledgeSkill.ts) defines the skill of a framework: the Markdown for that
+framework alone, below `references/`, leaving out and linking elsewhere what the Storefront's Markdown does. Its files
+link each other relative to the file that holds the link, so the skill is read without the web, and what it has no file
+for leads to the Storefront of the release it describes. What a file holds is the same in both outputs
+(`src/outputs/files.ts`).
+
+- `build:skills` writes it (`projects/skills/src/knowledge/write.ts`) into `projects/skills/generated/`, from where the
+  build of each wrapper copies the skills of its framework. The snapshots in
+  `projects/skills/tests/specs/knowledge/__snapshots__/outputs/` list the files it resolves to for each framework. What
+  a page holds is snapshotted once, as the Storefront's Markdown; of a skill, only its `SKILL.md` and its index of
+  deprecated APIs are.
+- Its `SKILL.md` is the index of the output, as `llms.txt` is the one of the Storefront's Markdown: both list the same
+  pages in the same way (`src/outputs/outputIndex.ts`), from what the definition resolved to. It starts with the
+  instructions of the skill, [`projects/skills/src/knowledge/SKILL.mdx`](projects/skills/src/knowledge/SKILL.mdx),
+  rendered for the framework of the skill like a page:
+  - They link a page by its Storefront route (`/components/introduction`), so the link is checked and written relative
+    to `SKILL.md` where the skill has a file for the page. A file of the installed package is named as code
+    (`../../tokens`), not linked.
+  - What differs per framework is a `FrameworkOnly` block. The package of the framework is written
+    `@porsche-design-system/components-{js|angular|react|vue}`, which the skill resolves when it is written.
+  - A component never starts a line of a paragraph: Prettier breaks the paragraph there. It also rewrites a comment that
+    spans lines.
+- The index of deprecated APIs (`references/deprecations.md`) is derived from the meta packages, not from a page. It
+  names the page that documents a replacement by the file the skill has for it (`skillReference`), and writing the skill
+  fails for one it has no file for (`projects/skills/src/knowledge/deprecations/outputReferences.ts`).
+- `build:skills` runs before the wrappers are built, and so before the Storefront. A page therefore imports nothing that
+  is built later: a style package instead of the subpath of a wrapper (`@porsche-design-system/emotion`, not
+  `@porsche-design-system/components-react/emotion`), and no file the Storefront's `prebuild` writes.
+  `wrapperFree.spec.ts` of the skills project fails for a page that requests a wrapper.
+- The link check of a skill takes the files the Storefront serves from their sources (`getKnowledgeSources`): the
+  tracked files of `public/` and the built pages of the examples by the catalogue, which `prebuild` copies later.
+- The skills project depends on the Storefront, never the other way round, and through one module: `@/outputs`
+  ([`src/outputs/index.ts`](src/outputs/index.ts)), which gives it the definition of the skill, what the Storefront
+  serves and what writes a file and an index. `storefrontBoundary.spec.ts` of the skills project fails for an import
+  that crosses the boundary anywhere else, in either direction.
 
 ## File Structure
 
@@ -220,11 +278,11 @@ src/
 │       ├── must-know/      # Guidelines (accessibility, etc.)
 │       └── ...
 ├── components/             # React components for the site
-│   ├── mdx/                # Components MDX imports, by topic, one folder each, with an inventory
 │   └── common/             # Storefront chrome: navigation, tabs, selects, DocsLink
 ├── lib/                    # Utilities and helpers
 └── styles/                 # Global styles
 projects/
+├── docs-components/        # Components MDX imports, in React and Markdown, and MDX to Markdown (@porsche-design-system/docs-components)
 ├── skills/                 # Agent skills generator (@porsche-design-system/skills)
 └── stackblitz/             # StackBlitz projects (@porsche-design-system/stackblitz)
 ```
@@ -234,16 +292,16 @@ projects/
 When adding or updating documentation pages for a component in `src/app/(main)/components/{component}/`, keep the
 configurator and examples pages driven by stories whenever possible. The stories live in `packages/examples`
 ([`projects/stories`](../examples/projects/stories)), one folder per example, named by its id. A page imports the
-examples it shows by their id (`@porsche-design-system/examples/<id>`) and renders them with `<Example>`; the
-component's `{component}.meta.ts` lists their ids, in the order of the page, for the skill. `componentDocs.spec.ts`
-fails when the meta and the configurator or examples page differ.
+examples it shows by their id (`@porsche-design-system/examples/<id>`) and renders them with `<Example>`. The page is
+the one place that says which examples a component shows, and in which order: its Markdown and the knowledge skill are
+written from it.
 
 ### Story file rules
 
 - The configurator's story is `packages/examples/projects/stories/src/components/{component}/default/story.ts`; an
   example's story, title and description are `story.ts`, `meta.ts` (`{ title }`) and `example.mdx` in
-  `packages/examples/projects/stories/src/components/{component}/{slug}/`. Its id, `components/{component}/{slug}`, goes
-  into the meta's `examples`, and `npm run build:examples:projects` makes it importable.
+  `packages/examples/projects/stories/src/components/{component}/{slug}/`. `npm run build:examples:projects` makes it
+  importable by its id, `components/{component}/{slug}`.
 - Add `'use client';` at the top because storefront stories power interactive playgrounds.
 - Export `Story<'p-component'>` objects for configurator-ready examples. `Story`, `SlotStories`, `ElementConfig` and the
   accessibility example types come from `@porsche-design-system/story-generator` (in
@@ -268,9 +326,17 @@ import componentDefault from '@porsche-design-system/examples/components/compone
 
 - Keep `export const metadata = { ... }` in the page.
 - Keep the page heading with `ComponentStatus`.
+- A component that is experimental or deprecated starts its introduction (`configurator/introduction.mdx`) with
+  `<Notification heading="Experimental Component" headingTag="h2" state="warning">`, or `"Deprecated Component"`, which
+  names what to use instead. `componentDocs.spec.ts` fails without it, and `llms.txt` marks the component.
+- The API page lists the child components of the component, each under its own heading:
+  `<ComponentApi api={componentMeta['p-select-option']} />`. `componentDocs.spec.ts` fails for a child that is missing
+  on the API page of a parent that has one. Such a page explains the flags once, at its end: each `ComponentApi` gets
+  `showLegend={false}`, and `<ComponentApiLegend apis={[…]} />` lists the same APIs.
 - The configurator takes the default story with its slot stories (and a controlled variant of both, if exported); for a
   component without a declarative default (e.g. `p-toast`), the default is a framework example, which it shows with its
-  code. The meta's `configurator` is the same id, for the skill.
+  code. `componentDocs.spec.ts` fails for a configurator page that shows another example than
+  `components/{component}/default`.
 
 ### Examples page recipe
 
@@ -335,19 +401,19 @@ It documents expected testing stages:
 
 When adding or updating accessibility documentation in the storefront:
 
-| Topic                          | Guidance                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Central vs component**       | Cross-cutting integration mistakes live on the [Do's and Don'ts](/must-know/accessibility/dos-and-donts) page. Each component Accessibility tab includes its own do/don't list and examples, even when content overlaps.                                                                                                                                                                                                  |
-| **Usage vs Accessibility**     | The Usage tab is for design/UX guidance. The Accessibility tab is for keyboard, ARIA, and technical integration.                                                                                                                                                                                                                                                                                                          |
-| **Code examples**              | Use vanilla-js web component markup (`<p-button>`, kebab-case attributes). Pass ARIA via `aria="{ 'aria-label': '...' }"`.                                                                                                                                                                                                                                                                                                |
-| **Page structure**             | Keep conceptual guidance in `overview.mdx` under `## Development considerations`, including `### Common do's and don'ts` bullet rules. Anti-pattern/recommended pairs live in `packages/examples/projects/stories`, next to the stories (`components/<component>/accessibility/<slug>`), not in MDX.                                                                                                                      |
-| **Do/don't examples**          | Pair each actionable do/don't with an `antiPattern`/`recommended` example pair. Include host-vs-`aria` prop examples for interactive components.                                                                                                                                                                                                                                                                          |
-| **Story-driven examples**      | Put each pair in `packages/examples/projects/stories/src/components/<component>/accessibility/<kebab-case-name>/example.ts`. Export one `<metadataKey>A11yExample` object that `satisfies AccessibilityExample`. Host-level `aria-*` attributes belong in `properties` (e.g. `'aria-haspopup': 'dialog'`). Imperative examples must use a complete cross-framework `ExampleMarkupSample`.                                 |
-| **Snippet, not runnable file** | Accessibility pairs render as bare markup — no HTML document, component shell or SFC blocks — so the anti-pattern and the recommendation stay diffable at a glance. Keep the two sides structurally identical apart from the accessibility difference being taught.                                                                                                                                                       |
-| **Naming**                     | Directory is kebab-case and makes the id, `components/<component>/accessibility/<directory>`; the export is its lower-camelCase form plus `A11yExample`. Preserve word boundaries: `icon-only-…` → `iconOnlyButtonWithoutAccessibleNameA11yExample`, not `icononly-…`. The `name` of the example is its title.                                                                                                            |
-| **Page composition**           | `page.mdx` renders `<meta.accessibility.overview />`, then `<A11yIntegrationExamples examples={getAccessibilityExamples(meta.accessibility.examples)} />` (which owns the `## Integration examples` H2), then `<meta.accessibility.tests />`. Every H2 listed in `<TableOfContents>` must exist in `overview.mdx`/`tests.mdx` in the same order. Each pair renders one framework selector driving both of its snippets.   |
-| **Comments in snippets**       | Comments are a first-class node: return `{ comment: 'text' }` from the generator (top level or among `children`). It is emitted per framework — `<!-- text -->` for vanilla-js/Angular/Vue, `{/* text */}` for React — so each snippet is valid in the language its code fence claims. Never write a comment as a raw string; multiline strings are rejected outright, so imperative code needs an `ExampleMarkupSample`. |
-| **When to add do/don't**       | Prioritize high-integration-risk components: interactive controls, forms, overlays, and keyboard-heavy widgets (carousel, tabs).                                                                                                                                                                                                                                                                                          |
+| Topic                          | Guidance                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Central vs component**       | Cross-cutting integration mistakes live on the [Do's and Don'ts](/must-know/accessibility/dos-and-donts) page. Each component Accessibility tab includes its own do/don't list and examples, even when content overlaps.                                                                                                                                                                                                       |
+| **Usage vs Accessibility**     | The Usage tab is for design/UX guidance. The Accessibility tab is for keyboard, ARIA, and technical integration.                                                                                                                                                                                                                                                                                                               |
+| **Code examples**              | Use vanilla-js web component markup (`<p-button>`, kebab-case attributes). Pass ARIA via `aria="{ 'aria-label': '...' }"`.                                                                                                                                                                                                                                                                                                     |
+| **Page structure**             | Keep conceptual guidance in `overview.mdx` under `## Development considerations`, including `### Common do's and don'ts` bullet rules. Anti-pattern/recommended pairs live in `packages/examples/projects/stories`, next to the stories (`components/<component>/accessibility/<slug>`), not in MDX.                                                                                                                           |
+| **Do/don't examples**          | Pair each actionable do/don't with an `antiPattern`/`recommended` example pair. Include host-vs-`aria` prop examples for interactive components.                                                                                                                                                                                                                                                                               |
+| **Story-driven examples**      | Put each pair in `packages/examples/projects/stories/src/components/<component>/accessibility/<kebab-case-name>/example.ts`. Export one `<metadataKey>A11yExample` object that `satisfies AccessibilityExample`. Host-level `aria-*` attributes belong in `properties` (e.g. `'aria-haspopup': 'dialog'`). Imperative examples must use a complete cross-framework `ExampleMarkupSample`.                                      |
+| **Snippet, not runnable file** | Accessibility pairs render as bare markup — no HTML document, component shell or SFC blocks — so the anti-pattern and the recommendation stay diffable at a glance. Keep the two sides structurally identical apart from the accessibility difference being taught.                                                                                                                                                            |
+| **Naming**                     | Directory is kebab-case and makes the id, `components/<component>/accessibility/<directory>`; the export is its lower-camelCase form plus `A11yExample`. Preserve word boundaries: `icon-only-…` → `iconOnlyButtonWithoutAccessibleNameA11yExample`, not `icononly-…`. The `name` of the example is its title.                                                                                                                 |
+| **Page composition**           | `page.mdx` imports `overview.mdx` and `tests.mdx` and renders `<AccessibilityOverview />`, then `<A11yIntegrationExamples examples={getAccessibilityExamples([…])} />` (which owns the `## Integration examples` H2), then `<AccessibilityTests />`. Every H2 listed in `<TableOfContents>` must exist in `overview.mdx`/`tests.mdx` in the same order. Each pair renders one framework selector driving both of its snippets. |
+| **Comments in snippets**       | Comments are a first-class node: return `{ comment: 'text' }` from the generator (top level or among `children`). It is emitted per framework — `<!-- text -->` for vanilla-js/Angular/Vue, `{/* text */}` for React — so each snippet is valid in the language its code fence claims. Never write a comment as a raw string; multiline strings are rejected outright, so imperative code needs an `ExampleMarkupSample`.      |
+| **When to add do/don't**       | Prioritize high-integration-risk components: interactive controls, forms, overlays, and keyboard-heavy widgets (carousel, tabs).                                                                                                                                                                                                                                                                                               |
 
 Example in MDX:
 
@@ -376,18 +442,12 @@ Example in MDX:
 ```
 ````
 
-Register the integration examples in the component metadata, by id, in their order:
+List the integration examples on the accessibility page of the component, by id, in their order:
 
-```ts
-export const checkboxMeta = {
-  // ...
-  accessibility: {
-    overview: AccessibilityOverview,
-    examples: ['components/checkbox/accessibility/hidden-label-without-accessible-name'],
-    tests: AccessibilityTests,
-  },
-  // ...
-} satisfies ComponentDocsMeta<'p-checkbox'>;
+```mdx
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples(['components/checkbox/accessibility/hidden-label-without-accessible-name'])}
+/>
 ```
 
 Define the complete pair in

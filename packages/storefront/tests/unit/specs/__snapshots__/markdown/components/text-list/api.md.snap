@@ -14,11 +14,6 @@ version: <version>
 
 ## Text List
 
-**Table of Contents**
-
-- [Properties](#properties)
-- [Slots](#slots)
-
 ### Properties
 
 | Property | Attribute | Description                                                                                                                        | Type                                                              | Default       |
@@ -33,9 +28,7 @@ version: <version>
 
 ## Text List Item
 
-**Table of Contents**
-
-- [Slots](#slots)
+Only valid inside `p-text-list`.
 
 ### Slots
 

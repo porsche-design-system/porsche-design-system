@@ -1,7 +1,7 @@
 import { Example } from '@porsche-design-system/docs-components/examples/Example';
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
-import { inputSearchMeta } from '@/app/(main)/components/input-search/input-search.meta';
+import AriaComboboxDescription from '@/app/(main)/components/input-search/examples/aria-combobox/example.mdx';
 import form from '@porsche-design-system/examples/components/input-search/form';
 import slots from '@porsche-design-system/examples/components/input-search/slots';
 
@@ -12,7 +12,7 @@ export const metadata = {
 
 # Input Search <ComponentStatus tagName="p-input-search"></ComponentStatus>
 
-<TableOfContents headings={[form.title, slots.title, inputSearchMeta.notes.ariaCombobox.name]} />
+<TableOfContents headings={[form.title, slots.title, 'Used as a Combobox']} />
 
 ## {form.title}
 
@@ -22,6 +22,6 @@ export const metadata = {
 
 <Example example={slots} />
 
-## {inputSearchMeta.notes.ariaCombobox.name}
+## Used as a Combobox
 
-<inputSearchMeta.notes.ariaCombobox.description />
+<AriaComboboxDescription />

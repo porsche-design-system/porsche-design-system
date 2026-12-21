@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { tabsBarMeta } from '@/app/(main)/components/tabs-bar/tabs-bar.meta';
+import AccessibilityOverview from '@/app/(main)/components/tabs-bar/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/tabs-bar/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,13 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<tabsBarMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(tabsBarMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/tabs-bar/accessibility/tabbed-interface-without-tablist-label',
+    'components/tabs-bar/accessibility/route-navigation-without-landmark-label',
+  ])}
+/>
 
-<tabsBarMeta.accessibility.tests />
+<AccessibilityTests />

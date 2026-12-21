@@ -41,14 +41,14 @@ dist-site/                     # build:site – scripts/buildSite.ts, what the s
 
 **The package export.** `@porsche-design-system/examples-pages` exports `pageExamples` – every example by its path, its
 id, in the shape every project of [`packages/examples`](../../AGENTS.md) exports: `id`, `kind` (`pattern`, `template`),
-its meta, the `components` it is built from (`lib/components.ts`, as the knowledge skill lists them), the `files` of its
-project, which the storefront shows as code and opens in StackBlitz, and the `url` of its built page. Next to it are the
-paths the pages and their media are served at (`examplesPath`, `mediaPath`). The types of an example – `ExampleMeta`,
-`PageExample` – are defined once, in [`lib/meta.ts`](lib/meta.ts), which the generated source re-exports; it adds
-`PageExampleId`, the id – the path – of every example as a union. `build:projects` writes the source, typechecks what it
-built with it and bundles it with its declarations into `dist/` ([`rollup.config.mjs`](rollup.config.mjs), ESM only), so
-a consumer compiles nothing of this package. The scripts and the knowledge skill import the source itself. The export
-holds every example, so import it on the server only.
+its meta, the `components` it is built from (`lib/components.ts`, as the Markdown of its code lists them), the `files`
+of its project, which the storefront shows as code and opens in StackBlitz, and the `url` of its built page. Next to it
+are the paths the pages and their media are served at (`examplesPath`, `mediaPath`). The types of an example –
+`ExampleMeta`, `PageExample` – are defined once, in [`lib/meta.ts`](lib/meta.ts), which the generated source re-exports;
+it adds `PageExampleId`, the id – the path – of every example as a union. `build:projects` writes the source, typechecks
+what it built with it and bundles it with its declarations into `dist/` ([`rollup.config.mjs`](rollup.config.mjs), ESM
+only), so a consumer compiles nothing of this package. The scripts import the source itself. The export holds every
+example, so import it on the server only.
 
 `build:projects` also writes the module of every example, `generated/examples/<id>.ts`
 (`@porsche-design-system/examples-pages/examples/<id>`): the example alone, as data, typed by its id. It is what
@@ -98,14 +98,12 @@ scripts/                          # the entry points `npm run …` starts with t
 ├── buildSite.ts                  # builds every project into one self-contained page in dist-site/
 ├── verify.ts                     # asserts dist-site/ is what the storefront and StackBlitz need
 └── previewSite.ts                # serves dist-site/ below /examples/ against the local CDN
-skill/skill.ts                    # examplesSkill – the patterns and templates for the knowledge skill, read from dist/
 vite.config.ts                    # dev server only (root: 'src', appType: 'mpa', port 3010) + Tailwind plugin
 vitest.config.ts                  # separate config, because vite.config.ts sets `root: 'src'`
 playwright.config.ts              # every Playwright suite as projects of one config – <suite>-{desktop-chrome,mobile-safari}
 tests/unit/                       # vitest, no build and no browser
 ├── specs/build.spec.tsx          # the pipeline: routing, projects, StackBlitz, entries, inlining, renderPage()
 ├── specs/markup.spec.tsx         # the static composition: data, partials, layouts, pages
-├── specs/skill.spec.ts           # the knowledge skill serializer – reads dist/, so it needs build:projects
 └── helpers/index.ts              # the pages under test and the string helpers the specs share
 tests/helpers/                    # shared by the Playwright suites – a helper two suites use lives here
 ├── previewServers.ts             # the web server every suite runs against
@@ -611,25 +609,19 @@ approach, and it is paid on every review:
 
 ## Knowledge skill
 
-The patterns and templates ship in the `pds-knowledge-*` skill of every wrapper. [`skill/skill.ts`](skill/skill.ts)
-exports `examplesSkill`, a `PackageSkill` like the ones of the style packages, registered in
-[`packages/storefront/projects/skills/src/knowledge/packageSkills.ts`](../../../storefront/projects/skills/src/knowledge/packageSkills.ts):
+The patterns and templates ship in the `pds-knowledge-*` skill of every wrapper as the Storefront shows them: the skill
+is built from the Storefront's pages (_Markdown for agents_ in
+[`packages/storefront/AGENTS.md`](../../../storefront/AGENTS.md)), and nothing is registered or serialized here.
 
-- `intro` is rendered into the section of `SKILL.md`, with the note on converting the examples to its framework.
-- `getContent()` renders `references/examples.md` – the catalog of every page with its meta and components, and what all
-  examples share: the conventions of their references and the stylesheet.
-- `getReferences()` renders one file per page, `references/examples/<category>/<page>.md`: the meta, the components it
-  is built from, the markup of `index.html` without its `<head>` and the note, and `main.js` without the stylesheet
-  import. `package.json` and `vite.config.ts` are left out – the skill covers the setup per framework.
-
-`SKILL.md` is in context whenever the other files are read, so none of them repeats it, and the references repeat
-nothing the index says – a test of the skills project holds that.
-
-`examplesSkill` reads `pageExamples` from the source of the package export, `generated/examples.ts` – the files
-StackBlitz opens and the components each page is built from – so the skill shows what the storefront shows. The content
-is framework-agnostic. Components link to their storefront route (`/components/button`), sub-components by the component
-documenting them, and the generator resolves the route to the component reference. A change to a page changes the staged
-skill trees, so update the content snapshots of the skills project with it (`npm run test:unit:skills`).
+- The page of a pattern or template is a reference of the skill, `references/patterns/header.md`, and the code of each
+  example it shows a file of its own, `references/examples/<id>.md`: its meta, the components it is built from, the
+  color schemes it is built for and the files of its project, as the Storefront's Markdown writes them
+  (`examples/<id>.md`).
+- The examples are vanilla HTML and JavaScript in the skill of every framework. The note on converting them is in its
+  `SKILL.md`, which is in context whenever an example is read.
+- `build:skills` reads the package export – the files StackBlitz opens and the components each page is built from – so
+  `build:projects` runs before it. A change to a page changes the Storefront's Markdown, so update its snapshots with it
+  (`markdownOutput.spec.ts` of the Storefront).
 
 ## Adding a template (a whole page)
 
@@ -686,8 +678,8 @@ hand, and nothing fails when one of the first two is forgotten:
    (`import overlay from '@porsche-design-system/examples/patterns/header/overlay'`) and renders it under a heading of
    its own, `## Overlay` then `<Example example={overlay} />` – the component shows the description and frames the page
    – and an entry in [`packages/storefront/src/sitemap.ts`](../../../storefront/src/sitemap.ts).
-5. **Knowledge skill.** Nothing to register – the page is picked up from the package export. Update the content
-   snapshots of the skills project (see _Knowledge skill_).
+5. **Knowledge skill.** Nothing to register – the skill is built from the Storefront's page. Update the snapshots of the
+   Storefront's Markdown and of the files of the skills (see _Knowledge skill_).
 
 ## Accessibility baseline
 

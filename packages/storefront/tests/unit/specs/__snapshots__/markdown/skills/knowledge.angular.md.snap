@@ -17,9 +17,9 @@ framework: angular
 
 ## Introduction
 
-The Porsche Design System Knowledge Skill gives AI coding tools version-exact guidance for the Porsche Design System packages installed in a project. It covers components, styles, tokens, accessibility and framework-specific usage, helping assistants answer questions, generate UI and review or fix Porsche Design System code.
+The Porsche Design System Knowledge Skill gives AI coding tools version-exact guidance for the Porsche Design System packages installed in a project. It holds this documentation for the framework of the project, helping assistants answer questions, generate UI and review or fix Porsche Design System code.
 
-The skill is generated from the same source as this documentation and ships inside the Porsche Design System npm packages, so it always describes the version your project actually uses. There is one variant per supported framework.
+The skill is generated from the pages of this documentation and ships inside the Porsche Design System npm packages, so it always describes the version your project actually uses. There is one variant per supported framework.
 
 Invoking it looks like this, using your agent's skill selection syntax:
 
@@ -39,11 +39,15 @@ Invocation comes from the skill's frontmatter and is honored by your AI coding t
 
 ## What It Covers
 
-- **Components:** available components, their properties, slots, events and the recommended usage per framework.
-- **Examples:** framework-specific code examples for common component use cases.
-- **Styles and tokens:** the design tokens, style utilities and layout primitives that come with the installed version.
+The skill holds every page of this documentation as Markdown, written for one framework, and an index of them:
+
+- **Getting started:** how to set up and consume the packages, with the guides of the framework and its build tools.
+- **Components:** the available components with their usage, properties, slots, events and CSS variables, and code examples for common use cases in the syntax of the framework.
 - **Accessibility:** the accessibility requirements and integration rules that apply when using the components.
-- **Conventions:** how to set up and consume the packages, including framework-specific integration guidance.
+- **Styles and tokens:** the global stylesheets, the design tokens and the style utilities of Tailwind CSS, SCSS, Emotion and vanilla-extract.
+- **Patterns and templates:** the header, footer, form and further patterns, and whole pages, with their code.
+- **Must know and migration:** what to know about initialization, performance and security, and the migration guide from v3 to v4.
+- **Deprecations:** an index of every deprecated API of the installed version, with what to use instead.
 
 Because the content is version-matched, the skill prevents assistants from suggesting APIs that do not exist in the installed version, or from replacing existing Porsche Design System usage with outdated patterns.
 

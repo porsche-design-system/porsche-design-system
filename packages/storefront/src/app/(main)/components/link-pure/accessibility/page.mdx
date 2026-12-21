@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { linkPureMeta } from '@/app/(main)/components/link-pure/link-pure.meta';
+import AccessibilityOverview from '@/app/(main)/components/link-pure/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/link-pure/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,15 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<linkPureMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(linkPureMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/link-pure/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/link-pure/accessibility/icon-only-link-without-accessible-name',
+    'components/link-pure/accessibility/indicating-the-current-page',
+    'components/link-pure/accessibility/vague-link-label-without-context',
+  ])}
+/>
 
-<linkPureMeta.accessibility.tests />
+<AccessibilityTests />

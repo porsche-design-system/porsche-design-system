@@ -1,6 +1,6 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from "@porsche-design-system/docs-components/reference/ComponentApi";
-import { toastMeta } from '@/app/(main)/components/toast/toast.meta';
+import { componentMeta } from '@porsche-design-system/component-meta';
 
 export const metadata = {
   title: 'Toast: API - Components',
@@ -9,4 +9,4 @@ export const metadata = {
 
 # Toast <ComponentStatus tagName="p-toast"></ComponentStatus>
 
-<ComponentApi api={toastMeta.api} />
+<ComponentApi api={componentMeta['p-toast']} />

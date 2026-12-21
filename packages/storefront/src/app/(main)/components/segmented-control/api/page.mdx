@@ -1,8 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from '@porsche-design-system/docs-components/reference/ComponentApi';
+import { ComponentApiLegend } from '@porsche-design-system/docs-components/reference/ComponentApiLegend';
 import { componentMeta } from '@porsche-design-system/component-meta';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
-import { segmentedControlMeta } from '@/app/(main)/components/segmented-control/segmented-control.meta';
 
 export const metadata = {
   title: 'Segmented Control: API - Components',
@@ -16,8 +16,15 @@ export const metadata = {
 
 ## Segmented Control
 
-<ComponentApi api={segmentedControlMeta.api} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-segmented-control']} showTableOfContents={false} showLegend={false} />
 
 ## Segmented Control Item
 
-<ComponentApi api={componentMeta['p-segmented-control-item']} showTableOfContents={false} />
+<ComponentApi
+  api={componentMeta['p-segmented-control-item']}
+  showTableOfContents={false}
+  showLegend={false}
+  headingIdPrefix="segmented-control-item"
+/>
+
+<ComponentApiLegend apis={[componentMeta['p-segmented-control'], componentMeta['p-segmented-control-item']]} />

@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { inputEmailMeta } from '@/app/(main)/components/input-email/input-email.meta';
+import AccessibilityOverview from '@/app/(main)/components/input-email/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/input-email/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -15,8 +16,15 @@ export const metadata = {
   headings={['Accessibility support', 'Development considerations', 'Limitations', 'Integration examples', 'Tests']}
 />
 
-<inputEmailMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(inputEmailMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/input-email/accessibility/aria-on-component-host-vs-aria-prop',
+    'components/input-email/accessibility/placeholder-used-as-the-only-label',
+    'components/input-email/accessibility/hidden-label-without-accessible-name',
+    'components/input-email/accessibility/validation-feedback-via-state-and-message-api',
+  ])}
+/>
 
-<inputEmailMeta.accessibility.tests />
+<AccessibilityTests />

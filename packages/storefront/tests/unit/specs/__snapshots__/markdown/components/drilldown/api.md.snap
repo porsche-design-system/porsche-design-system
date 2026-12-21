@@ -17,11 +17,11 @@ version: <version>
 
 ### Properties
 
-| Property           | Attribute           | Description                                                                                             | Type                                                      | Default     |
-| ------------------ | ------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- |
-| `activeIdentifier` | `active-identifier` | Sets which `p-drilldown-item` (by `identifier`) is currently expanded to show its sub-navigation level. | `string \| undefined`                                     | `undefined` |
-| `aria`             | `aria`              | Sets ARIA attributes on the drilldown dialog element for improved screen reader accessibility.          | `type DrilldownAriaAttribute = { 'aria-label'?: string }` | `undefined` |
-| `open`             | `open`              | Controls whether the drilldown navigation panel is visible.                                             | `boolean`                                                 | `false`     |
+| Property                          | Attribute           | Description                                                                                                                                                                                     | Type                                                      | Default     |
+| --------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- |
+| `activeIdentifier` *(controlled)* | `active-identifier` | Sets which `p-drilldown-item` (by `identifier`) is currently expanded to show its sub-navigation level. The component does not change it itself: handle the `update` event and set it yourself. | `string \| undefined`                                     | `undefined` |
+| `aria`                            | `aria`              | Sets ARIA attributes on the drilldown dialog element for improved screen reader accessibility.                                                                                                  | `type DrilldownAriaAttribute = { 'aria-label'?: string }` | `undefined` |
+| `open` *(controlled)*             | `open`              | Controls whether the drilldown navigation panel is visible. The component does not change it itself: handle the `dismiss` event and set it yourself.                                            | `boolean`                                                 | `false`     |
 
 ### Events
 
@@ -45,6 +45,8 @@ version: <version>
 
 ## Drilldown Item
 
+Only valid inside `p-drilldown` or `p-drilldown-item`.
+
 ### Properties
 
 | Property                  | Attribute    | Description                                                                                                          | Type      | Default     |
@@ -64,6 +66,8 @@ version: <version>
 | `<slot name="header">` | Shows a custom header section on mobile view.                              |
 
 ## Drilldown Link
+
+Only valid inside `p-drilldown` or `p-drilldown-item`.
 
 ### Properties
 

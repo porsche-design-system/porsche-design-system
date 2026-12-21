@@ -134,8 +134,8 @@ grep -rl "scssMeta\|tailwindMeta\|emotionMeta\|vanillaExtractMeta\|stylesheetsMe
 - **`@porsche-design-system/stylesheets`** `dist/` (the tree-shakeable CSS custom property name consts and `ref()`).
   Only `lib/*.css` is published; the consts are a build-time input for `packages/components`.
 - **`@porsche-design-system/component-meta/utils`**, explicitly deleted from the wrapper copy.
-- **`packages/storefront`** sources, the skills generator (`packages/storefront/projects/skills/src`) and every
-  `projects/*/skill/skill.ts`. Only the _generated_ skill content ships.
+- **`packages/storefront`** sources and the skills generator (`packages/storefront/projects/skills/src`). Only the
+  _generated_ skill content ships.
 - **Anything under `tests/`, `scripts/` or `projects/*/src` that is not listed in the table above.**
 
 ## Two meanings of "public" inside a package

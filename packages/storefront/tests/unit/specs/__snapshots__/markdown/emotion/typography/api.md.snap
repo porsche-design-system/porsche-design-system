@@ -45,6 +45,12 @@ version: <version>
 | `proseTextXsStyle`  | Applies the **x-small** text typography variant primarily to `<p>`, `<ul>`, `<ol>`, `<blockquote>` tags.  |
 | `proseText2XsStyle` | Applies the **2x-small** text typography variant primarily to `<p>`, `<ul>`, `<ol>`, `<blockquote>` tags. |
 
+### Hyphenation
+
+| JS                     | Description                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `fontHyphenationStyle` | Applies **hyphenation** styles (`overflow-wrap` and `hyphens`) to break and hyphenate long words. |
+
 ## JS Variables
 
 | JS                      | Description                                                                                   | Value                                                                                                       |
@@ -54,9 +60,10 @@ version: <version>
 | `fontPorscheNextZhHant` | Holds the **Porsche Next** font family along with fallback fonts for **Traditional Chinese**. | `'Porsche Next', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Arial Narrow', Arial, sans-serif`    |
 | `fontPorscheNextJa`     | Holds the **Porsche Next** font family along with fallback fonts for **Japanese**.            | `'Porsche Next', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', 'Arial Narrow', Arial, sans-serif`           |
 | `fontPorscheNextKo`     | Holds the **Porsche Next** font family along with fallback fonts for **Korean**.              | `'Porsche Next', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Arial Narrow', Arial, sans-serif` |
-| `leadingNormal`         | Holds a dynamic default line height specifically optimized for the Porsche Next typeface.     | `calc(6px + 2.125ex)`                                                                                       |
+| `fontWeightNormal`      | Holds the **normal** font weight optimized for the Porsche Next typeface.                     | `400`                                                                                                       |
 | `fontWeightSemibold`    | Holds the **semibold** font weight optimized for the Porsche Next typeface.                   | `600`                                                                                                       |
 | `fontWeightBold`        | Holds the **bold** font weight optimized for the Porsche Next typeface.                       | `700`                                                                                                       |
+| `leadingNormal`         | Holds a dynamic default line height specifically optimized for the Porsche Next typeface.     | `calc(6px + 2.125ex)`                                                                                       |
 | `typescale2Xs`          | Holds the **2x-small** font size optimized for the Porsche Next typeface.                     | `.75rem`                                                                                                    |
 | `typescaleXs`           | Holds the **x-small** font size optimized for the Porsche Next typeface.                      | `.875rem`                                                                                                   |
 | `typescaleSm`           | Holds the **small** font size optimized for the Porsche Next typeface.                        | `1rem`                                                                                                      |

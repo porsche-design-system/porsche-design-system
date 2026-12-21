@@ -1,6 +1,9 @@
 import type { PropMeta } from '@porsche-design-system/component-meta';
 import { describe, expect, it } from 'vitest';
-import { isDeprecatedValue, isOfferedValue } from '@/components/mdx/playground/Configurator/configuratorUtils';
+import {
+  isDeprecatedValue,
+  isOfferedValue,
+} from '../../../projects/docs-components/src/components/playground/Configurator/configuratorUtils';
 
 const withDeprecatedValues: PropMeta = {
   type: 'HeadingSize',

@@ -23,8 +23,6 @@ const SRC_ENTRY = 'src/{index,cli,main}.{js,cjs,mjs,jsx,ts,cts,mts,tsx}';
 const workspaces: Record<string, Workspace> = {
   '.': {
     ignoreDependencies: [
-      // docs/dependencies.md says "Do not remove it while instantsearch.js depends on preact@^10". PR #4910 ends that.
-      'preact',
       // 248bfd3a4d declares it in the root so npm hoists it for components-angular.
       'karma',
       // 7936880dfd moved it to the root on purpose.
@@ -105,7 +103,7 @@ const workspaces: Record<string, Workspace> = {
     // The rollup copy step puts it in dist/css, which the ./css/styles.css export resolves to.
     entry: [SRC_ENTRY, 'src/css/styles.css'],
   },
-  'packages/shared/projects/docs-components': {
+  'packages/storefront/projects/docs-components': {
     entry: ['tests/unit/fixtures/**'],
   },
   'packages/shared/projects/testing': {
@@ -168,9 +166,6 @@ const workspaces: Record<string, Workspace> = {
     // WebStorm reads its path alias. No code imports it.
     entry: ['webStorm.config.js'],
     ignoreDependencies: [
-      // PR #4910 removes the search code that imports them.
-      'algoliasearch-helper',
-      'instantsearch.js',
       // docs/dependencies.md "Nested project workspaces never get a node_modules directory" asks for it here.
       '@vitejs/plugin-react',
     ],

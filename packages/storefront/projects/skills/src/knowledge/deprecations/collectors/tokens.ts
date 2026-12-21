@@ -1,4 +1,5 @@
 import { tokenDeprecations } from '@porsche-design-system/tokens-meta';
+import { skillReference } from '@/outputs';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 
@@ -19,6 +20,6 @@ export const collectTokenDeprecations = (): DeprecationSource =>
   publishedSource({
     category: 'tokens',
     origin: (framework) => `the design-token API exposed by ${publicWrapperExport(framework, '/tokens')}`,
-    reference: 'references/tokens.md',
+    reference: skillReference('tokens/introduction'),
     deprecations: tokenDeprecations,
   });

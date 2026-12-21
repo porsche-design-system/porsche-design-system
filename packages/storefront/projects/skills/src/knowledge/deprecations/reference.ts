@@ -21,10 +21,16 @@ const CATEGORY_LABEL: Record<DeprecationSource['category'], string> = {
   stylesheets: 'Stylesheets',
 };
 
-const referenceLink = (entry: DeprecationEntry): string =>
-  entry.reference ? `[${entry.reference}](${entry.reference})` : '—';
+/**
+ * How the index links a reference, which an entry names from the root of the skill: relative to the index, as the
+ * files of the skill link each other.
+ */
+export type ReferenceLink = (reference: string) => string;
 
-const entryTable = (entries: DeprecationEntry[]): string =>
+const referenceLink = (entry: DeprecationEntry, linkOf: ReferenceLink): string =>
+  entry.reference ? `[${entry.reference}](${linkOf(entry.reference)})` : '—';
+
+const entryTable = (entries: DeprecationEntry[], linkOf: ReferenceLink): string =>
   markdownTable(
     ['Rule ID', 'Deprecated', 'Replacement', 'Note', 'Reference'],
     entries.map((entry) => [
@@ -32,7 +38,7 @@ const entryTable = (entries: DeprecationEntry[]): string =>
       code(entry.identifier),
       entry.replacement ? code(entry.replacement) : '—',
       escapeCell(entry.message ?? '') || '—',
-      referenceLink(entry),
+      referenceLink(entry, linkOf),
     ])
   );
 
@@ -101,7 +107,7 @@ const renderLocatingGuidance = (framework: Framework): string =>
 
 const sourceOrigin = (source: DeprecationSource, framework: Framework): string => source.origin(framework);
 
-const renderSource = (source: DeprecationSource, framework: Framework): string => {
+const renderSource = (source: DeprecationSource, framework: Framework, linkOf: ReferenceLink): string => {
   const heading = `## ${CATEGORY_LABEL[source.category]}`;
   const origin = sourceOrigin(source, framework);
   if (source.entries.length === 0) {
@@ -112,7 +118,7 @@ const renderSource = (source: DeprecationSource, framework: Framework): string =
         'checked and found to carry none — this is a verified result, not an omission.',
     ].join('\n');
   }
-  return [heading, '', `Derived from ${origin}.`, '', entryTable(source.entries)].join('\n');
+  return [heading, '', `Derived from ${origin}.`, '', entryTable(source.entries, linkOf)].join('\n');
 };
 
 const renderCoverage = (sources: DeprecationSource[], framework: Framework): string =>
@@ -144,7 +150,11 @@ const renderIntro = (): string =>
       'breaks that comparison.',
   ].join('\n');
 
-export const renderDeprecationsReference = (sources: DeprecationSource[], framework: Framework): string =>
+export const renderDeprecationsReference = (
+  sources: DeprecationSource[],
+  framework: Framework,
+  linkOf: ReferenceLink
+): string =>
   [
     '# Deprecated API',
     '',
@@ -158,7 +168,7 @@ export const renderDeprecationsReference = (sources: DeprecationSource[], framew
     '',
     renderLocatingGuidance(framework),
     '',
-    ...sources.flatMap((source) => [renderSource(source, framework), '']),
+    ...sources.flatMap((source) => [renderSource(source, framework, linkOf), '']),
   ]
     .join('\n')
     .trimEnd();

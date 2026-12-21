@@ -1,7 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { A11yIntegrationExamples } from '@porsche-design-system/docs-components/examples/A11yIntegrationExamples';
-import { tagDismissibleMeta } from '@/app/(main)/components/tag-dismissible/tag-dismissible.meta';
+import AccessibilityOverview from '@/app/(main)/components/tag-dismissible/accessibility/overview.mdx';
+import AccessibilityTests from '@/app/(main)/components/tag-dismissible/accessibility/tests.mdx';
 import { getAccessibilityExamples } from '@/utils/accessibilityExamples';
 
 export const metadata = {
@@ -13,8 +14,13 @@ export const metadata = {
 
 <TableOfContents headings={['Accessibility support', 'Development considerations', 'Integration examples', 'Tests']} />
 
-<tagDismissibleMeta.accessibility.overview />
+<AccessibilityOverview />
 
-<A11yIntegrationExamples examples={getAccessibilityExamples(tagDismissibleMeta.accessibility.examples)} />
+<A11yIntegrationExamples
+  examples={getAccessibilityExamples([
+    'components/tag-dismissible/accessibility/dismiss-button-aria-on-host-vs-aria-prop',
+    'components/tag-dismissible/accessibility/tag-without-descriptive-label',
+  ])}
+/>
 
-<tagDismissibleMeta.accessibility.tests />
+<AccessibilityTests />
