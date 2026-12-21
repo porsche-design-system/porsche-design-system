@@ -1,8 +1,8 @@
 import { ComponentStatus } from '@porsche-design-system/docs-components/structure/ComponentStatus';
 import { ComponentApi } from '@porsche-design-system/docs-components/reference/ComponentApi';
+import { ComponentApiLegend } from '@porsche-design-system/docs-components/reference/ComponentApiLegend';
 import { componentMeta } from '@porsche-design-system/component-meta';
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
-import { selectMeta } from '@/app/(main)/components/select/select.meta';
 
 export const metadata = {
   title: 'Select: API - Components',
@@ -12,12 +12,28 @@ export const metadata = {
 
 # Select <ComponentStatus tagName="p-select"></ComponentStatus>
 
-<TableOfContents headings={['Select', 'Select Option']} />
+<TableOfContents headings={['Select', 'Select Option', 'Optgroup']} />
 
 ## Select
 
-<ComponentApi api={selectMeta.api} showTableOfContents={false} />
+<ComponentApi api={componentMeta['p-select']} showTableOfContents={false} showLegend={false} />
 
 ## Select Option
 
-<ComponentApi api={componentMeta['p-select-option']} showTableOfContents={false} headingIdPrefix="select-option" />
+<ComponentApi
+  api={componentMeta['p-select-option']}
+  showTableOfContents={false}
+  showLegend={false}
+  headingIdPrefix="select-option"
+/>
+
+## Optgroup
+
+<ComponentApi
+  api={componentMeta['p-optgroup']}
+  showTableOfContents={false}
+  showLegend={false}
+  headingIdPrefix="optgroup"
+/>
+
+<ComponentApiLegend apis={[componentMeta['p-select'], componentMeta['p-select-option'], componentMeta['p-optgroup']]} />

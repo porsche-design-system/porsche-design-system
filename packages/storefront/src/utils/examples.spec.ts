@@ -122,15 +122,21 @@ describe('withColorScheme()', () => {
 });
 
 describe('client components', () => {
-  const srcDir = path.resolve(import.meta.dirname, '..');
-  const clientFiles = (fs.readdirSync(srcDir, { recursive: true }) as string[])
+  const storefrontDir = path.resolve(import.meta.dirname, '../..');
+  // The Storefront's own, and the React implementations of the components MDX uses.
+  const clientFiles = ['src', path.join('projects', 'docs-components', 'src')]
+    .flatMap((dir) =>
+      (fs.readdirSync(path.join(storefrontDir, dir), { recursive: true }) as string[]).map((file) =>
+        path.join(dir, file)
+      )
+    )
     .filter((file) => /\.tsx?$/.test(file) && !file.endsWith('.spec.ts'))
-    .map((file) => [file, fs.readFileSync(path.join(srcDir, file), 'utf8')] as const)
+    .map((file) => [file, fs.readFileSync(path.join(storefrontDir, file), 'utf8')] as const)
     .filter(([, source]) => /^\s*['"]use client['"]/.test(source));
 
   it('should be found', () => {
     expect(clientFiles.map(([file]) => file)).toContain(
-      path.join('components', 'mdx', 'examples', 'WebsiteViewer', 'WebsiteViewer.tsx')
+      path.join('projects', 'docs-components', 'src', 'components', 'examples', 'WebsiteViewer', 'WebsiteViewer.tsx')
     );
   });
 

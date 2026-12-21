@@ -1,4 +1,5 @@
 import { stylesheetsDeprecations } from '@porsche-design-system/stylesheets/meta';
+import { skillReference } from '@/outputs';
 import { type DeprecationSource, publicWrapperExport } from '../types';
 import { publishedSource } from './published';
 
@@ -21,6 +22,6 @@ export const collectStylesheetDeprecations = (): DeprecationSource =>
     origin: (framework) =>
       `the global CSS exposed by ${publicWrapperExport(framework, '/index.css')}, including ` +
       `${publicWrapperExport(framework, '/variables.css')} and ${publicWrapperExport(framework, '/color-scheme.css')}`,
-    reference: 'references/stylesheets.md',
+    reference: skillReference('stylesheets/introduction'),
     deprecations: stylesheetsDeprecations,
   });

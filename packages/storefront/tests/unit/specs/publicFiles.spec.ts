@@ -20,14 +20,19 @@ const ADDS_BASE_PATH = new Set(['withBasePath', 'getStorefrontUrl']);
 
 type PublicFile = { file: string; line: number; path: string; node: ts.Node };
 
+/** The React implementations of the components MDX uses; their Markdown side writes routes, which each output resolves. */
+const docsComponentsDir = path.join(storefrontDir, 'projects', 'docs-components', 'src');
+
 /**
  * The sources of the Storefront, without their tests and without its stories: those write their media as an app does,
  * `assets/lights.jpg`, which `StoryPreview` resolves against its `baseUrl`.
  */
-const sourceFiles = fs
-  .readdirSync(srcDir, { recursive: true, encoding: 'utf8' })
-  .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|stories)\.tsx?$/.test(file))
-  .map((file) => path.join(srcDir, file));
+const sourceFiles = [srcDir, docsComponentsDir].flatMap((dir) =>
+  fs
+    .readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|stories|md|contract)\.tsx?$/.test(file))
+    .map((file) => path.join(dir, file))
+);
 
 const publicFiles: PublicFile[] = sourceFiles.flatMap((file) => {
   const source = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);

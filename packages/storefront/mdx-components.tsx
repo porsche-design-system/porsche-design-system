@@ -1,5 +1,5 @@
+import { mdxComponents } from '@porsche-design-system/docs-components/elements';
 import type { MDXComponents } from 'mdx/types';
-import { mdxComponents } from '@/components/mdx/elements/mdxComponents';
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return { ...mdxComponents, ...components };
