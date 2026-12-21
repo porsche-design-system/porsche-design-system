@@ -1,3 +1,4 @@
+import type { Framework } from '@porsche-design-system/shared/models';
 import type { Root } from 'mdast';
 import { describe, expect, it } from 'vitest';
 import {
@@ -10,12 +11,13 @@ import {
   pageToMarkdown,
 } from '../../../src/renderer';
 
-const page = (route: string, kind: Page['kind'], tab?: string): Page => ({
+const page = (route: string, framework?: Framework, tab?: string): Page => ({
   route,
   file: `${route}/page.mdx`,
+  framework,
   metadata: {},
-  kind,
-  frameworks: kind === 'specific' ? ['react'] : ['vanilla-js', 'angular', 'react', 'vue'],
+  frameworks: framework ? [framework] : ['vanilla-js', 'angular', 'react', 'vue'],
+  differs: false,
   trees: {},
   documents: [],
   place: {
@@ -25,7 +27,7 @@ const page = (route: string, kind: Page['kind'], tab?: string): Page => ({
   },
 });
 
-const GETTING_STARTED = page('developing/react/getting-started', 'specific', 'Getting Started');
+const GETTING_STARTED = page('developing/react/getting-started', 'react', 'Getting Started');
 
 describe('pageTitle', () => {
   it('names a tab after its sitemap page', () => {
@@ -40,7 +42,7 @@ describe('documents', () => {
     children: [{ type: 'paragraph', children: [{ type: 'link', url, children: [{ type: 'text', value: 'Link' }] }] }],
   });
   const code: PageDocument = {
-    kind: 'example-code',
+    kind: 'pattern',
     id: 'patterns/header/overlay',
     title: 'Header: Overlay',
     url: '/examples/patterns/header/overlay/index.html',
@@ -53,8 +55,8 @@ describe('documents', () => {
     },
   };
   const header: Page = {
-    ...page('patterns/header', 'independent'),
-    trees: { react: link('document:example-code/patterns/header/overlay#indexhtml') },
+    ...page('patterns/header'),
+    trees: { react: link('document:pattern/patterns/header/overlay#indexhtml') },
     documents: [code],
   };
   const resolve: LinkResolver = ({ kind, document, hash, route }, source) =>
@@ -70,19 +72,19 @@ describe('documents', () => {
     );
     expect(() =>
       pageToMarkdown(
-        { ...header, trees: { react: link('document:example-code/patterns/header/overlay#mainjs') } },
+        { ...header, trees: { react: link('document:pattern/patterns/header/overlay#mainjs') } },
         'react',
         site,
         resolve
       )
-    ).toThrow('document:example-code/patterns/header/overlay#mainjs (no such heading)');
+    ).toThrow('document:pattern/patterns/header/overlay#mainjs (no such heading)');
   });
 
   it('fails for a link to a document no page brings along', () => {
     const site = createSite([header.route], [{ ...header, documents: [] }]);
 
     expect(() => pageToMarkdown(header, 'react', site, resolve)).toThrow(
-      'patterns/header/page.mdx: broken links: document:example-code/patterns/header/overlay#indexhtml (no such document)'
+      'patterns/header/page.mdx: broken links: document:pattern/patterns/header/overlay#indexhtml (no such document)'
     );
   });
 
@@ -91,7 +93,7 @@ describe('documents', () => {
 
     expect(documentToMarkdown(header, code, site, resolve)).toBe('## index.html\n\n[Link](#indexhtml)\n');
     expect(() => documentToMarkdown(header, { ...code, tree: link('/patterns/footer') }, site, resolve)).toThrow(
-      'patterns/header/page.mdx: document "example-code/patterns/header/overlay": broken links: /patterns/footer (no such route)'
+      'patterns/header/page.mdx: document "pattern/patterns/header/overlay": broken links: /patterns/footer (no such route)'
     );
   });
 
@@ -99,7 +101,7 @@ describe('documents', () => {
     expect(() =>
       createSite([], [header, { ...header, route: 'patterns/footer', file: 'patterns/footer/page.mdx' }])
     ).toThrow(
-      'patterns/footer/page.mdx: the document "example-code/patterns/header/overlay" is brought along by two pages.'
+      'patterns/footer/page.mdx: the document "pattern/patterns/header/overlay" is brought along by two pages.'
     );
   });
 });

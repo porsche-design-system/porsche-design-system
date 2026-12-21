@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { matchesRoute } from '@porsche-design-system/docs-components/markdown';
 import { describe, expect, it } from 'vitest';
-import { type Category, getPath, sitemap } from '@/sitemap';
-import { getStorefrontPages } from '@/utils/markdownPages';
+import { markdownOutput } from '@/outputs/markdown';
+import { getSitemapSources } from '@/outputs/sitemapSources';
 import { localPorscheDesignSystemVersion } from '@/utils/porscheDesignSystemVersion';
 
 /**
@@ -19,7 +20,12 @@ const markdownFiles = fs
   .map((file) => file.split(path.sep).join('/'))
   .sort();
 
-const { markdownPages } = getStorefrontPages();
+/** The pages of the sitemap by what the definition of the output says of them; the base URL plays no part in that. */
+const { exclude, linked, extra } = markdownOutput('');
+const sitemapPages = getSitemapSources().pages;
+const isLinked = (route: string): boolean => route in linked;
+const isExcluded = (route: string): boolean => exclude.some((pattern) => matchesRoute(pattern, route));
+const markdownPages = [...sitemapPages, ...extra].filter(({ route }) => !isLinked(route) && !isExcluded(route));
 
 const read = (file: string): string => fs.readFileSync(path.join(distDir, file), 'utf8');
 
@@ -57,26 +63,25 @@ const withVersionPlaceholder = (content: string): string =>
     .replaceAll(AUDIT_SOURCE_VERSION, '(PDS <version>)');
 
 describe('Storefront Markdown', () => {
-  it('has a file for every page and tab of the sitemap, but for the changelog and those that opt out', () => {
-    const leaves = Object.entries(sitemap as Record<string, Category>).flatMap(([categoryKey, { pages }]) =>
-      Object.entries(pages).flatMap(([pageKey, page]) =>
-        (page.tabs
-          ? Object.entries(page.tabs).map(([tabKey, tab]) => ({
-              route: getPath(categoryKey, pageKey, tabKey),
-              optsOut: tab.markdown === false,
-            }))
-          : [{ route: getPath(categoryKey, pageKey), optsOut: page.markdown === false }]
-        ).map(({ route, optsOut }) => ({ route: route.replace(/^\/+|\/+$/g, ''), optsOut }))
-      )
+  it('resolves to the files its definition describes', async () => {
+    const description = fs.readFileSync(
+      path.resolve(import.meta.dirname, '../../../generated/outputs/markdown.txt'),
+      'utf8'
     );
-    const written = (route: string): boolean => markdownFiles.includes(`${route}.md`);
 
-    expect(leaves.length).toBeGreaterThan(0);
-    expect(leaves.filter(({ route, optsOut }) => !optsOut && !written(route)).map(({ route }) => route)).toEqual([
-      'news/changelog',
-    ]);
-    expect(leaves.filter(({ route, optsOut }) => optsOut && written(route))).toEqual([]);
-    expect(markdownFiles).toEqual(expect.arrayContaining(markdownPages.map(({ route }) => `${route}.md`)));
+    // Every file but `llms.txt`, the index, which is no file of a page.
+    expect(description).toContain(` ${markdownFiles.length - 1} files.`);
+    await expect(description).toMatchFileSnapshot('__snapshots__/outputs/markdown.txt');
+  });
+
+  it('has a file for every page and tab of the sitemap, but for those its definition leaves out or links elsewhere', () => {
+    const written = (route: string): boolean => markdownFiles.includes(`${route}.md`);
+    const leftOut = sitemapPages.map(({ route }) => route).filter((route) => isLinked(route) || isExcluded(route));
+
+    expect(markdownPages.length).toBeGreaterThan(0);
+    expect(markdownPages.map(({ route }) => route).filter((route) => !written(route))).toEqual([]);
+    expect(leftOut.length).toBeGreaterThan(0);
+    expect(leftOut.filter(written)).toEqual([]);
   });
 
   it('is linked from the HTML of every page with Markdown', () => {
