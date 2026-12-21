@@ -42,8 +42,7 @@ const url = (file: string): string => `${baseUrl}/${file}`;
 
 /** How the Markdown follows the routes of the HTML pages, described once in `llms.txt`, with an example. */
 const paths = (example: string, exampleRoute: string, exampleCode?: string): string[] => [
-  'Each entry below links a page, or its first tab and names its tabs. The Markdown follows the routes of the HTML ' +
-    'pages:',
+  'Each entry below links a page, or each of the tabs of a page. The Markdown follows the routes of the HTML pages:',
   '',
   `- \`<route>.md\`: a page, or one of its tabs as \`<page>/<tab>.md\`, e.g. ${url(example)} for ` +
     `${htmlLink(baseUrl, exampleRoute)}.`,
@@ -144,7 +143,7 @@ const buildMarkdown = async (): Promise<void> => {
       '',
       ...paths(pathOf(pages[0]), pages[0].route, files.find(({ type }) => type === 'example')?.path),
       // One entry per sitemap page, in sitemap order, a page linked elsewhere in its place; the optional pages last.
-      ...indexSections(output),
+      ...indexSections(output, { linkTabs: true }),
       '',
     ].join('\n')
   );

@@ -19,7 +19,7 @@ AI coding agents work better with plain Markdown than with a rendered web page. 
 
 ## llms.txt
 
-[llms.txt](https://designsystem.porsche.com/llms.txt) is where an agent starts. It follows the [llms.txt proposal](https://llmstxt.org): a section for each category of this documentation, and a line for each page with its description and a link to its Markdown. It also explains how the addresses below are built, so an agent can go straight to the page it needs.
+[llms.txt](https://designsystem.porsche.com/llms.txt) is where an agent starts. It follows the [llms.txt proposal](https://llmstxt.org): a section for each category of this documentation, and a line for each page with its description and a link to its Markdown, or to the Markdown of each of its tabs. It also explains how the addresses below are built.
 
 ## A Markdown File for Every Page
 

@@ -37,6 +37,8 @@ const read = (file: string): string => fs.readFileSync(path.join(distDir, file),
 const SIZE_LIMIT = 100_000;
 const SIZE_BUDGET = 50_000;
 const LARGE_FILES: Record<string, string> = {
+  'llms.txt':
+    'The index links every tab of every page: an agent that may only open an address it was given reaches each page from it. Split, it would have to be read in parts to find a page.',
   'news/migration-guide/porsche-design-system.md':
     'The migration from v3 to v4 is one task, which an agent reads end to end; split, it would read only a part of it.',
   'examples/templates/personalized-mailing/no-video.md':
