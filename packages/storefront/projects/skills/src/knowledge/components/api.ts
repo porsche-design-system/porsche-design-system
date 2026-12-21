@@ -23,7 +23,7 @@ export const componentStatus = (meta: {
 }): ComponentStatus | undefined =>
   meta.isDeprecated ? 'deprecated' : meta.isExperimental ? 'experimental' : undefined;
 
-export const componentStatusFlag = (meta: { isDeprecated?: boolean; isExperimental?: boolean }): string => {
+const componentStatusFlag = (meta: { isDeprecated?: boolean; isExperimental?: boolean }): string => {
   const status = componentStatus(meta);
   return status ? ` _(${status})_` : '';
 };

@@ -10,7 +10,7 @@ import { tryRenderMdxToMarkdown } from '../mdx/renderMdxToMarkdown';
  * generated in the light color scheme.
  */
 
-export const EXAMPLE_EXTENSION: Record<Framework, string> = {
+const EXAMPLE_EXTENSION: Record<Framework, string> = {
   'vanilla-js': 'html',
   angular: 'ts',
   react: 'tsx',

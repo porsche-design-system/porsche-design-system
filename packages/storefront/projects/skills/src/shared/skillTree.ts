@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { FRAMEWORKS, type Framework, frameworkSuffixMap } from '@porsche-design-system/shared';
+import { type Framework, frameworkSuffixMap } from '@porsche-design-system/shared';
 import { getSkillName, type SkillId } from '../registry';
 import { resolveFrameworkPlaceholder } from './links';
 
-export const SKILL_STAGING_DIR = 'packages/storefront/projects/skills/generated';
+const SKILL_STAGING_DIR = 'packages/storefront/projects/skills/generated';
 
 /** The staged tree of one framework, named by its suffix (`js`, not `vanilla-js`) like the skills in it. */
 export const stagedFrameworkDir = (framework: Framework): string =>
@@ -12,9 +12,6 @@ export const stagedFrameworkDir = (framework: Framework): string =>
 
 export const stagedSkillDir = (skillId: SkillId, framework: Framework): string =>
   `${stagedFrameworkDir(framework)}/skills/${getSkillName(skillId, framework)}`;
-
-export const stagedSkillDirs = (skillId: SkillId): Record<Framework, string> =>
-  Object.fromEntries(FRAMEWORKS.map((fw) => [fw, stagedSkillDir(skillId, fw)])) as Record<Framework, string>;
 
 /** Built wrapper roots used to validate references to sibling package artifacts. */
 export const WRAPPER_DIST_DIRS: Record<Framework, string> = {

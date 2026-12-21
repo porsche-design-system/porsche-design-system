@@ -11,7 +11,7 @@ import { REPORT_TEMPLATE_FILE } from './reportTemplate';
 
 /** Builds the complete audit procedure. Version-specific facts stay in the sibling knowledge skill. */
 
-export const skillName = (framework: Framework): string => getSkillName('audit-deprecations', framework);
+const skillName = (framework: Framework): string => getSkillName('audit-deprecations', framework);
 
 const FRAMEWORK_WRAPPERS = ['react', 'angular', 'vue'] as const;
 

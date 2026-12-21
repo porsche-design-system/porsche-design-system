@@ -18,7 +18,7 @@ const lookUp = (id: string): Example => {
   return example;
 };
 
-export const toSkillExample = (id: string): SkillExample => {
+const toSkillExample = (id: string): SkillExample => {
   const example = lookUp(id);
   if (example.kind !== 'story' && example.kind !== 'framework') {
     throw new Error(`[skills] "${id}" is a ${example.kind}, not a story or framework example`);
@@ -27,7 +27,7 @@ export const toSkillExample = (id: string): SkillExample => {
   return { id, title, ...(description !== undefined && { description: parseMdxToMdast(description) }), code };
 };
 
-export const toSkillAccessibilityExample = (id: string): SkillAccessibilityExample => {
+const toSkillAccessibilityExample = (id: string): SkillAccessibilityExample => {
   const example = lookUp(id);
   if (example.kind !== 'accessibility') {
     throw new Error(`[skills] "${id}" is a ${example.kind}, not an accessibility example`);
