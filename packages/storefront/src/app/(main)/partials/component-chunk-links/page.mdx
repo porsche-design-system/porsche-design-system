@@ -1,7 +1,7 @@
 import { TableOfContents } from '@porsche-design-system/docs-components/structure/TableOfContents';
 import { PartialDocs } from '@porsche-design-system/docs-components/reference/PartialDocs';
 import { getPartialDocs } from '@/utils/partials/getPartialDocs';
-import { COMPONENT_CHUNK_NAMES } from '../../../../../../components-js/projects/components-wrapper/lib/chunksManifest';
+import { TAG_NAMES_WITH_CHUNK } from '@porsche-design-system/shared';
 
 export const metadata = {
   title: 'Component Chunk Links - Partials',
@@ -27,11 +27,11 @@ An in-depth optimization guide can be found at
 
 ## Supported options
 
-| Option       | Description                                                                                                                                                                           | Type                                                                       | Default  |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------- |
-| `components` | All components listed in the array are loaded from the CDN. By default, our core is always preloaded when using this partial.                                                         | <code>({COMPONENT_CHUNK_NAMES.map((x) => `'${x}'`).join(' \| ')})[]</code> | `[]`     |
-| `cdn`        | Decides from which CDN the resources are loaded.                                                                                                                                      | `'auto' \| 'cn'`                                                           | `'auto'` |
-| `format`     | Defines the output format of the partial. By default, it returns a html string, with `jsx` it returns valid jsx elements. When using the `js` option a javascript object is returned. | `'html' \| 'jsx' \| 'js'`                                                  | `'html'` |
+| Option       | Description                                                                                                                                                                           | Type                                                                                                    | Default  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------- |
+| `components` | All components listed in the array are loaded from the CDN. By default, our core is always preloaded when using this partial.                                                         | <code>({TAG_NAMES_WITH_CHUNK.map((tagName) => `'${tagName.replace('p-', '')}'`).join(' \| ')})[]</code> | `[]`     |
+| `cdn`        | Decides from which CDN the resources are loaded.                                                                                                                                      | `'auto' \| 'cn'`                                                                                        | `'auto'` |
+| `format`     | Defines the output format of the partial. By default, it returns a html string, with `jsx` it returns valid jsx elements. When using the `js` option a javascript object is returned. | `'html' \| 'jsx' \| 'js'`                                                                               | `'html'` |
 
 When using `jsx` in the `format` option, it is necessary to have `react/jsx-runtime` as a dependency in the project
 included.

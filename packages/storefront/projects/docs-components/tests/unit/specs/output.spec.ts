@@ -9,7 +9,13 @@ const packageRoot = path.resolve(import.meta.dirname, '../../..');
 /** Resolves the output of a definition of `tests/unit/fixtures/output.ts`, in Node, with the hooks. */
 const resolveFixture = async (
   definition: string
-): Promise<{ description: string; files: Record<string, string>; landing?: string }> => {
+): Promise<{
+  description: string;
+  files: Record<string, string>;
+  landing?: string;
+  index: { category: string; entries: string[] }[];
+  introduction?: string;
+}> => {
   const { stdout } = await promisify(execFile)(
     process.execPath,
     ['--import', 'tsx', '--import', './src/renderer/register.mjs', 'tests/unit/fixtures/output.ts', definition],
@@ -109,15 +115,16 @@ describe('resolveOutput', () => {
       [
         '# Output "skill"',
         '',
-        'Written for vue. 6 files.',
+        'Written for vue. 7 files.',
         '',
-        '## Pages: route → file (5)',
+        '## Pages: route → file (6)',
         '',
         'guide/examples → references/guide/examples.md',
         'guide/usage → references/guide/usage.md',
         'styles/examples → references/styles/examples.md',
         'patterns → references/patterns.md',
         'redirects → references/redirects.md',
+        'guide/more/links → references/guide/more/links.md',
         '',
         '## Examples as files: kind and id → file, with the page that shows it (1)',
         '',
@@ -139,12 +146,84 @@ describe('resolveOutput', () => {
       [
         '# Redirects',
         '',
-        '- [Guide](references/guide/examples.md)',
-        '- [Guide: Usage](references/guide/usage.md#usage)',
+        '- [Guide](guide/examples.md)',
+        '- [Guide: Usage](guide/usage.md#usage)',
         '- [Changelog](https://example.com/changelog/)',
         '- [Specific](https://example.com/specific/)',
         '',
       ].join('\n')
+    );
+  });
+
+  it('passes the file that holds a link, so the files of an output can link each other relatively', async () => {
+    const { files } = await resolveFixture('skill');
+
+    expect(files['references/patterns.md']).toContain(
+      '[index.html, style.css, main.js](code/patterns/header/overlay.md)'
+    );
+    expect(files['references/guide/more/links.md']).toBe(
+      [
+        '# Redirects',
+        '',
+        '- [Guide](../examples.md)',
+        '- [Guide: Usage](../usage.md#usage)',
+        '- [Changelog](https://example.com/changelog/)',
+        '- [Specific](https://example.com/specific/)',
+        '',
+      ].join('\n')
+    );
+  });
+
+  it('lists its pages for an index by category and sitemap page, a page published elsewhere in its place', async () => {
+    const { index, introduction } = await resolveFixture('web');
+
+    expect(index).toEqual([
+      {
+        category: 'Fixtures',
+        entries: [
+          'page: page',
+          // Its first tab is left out, so its entry starts with the first that is written.
+          'guide: guide/usage',
+          'styles: styles/examples',
+          'specific: specific',
+          'patterns: patterns',
+          'redirects: redirects',
+          'changelog → https://example.com/CHANGELOG.md',
+        ],
+      },
+      { category: 'Optional', entries: ['license: license'] },
+    ]);
+    expect(introduction).toBeUndefined();
+  });
+
+  it('renders the introduction of its index with its links, from where the index is written', async () => {
+    const { introduction, files, index } = await resolveFixture('skill');
+
+    expect(introduction).toBe(
+      [
+        '# Instructions',
+        '',
+        'Read the [guide](references/guide/examples.md) and its [usage](references/guide/usage.md#usage), then the [setup](#setup).',
+        '',
+        'Written for Vue.',
+        '',
+        '## Setup',
+        '',
+        'The [changelog](https://example.com/changelog/) is published elsewhere.',
+        '',
+      ].join('\n')
+    );
+    // It is no page of the output: no file, and no entry of the index.
+    expect(Object.keys(files)).not.toContain('SKILL.md');
+    expect(index.flatMap(({ entries }) => entries).join()).not.toContain('SKILL.md');
+  });
+
+  it('fails for an introduction that is not one file', async () => {
+    await expect(resolveFixture('introduction-differs')).rejects.toThrow(
+      /Output "web": .*instructions\.mdx differs per framework, but the introduction of an index is one file\./
+    );
+    await expect(resolveFixture('introduction-with-example')).rejects.toThrow(
+      /Output "web": .*documents\.mdx shows an example that is a file of its own, but the introduction of an index is one file\./
     );
   });
 
@@ -171,10 +250,11 @@ describe('resolveOutput', () => {
     );
   });
 
-  it('fails for two files at one path', async () => {
+  it('fails for two files at one path, the index included', async () => {
     await expect(resolveFixture('duplicate-path')).rejects.toThrow(
       'Output "web": writes guide.md, redirects.md more than once.'
     );
+    await expect(resolveFixture('index-at-page')).rejects.toThrow('Output "web": writes page.md more than once.');
   });
 
   it('fails for an example whose code is a file of its own in an output that names no file for its kind', async () => {

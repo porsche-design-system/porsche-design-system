@@ -14,7 +14,15 @@ export type {
 export type { Frontmatter } from './frontmatter';
 export { frontmatter } from './frontmatter';
 export type { PageMetadata } from './mdx';
-export type { Output, OutputDefinition, OutputFile, OutputSources, RoutePattern } from './output';
+export type {
+  IndexEntry,
+  IndexSection,
+  Output,
+  OutputDefinition,
+  OutputFile,
+  OutputSources,
+  RoutePattern,
+} from './output';
 export { describeOutput, matchesRoute, outputPaths, resolveOutput } from './output';
 export type {
   CollectOptions,

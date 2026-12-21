@@ -72,6 +72,8 @@ export const markdownOutput = (baseUrl: string) =>
       template: (id) => `examples/${id}.md`,
     },
 
+    index: { path: MARKDOWN_INDEX },
+
     // Absolute URLs, so a link works where the Markdown is read without its URL. A page without Markdown is linked
     // at its HTML page.
     links: {

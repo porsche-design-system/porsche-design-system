@@ -11,7 +11,9 @@
     }
   },
   "scripts": {
-    "build:skills": "node --import tsx --import ./scripts/skill-mdx-loader.mjs scripts/build-skills.ts",
+    "build:skills": "npm run build:skillTrees && npm run build:knowledgePreview",
+    "build:skillTrees": "node --import tsx --import ./scripts/skill-mdx-loader.mjs scripts/build-skills.ts",
+    "build:knowledgePreview": "node --import tsx --import @porsche-design-system/docs-components/register scripts/build-knowledge-preview.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:tests": "tsc --noEmit -p tsconfig.test.json",
     "lint": "biome lint",
@@ -21,6 +23,7 @@
   "devDependencies": {
     "@porsche-design-system/component-meta": "0.0.0",
     "@porsche-design-system/components-react": "4.12.0",
+    "@porsche-design-system/docs-components": "0.0.0",
     "@porsche-design-system/emotion": "0.0.0",
     "@porsche-design-system/examples": "0.0.0",
     "@porsche-design-system/examples-pages": "0.0.0",
