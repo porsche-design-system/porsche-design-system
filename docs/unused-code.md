@@ -69,8 +69,8 @@ Every finding is resolved in one of three ways.
    re-exports a set of source files into a published bundle, such as the `*-utils.ts` files that `src/utils-entry.ts` in
    `packages/components` re-exports, those source files go into `entry` with a pattern that matches them. The pattern
    can cover fewer files than the generator reads. `src/styles-entry.ts` re-exports everything only from the styles
-   files under `src/components/common`, so only those are an entry. Each entry and exception names one file, one pattern
-   or one dependency, and a comment above it gives the reason.
+   files under `src/components/common`, so only those are an entry. Each exception names one file or one dependency, and
+   a comment above it gives the reason.
 
 A new workspace needs no config while knip's defaults and plugins find its entry files. Add it to `workspaces` in the
 config only when it needs an entry or an exception.
