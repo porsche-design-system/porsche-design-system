@@ -161,15 +161,14 @@ describe('body scroll lock', () => {
   });
 
   afterEach(() => {
-    component.disconnectedCallback();
+    component.disconnectedCallback(); // releases the lock
     component.host.remove();
-    document.body.style.overflow = '';
   });
 
   it('should lock body scrolling while open', () => {
     component.open = true;
     component.componentWillRender();
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(getComputedStyle(document.body).overflow).toBe('hidden');
   });
 
   it('should unlock body scrolling when closed', () => {
@@ -177,14 +176,14 @@ describe('body scroll lock', () => {
     component.componentWillRender();
     component.open = false;
     component.componentWillRender();
-    expect(document.body.style.overflow).toBe('');
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
   });
 
   it('should unlock body scrolling when removed from the DOM while open', () => {
     component.open = true;
     component.componentWillRender();
     component.disconnectedCallback();
-    expect(document.body.style.overflow).toBe('');
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
   });
 });
 
@@ -280,14 +279,14 @@ describe('native dialog control', () => {
     component.componentWillRender();
     component.componentDidRender();
     component.disconnectedCallback();
-    expect(document.body.style.overflow).toBe('');
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
 
     component.connectedCallback();
 
     // the browser leaves `open` on a dialog it has taken out of the top layer
     expect(dialog.close).toHaveBeenCalledTimes(1);
     expect(dialog.showModal).toHaveBeenCalledTimes(2);
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(getComputedStyle(document.body).overflow).toBe('hidden');
   });
 
   it('should close the native dialog that was left open when it is connected again while closed', () => {
