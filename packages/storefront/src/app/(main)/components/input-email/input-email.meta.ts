@@ -2,14 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/input-email/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/input-email/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/input-email/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/input-email/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const inputEmailMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/input-email/default',
-  examples: ['components/input-email/form', 'components/input-email/slots'],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

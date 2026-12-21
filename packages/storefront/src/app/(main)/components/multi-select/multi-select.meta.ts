@@ -2,21 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/multi-select/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/multi-select/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/multi-select/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/multi-select/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const multiSelectMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/multi-select/default',
-  examples: [
-    'components/multi-select/form',
-    'components/multi-select/slots',
-    'components/multi-select/set-value',
-    'components/multi-select/optgroups',
-    'components/multi-select/async-filter',
-    'components/multi-select/selected-slot',
-  ],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

@@ -2,14 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/input-number/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/input-number/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/input-number/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/input-number/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const inputNumberMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/input-number/default',
-  examples: ['components/input-number/form', 'components/input-number/slots'],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

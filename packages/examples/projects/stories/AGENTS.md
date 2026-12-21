@@ -20,8 +20,7 @@ depends on it, such as an image per color scheme, reads it there; without it, th
 
 A story's module starts with `'use client'`, because the Storefront hands the story, functions included, to its client
 components. That is why its title lives in a `meta.ts` of its own: the server reads it from the generated index, never
-from the story. A page imports an example through `@porsche-design-system/examples/<id>`; the component's meta lists its
-id.
+from the story. A page imports an example through `@porsche-design-system/examples/<id>`.
 
 **`npm run build`** (in `build:examples:projects`) imports every example and generates two entry points into
 `generated/`, gitignored, in the shape every project of [`packages/examples`](../../AGENTS.md) exports. It fails on an

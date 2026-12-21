@@ -2,14 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/modal/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/modal/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/modal/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/modal/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const modalMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/modal/default',
-  examples: ['components/modal/scrollable', 'components/modal/alert-dialog', 'components/modal/custom-styling'],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [

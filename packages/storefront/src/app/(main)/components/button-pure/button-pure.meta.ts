@@ -2,18 +2,10 @@ import { componentMeta } from '@porsche-design-system/component-meta';
 import AccessibilityOverview from '@/app/(main)/components/button-pure/accessibility/overview.mdx';
 import AccessibilityTests from '@/app/(main)/components/button-pure/accessibility/tests.mdx';
 import IntroductionDescription from '@/app/(main)/components/button-pure/configurator/introduction.mdx';
-import Usage from '@/app/(main)/components/button-pure/usage/page.mdx';
 import type { ComponentDocsMeta } from '@/models/meta';
 
 export const buttonPureMeta = {
   introduction: IntroductionDescription,
-  configurator: 'components/button-pure/default',
-  examples: [
-    'components/button-pure/custom-clickable-area',
-    'components/button-pure/form',
-    'components/button-pure/form-attribute',
-  ],
-  usage: Usage,
   accessibility: {
     overview: AccessibilityOverview,
     examples: [
