@@ -62,12 +62,12 @@ import { PButton, PLink } from '@porsche-design-system/components-react/ssr';
 
 ## Keyboard Accessibility (Mandatory)
 
-| Requirement   | Implementation                                                                    |
-| ------------- | --------------------------------------------------------------------------------- |
-| Tab-reachable | All interactive elements reachable via Tab                                        |
-| No traps      | Users can always Tab out; overlays return focus to trigger on close               |
-| Route changes | Avoid focus loss on client-side navigation; consider moving focus to main heading |
-| Standard keys | `Enter`/`Space` for buttons; `Escape` to close dialogs                            |
+| Requirement   | Implementation                                                           |
+| ------------- | ------------------------------------------------------------------------ |
+| Tab-reachable | All interactive elements reachable via Tab                               |
+| No traps      | Users can always Tab out; overlays return focus to trigger on close      |
+| Route changes | `#main-content` takes the focus; its focus ring is drawn around the `h1` |
+| Standard keys | `Enter`/`Space` for buttons; `Escape` to close dialogs                   |
 
 ## Focus Styling (Mandatory)
 
@@ -75,6 +75,8 @@ import { PButton, PLink } from '@porsche-design-system/components-react/ssr';
 - Use `:focus-visible` for custom focus styling
 - When styling native elements, ensure focus states match PDS visual expectations
 - Prefer wrapping with or using a PDS component rather than inventing new focus styling
+- With Tailwind CSS, the PDS focus ring is `focus-visible:outline outline-focus outline-offset-2` plus a `rounded-*`
+  class. Don't keep a transparent outline for the unfocused state: High Contrast Mode paints it in a visible color
 
 ```css
 /* ❌ Never do this globally */

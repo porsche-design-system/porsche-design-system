@@ -9,8 +9,14 @@ import { getHeadingAnchorId } from '@/links';
  * and, for client components, its entire module graph — across the client boundary.
  */
 
+/** Shows the focus ring of the main content (`group/main` in the `(main)` layout), which is focused on navigation. */
 export const H1 = ({ children }: PropsWithChildren) => (
-  <PHeading tag="h1" size="3xl" id="main-heading" className="mt-fluid-lg mb-fluid-md max-w-(--max-width-prose)">
+  <PHeading
+    tag="h1"
+    size="3xl"
+    id="main-heading"
+    className="mt-fluid-lg mb-fluid-md w-fit max-w-(--max-width-prose) group-focus-visible/main:outline outline-focus outline-offset-2 rounded-lg"
+  >
     {children}
   </PHeading>
 );

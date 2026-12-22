@@ -50,7 +50,7 @@ export const CodeBlock = ({ language, label, className, heightClassName = 'max-h
         tabIndex: 0,
         ...(label && { role: 'region', 'aria-label': label }),
         // Passing `codeTagProps` replaces the language class the highlighter adds by default.
-        className: `language-${highlightLanguage} ${heightClassName} overflow-auto rounded-3xl focus-visible:outline-focus outline outline-solid outline-transparent outline-offset-2`,
+        className: `language-${highlightLanguage} ${heightClassName} overflow-auto rounded-3xl focus-visible:outline outline-focus outline-offset-2`,
       }}
     >
       {children}

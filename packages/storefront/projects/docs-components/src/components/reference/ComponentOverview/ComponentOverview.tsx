@@ -139,7 +139,7 @@ export const ComponentOverview = () => {
                   <code className="inline-block my-static-xs">
                     <button
                       type="button"
-                      className="cursor-pointer text-start hover:text-contrast-medium rounded-sm focus-visible:outline-focus outline outline-solid outline-transparent outline-offset-2"
+                      className="cursor-pointer text-start hover:text-contrast-medium rounded-sm focus-visible:outline outline-focus outline-offset-2"
                       aria-expanded={isExpanded}
                       onClick={() => toggleProp(id)}
                     >
