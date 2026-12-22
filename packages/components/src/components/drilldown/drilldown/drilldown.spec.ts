@@ -23,25 +23,34 @@ const createItem = (identifier: string | undefined): HTMLElement => {
 };
 
 describe('body scroll lock', () => {
+  let component: Drilldown;
+
+  // only a connected host holds the lock
+  const initConnectedComponent = (): void => {
+    component = initComponent();
+    document.body.append(component.host);
+  };
+
   afterEach(() => {
-    document.body.style.overflow = '';
+    component.disconnectedCallback(); // releases the lock
+    component.host.remove();
   });
 
   it('should lock body scrolling when opened', () => {
-    const component = initComponent();
+    initConnectedComponent();
 
     component.openChangeHandler(true);
 
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(getComputedStyle(document.body).overflow).toBe('hidden');
   });
 
   it('should unlock body scrolling when closed', () => {
-    const component = initComponent();
+    initConnectedComponent();
     component.openChangeHandler(true);
 
     component.openChangeHandler(false);
 
-    expect(document.body.style.overflow).toBe('');
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
   });
 });
 
@@ -54,6 +63,26 @@ describe('native dialog visibility', () => {
     component.componentDidRender();
 
     expect(component['dialog'].showModal).toHaveBeenCalledTimes(1);
+  });
+
+  it('should open the native dialog as a modal again and lock the page when it is connected again while open', () => {
+    const component = initComponent();
+    document.body.append(component.host);
+    component.open = true;
+    component.openChangeHandler(true);
+    component.componentDidRender();
+    component.disconnectedCallback();
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
+
+    component.connectedCallback();
+
+    // the browser leaves `open` on a dialog it has taken out of the top layer
+    expect(component['dialog'].close).toHaveBeenCalledTimes(1);
+    expect(component['dialog'].showModal).toHaveBeenCalledTimes(2);
+    expect(getComputedStyle(document.body).overflow).toBe('hidden');
+
+    component.disconnectedCallback();
+    component.host.remove();
   });
 
   it('should close the native dialog when open becomes false', () => {

@@ -20,6 +20,7 @@ import {
   onCancelDialog,
   onClickDialog,
   parseAndGetAriaAttributes,
+  reconnectDialog,
   setScrollLock,
   showDialog,
   type TopLayerController,
@@ -118,8 +119,15 @@ export class Sheet {
     return hasAnyPropValueChanged(changes);
   }
 
+  public connectedCallback(): void {
+    reconnectDialog(this.host, this.dialog, this.open, this.topLayer.requestShow);
+    if (this.dialog) {
+      this.swipeController.sync(); // destroyed in `disconnectedCallback()`
+    }
+  }
+
   public componentWillRender(): void {
-    setScrollLock(this.open);
+    setScrollLock(this.host, this.open);
   }
 
   public componentDidRender(): void {
@@ -132,7 +140,7 @@ export class Sheet {
   }
 
   public disconnectedCallback(): void {
-    setScrollLock(false);
+    setScrollLock(this.host, false);
     this.topLayer.cancel();
     this.swipeController.destroy();
   }
