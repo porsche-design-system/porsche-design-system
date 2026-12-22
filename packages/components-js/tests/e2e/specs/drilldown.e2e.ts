@@ -9,7 +9,6 @@ import {
   getActiveElementProp,
   getActiveElementTagName,
   getActiveElementTagNameInShadowRoot,
-  getAttribute,
   getElementStyle,
   getEventSummary,
   getHTMLAttributes,
@@ -31,7 +30,6 @@ const getDrilldownItem = (page: Page, identifier: string) =>
   page.locator(`p-drilldown-item[identifier="${identifier}"] .button`);
 const getDrilldownItemScroller = (page: Page, identifier: string) =>
   page.locator(`p-drilldown-item[identifier="${identifier}"] .scroller`);
-const getBodyStyle = async (page: Page) => getAttribute(page.locator('body'), 'style');
 
 const waitForFlyoutTransition = (page: Page) => waitForAnimationsFinished(getHost(page));
 
@@ -452,28 +450,26 @@ test.describe('focus behavior', () => {
 });
 
 test.describe('scroll lock', () => {
-  const bodyLockedStyle = 'overflow: hidden;';
-
   test('should prevent page from scrolling when open', async ({ page }) => {
     await initBasicDrilldown(page, { open: false });
-    expect(await getBodyStyle(page)).toBe(null);
+    await expect(page.locator('body')).toHaveCSS('overflow', 'visible');
 
     await openDrilldown(page);
-    expect(await getBodyStyle(page)).toBe(bodyLockedStyle);
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
 
     await setProperty(getHost(page), 'open', false);
     await waitForStencilLifecycle(page);
-    expect(await getBodyStyle(page)).toBe('');
+    await expect(page.locator('body')).toHaveCSS('overflow', 'visible');
   });
 
   test('should prevent page from scrolling when initially open', async ({ page }) => {
     await initBasicDrilldown(page, { open: true });
-    expect(await getBodyStyle(page)).toBe(bodyLockedStyle);
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
   });
 
   test('should remove overflow hidden from body if unmounted', async ({ page }) => {
     await initBasicDrilldown(page, { open: true });
-    expect(await getBodyStyle(page)).toBe(bodyLockedStyle);
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
 
     await page.evaluate(() => {
       const drilldown = document.querySelector('p-drilldown');
@@ -482,7 +478,7 @@ test.describe('scroll lock', () => {
     });
     await waitForStencilLifecycle(page);
 
-    expect(await getBodyStyle(page)).toBe('');
+    await expect(page.locator('body')).toHaveCSS('overflow', 'visible');
   });
 });
 

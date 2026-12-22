@@ -35,7 +35,7 @@ describe('componentWillRender', () => {
     component.open = true;
     component.componentWillRender();
 
-    expect(utilsSpy).toHaveBeenCalledWith(true);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, true);
   });
 
   it('should call setScrollLock() with correct parameters if flyout is not open', () => {
@@ -43,7 +43,7 @@ describe('componentWillRender', () => {
     component.open = false;
     component.componentWillRender();
 
-    expect(utilsSpy).toHaveBeenCalledWith(false);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, false);
   });
 });
 
@@ -105,7 +105,7 @@ describe('disconnectedCallback', () => {
     component.open = true;
     component.disconnectedCallback(); // component gets removed from dom
 
-    expect(utilsSpy).toHaveBeenCalledWith(false);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, false);
   });
   it('should call unobserveChildren() with correct parameters', () => {
     const unobserveChildrenSpy = vi.spyOn(childrenObserverUtils, 'unobserveChildren');
@@ -155,14 +155,20 @@ describe('render', () => {
 });
 
 describe('body scroll lock', () => {
+  // only a connected host holds the lock
+  beforeEach(() => {
+    document.body.append(component.host);
+  });
+
   afterEach(() => {
-    document.body.style.overflow = '';
+    component.disconnectedCallback(); // releases the lock
+    component.host.remove();
   });
 
   it('should lock body scrolling while open', () => {
     component.open = true;
     component.componentWillRender();
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(getComputedStyle(document.body).overflow).toBe('hidden');
   });
 
   it('should unlock body scrolling when closed', () => {
@@ -170,14 +176,14 @@ describe('body scroll lock', () => {
     component.componentWillRender();
     component.open = false;
     component.componentWillRender();
-    expect(document.body.style.overflow).toBe('');
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
   });
 
   it('should unlock body scrolling when removed from the DOM while open', () => {
     component.open = true;
     component.componentWillRender();
     component.disconnectedCallback();
-    expect(document.body.style.overflow).toBe('');
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
   });
 });
 
@@ -237,6 +243,9 @@ describe('dismiss request', () => {
 describe('native dialog control', () => {
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
+    component.disconnectedCallback();
+    component.host.remove();
   });
 
   const stubDialog = (): HTMLDialogElement => {
@@ -260,6 +269,42 @@ describe('native dialog control', () => {
     component.componentDidRender();
     component.componentDidRender();
 
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+  });
+
+  it('should show the native dialog as a modal again and lock the page when it is connected again while open', () => {
+    const dialog = stubDialog();
+    document.body.append(component.host);
+    component.open = true;
+    component.componentWillRender();
+    component.componentDidRender();
+    component.disconnectedCallback();
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
+
+    component.connectedCallback();
+
+    // the browser leaves `open` on a dialog it has taken out of the top layer
+    expect(dialog.close).toHaveBeenCalledTimes(1);
+    expect(dialog.showModal).toHaveBeenCalledTimes(2);
+    expect(getComputedStyle(document.body).overflow).toBe('hidden');
+  });
+
+  it('should close the native dialog that was left open when it is connected again while closed', () => {
+    vi.useFakeTimers();
+    // without the overlay transition, as in Safari and Firefox, the dialog is closed once it has faded out
+    vi.stubGlobal('CSS', { supports: () => false });
+    const dialog = stubDialog();
+    component.open = true;
+    component.componentDidRender();
+    component.open = false;
+    component.componentDidRender();
+    component.disconnectedCallback(); // cancels the deferred close
+    vi.runAllTimers();
+    expect(dialog.open).toBe(true);
+
+    component.connectedCallback();
+
+    expect(dialog.close).toHaveBeenCalledTimes(1);
     expect(dialog.showModal).toHaveBeenCalledTimes(1);
   });
 

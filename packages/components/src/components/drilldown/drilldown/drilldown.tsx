@@ -21,6 +21,7 @@ import {
   getPrefixedTagNames,
   hasAnyPropValueChanged,
   parseAndGetAriaAttributes,
+  reconnectDialog,
   setScrollLock,
   validateProps,
 } from '../../../utils';
@@ -86,7 +87,7 @@ export class Drilldown {
 
   @Watch('open')
   public openChangeHandler(isOpen: boolean): void {
-    setScrollLock(isOpen);
+    setScrollLock(this.host, isOpen);
   }
 
   @Watch('activeIdentifier')
@@ -112,6 +113,7 @@ export class Drilldown {
   public connectedCallback(): void {
     this.handleMediaQueryS(this.matchMediaQueryS);
     this.matchMediaQueryS.addEventListener('change', this.handleMediaQueryS);
+    reconnectDialog(this.host, this.dialog, this.open, () => this.setDialogVisibility(true));
   }
 
   public async componentWillLoad(): Promise<void> {
@@ -121,7 +123,7 @@ export class Drilldown {
 
   public componentDidLoad(): void {
     if (this.open) {
-      setScrollLock(true);
+      setScrollLock(this.host, true);
       this.setDialogVisibility(true);
     }
   }
@@ -136,7 +138,7 @@ export class Drilldown {
   }
 
   public disconnectedCallback(): void {
-    setScrollLock(false);
+    setScrollLock(this.host, false);
     this.matchMediaQueryS.removeEventListener('change', this.handleMediaQueryS);
   }
 
