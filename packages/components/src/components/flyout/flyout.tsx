@@ -22,6 +22,7 @@ import {
   onCancelDialog,
   onClickDialog,
   parseAndGetAriaAttributes,
+  reconnectDialog,
   setScrollLock,
   showDialog,
   type TopLayerController,
@@ -140,10 +141,11 @@ export class Flyout {
       undefined,
       { subtree: false, childList: true, attributes: false }
     );
+    reconnectDialog(this.host, this.dialog, this.open, this.topLayer.requestShow);
   }
 
   public componentWillRender(): void {
-    setScrollLock(this.open);
+    setScrollLock(this.host, this.open);
   }
 
   public componentDidRender(): void {
@@ -166,7 +168,7 @@ export class Flyout {
   }
 
   public disconnectedCallback(): void {
-    setScrollLock(false);
+    setScrollLock(this.host, false);
     this.topLayer.cancel();
     unobserveChildren(this.host);
   }

@@ -23,12 +23,20 @@ const createItem = (identifier: string | undefined): HTMLElement => {
 };
 
 describe('body scroll lock', () => {
+  // only a connected host holds the lock
+  const initConnectedComponent = (): Drilldown => {
+    const component = initComponent();
+    document.body.append(component.host);
+    return component;
+  };
+
   afterEach(() => {
+    document.body.innerHTML = '';
     document.body.style.overflow = '';
   });
 
   it('should lock body scrolling when opened', () => {
-    const component = initComponent();
+    const component = initConnectedComponent();
 
     component.openChangeHandler(true);
 
@@ -36,7 +44,7 @@ describe('body scroll lock', () => {
   });
 
   it('should unlock body scrolling when closed', () => {
-    const component = initComponent();
+    const component = initConnectedComponent();
     component.openChangeHandler(true);
 
     component.openChangeHandler(false);
@@ -54,6 +62,26 @@ describe('native dialog visibility', () => {
     component.componentDidRender();
 
     expect(component['dialog'].showModal).toHaveBeenCalledTimes(1);
+  });
+
+  it('should open the native dialog as a modal again and lock the page when it is connected again while open', () => {
+    const component = initComponent();
+    document.body.append(component.host);
+    component.open = true;
+    component.openChangeHandler(true);
+    component.componentDidRender();
+    component.disconnectedCallback();
+    expect(document.body.style.overflow).toBe('');
+
+    component.connectedCallback();
+
+    // the browser leaves `open` on a dialog it has taken out of the top layer
+    expect(component['dialog'].close).toHaveBeenCalledTimes(1);
+    expect(component['dialog'].showModal).toHaveBeenCalledTimes(2);
+    expect(document.body.style.overflow).toBe('hidden');
+
+    component.disconnectedCallback();
+    component.host.remove();
   });
 
   it('should close the native dialog when open becomes false', () => {

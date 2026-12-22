@@ -21,7 +21,7 @@ describe('componentWillRender', () => {
     component.open = true;
     component.componentWillRender();
 
-    expect(utilsSpy).toHaveBeenCalledWith(true);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, true);
   });
 
   it('should call setScrollLock() with correct parameters if dialog is not open', () => {
@@ -29,7 +29,7 @@ describe('componentWillRender', () => {
     component.open = false;
     component.componentWillRender();
 
-    expect(utilsSpy).toHaveBeenCalledWith(false);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, false);
   });
 });
 
@@ -58,7 +58,7 @@ describe('disconnectedCallback', () => {
     component.open = true;
     component.disconnectedCallback();
 
-    expect(utilsSpy).toHaveBeenCalledWith(false);
+    expect(utilsSpy).toHaveBeenCalledWith(component.host, false);
     expect(destroySpy).toHaveBeenCalledTimes(1);
   });
 });
@@ -155,7 +155,14 @@ describe('dismiss request', () => {
 });
 
 describe('body scroll lock', () => {
+  // only a connected host holds the lock
+  beforeEach(() => {
+    document.body.append(component.host);
+  });
+
   afterEach(() => {
+    component.disconnectedCallback();
+    component.host.remove();
     document.body.style.overflow = '';
   });
 
@@ -184,6 +191,9 @@ describe('body scroll lock', () => {
 describe('native dialog control', () => {
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
+    component.disconnectedCallback();
+    component.host.remove();
   });
 
   const stubDialog = (): HTMLDialogElement => {
@@ -210,6 +220,42 @@ describe('native dialog control', () => {
     expect(dialog.showModal).toHaveBeenCalledTimes(1);
   });
 
+  it('should show the native dialog as a modal again and lock the page when it is connected again while open', () => {
+    const dialog = stubDialog();
+    document.body.append(component.host);
+    component.open = true;
+    component.componentWillRender();
+    component.componentDidRender();
+    component.disconnectedCallback();
+    expect(document.body.style.overflow).toBe('');
+
+    component.connectedCallback();
+
+    // the browser leaves `open` on a dialog it has taken out of the top layer
+    expect(dialog.close).toHaveBeenCalledTimes(1);
+    expect(dialog.showModal).toHaveBeenCalledTimes(2);
+    expect(document.body.style.overflow).toBe('hidden');
+  });
+
+  it('should close the native dialog that was left open when it is connected again while closed', () => {
+    vi.useFakeTimers();
+    // without the overlay transition, as in Safari and Firefox, the dialog is closed once it has faded out
+    vi.stubGlobal('CSS', { supports: () => false });
+    const dialog = stubDialog();
+    component.open = true;
+    component.componentDidRender();
+    component.open = false;
+    component.componentDidRender();
+    component.disconnectedCallback(); // cancels the deferred close
+    vi.runAllTimers();
+    expect(dialog.open).toBe(true);
+
+    component.connectedCallback();
+
+    expect(dialog.close).toHaveBeenCalledTimes(1);
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+  });
+
   it('should close the native dialog when open becomes false', () => {
     vi.useFakeTimers();
     const dialog = stubDialog();
@@ -230,7 +276,7 @@ describe('swipe gesture wiring', () => {
     vi.restoreAllMocks();
   });
 
-  it('should wire DOM listeners in componentDidRender and emit dismiss({ reason: "swipe" }) on a swipe handle drag', () => {
+  const setup = () => {
     const emitMock = vi.fn();
     component.dismiss = { emit: emitMock } as any;
     const dialog = component['dialog'];
@@ -257,13 +303,19 @@ describe('swipe gesture wiring', () => {
     component.open = true;
     component.swipeHandle = true;
 
+    swipeHandle.setPointerCapture = vi.fn();
+
+    return { emitMock, sheet, swipeHandle };
+  };
+
+  const pointer = { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, clientX: 50 };
+
+  it('should wire DOM listeners in componentDidRender and emit dismiss({ reason: "swipe" }) on a swipe handle drag', () => {
+    const { emitMock, sheet, swipeHandle } = setup();
     let now = 1_000;
     vi.spyOn(performance, 'now').mockImplementation(() => now);
 
     component.componentDidRender();
-
-    swipeHandle.setPointerCapture = vi.fn();
-    const pointer = { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, clientX: 50 };
 
     swipeHandle.dispatchEvent(new PointerEvent('pointerdown', { ...pointer, button: 0, buttons: 1, clientY: 100 }));
     now += 100;
@@ -277,5 +329,21 @@ describe('swipe gesture wiring', () => {
     const syntheticClick = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 });
     swipeHandle.dispatchEvent(syntheticClick);
     expect(syntheticClick.defaultPrevented).toBe(true);
+  });
+
+  it('should wire DOM listeners again when the sheet is connected again while open', () => {
+    const { sheet, swipeHandle } = setup();
+    component.componentDidRender();
+    component.disconnectedCallback();
+
+    swipeHandle.dispatchEvent(new PointerEvent('pointerdown', { ...pointer, button: 0, buttons: 1, clientY: 100 }));
+    swipeHandle.dispatchEvent(new PointerEvent('pointermove', { ...pointer, buttons: 1, clientY: 220 }));
+    expect(sheet.style.transform).toBe('');
+
+    component.connectedCallback();
+
+    swipeHandle.dispatchEvent(new PointerEvent('pointerdown', { ...pointer, button: 0, buttons: 1, clientY: 100 }));
+    swipeHandle.dispatchEvent(new PointerEvent('pointermove', { ...pointer, buttons: 1, clientY: 220 }));
+    expect(sheet.style.transform).toBe('translate3d(0px, 120px, 0px)');
   });
 });
