@@ -280,9 +280,9 @@ const Page = () => (
               </p-heading>
               {categories.map((category) => (
                 <p-accordion key={category.label} class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact={true}>
-                  <p-heading slot="summary" tag="h3" size="sm" weight="semibold">
+                  <p-text slot="summary" tag="span" size="sm" weight="semibold">
                     {category.label}
-                  </p-heading>
+                  </p-text>
                   {category.links.map((link) => (
                     <p-link-pure key={link} class="w-full ps-static-sm" icon="none">
                       <a href="#">{link}</a>

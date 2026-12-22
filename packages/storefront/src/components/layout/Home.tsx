@@ -408,9 +408,9 @@ export const Home = () => {
         <AppearAnimation animation="fade-in-up">
           <div className="[--p-accordion-px:var(--p-spacing-static-lg)] [--p-accordion-py:var(--p-spacing-static-lg)] grid gap-static-xs">
             <PAccordion background="frosted" open={openFaq === 0} onUpdate={handleFaqUpdate(0)}>
-              <PHeading slot="summary" tag="h3" size="md">
+              <PText slot="summary" tag="span" size="md">
                 How do I use the Porsche Design System?
-              </PHeading>
+              </PText>
               <PText color="contrast-medium">
                 <PLinkPure icon="none" underline={true}>
                   <DocsLink href="/developing/introduction">Get Started</DocsLink>
@@ -419,18 +419,18 @@ export const Home = () => {
               </PText>
             </PAccordion>
             <PAccordion background="frosted" open={openFaq === 1} onUpdate={handleFaqUpdate(1)}>
-              <PHeading slot="summary" tag="h3" size="md">
+              <PText slot="summary" tag="span" size="md">
                 What&apos;s the source of truth?
-              </PHeading>
+              </PText>
               <PText color="contrast-medium">
                 The coded components serve as the single source of truth for both design and development. The Figma
                 library is kept in sync but may occasionally diverge in minor details.
               </PText>
             </PAccordion>
             <PAccordion background="frosted" open={openFaq === 2} onUpdate={handleFaqUpdate(2)}>
-              <PHeading slot="summary" tag="h3" size="md">
+              <PText slot="summary" tag="span" size="md">
                 Can I customize components?
-              </PHeading>
+              </PText>
               <PText color="contrast-medium">
                 <PLinkPure icon="none" underline={true}>
                   <DocsLink href="/components/introduction">Components</DocsLink>
@@ -469,9 +469,9 @@ export const Home = () => {
               </PText>
             </PAccordion>
             <PAccordion background="frosted" open={openFaq === 3} onUpdate={handleFaqUpdate(3)}>
-              <PHeading slot="summary" tag="h3" size="md">
+              <PText slot="summary" tag="span" size="md">
                 Which frameworks are supported?
-              </PHeading>
+              </PText>
               <PText color="contrast-medium">
                 The Porsche Design System offers first-class support for React, Angular, Vue, and Vanilla JS — all built
                 on Web Components under the hood. Each framework comes with a dedicated wrapper package and full

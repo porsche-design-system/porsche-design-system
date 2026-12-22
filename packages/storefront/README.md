@@ -263,9 +263,9 @@ export const accordionStory: Story<'p-accordion'> = {
       },
       children: [
         {
-          tag: 'p-heading',
-          properties: { slot: 'summary', tag: 'h2', size: 'sm' },
-          children: ['Some Heading'],
+          tag: 'p-text',
+          properties: { slot: 'summary', tag: 'span', size: 'sm', weight: 'semibold' },
+          children: ['Some summary'],
         },
         'Some content',
       ],
@@ -278,7 +278,7 @@ Output (vanilla-js):
 
 ```html
 <p-accordion>
-  <p-heading slot="summary" tag="h2" size="sm">Some Heading</p-heading>
+  <p-text slot="summary" tag="span" size="sm" weight="semibold">Some summary</p-text>
   Some content
 </p-accordion>
 

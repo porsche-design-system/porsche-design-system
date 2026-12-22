@@ -3177,8 +3177,8 @@ exports[`should render dsr component for PAccordion 1`] = `
     opacity: 0;
     margin-top: 0px;
     grid-template-rows: 0fr;
-    visibility: hidden;
-    transition: visibility 0s linear var(--p-transition-duration,var(--p-duration-sm)), grid-template-rows var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out), padding-top var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out), opacity var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out);
+    content-visibility: hidden;
+    transition: content-visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out) allow-discrete, grid-template-rows var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out), padding-top var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out), opacity var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out);
   }
   details[open] &gt; div {
     opacity: 1;
@@ -3187,8 +3187,8 @@ exports[`should render dsr component for PAccordion 1`] = `
     padding-inline: var(--p-accordion-px,0);
     margin-inline: calc(-1 * var(--p-accordion-px,0));
     grid-template-rows: 1fr;
-    visibility: inherit;
-    transition: visibility 0s linear 0s, grid-template-rows var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out), margin-top var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out), opacity var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out);
+    content-visibility: visible;
+    transition: content-visibility var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out) allow-discrete, grid-template-rows var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out), padding-top var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out), opacity var(--p-transition-duration,var(--p-duration-sm)) var(--p-ease-out);
   }
   summary {
     all: unset;
@@ -3261,7 +3261,9 @@ exports[`should render dsr component for PAccordion 1`] = `
           />
         </h2>
       </summary>
-      <div>
+      <div
+        inert=""
+      >
         <slot />
       </div>
     </details>

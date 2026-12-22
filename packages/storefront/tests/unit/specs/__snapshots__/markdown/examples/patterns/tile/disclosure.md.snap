@@ -1,6 +1,6 @@
 ---
 title: 'Tile: Disclosure'
-description: A disclosure tile presents a subject with a mood image and reveals further details on demand, e.g. a feature within a model page of porsche.com. The image covers the whole tile, and a dark gradient at the bottom ensures the legibility of the heading, which is the accordion summary itself. The tile opens nothing – what it has to say stays in it, which is why it is no link, and the image dims while the details are read.
+description: A disclosure tile presents a subject with a mood image and reveals further details on demand, e.g. a feature within a model page of porsche.com. The image covers the whole tile, and a dark gradient at the bottom ensures the legibility of the subject, which is the accordion summary itself. The tile opens nothing – what it has to say stays in it, which is why it is no link, and the image dims while the details are read.
 url: https://designsystem.porsche.com/examples/patterns/tile/disclosure/index.html
 version: <version>
 ---
@@ -9,7 +9,7 @@ version: <version>
 
 - Live: [Tile: Disclosure](https://designsystem.porsche.com/examples/patterns/tile/disclosure/index.html)
 - Shown on: [Tile](https://designsystem.porsche.com/patterns/tile.md)
-- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/configurator.md), [`p-heading`](https://designsystem.porsche.com/components/heading/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
+- Components: [`p-accordion`](https://designsystem.porsche.com/components/accordion/configurator.md), [`p-text`](https://designsystem.porsche.com/components/text/configurator.md)
 - Color schemes: light and dark
 - Setup: [Vanilla JS](https://designsystem.porsche.com/developing/vanilla-js/getting-started.md) and [Tailwind CSS](https://designsystem.porsche.com/tailwindcss/introduction.md#setup), with a bundler such as Vite
 
@@ -47,7 +47,7 @@ version: <version>
     <title>Tile: Disclosure | Dummy Patterns</title>
     <meta
       name="description"
-      content="A disclosure tile presents a subject with a mood image and reveals further details on demand, e.g. a feature within a model page of porsche.com. The image covers the whole tile, and a dark gradient at the bottom ensures the legibility of the heading, which is the accordion summary itself. The tile opens nothing – what it has to say stays in it, which is why it is no link, and the image dims while the details are read."
+      content="A disclosure tile presents a subject with a mood image and reveals further details on demand, e.g. a feature within a model page of porsche.com. The image covers the whole tile, and a dark gradient at the bottom ensures the legibility of the subject, which is the accordion summary itself. The tile opens nothing – what it has to say stays in it, which is why it is no link, and the image dims while the details are read."
     />
   </head>
   <body class="bg-canvas grid content-center min-h-dvh">
@@ -83,11 +83,11 @@ version: <version>
         </div>
         <div class="col-start-1 row-start-2 p-fluid-md">
           <!--
-            The heading is the summary, so subject and control are one element and the accordion carries a semantic
-            heading.
+            The subject is the accordion summary, using phrasing markup rather than a heading so screen readers can
+            toggle it reliably.
           -->
           <p-accordion id="disclosure-accordion" align-marker="start" compact>
-            <p-heading slot="summary" tag="h2" size="lg">Light design.¹</p-heading>
+            <p-text slot="summary" tag="span" size="lg">Light design.¹</p-text>
             <div class="grid gap-static-sm">
               <p-text>
                 Distinctive light signatures at the front and rear make the vehicle recognisable at first glance, even

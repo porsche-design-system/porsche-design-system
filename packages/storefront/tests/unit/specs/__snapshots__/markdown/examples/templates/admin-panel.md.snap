@@ -230,20 +230,20 @@ version: <version>
         <nav id="sidebar-nav" class="flex flex-col gap-static-sm" aria-label="Main">
           <p-heading class="mt-static-md first:mt-0" tag="h2" size="2xs" color="contrast-medium">Fleet</p-heading>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Models</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Models</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">911</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Taycan</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Macan</a></p-link-pure>
           </p-accordion>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Configurations</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Configurations</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Exterior</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Interior</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Wheels</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Packages</a></p-link-pure>
           </p-accordion>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Inventory</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Inventory</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">In stock</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">In transit</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Reserved</a></p-link-pure>
@@ -253,13 +253,13 @@ version: <version>
           </p-accordion>
           <p-heading class="mt-static-md first:mt-0" tag="h2" size="2xs" color="contrast-medium">Sales</p-heading>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Leads</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Leads</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">New</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Qualified</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Won</a></p-link-pure>
           </p-accordion>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Contracts</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Contracts</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Drafts</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Signed</a></p-link-pure>
           </p-accordion>
@@ -267,28 +267,28 @@ version: <version>
             Administration
           </p-heading>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Users</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Users</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">People</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Roles</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Invitations</a></p-link-pure>
           </p-accordion>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Dealers</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Dealers</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Locations</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Opening hours</a></p-link-pure>
           </p-accordion>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Integrations</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Integrations</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Webhooks</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">API keys</a></p-link-pure>
           </p-accordion>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Billing</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Billing</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Invoices</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Payment methods</a></p-link-pure>
           </p-accordion>
           <p-accordion class="[&>:not([slot]):not(:last-child)]:mb-static-sm" compact>
-            <p-heading slot="summary" tag="h3" size="sm" weight="semibold">Audit log</p-heading>
+            <p-text slot="summary" tag="span" size="sm" weight="semibold">Audit log</p-text>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Sign-ins</a></p-link-pure>
             <p-link-pure class="w-full ps-static-sm" icon="none"><a href="#">Changes</a></p-link-pure>
           </p-accordion>

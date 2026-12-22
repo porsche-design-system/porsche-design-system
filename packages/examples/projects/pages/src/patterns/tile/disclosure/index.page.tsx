@@ -6,7 +6,7 @@ import { DisclosureTile } from '../../../_partials/tile/DisclosureTile.tsx';
 export const meta: ExampleMeta = {
   title: 'Tile: Disclosure',
   description:
-    'A disclosure tile presents a subject with a mood image and reveals further details on demand, e.g. a feature within a model page of porsche.com. The image covers the whole tile, and a dark gradient at the bottom ensures the legibility of the heading, which is the accordion summary itself. The tile opens nothing – what it has to say stays in it, which is why it is no link, and the image dims while the details are read.',
+    'A disclosure tile presents a subject with a mood image and reveals further details on demand, e.g. a feature within a model page of porsche.com. The image covers the whole tile, and a dark gradient at the bottom ensures the legibility of the subject, which is the accordion summary itself. The tile opens nothing – what it has to say stays in it, which is why it is no link, and the image dims while the details are read.',
   colorSchemes: ['light', 'dark'],
 };
 

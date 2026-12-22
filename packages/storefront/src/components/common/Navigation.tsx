@@ -84,9 +84,9 @@ export const Navigation = ({ pdsVersion, onNavigate }: NavigationProps) => {
                 open={openSections[path]}
                 onUpdate={handleAccordionUpdate(path)}
               >
-                <PHeading slot="summary" tag="h4" size="sm" weight="semibold">
+                <PText slot="summary" tag="span" size="sm" weight="semibold">
                   {category.name}
-                </PHeading>
+                </PText>
                 {Object.entries(category.pages).map(([pageKey, page]: [string, Page]) => {
                   const link = getLandingPath(path, pageKey);
                   const isCurrent = pathname?.includes(`${getPath(path, pageKey)}/`);

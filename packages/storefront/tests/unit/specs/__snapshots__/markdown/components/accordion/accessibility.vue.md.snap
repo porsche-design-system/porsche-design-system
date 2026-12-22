@@ -26,34 +26,25 @@ framework: vue
 
 ## Development considerations
 
-### Heading hierarchy
+### Summary content and heading hierarchy
 
-The accordion summary should be a heading element (e.g.,`p-heading` or `<h1>` to `<h6>`,) to ensure proper semantic structure and correct heading hierarchy.
+`p-accordion` is built on native HTML `<details>` and `<summary>` elements. Use inline phrasing content such as `<span>` or `<p-text tag="span">` in the `summary` slot, and place a semantic heading (`p-heading` or native `<h1>`–`<h6>`) above the accordion or group of accordions to structure the page outline.
+
+> **Why we changed our recommendation**
+>
+> Previously, we recommended placing a heading element (`p-heading` or `<h1>`–`<h6>`) inside `slot="summary"`. We changed this recommendation based on screen reader testing: JAWS and TalkBack expose `<summary>` as a button and strip heading semantics from its children, and in Microsoft Edge with NVDA Browse Mode, placing an unignored block element such as a heading (or default `<p-text>` `<p>`) inside a Shadow DOM `<summary>` prevents `Enter` and `Space` from toggling the accordion because Chromium does not resolve clickable ancestors across Shadow DOM boundaries. Using inline phrasing content (`<span>` or `<p-text tag="span">`) in `slot="summary"` keeps native `<details>`/`<summary>` activation reliable across screen readers.
 
 ### Common do's and don'ts
 
-- **Do** use the `summary` slot with a heading element such as `p-heading` or native `h1`–`h6`.
-- **Do** keep heading levels sequential across multiple accordions on a page.
-- **Don't** use plain text in the summary without a semantic heading.
+- **Do** use inline phrasing content such as `<span>` or `<p-text tag="span">` in the `summary` slot.
+- **Do** place a semantic heading (`p-heading` or native `<h1>`–`<h6>`) above an accordion group and keep heading levels sequential across the page.
+- **Don't** place heading elements (`p-heading` or `<h1>`–`<h6>`) or block-level `<p-text>` (default `tag="p"`) inside the `summary` slot.
 
 ## Integration examples
 
-### Accordion summary without semantic heading
+### Heading element inside accordion summary
 
 ❌ Anti-pattern
-
-```html
-<PAccordion>
-  <span slot="summary">
-    Delivery options
-  </span>
-  <PText>
-    Content about delivery.
-  </PText>
-</PAccordion>
-```
-
-✅ Recommended
 
 ```html
 <PAccordion>
@@ -66,7 +57,24 @@ The accordion summary should be a heading element (e.g.,`p-heading` or `<h1>` to
 </PAccordion>
 ```
 
-### Skipped heading level
+✅ Recommended
+
+```html
+<PHeading tag="h2" size="md">
+  Shipping
+</PHeading>
+
+<PAccordion>
+  <PText slot="summary" tag="span" size="sm" weight="semibold">
+    Delivery options
+  </PText>
+  <PText>
+    Content about delivery.
+  </PText>
+</PAccordion>
+```
+
+### Skipped heading level above accordion group
 
 ❌ Anti-pattern
 
@@ -75,10 +83,14 @@ The accordion summary should be a heading element (e.g.,`p-heading` or `<h1>` to
   Configure your Porsche
 </PHeading>
 
+<PHeading tag="h4" size="md">
+  Shipping
+</PHeading>
+
 <PAccordion>
-  <PHeading slot="summary" tag="h4" size="sm">
+  <PText slot="summary" tag="span" size="sm" weight="semibold">
     Delivery options
-  </PHeading>
+  </PText>
   ...
 </PAccordion>
 ```
@@ -90,10 +102,14 @@ The accordion summary should be a heading element (e.g.,`p-heading` or `<h1>` to
   Configure your Porsche
 </PHeading>
 
+<PHeading tag="h2" size="md">
+  Shipping
+</PHeading>
+
 <PAccordion>
-  <PHeading slot="summary" tag="h2" size="sm">
+  <PText slot="summary" tag="span" size="sm" weight="semibold">
     Delivery options
-  </PHeading>
+  </PText>
   ...
 </PAccordion>
 ```

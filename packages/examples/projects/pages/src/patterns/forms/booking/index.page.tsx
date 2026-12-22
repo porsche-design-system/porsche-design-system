@@ -271,9 +271,9 @@ const Page = () => (
               </div>
 
               <p-accordion id="booking-promo" align-marker="end" background="frosted">
-                <p-heading slot="summary" tag="h3" size="sm">
+                <p-text slot="summary" tag="span" size="sm">
                   Add promotion code or voucher
-                </p-heading>
+                </p-text>
                 <p-input-text
                   name="promotion-code"
                   label="Promotion code"

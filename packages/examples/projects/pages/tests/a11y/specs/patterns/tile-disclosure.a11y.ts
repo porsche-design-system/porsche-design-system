@@ -21,7 +21,7 @@ for (const scheme of schemes) {
     await setupExamplePage(page, url, { prefersColorScheme: scheme });
 
     const accordion = page.locator('#disclosure-accordion');
-    await accordion.getByRole('heading', { name: 'Light design.' }).click();
+    await accordion.getByText('Light design.').click();
     await expect(accordion.getByText('Distinctive light signatures')).toBeVisible();
     await waitForComponentsHydrated(page);
 

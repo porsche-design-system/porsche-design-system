@@ -33,7 +33,7 @@ type TagNameRelevant = Exclude<
 
 export const tagNameMarkup: Record<TagNameRelevant, string> = {
   'p-accordion': `<p-accordion>
-  <h3 slot="summary">Some summary</h3>
+  <span slot="summary">Some summary</span>
   <p>Some details</p>
 </p-accordion>`,
   'p-sheet': `<p-sheet open="true"><h2 slot="header">Some Heading</h2></p-sheet>`,

@@ -12,10 +12,14 @@ The `p-accordion` is a component that reveals or hides associated sections of co
 
 It is a controlled component. This means it does not contain any internal state, and you got full control over its behavior.
 
+> **Updated recommendation for slot="summary"**
+>
+> Use inline phrasing content such as `<span>` or `<p-text tag="span">` in the `summary` slot instead of heading elements (`p-heading`, `<h1>`–`<h6>`) or block-level `<p-text>` (default `tag="p"`). Because `p-accordion` is built on native `<details>` and `<summary>`, headings inside `<summary>` break Browse Mode `Enter`/`Space` activation in Microsoft Edge with NVDA and lose their heading role in JAWS and TalkBack. Place a semantic heading above the accordion group instead — see [Accessibility](https://designsystem.porsche.com/components/accordion/accessibility.vue.md) for details.
+
 ```vue
 <script setup lang="ts">
   import { ref } from 'vue';
-  import { PAccordion, PHeading, PText, type AccordionUpdateEventDetail } from '@porsche-design-system/components-vue';
+  import { PAccordion, PText, type AccordionUpdateEventDetail } from '@porsche-design-system/components-vue';
 
   const open = ref(false);
 
@@ -26,9 +30,9 @@ It is a controlled component. This means it does not contain any internal state,
 
 <template>
   <PAccordion :open="open" @update="onUpdate">
-    <PHeading slot="summary" tag="h2" size="sm" weight="semibold">
+    <PText slot="summary" tag="span" size="sm" weight="semibold">
       Some summary
-    </PHeading>
+    </PText>
     <PText>
       Some details. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore agna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.
     </PText>

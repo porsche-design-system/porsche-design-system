@@ -1,7 +1,6 @@
 import type { ComponentMeta, PropMeta } from '@porsche-design-system/component-meta';
 import type { InputNumberInputEventDetail, InputSearchInputEventDetail } from '@porsche-design-system/components-react';
 import {
-  PHeading,
   PInputNumber,
   PInputText,
   PPopover,
@@ -9,6 +8,7 @@ import {
   PSelectOption,
   PSwitch,
   PTag,
+  PText,
 } from '@porsche-design-system/components-react/ssr';
 import { FLAGS_ISO_3166, type FlagName } from '@porsche-design-system/flags';
 import type { TagName } from '@porsche-design-system/shared';
@@ -294,9 +294,9 @@ export const ConfigureProps = <T extends ConfiguratorTagNames>({
 
   return (
     <>
-      <PHeading slot="summary" tag="h2" size="sm" weight="semibold">
+      <PText slot="summary" tag="span" size="sm" weight="semibold">
         Properties
-      </PHeading>
+      </PText>
       {amountOfConfiguredProps > 0 && (
         <>
           <PTag slot="summary-after" variant="secondary" compact={true}>

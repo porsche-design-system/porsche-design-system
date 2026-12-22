@@ -38,7 +38,6 @@ import {
   PaginationUpdateEventDetail,
   PBanner,
   PCarousel,
-  PHeading,
   PInputDate,
   PInputEmail,
   PInputMonth,
@@ -60,6 +59,7 @@ import {
   PTabs,
   PTabsBar,
   PTabsItem,
+  PText,
   PTextarea,
   SwitchUpdateEventDetail,
   TableUpdateEventDetail,
@@ -356,9 +356,9 @@ export const EventsPage = () => {
     <>
       <div className="playground light">
         <PAccordion onUpdate={onAccordionUpdate}>
-          <PHeading slot="summary" tag="h3" size="small">
+          <PText slot="summary" tag="span" size="sm">
             Some summary
-          </PHeading>
+          </PText>
         </PAccordion>
         <p>{accordionUpdateEventCounter}</p>
       </div>

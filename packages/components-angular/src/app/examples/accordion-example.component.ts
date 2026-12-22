@@ -5,11 +5,11 @@ import { AccordionUpdateEventDetail, PorscheDesignSystemModule } from '@porsche-
   selector: 'page-accordion-example',
   template: `
     <p-accordion [open]="isOpen1" (update)="onUpdate1($event)">
-      <p-heading slot="summary" tag="h3" size="small">{{ summary }}</p-heading>
+      <p-text slot="summary" tag="span" size="sm" weight="semibold">{{ summary }}</p-text>
       <p-text>{{ content }}</p-text>
     </p-accordion>
     <p-accordion [open]="isOpen2" (update)="onUpdate2($event)">
-      <p-heading slot="summary" tag="h3" size="small">{{ summary }}</p-heading>
+      <p-text slot="summary" tag="span" size="sm" weight="semibold">{{ summary }}</p-text>
       <p-text>{{ content }}</p-text>
     </p-accordion> 
   `,

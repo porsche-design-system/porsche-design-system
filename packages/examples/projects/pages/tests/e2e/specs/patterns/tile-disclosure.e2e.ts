@@ -18,7 +18,7 @@ test('reveals and hides the details from the summary of the accordion', async ({
   await setupExamplePage(page, url);
 
   const accordion = page.locator('#disclosure-accordion');
-  const summary = accordion.getByRole('heading', { name: 'Light design.' });
+  const summary = accordion.getByText('Light design.');
   const details = accordion.getByText('Distinctive light signatures');
   await expect(details).toBeHidden();
 
