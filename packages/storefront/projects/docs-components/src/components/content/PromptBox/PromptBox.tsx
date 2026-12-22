@@ -7,7 +7,7 @@ export const PromptBox = ({ children, className = '' }: ReactProps<PromptBoxProp
   <div className={`relative my-fluid-md ${className}`} dir="ltr">
     <pre className="m-0">
       <code
-        className="p-fluid-sm max-h-96 overflow-auto rounded-3xl whitespace-pre-wrap break-words focus-visible:outline-focus outline outline-solid outline-transparent outline-offset-2"
+        className="p-fluid-sm max-h-96 overflow-auto rounded-3xl whitespace-pre-wrap break-words focus-visible:outline outline-focus outline-offset-2"
         tabIndex={0}
       >
         {children}

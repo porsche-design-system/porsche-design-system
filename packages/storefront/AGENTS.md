@@ -75,6 +75,8 @@ import { PButton, PLink } from '@porsche-design-system/components-react/ssr';
 - Use `:focus-visible` for custom focus styling
 - When styling native elements, ensure focus states match PDS visual expectations
 - Prefer wrapping with or using a PDS component rather than inventing new focus styling
+- With Tailwind CSS, the PDS focus ring is `focus-visible:outline outline-focus outline-offset-2` plus a `rounded-*`
+  class. Don't keep a transparent outline for the unfocused state: High Contrast Mode paints it in a visible color
 
 ```css
 /* ❌ Never do this globally */
