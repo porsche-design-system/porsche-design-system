@@ -142,7 +142,8 @@ export const Canvas = ({ children }: PropsWithChildren) => {
       </PBanner>
 
       {/* Built by hand, as no PDS component is a button that looks like a field: the colors, border and hover of
-          p-input-search, fully rounded. Below `sm` only an icon shows, as with the other header buttons. */}
+          p-input-search, fully rounded. In a header narrower than `@xl` only an icon shows, as with the other header
+          buttons. The header of p-canvas is the container, as open sidebars narrow it in a wide window. */}
       <button
         slot="header-end"
         type="button"
@@ -150,13 +151,13 @@ export const Canvas = ({ children }: PropsWithChildren) => {
         aria-haspopup="dialog"
         aria-label="Search"
         aria-keyshortcuts={searchShortcut?.aria}
-        className="flex items-center justify-center gap-3 size-9 sm:w-auto sm:ps-3 sm:pe-1.5 rounded-full border border-contrast-lower bg-frosted text-xs text-contrast-medium cursor-pointer transition-colors hover:border-primary focus-visible:outline outline-focus outline-offset-2"
+        className="flex items-center justify-center gap-3 size-9 @xl:w-auto @xl:ps-3 @xl:pe-1.5 rounded-full border border-contrast-lower bg-frosted text-xs text-contrast-medium cursor-pointer transition-colors hover:border-primary focus-visible:outline outline-focus outline-offset-2"
       >
-        <PIcon className="sm:hidden" name="search" size="xs" color="contrast-medium" aria-hidden="true" />
-        <span className="hidden sm:inline">Search</span>
+        <PIcon className="@xl:hidden" name="search" size="xs" color="contrast-medium" aria-hidden="true" />
+        <span className="hidden @xl:inline">Search</span>
         {/* Trimmed to the cap height, so ⌘ and K sit in the middle. */}
         {searchShortcut && (
-          <kbd className="hidden sm:inline-grid place-items-center h-5 px-1.5 rounded-full border border-contrast-lower font-sans text-2xs leading-none [text-box:trim-both_cap_alphabetic] text-contrast-medium">
+          <kbd className="hidden @xl:inline-grid place-items-center h-5 px-1.5 rounded-full border border-contrast-lower font-sans text-2xs leading-none [text-box:trim-both_cap_alphabetic] text-contrast-medium">
             {searchShortcut.keys}
           </kbd>
         )}
