@@ -159,6 +159,23 @@ for (const { name, from, link } of [
   });
 }
 
+test('should move the focus to the content with the skip link and continue with the tabs of the page', async ({
+  page,
+}) => {
+  const main = page.locator('#main-content');
+
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto('/components/button/usage/');
+  await expect(page.locator('p-canvas aside').first()).not.toHaveAttribute('inert');
+
+  await page.getByRole('link', { name: 'Skip to content' }).press('Enter');
+  await expect(main).toBeFocused();
+  await expect(main.locator('p-heading').first()).toHaveCSS('outline-style', 'solid');
+
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#content-navigation a:focus')).toHaveCount(1);
+});
+
 test.describe('animation of the navigation sidebar', () => {
   test.use({ motion: 'on' });
 

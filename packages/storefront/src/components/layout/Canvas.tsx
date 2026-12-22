@@ -122,7 +122,8 @@ export const Canvas = ({ children }: PropsWithChildren) => {
       onSidebarEndDismiss={onSidebarEndDismiss}
     >
       <PLinkPure slot="header-start" icon="arrow-down" className="sr-only focus-within:not-sr-only">
-        <DocsLink href="#main-content">Skip to content</DocsLink>
+        {/* A plain anchor, as `next/link` scrolls to the content but leaves the focus on the link. */}
+        <a href="#main-content">Skip to content</a>
       </PLinkPure>
       <DocsLink slot="title" href="/">
         Porsche Design System
