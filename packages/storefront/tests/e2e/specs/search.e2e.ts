@@ -1020,7 +1020,7 @@ test.describe('search', () => {
     test.describe('in a window 480 px wide', () => {
       test.use({ viewport: { width: 480, height: 900 } });
 
-      test("should hide the search button's label and shortcut below 760 px", async ({ page }) => {
+      test("should hide the search button's label and shortcut in a header narrower than 576 px", async ({ page }) => {
         await expect(getOpenSearchButton(page).getByText('Search', { exact: true })).toBeHidden();
         await expect(getOpenSearchButton(page).locator('kbd')).toBeHidden();
         await expect(getOpenSearchButton(page)).toHaveAccessibleName('Search');
