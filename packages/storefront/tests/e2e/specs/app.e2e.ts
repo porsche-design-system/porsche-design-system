@@ -127,6 +127,38 @@ test('should focus the page and not the settings sidebar after navigating to a p
   await expect(page.locator('#main-content')).toBeFocused();
 });
 
+for (const { name, from, link } of [
+  { name: 'home page', from: '/designing/introduction/', link: 'a[slot="title"]' },
+  { name: 'documentation page', from: '/', link: '#main-content p-link a[href$="/designing/introduction/"]' },
+]) {
+  test(`should show the focus of the ${name} around its heading after navigating by keyboard only`, async ({
+    page,
+  }) => {
+    const main = page.locator('#main-content');
+    const heading = main.locator('p-heading').first();
+    const open = async () => {
+      await page.goto(from);
+      // the navigation is open once the page is hydrated, before that a link loads the page anew
+      await expect(page.locator('p-canvas aside').first()).not.toHaveAttribute('inert');
+    };
+
+    await page.setViewportSize({ width: 1400, height: 900 });
+
+    await open();
+    await page.locator(link).first().click();
+    await expect(main).toBeFocused();
+    await expect(main).toHaveCSS('outline-style', 'none');
+    await expect(heading).toHaveCSS('outline-style', 'none');
+
+    await open();
+    await page.locator(link).first().press('Enter');
+    await expect(main).toBeFocused();
+    await expect(main).toHaveCSS('outline-style', 'none');
+    await expect(heading).toHaveCSS('outline-style', 'solid');
+    await expect(heading).toHaveCSS('outline-width', '2px');
+  });
+}
+
 test.describe('animation of the navigation sidebar', () => {
   test.use({ motion: 'on' });
 

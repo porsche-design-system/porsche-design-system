@@ -62,12 +62,12 @@ import { PButton, PLink } from '@porsche-design-system/components-react/ssr';
 
 ## Keyboard Accessibility (Mandatory)
 
-| Requirement   | Implementation                                                                    |
-| ------------- | --------------------------------------------------------------------------------- |
-| Tab-reachable | All interactive elements reachable via Tab                                        |
-| No traps      | Users can always Tab out; overlays return focus to trigger on close               |
-| Route changes | Avoid focus loss on client-side navigation; consider moving focus to main heading |
-| Standard keys | `Enter`/`Space` for buttons; `Escape` to close dialogs                            |
+| Requirement   | Implementation                                                           |
+| ------------- | ------------------------------------------------------------------------ |
+| Tab-reachable | All interactive elements reachable via Tab                               |
+| No traps      | Users can always Tab out; overlays return focus to trigger on close      |
+| Route changes | `#main-content` takes the focus; its focus ring is drawn around the `h1` |
+| Standard keys | `Enter`/`Space` for buttons; `Escape` to close dialogs                   |
 
 ## Focus Styling (Mandatory)
 

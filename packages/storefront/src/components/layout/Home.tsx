@@ -34,15 +34,20 @@ export const Home = () => {
 
   return (
     <>
+      {/* The focus ring of the section is drawn around the heading, not around the whole page. */}
       <section
-        className="col-[full] relative grid grid-cols-subgrid gap-y-fluid-xl"
+        className="col-[full] relative grid grid-cols-subgrid gap-y-fluid-xl group/main outline-none"
         aria-label="Porsche Design System v4"
         id="main-content"
         tabIndex={-1}
       >
         {/* ── intro ── */}
         <div className="col-[wide] @container grid h-[max(580px,80vh)]">
-          <PHeading className="[grid-area:1/1] [place-self:start] max-w-[22rem]" tag="h1" size="2xl">
+          <PHeading
+            className="[grid-area:1/1] [place-self:start] max-w-[22rem] group-focus-visible/main:outline outline-focus outline-offset-2 rounded-lg"
+            tag="h1"
+            size="2xl"
+          >
             Porsche Design System
           </PHeading>
           <svg
