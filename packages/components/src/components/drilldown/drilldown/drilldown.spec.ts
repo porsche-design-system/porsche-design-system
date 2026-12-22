@@ -23,33 +23,34 @@ const createItem = (identifier: string | undefined): HTMLElement => {
 };
 
 describe('body scroll lock', () => {
+  let component: Drilldown;
+
   // only a connected host holds the lock
-  const initConnectedComponent = (): Drilldown => {
-    const component = initComponent();
+  const initConnectedComponent = (): void => {
+    component = initComponent();
     document.body.append(component.host);
-    return component;
   };
 
   afterEach(() => {
-    document.body.innerHTML = '';
-    document.body.style.overflow = '';
+    component.disconnectedCallback(); // releases the lock
+    component.host.remove();
   });
 
   it('should lock body scrolling when opened', () => {
-    const component = initConnectedComponent();
+    initConnectedComponent();
 
     component.openChangeHandler(true);
 
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(getComputedStyle(document.body).overflow).toBe('hidden');
   });
 
   it('should unlock body scrolling when closed', () => {
-    const component = initConnectedComponent();
+    initConnectedComponent();
     component.openChangeHandler(true);
 
     component.openChangeHandler(false);
 
-    expect(document.body.style.overflow).toBe('');
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
   });
 });
 
@@ -71,14 +72,14 @@ describe('native dialog visibility', () => {
     component.openChangeHandler(true);
     component.componentDidRender();
     component.disconnectedCallback();
-    expect(document.body.style.overflow).toBe('');
+    expect(getComputedStyle(document.body).overflow).toBe('visible');
 
     component.connectedCallback();
 
     // the browser leaves `open` on a dialog it has taken out of the top layer
     expect(component['dialog'].close).toHaveBeenCalledTimes(1);
     expect(component['dialog'].showModal).toHaveBeenCalledTimes(2);
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(getComputedStyle(document.body).overflow).toBe('hidden');
 
     component.disconnectedCallback();
     component.host.remove();

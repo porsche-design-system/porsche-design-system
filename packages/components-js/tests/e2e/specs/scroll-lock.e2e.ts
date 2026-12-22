@@ -1,6 +1,11 @@
-import type { Page } from '@playwright/test';
+import type { BrowserContext, Page } from '@playwright/test';
 import { expect, test } from '@porsche-design-system/testing/playwright';
-import { setContentWithDesignSystem, setProperty, waitForStencilLifecycle } from '../helpers';
+import {
+  getOldLoaderScriptForPrefixes,
+  setContentWithDesignSystem,
+  setProperty,
+  waitForStencilLifecycle,
+} from '../helpers';
 
 const tagNames = ['p-modal', 'p-flyout', 'p-sheet', 'p-drilldown'] as const;
 type DialogTagName = (typeof tagNames)[number];
@@ -90,4 +95,129 @@ test('should unlock the page when an open dialog is removed while another one is
   await getOuter(page).evaluate((el) => el.remove());
   await waitForStencilLifecycle(page);
   await expect(getBody(page)).toHaveCSS('overflow', 'visible');
+});
+
+test.describe('lock by an adopted stylesheet', () => {
+  test('should leave the inline style of the body as it is', async ({ page }) => {
+    await initDialogs(page, 'p-flyout', 'p-modal');
+    await getBody(page).evaluate((el) => {
+      el.style.overflow = 'scroll';
+    });
+
+    await setOpen(page, 'outer', true);
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+    await expect(getBody(page)).toHaveAttribute('style', 'overflow: scroll;');
+
+    await setOpen(page, 'outer', false);
+    await expect(getBody(page)).toHaveCSS('overflow', 'scroll');
+    await expect(getBody(page)).toHaveAttribute('style', 'overflow: scroll;');
+  });
+
+  test('should keep the page locked when an older version resets the inline overflow of the body', async ({ page }) => {
+    await initDialogs(page, 'p-flyout', 'p-modal');
+    await setOpen(page, 'outer', true);
+
+    // what a dialog of a version up to 4.12.0 does when it opens and closes
+    await getBody(page).evaluate((el) => {
+      el.style.overflow = 'hidden';
+      el.style.overflow = '';
+    });
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+
+    await setOpen(page, 'outer', false);
+    await expect(getBody(page)).toHaveCSS('overflow', 'visible');
+  });
+
+  test('should lock a page whose stylesheet sets the overflow of the body with a higher specificity', async ({
+    page,
+  }) => {
+    await setContentWithDesignSystem(page, getMarkup('p-flyout', 'outer'), {
+      injectIntoHead: '<style>html body { overflow: auto; }</style>',
+    });
+    await expect(getBody(page)).toHaveCSS('overflow', 'auto');
+
+    await setOpen(page, 'outer', true);
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+  });
+});
+
+// v3.7.0 locks the page as every version up to 4.12.0 does, with the inline style `overflow: hidden` on the body
+test.describe('with a dialog of v3.7.0 on the page', () => {
+  test.use({
+    expectedConsole: async ({ expectedConsole }, use) =>
+      use([
+        ...expectedConsole,
+        /Multiple different versions detected!/,
+        /\[Porsche Design System v3\.7\.0\] The Porsche Design System is used without using the getFontLinks\(\) partial/,
+      ]),
+  });
+
+  const getOld = (page: Page) => page.locator('#old');
+  const getNew = (page: Page) => page.locator('#new');
+
+  const initDialogsOfTwoVersions = async (page: Page, context: BrowserContext): Promise<void> => {
+    // the local CDN only serves this build: what it does not have belongs to v3.7.0 and comes from production
+    await context.route('https://cdn.ui.porsche.com/porsche-design-system/**', async (route) => {
+      const localUrl = route.request().url().replace('https://cdn.ui.porsche.com', 'http://localhost:3001');
+      const localResponse = await route.fetch({ url: localUrl }).catch(() => undefined);
+      return localResponse?.ok() ? route.fulfill({ response: localResponse }) : route.continue();
+    });
+
+    await setContentWithDesignSystem(
+      page,
+      `<p-flyout id="new">Some Content</p-flyout>
+<old-p-modal id="old" heading="Some Heading">Some Content</old-p-modal>
+${getOldLoaderScriptForPrefixes(['old'])}`,
+      {
+        withoutWaitForComponentsReady: true,
+        // v3.7.0 throws without the styles of its getInitialStyles() partial
+        injectIntoHead: '<style data-pds-initial-styles></style>',
+      }
+    );
+    await expect(getOld(page)).toHaveClass(/hydrated/);
+    await expect(getNew(page)).toHaveClass(/hydrated/);
+  };
+
+  const setOpenOfNew = async (page: Page, open: boolean): Promise<void> => {
+    await setProperty(getNew(page), 'open', open);
+    await waitForStencilLifecycle(page);
+  };
+
+  // the lifecycle of v3.7.0 is not tracked, so wait for what it does to the inline style of the body
+  const setOpenOfOld = async (page: Page, open: boolean): Promise<void> => {
+    await setProperty(getOld(page), 'open', open);
+    await expect(getBody(page)).toHaveAttribute('style', open ? /overflow: hidden/ : /^(?!.*overflow)/);
+  };
+
+  test('should keep the page locked when the dialog of v3.7.0 is closed while a dialog of this version is open', async ({
+    page,
+    context,
+  }) => {
+    await initDialogsOfTwoVersions(page, context);
+    await setOpenOfOld(page, true);
+    await setOpenOfNew(page, true);
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+
+    await setOpenOfOld(page, false);
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+
+    await setOpenOfNew(page, false);
+    await expect(getBody(page)).toHaveCSS('overflow', 'visible');
+  });
+
+  test('should keep the page locked when a dialog of this version is closed while the dialog of v3.7.0 is open', async ({
+    page,
+    context,
+  }) => {
+    await initDialogsOfTwoVersions(page, context);
+    await setOpenOfNew(page, true);
+    await setOpenOfOld(page, true);
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+
+    await setOpenOfNew(page, false);
+    await expect(getBody(page)).toHaveCSS('overflow', 'hidden');
+
+    await setOpenOfOld(page, false);
+    await expect(getBody(page)).toHaveCSS('overflow', 'visible');
+  });
 });
