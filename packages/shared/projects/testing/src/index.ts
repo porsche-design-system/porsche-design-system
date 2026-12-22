@@ -26,4 +26,4 @@ export {
 export type { ScreenshotNameParts } from './screenshotName';
 export { screenshotFileNamePattern, screenshotName, textSnapshotFileNamePattern } from './screenshotName';
 export type { W3CValidationMessage, W3CValidationOptions, W3CValidationResult } from './validateCssWithW3C';
-export { formatW3CMessages, validateCssWithW3C, W3CRateLimitError } from './validateCssWithW3C';
+export { formatW3CMessages, validateCssWithW3C, W3CUnavailableError } from './validateCssWithW3C';
