@@ -9,6 +9,8 @@ export type ComponentApiProps = {
    * `ComponentApiLegend` for all of them.
    */
   showLegend?: boolean;
+  /** Set on every component after the first on one page, so its headings do not repeat the first one's ids. */
+  headingIdPrefix?: string;
 };
 
 /** How a controlled prop is kept in sync: the event that belongs to it, and whether the component sets it itself. */

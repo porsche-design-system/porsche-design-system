@@ -6,11 +6,12 @@ import { MetaTable } from '../MetaTable';
 
 type ApiSlotsProps = {
   slotsMeta: NonNullable<ComponentMeta['slotsMeta']>;
+  headingId?: string;
 };
 
-export const ApiSlots = ({ slotsMeta }: ApiSlotsProps) => (
+export const ApiSlots = ({ slotsMeta, headingId }: ApiSlotsProps) => (
   <>
-    <H2>Slots</H2>
+    <H2 id={headingId}>Slots</H2>
     <MetaTable<[string, SlotMeta]>
       caption="Slots"
       className="mt-static-md"
