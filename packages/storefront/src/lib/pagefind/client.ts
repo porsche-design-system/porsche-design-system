@@ -30,7 +30,7 @@ type Pagefind = {
   ) => Promise<{ results: PagefindResult[]; filters?: FilterCounts; totalFilters?: FilterCounts }>;
 };
 
-export const SEARCH_RESULT_LIMIT = 30;
+const SEARCH_RESULT_LIMIT = 30;
 
 let pagefind: Promise<Pagefind> | undefined;
 let failedLoads = 0;

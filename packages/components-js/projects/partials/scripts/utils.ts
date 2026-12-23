@@ -12,6 +12,3 @@ export const minifyHTML = (str: string): Promise<string> => {
     quoteCharacter: '"',
   });
 };
-
-export const joinArrayElementsToString = (array: string[], glue = ', '): string =>
-  array.map((x) => `'${x}'`).join(glue);

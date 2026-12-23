@@ -33,15 +33,15 @@ const cssVariableSpacingBottom = '--p-modal-spacing-bottom'; // TODO: maybe --p-
 /**
  * @css-variable {"name": "--ref-p-modal-pt", "description": "Exposes the internally used padding-top of the Modal as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the top of the Modal."}
  */
-export const cssVarRefPaddingTop = '--ref-p-modal-pt';
+const cssVarRefPaddingTop = '--ref-p-modal-pt';
 /**
  * @css-variable {"name": "--ref-p-modal-pb", "description": "Exposes the internally used padding-bottom of the Modal as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the bottom of the Modal."}
  */
-export const cssVarRefPaddingBottom = '--ref-p-modal-pb';
+const cssVarRefPaddingBottom = '--ref-p-modal-pb';
 /**
  * @css-variable {"name": "--ref-p-modal-px", "description": "Exposes the internally used padding-inline of the Modal as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the full horizontal size of the Modal."}
  */
-export const cssVarRefPaddingInline = '--ref-p-modal-px';
+const cssVarRefPaddingInline = '--ref-p-modal-px';
 
 export const getComponentCss = (
   isOpen: boolean,

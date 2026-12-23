@@ -16,7 +16,7 @@ export const description =
  * scrolls away; `no-video` on a giant title the configured vehicle is pulled up into, for a lighter page or when no
  * footage is available. Everything below the opening is the same.
  */
-export type PersonalizedMailingVariant = 'video' | 'no-video';
+type PersonalizedMailingVariant = 'video' | 'no-video';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Shared class lists

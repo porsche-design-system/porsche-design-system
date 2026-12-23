@@ -69,7 +69,7 @@ export const createConsumerResolution = (pkgJson: PackageJson) => {
   return {
     isModuleResolvable: (specifier: string, filePath: string): boolean =>
       isPackageResolvable(getPackageName(specifier), filePath),
-    // `/// <reference types="x" />` resolves either the package `x` or `@types/x`.
+    // A triple-slash types reference to `x` resolves either the package `x` or `@types/x`.
     isTypeReferenceResolvable: (name: string, filePath: string): boolean => {
       const packageName = getPackageName(name);
       return (

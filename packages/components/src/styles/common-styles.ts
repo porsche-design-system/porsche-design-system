@@ -34,23 +34,6 @@ export const motionEasingMap: Record<MotionEasingKey | 'linear', string> = {
   linear: 'linear',
 };
 
-/**
- * Base value used for spacing calculations
- *
- * This constant defines the base value of 16 pixels, which serves as a
- * standard unit for calculating relative sizes. By multiplying this base
- * value with scaling factors and proportions, you can derive consistent
- * and proportional dimensions and spacings throughout the design.
- *
- * Example:
- * const spacing = scalingFactor * proportion * SCALING_BASE_VALUE;
- */
-export const SCALING_BASE_VALUE = '16px';
-
-export const dismissButtonJssStyle: JssStyle = {
-  '--_p-button-a': 0.5,
-};
-
 export const cssVariableTransitionDuration = '--p-transition-duration';
 export const cssVariableAnimationDuration = '--p-animation-duration';
 

@@ -29,7 +29,7 @@ const duration =
     : ANIMATION_DURATION;
 
 export type KeyframesDirection = 'in' | 'out';
-export const getKeyframes = (direction: KeyframesDirection, outsideStyle: JssStyle): JssStyle => {
+const getKeyframes = (direction: KeyframesDirection, outsideStyle: JssStyle): JssStyle => {
   const insideStyle: JssStyle = { transform: 'translate3d(0,0,0)' };
   return direction === 'in'
     ? {

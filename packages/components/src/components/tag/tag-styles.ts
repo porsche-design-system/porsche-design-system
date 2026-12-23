@@ -82,7 +82,7 @@ const colorBackgroundHoverMap: Record<TagVariant, string> = {
   'error-frosted': ref(colorErrorFrostedSoft),
 };
 
-export const getColors = (
+const getColors = (
   variant: TagVariant
 ): {
   textColor: string;

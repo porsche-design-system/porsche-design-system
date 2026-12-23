@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { type Locator } from '@playwright/test';
 import { getComponentMeta } from '@porsche-design-system/component-meta';
 import type { TagName } from '@porsche-design-system/shared';
@@ -9,7 +10,6 @@ import {
   goto as gotoAndWait,
   waitForComponentsReady as waitForComponentsReadyFrom,
 } from '@porsche-design-system/testing/playwright';
-import type { Page } from 'playwright';
 
 // TODO: temporary workaround, because of https://github.com/microsoft/playwright/issues/17075
 // import { kebabCase } from 'change-case';
@@ -153,7 +153,7 @@ export const getActiveElementTagNameInShadowRoot = async (element: Locator): Pro
       const activeElement = el.shadowRoot?.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.tagName;
-    } catch (e) {
+    } catch {
       throw new Error(
         `Could not get "tagName" from ${el.tagName}.shadowRoot.activeElement (${el.shadowRoot?.activeElement}) `
       );
@@ -167,7 +167,7 @@ export const getActiveElementClassNameInShadowRoot = (element: Locator): Promise
       const activeElement = el.shadowRoot?.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.className;
-    } catch (e) {
+    } catch {
       throw new Error(
         `Could not get "className" from ${el.tagName}.shadowRoot.activeElement (${el.shadowRoot?.activeElement}) `
       );
@@ -181,7 +181,7 @@ export const getActiveElementIdInShadowRoot = (element: Locator): Promise<string
       const activeElement = el.shadowRoot?.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.id;
-    } catch (e) {
+    } catch {
       throw new Error(
         `Could not get "id" from ${el.tagName}.shadowRoot.activeElement (${el.shadowRoot?.activeElement}) `
       );
@@ -195,7 +195,7 @@ export const getActiveElementId = (page: Page): Promise<string> => {
       const activeElement = document.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.id;
-    } catch (e) {
+    } catch {
       throw new Error(`Could not get "id" from document.activeElement (${document.activeElement}) `);
     }
   });
@@ -207,7 +207,7 @@ export const getActiveElementTagName = (page: Page): Promise<string> => {
       const activeElement = document.activeElement;
       if (!activeElement) throw new Error('no active element');
       return activeElement.tagName;
-    } catch (e) {
+    } catch {
       throw new Error(`Could not get "tagName" from document.activeElement (${document.activeElement}) `);
     }
   });
@@ -217,7 +217,7 @@ export const getActiveElementProp = (page: Page, prop: string): Promise<string> 
   return page.evaluate((prop) => {
     try {
       return (document.activeElement as unknown as Record<string, string>)[prop];
-    } catch (e) {
+    } catch {
       throw new Error(`Could not get "${prop}" from document.activeElement (${document.activeElement}) `);
     }
   }, prop);
@@ -251,21 +251,7 @@ export const getElementStyle = (
   );
 };
 
-export const getElementIndex = (element: Locator, selector: string): Promise<number> => {
-  return element.evaluate(async (el, selector: string): Promise<number> => {
-    let option: ChildNode | null = el.querySelector(selector);
-    let pos = 0;
-    while (option && (option = option.previousSibling) !== null) {
-      pos++;
-    }
-    return pos;
-  }, selector);
-};
-
-export const getElementInnerText = (element: Locator): Promise<string> =>
-  element.evaluate((el) => (el as HTMLElement).innerText);
-
-export const getElementPositions = async (page: Page, element: Locator): Promise<DOMRect> => {
+const getElementPositions = async (page: Page, element: Locator): Promise<DOMRect> => {
   const elementHandle = await element.elementHandle();
   return page.evaluate((el) => {
     if (!el) throw new Error('element handle did not resolve to an element');
@@ -299,14 +285,11 @@ export const reattachElementToParent = (locator: Locator): Promise<void> => {
   });
 };
 
-export const enableBrowserLogging = (page: Page): void => {
+const enableBrowserLogging = (page: Page): void => {
   page.on('console', (msg) => {
     console.log(msg.type() + ':', msg.text());
   });
 };
-
-export const waitForInputTransition = (_page: Page): Promise<void> =>
-  new Promise((resolve) => setTimeout(resolve, 250));
 
 export const waitForImproveButtonHandlingForCustomElement = async (page: Page): Promise<void> => {
   // `improveButtonHandlingForCustomElement` appends, clicks and removes its fake button inside a `setTimeout(…, 1)`

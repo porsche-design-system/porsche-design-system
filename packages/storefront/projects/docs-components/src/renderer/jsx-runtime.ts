@@ -3,13 +3,13 @@
  * later with an explicit context, so there is no global state.
  */
 
-export const ELEMENT = Symbol.for('@porsche-design-system/docs-components/element');
+const ELEMENT = Symbol.for('@porsche-design-system/docs-components/element');
 export const Fragment = Symbol.for('@porsche-design-system/docs-components/fragment');
 
 export type ElementType = string | symbol | ((props: any) => unknown);
 
 /** Where the element is in its MDX file, passed by `jsxDEV`. */
-export type Source = { fileName?: string; lineNumber?: number; columnNumber?: number };
+type Source = { fileName?: string; lineNumber?: number; columnNumber?: number };
 
 export type MarkdownElement = {
   $$typeof: typeof ELEMENT;

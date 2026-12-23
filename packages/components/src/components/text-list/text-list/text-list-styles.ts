@@ -14,8 +14,8 @@ import { isListTypeNumbered, isListTypeOrdered, type TextListType } from './text
 
 export const cssVariableOrderedGridColumn = '--_p-text-list-a';
 export const cssVariableOrderedPseudoSuffix = '--_p-text-list-b';
-export const cssVariablePaddingBottom = '--_p-text-list-c';
-export const cssVariablePaddingTop = '--_p-text-list-d';
+const cssVariablePaddingBottom = '--_p-text-list-c';
+const cssVariablePaddingTop = '--_p-text-list-d';
 export const cssVariablePseudoSpace = '--_p-text-list-e';
 export const cssVariableUnorderedGridColumn = '--_p-text-list-f';
 export const cssVariableUnorderedPseudoContent = '--_p-text-list-g';

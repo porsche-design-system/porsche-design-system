@@ -3,7 +3,7 @@ import type { Deprecated } from '@porsche-design-system/shared/deprecation';
 // Global-style metadata is independent from tokens because their public surfaces are not 1:1.
 
 /** The CSS custom property category; also acts as the color discriminant. */
-export type CssVariableType = 'color' | 'font' | 'spacing' | 'border' | 'blur' | 'shadow' | 'motion';
+type CssVariableType = 'color' | 'font' | 'spacing' | 'border' | 'blur' | 'shadow' | 'motion';
 
 /**
  * CSS variable metadata doubles as a renderable declaration. Color variables alone carry explicit
@@ -98,7 +98,7 @@ export type CssRule = {
 
 export type CssNode = CssRule | CssDeclaration;
 
-export type GlobalStyleMeta = {
+type GlobalStyleMeta = {
   file: string;
   description: string;
   meta: CssNode[];

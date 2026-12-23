@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-export const isPreferredColorSchemeDark = () =>
-  global?.window && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+const isPreferredColorSchemeDark = () => global?.window && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 
 const handlersSet: Set<() => void> = new Set();
 
@@ -17,11 +16,11 @@ if (typeof window !== 'undefined') {
   mediaQuery.addEventListener('change', handleChange);
 }
 
-export const onPrefersColorSchemeChange = (cb: () => void): void => {
+const onPrefersColorSchemeChange = (cb: () => void): void => {
   handlersSet.add(cb);
 };
 
-export const removeOnPrefersColorSchemeChange = (cb: () => void): void => {
+const removeOnPrefersColorSchemeChange = (cb: () => void): void => {
   handlersSet.delete(cb);
 };
 

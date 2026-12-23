@@ -24,7 +24,7 @@ import {
 } from '@porsche-design-system/stylesheets';
 import { getCss } from '../../utils';
 
-export const cssVarInternalTagDismissibleScaling = '--_p-tag-dismissible-a';
+const cssVarInternalTagDismissibleScaling = '--_p-tag-dismissible-a';
 
 export const getComponentCss = (hasLabel: boolean, isCompact: boolean): string => {
   const buttonPaddingBlock = hasLabel

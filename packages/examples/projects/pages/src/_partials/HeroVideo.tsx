@@ -20,7 +20,7 @@ type HeroVideoProps = {
   sizedByContent?: boolean;
 };
 
-export const heroVideoSources: HeroVideoSource[] = [
+const heroVideoSources: HeroVideoSource[] = [
   { src: '/examples/media/mood-porsche-gts.mp4', type: 'video/mp4' },
   { src: '/examples/media/mood-porsche-gts.webm', type: 'video/webm' },
 ];

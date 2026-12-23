@@ -33,15 +33,15 @@ const cssVariableWidth = '--p-flyout-width';
 /**
  * @css-variable {"name": "--ref-p-flyout-pt", "description": "Exposes the internally used padding-top of the Flyout as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the top of the Flyout."}
  */
-export const cssVarRefPaddingTop = '--ref-p-flyout-pt';
+const cssVarRefPaddingTop = '--ref-p-flyout-pt';
 /**
  * @css-variable {"name": "--ref-p-flyout-pb", "description": "Exposes the internally used padding-bottom of the Flyout as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the bottom of the Flyout."}
  */
-export const cssVarRefPaddingBottom = '--ref-p-flyout-pb';
+const cssVarRefPaddingBottom = '--ref-p-flyout-pb';
 /**
  * @css-variable {"name": "--ref-p-flyout-px", "description": "Exposes the internally used padding-inline of the Flyout as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the full horizontal size of the Flyout."}
  */
-export const cssVarRefPaddingInline = '--ref-p-flyout-px';
+const cssVarRefPaddingInline = '--ref-p-flyout-px';
 
 export const getComponentCss = (
   isOpen: boolean,

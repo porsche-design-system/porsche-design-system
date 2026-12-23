@@ -26,7 +26,7 @@ export const JS_PEER_SCSS_SPECIFIER = '@porsche-design-system/components-js/scss
  * - `raw` — raw implementation linked where it physically lives: the skill-root-relative `../../meta`
  *   / `../../tokens` dist siblings, or the js-peer `/meta` subpath. Resolved against the built dist.
  */
-export type ReferenceKind = 'produced' | 'raw';
+type ReferenceKind = 'produced' | 'raw';
 
 export type ReferenceLink = {
   /** The reference string exactly as written in the tree. */

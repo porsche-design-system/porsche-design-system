@@ -31,5 +31,5 @@ export const stylesheetsDeprecations: Deprecations = [...flattenCssVariables(css
     deprecation: node.deprecation,
   }));
 
-export { kindOf, type StylesheetKind } from './kind';
+export { kindOf } from './kind';
 export type * from './types';

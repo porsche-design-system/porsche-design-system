@@ -51,7 +51,8 @@
         "useJsxKeyInIterable": "off",
         "useImportExtensions": "off",
         "noUndeclaredDependencies": "off",
-        "noUnusedImports": "off",
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
         "noNodejsModules": "off",
         "noUndeclaredVariables": "off"
       },
@@ -147,6 +148,12 @@
       "plugins": ["./packages/components/biome-plugins/use-ref-instead-of-var.grit"]
     },
     {
+      "includes": ["packages/components/src/**/*.tsx"],
+      "javascript": {
+        "jsxRuntime": "reactClassic"
+      }
+    },
+    {
       "includes": ["**/*.css", "**/*.scss"],
       "javascript": {
         "formatter": {
@@ -185,9 +192,6 @@
           "suspicious": {
             "noConsole": "off",
             "noEmptyBlockStatements": "off"
-          },
-          "correctness": {
-            "noUnusedVariables": "off"
           }
         }
       }
@@ -274,6 +278,10 @@
           "style": {
             "useConst": "off",
             "useImportType": "off"
+          },
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
           }
         }
       }

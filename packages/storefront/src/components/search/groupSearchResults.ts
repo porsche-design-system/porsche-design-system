@@ -10,7 +10,7 @@ export type SearchTab = {
   excerpt: string;
   sections: PagefindSubResult[];
 };
-export type SearchPage = { page: string; tabs: SearchTab[] };
+type SearchPage = { page: string; tabs: SearchTab[] };
 export type SearchCategory = { category: string; pages: SearchPage[] };
 
 const isFoundByTabName = (result: PagefindResult): boolean => (result.matchedMetaFields ?? []).includes('tab');

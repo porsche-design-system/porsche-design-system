@@ -2,14 +2,14 @@ import { type Page } from '@playwright/test';
 import { waitForComponentsReady as waitForComponentsReadyFrom } from '@porsche-design-system/testing/playwright';
 
 // the demo app loads page markup asynchronously, so wait until at least one component is ready
-export const waitForComponentsReady = (page: Page): Promise<number> =>
+const waitForComponentsReady = (page: Page): Promise<number> =>
   waitForComponentsReadyFrom(page, { source: 'porscheDesignSystem', atLeastOne: true });
 
-export const waitForComponentsReadyWithinIFrames = async (page: Page): Promise<void> => {
+const waitForComponentsReadyWithinIFrames = async (page: Page): Promise<void> => {
   return page.evaluate(() => (window as any).porscheDesignSystem.waitForComponentsReadyWithinIFrames());
 };
 
-export type PrefersColorScheme = 'light' | 'dark';
+type PrefersColorScheme = 'light' | 'dark';
 type SetupScenarioOptions = {
   javaScriptDisabled?: boolean;
   forcedColorsEnabled?: boolean;
@@ -116,11 +116,11 @@ export const setupScenario = async (
                       ? ['hover']
                       : [],
               });
-            } catch (e) {
+            } catch {
               // Element might not support pseudo-states
             }
           }
-        } catch (e) {
+        } catch {
           // Selector might not be valid in this context
         }
       }

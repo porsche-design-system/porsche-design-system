@@ -24,7 +24,6 @@
     "@porsche-design-system/testing": "0.0.0",
     "@porsche-design-system/tokens-meta": "0.0.0",
     "@porsche-design-system/vanilla-extract": "0.0.0",
-    "@testing-library/jest-dom": "^8.0.0",
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",

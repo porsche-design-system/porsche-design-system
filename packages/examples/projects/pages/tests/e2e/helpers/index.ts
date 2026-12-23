@@ -4,7 +4,6 @@ import { waitForComponentsHydrated } from '@porsche-design-system/testing/playwr
 export {
   getDevice,
   getExampleUrl,
-  getSpecPath,
   waitForStablePosition,
   youtubePlayerStub,
 } from '../../helpers/index.ts';

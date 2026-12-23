@@ -18,7 +18,7 @@ import { examplesPath } from '../../lib/projects.ts';
  * External requests are routed by the shared `test` of `@porsche-design-system/testing/playwright` in every suite.
  */
 
-export type ColorScheme = 'light' | 'dark';
+type ColorScheme = 'light' | 'dark';
 
 /** The reviews of the personalized mailing play in a YouTube embed no test looks into. An empty document answers. */
 export const youtubePlayerStub: ExternalRequestsOptions = {

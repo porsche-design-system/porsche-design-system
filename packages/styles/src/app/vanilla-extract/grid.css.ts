@@ -32,7 +32,7 @@ export const vanillaExtractGridWrapper = style([
   },
 ]);
 
-export const vanillaExtractSubgrid = style({
+const vanillaExtractSubgrid = style({
   display: 'grid',
   gridTemplateColumns: 'subgrid',
   rowGap: spacingFluidMd,
@@ -51,7 +51,7 @@ export const vanillaExtractSubgridNarrow = style([
 ]);
 
 export const vanillaExtractPaddingSmall = style({ padding: spacingFluidSm });
-export const vanillaExtractRadiusLgStyle = style({ borderRadius: radiusLg });
+const vanillaExtractRadiusLgStyle = style({ borderRadius: radiusLg });
 
 // Main columns
 export const vanillaExtractFull = style({

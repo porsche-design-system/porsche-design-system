@@ -1,4 +1,4 @@
-import type { Page } from 'playwright';
+import type { Page } from '@playwright/test';
 import { expect, test } from '@porsche-design-system/testing/playwright';
 import type { TagName } from '@porsche-design-system/shared';
 import { setContentWithDesignSystem, sleep } from '../helpers';

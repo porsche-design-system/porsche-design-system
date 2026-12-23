@@ -1,5 +1,5 @@
+import type { Page } from '@playwright/test';
 import { addEventListener, expect, getEventSummary, test } from '@porsche-design-system/testing/playwright';
-import type { Page } from 'playwright';
 import { getLifecycleStatus, setContentWithDesignSystem, setProperty, waitForStencilLifecycle } from '../helpers';
 
 // WebKit on Linux renders no frame for seconds once the header's backdrop-filter layers appear: the first two frames

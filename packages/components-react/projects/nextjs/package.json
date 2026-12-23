@@ -32,13 +32,9 @@
   "devDependencies": {
     "@porsche-design-system/shared": "0.0.0",
     "@porsche-design-system/testing": "0.0.0",
-    "@tailwindcss/postcss": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "ag-grid-enterprise": "36.3.0",
-    "ag-grid-react": "36.3.0",
     "concurrently": "^10.1.0",
-    "postcss": "^8",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"

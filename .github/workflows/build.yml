@@ -27,6 +27,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/install
       - run: npm run lint
+      # A node_modules cache hit skips npm ci and with it preinstall. knip needs the wrapper manifests that
+      # preinstall copies into the dist/*-wrapper workspaces.
+      - run: npm run preinstall
+      - run: npm run lint:unused
       # Guards against npm pruning platform-specific native bindings from the lockfile
       # (https://github.com/npm/cli/issues/4828) — see docs/dependencies.md.
       - run: npm run npm:verify-lock
@@ -72,6 +76,7 @@ jobs:
       - run: npm run build:components-vue
       - run: npm run build:examples:site
       - run: npm run build:storefront
+      - run: npm run lint:unused:built
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build-development

@@ -36,15 +36,15 @@ import type { SheetBackground } from './sheet-utils';
 /**
  * @css-variable {"name": "--ref-p-sheet-pt", "description": "Exposes the internally used padding-top of the Sheet as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the top of the Sheet."}
  */
-export const cssVarRefPaddingTop = '--ref-p-sheet-pt';
+const cssVarRefPaddingTop = '--ref-p-sheet-pt';
 /**
  * @css-variable {"name": "--ref-p-sheet-pb", "description": "Exposes the internally used padding-bottom of the Sheet as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the bottom of the Sheet."}
  */
-export const cssVarRefPaddingBottom = '--ref-p-sheet-pb';
+const cssVarRefPaddingBottom = '--ref-p-sheet-pb';
 /**
  * @css-variable {"name": "--ref-p-sheet-px", "description": "Exposes the internally used padding-inline of the Sheet as read only CSS variable. When slotting e.g. a media container, this variable can be used to stretch the element to the full horizontal size of the Sheet."}
  */
-export const cssVarRefPaddingInline = '--ref-p-sheet-px';
+const cssVarRefPaddingInline = '--ref-p-sheet-px';
 
 export const getComponentCss = (
   isOpen: boolean,
