@@ -213,13 +213,14 @@ The naming convention for VRT screenshots and Playwright text snapshots is writt
 
 ## W3C CSS validator
 
-`validateCssWithW3C` sends CSS to the public validator at `jigsaw.w3.org`, which limits the requests of an address. CI
-runners share theirs with others, so the validator sometimes answers HTTP 429, and the helper then rejects with a
-`W3CRateLimitError`.
+`validateCssWithW3C` sends CSS to the public validator at `jigsaw.w3.org`, which is not ours to keep running. The helper
+rejects with a `W3CUnavailableError` when the validator did not look at the CSS: it can't be reached or takes longer
+than 30 seconds, answers HTTP 5xx, redirects to a status page, or answers 429, because it limits the requests of an
+address and CI runners share theirs with others.
 
-**A spec skips its test on a `W3CRateLimitError` and fails on every other error**, as the `w3c-validation.spec.ts` of
+**A spec skips its test on a `W3CUnavailableError` and fails on every other error**, as the `w3c-validation.spec.ts` of
 `stylesheets` and `tailwindcss` do. The note of the skip names the file that was not validated. Invalid CSS that comes
-in while the validator refuses requests therefore fails a later run, not the one that introduced it.
+in while the validator is unavailable therefore fails a later run, not the one that introduced it.
 
 ## `normalizeCssNamespace` ships in a published bundle
 

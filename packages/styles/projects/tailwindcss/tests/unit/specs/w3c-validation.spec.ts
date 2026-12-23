@@ -3,7 +3,7 @@ import path from 'node:path';
 import {
   formatW3CMessages,
   validateCssWithW3C,
-  W3CRateLimitError,
+  W3CUnavailableError,
   type W3CValidationMessage,
 } from '@porsche-design-system/testing';
 import { describe, expect, it } from 'vitest';
@@ -26,8 +26,8 @@ const filterFalsePositives = (errors: W3CValidationMessage[]): W3CValidationMess
 describe('W3C CSS validation (tailwindcss)', () => {
   it.for(cssFiles)('%s should be valid CSS per W3C CSS validator', { timeout: 60_000 }, async (file, { skip }) => {
     const result = await validateCssWithW3C(readCss(file)).catch((error: unknown) => {
-      // The validator limits the requests of an address CI shares with others, which says nothing about the CSS.
-      if (error instanceof W3CRateLimitError) {
+      // The validator did not look at the CSS, which says nothing about it.
+      if (error instanceof W3CUnavailableError) {
         skip(`${error.message}, so ${file} was not validated`);
       }
       throw error;

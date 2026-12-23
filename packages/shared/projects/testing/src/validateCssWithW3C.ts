@@ -39,7 +39,7 @@ export type W3CValidationOptions = {
   medium?: string;
   /** Override the validator endpoint (e.g. self-hosted Jigsaw). */
   endpoint?: string;
-  /** Request timeout in milliseconds (default 10_000). */
+  /** Request timeout in milliseconds (default 30_000), below the 60 seconds a spec gives its test, so it can skip. */
   timeout?: number;
 };
 
@@ -61,12 +61,19 @@ type W3CJsonResponse = {
 };
 
 /**
- * The validator refused the request with HTTP 429. It limits the requests of an address, which CI runners share with
- * others, so this says nothing about the CSS. A spec skips its test on it instead of failing.
+ * The validator did not look at the CSS: it could not be reached, is down or refused the request. This says nothing
+ * about the CSS, so a spec skips its test on it instead of failing.
  */
-export class W3CRateLimitError extends Error {
-  override name = 'W3CRateLimitError';
+export class W3CUnavailableError extends Error {
+  override name = 'W3CUnavailableError';
 }
+
+/**
+ * A redirect leads to a status page while the service is suspended, 429 limits the requests of an address, which CI
+ * runners share with others, and 5xx is a failure of the server. Any other status is a fault of the request.
+ */
+const isUnavailable = (statusCode: number): boolean =>
+  (statusCode >= 300 && statusCode < 400) || statusCode === 429 || statusCode >= 500;
 
 // ---------------------------------------------------------------------------
 // Multipart form-data helpers (RFC 7578)
@@ -139,7 +146,7 @@ const retrieve = (endpoint: string, formData: string, timeout: number): Promise<
         if (typeof res.statusCode === 'number' && (res.statusCode < 200 || res.statusCode >= 300)) {
           res.resume();
           const message = `W3C CSS validator returned HTTP ${res.statusCode} ${res.statusMessage ?? ''}`;
-          reject(res.statusCode === 429 ? new W3CRateLimitError(message) : new Error(message));
+          reject(isUnavailable(res.statusCode) ? new W3CUnavailableError(message) : new Error(message));
           return;
         }
 
@@ -159,10 +166,12 @@ const retrieve = (endpoint: string, formData: string, timeout: number): Promise<
 
     req.on('timeout', () => {
       req.destroy();
-      reject(new Error(`The request took longer than ${timeout}ms`));
+      reject(new W3CUnavailableError(`W3C CSS validator took longer than ${timeout}ms`));
     });
 
-    req.on('error', reject);
+    req.on('error', (error) => {
+      reject(new W3CUnavailableError(`W3C CSS validator could not be reached (${error.message})`, { cause: error }));
+    });
     req.write(formData);
     req.end();
   });
@@ -189,7 +198,7 @@ const normalizeMessages = (msgs?: W3CJsonError[]): W3CValidationMessage[] =>
  * Please be considerate: the W3C recommends self-hosting Jigsaw for heavy use
  * (see https://jigsaw.w3.org/css-validator/DOWNLOAD.html).
  *
- * Rejects with a {@link W3CRateLimitError} when the service answers HTTP 429.
+ * Rejects with a {@link W3CUnavailableError} when the service can't be reached, is down or refuses the request.
  *
  * @param css     - The raw CSS string to validate.
  * @param options - Optional overrides for profile, warning level, medium, endpoint, and timeout.
@@ -204,7 +213,7 @@ export const validateCssWithW3C = async (
     warning = 'no',
     medium = 'all',
     endpoint = W3C_VALIDATOR_URL,
-    timeout = 60_000,
+    timeout = 30_000,
   } = options;
 
   const formData = buildFormData({
