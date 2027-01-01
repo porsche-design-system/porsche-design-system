@@ -59,7 +59,7 @@ jobs:
       # No checkout: nothing from the repository is needed, and the head of a just-closed pull
       # request is exactly the code we would rather not run while holding AWS credentials.
       - name: 'Assume AWS role'
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           # `storefront-preview-deployer` may only touch `pr-*`, so a bug here cannot reach
           # `nightly` or a published version. Its OIDC trust condition is the bare
